@@ -1,0 +1,33 @@
+name: Meta decks felderítés (diagnosztika)
+
+# Csak a meta-diag ágon, pushra: a riftdecks.com robots.txt-je és néhány oldala a naplóba és artifactba. Nem commitol.
+on:
+  push:
+    branches: [meta-diag]
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Felderítés
+        env:
+          META_RAW: ${{ runner.temp }}/meta-raw
+        run: python3 tools/meta/diag.py
+      - name: Nyers oldalak a naplóba
+        if: always()
+        run: tar czf - -C "${{ runner.temp }}" meta-raw | base64 -w 0 | fold -w 16000 | sed 's/^/MRAW /'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: meta-raw
+          path: ${{ runner.temp }}/meta-raw
+          retention-days: 7
+          if-no-files-found: ignore
