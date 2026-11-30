@@ -62,5 +62,9 @@ Nincs.
 - 2026-11-30: deck összefüggések. A legalitás, a "Melyik legenddel játszható" blokk, a builder szűrője, a kártya-ablak és
   a PDF ugyanazt a döntést adja; tiltott lapnál a blokk "tiltott", legend nélkül. A token nem kártya (185), a token
   Battlefield (Baron Pit, Brush) sem kerülhet a deckbe. A szekciófejlécet egy függvény osztályozza (`sections.ts`).
+- 2026-11-30: lapok közötti kapcsolatok (Együtt működik). A gráf build időben készül (`scripts/synergy.mjs`, a Chain elemző
+  mintáival), lustán töltődik; csak a lapszövegből (errata után) vagy a lap adataiból igazolható kapcsolat; alapból a közös
+  legendben játszható lapok (`legendsFor`), a tiltott partner jelölve, a végén. A deck-építő ajánlása a legend Domain
+  Identity-jén belül, tiltott lap nélkül; a "nincs kapcsolat" jelzés tájékoztatás, nem hiba.
 - Nem kell (ne javasold újra): kártyakvíz, napi feladvány, húzási valószínűség, mintakéz, szabályzat verziódiff,
   könyvjelzők, Chainből szituáció.
