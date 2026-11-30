@@ -8,8 +8,10 @@ export type LegendFit = {
   legends: Card[];
   /** Champion unitnál: ezekkel a legendekkel lehet Chosen Champion (103.3.a.2). */
   chosen: Card[];
-  /** Mind a legend megfelel (a lapnak nincs domainje). */
+  /** Mind a legend megfelel (a lapnak nincs domainje, és nem tiltott). */
   all: boolean;
+  /** A lap tiltott (103.3.e): egyik legend deckjébe sem tehető, a legends és a chosen üres. */
+  banned: boolean;
   /** Az indoklás sorai: [szabályszámok, szöveg]. */
   why: [string, string][];
 };
@@ -33,6 +35,9 @@ export function legendsFor(c: Card, cards: Card[]): LegendFit | null {
   const champ = c.t === 'Unit' && (c.st || []).includes('Champion');
   const chosen = champ ? legends.filter((L) => !!L.ch && (c.tg || []).includes(L.ch)) : [];
   if (champ) why.push(['103.3.a.2', 'Champion unit: Chosen Champion csak az azonos Champion tagű legend mellett lehet' + (chosen.length ? '' : '; ilyen legend most nincs a kártyaadatban') + '. Más legend deckjébe a Main Deck részeként tehető, ha a domain illik.']);
-  if (c.ban === 1) why.push(['103.3.e', 'A lap Constructed formátumban tiltott, ott egyik legenddel sem játszható.']);
-  return { legends, chosen, all: !doms.length && c.t !== 'Rune', why };
+  if (c.ban === 1) {
+    why.push(['103.3.e', 'A lap tiltott (ban list), ezért egyik legenddel sem játszható. A fenti szabályok szerint ' + (legends.length === all.length ? 'bármelyik legend' : legends.length + ' legend') + ' deckjébe illene.']);
+    return { legends: [], chosen: [], all: false, banned: true, why };
+  }
+  return { legends, chosen, all: !doms.length && c.t !== 'Rune', banned: false, why };
 }

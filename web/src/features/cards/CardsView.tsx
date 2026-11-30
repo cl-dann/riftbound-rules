@@ -70,7 +70,7 @@ function Badges({ c }: { c: Card }) {
   return (
     <>
       {c.err != null && <span className="chip err mini">errata</span>}
-      {c.ban ? <span className="chip ban mini">ban</span> : c.banf ? <span className="chip ban mini">ban {c.banf.slice(5)}</span> : null}
+      {c.ban === 2 ? <span className="chip ban mini">2v2 ban</span> : c.ban ? <span className="chip ban mini">ban</span> : c.banf ? <span className="chip ban mini">ban {c.banf.slice(5)}</span> : null}
     </>
   );
 }

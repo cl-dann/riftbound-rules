@@ -93,6 +93,7 @@ Jegyzet formátum (`nt`): `[szabályszámok vesszővel, flag, szöveg]`. Flag: 0
 - **Gyakori kérdések:** 3940 kérdés-válasz pár, generálva a már ellenőrzött short és notes alapján, utána egy ellenőrző kör (kb. 260 javítás, 0 törlés). Második ellenőrző kör még nem futott.
 - **Practice szituációk:** adatvezérelt motor (`practiceEngine.ts`): a menüpontok legalitását a Core Rules szerint számolja (Standard Move 144, a lap sebessége és a turn állapota 308.1.a, 309.1.a, költség 164.2), a lépések sorrendjét őrzi, a rossz döntés OUTCOME panelt ad optimális sorral. A `unit/practice.test.ts` minden szituáció elvárt sorát végigjátssza, és ellenőrzi a kimeneteket, szabályszámokat, lapneveket.
 - **How to Play, Practice, formátum oldalak:** saját szöveg a Core Rules alapján, minden állítás mellett szabályszám (`{{szám}}` jelölés). Minden hivatkozott szabályszám létezik a `rules.json`-ban (gépi ellenőrzés: jegyzetek, Gyakori kérdések, learn, formats, glossary, terms, flow és a TypeScript forrás, 2026-11-30).
+- **Deck legalitás:** a `unit/deckosszefugges.test.ts` mind az 1043 nem legend lapot mind az 58 legenddel összeveti (a lap a típusa szerinti helyen: Main Deck, Rune Pool, Battlefields; Champion unit és Signature unit a Champion zónában is): a legalitás (`checkDeck`), a "Melyik legenddel játszható" blokk (`legendsFor`) és a builder "csak legális lapok" szűrője (`searchCards`) ugyanazt adja, mint egy független, a 103-as szabályokból írt orákulum. Ugyanitt: darabszám (103.3.b, 103.3.d, 825.3, Spiderling 002), Rune Deck és Battlefield (103.4, 103.5.c, 185, 487.4.a), szekciófejlécek (`domain/deck/sections.ts`), névkezelés (`findCard`: kis- és nagybetű, aposztróf, szóköz nélkül is), `#d=`, ár és PDF, valamint 12 valódi versenydeck (RQ Los Angeles, hivatalos Riot "Top Decks" cikk, `unit/fixtures/versenydeckek.ts`): mind legális, kivéve a 2026-11-23 óta tiltott lapokat, amelyeket a 103.3.e jelez.
 - Mérvadó forrás mindig a `rules.json` szövege és a lap hivatalos szövege. A `RBRIEF.md` "Ismert, ellenőrzött tények" része sorolja fel azokat a pontokat, amelyeket korábban tévesen hibának jelöltek.
 
 ## Stílus és tartalmi szabályok (a megrendelő kéri, reviewnál ezt is nézd)
@@ -143,8 +144,8 @@ cd web && npm ci && npm run lint:install      # függőségek (a lint/ külön c
 npm run build                                 # tsc -b (a domain külön, strict tsconfiggal), vite build, lapoldalak, check-dist
 npm run lint                                  # ESLint (bulk suppression baseline: eslint-suppressions.json) és dependency-cruiser
 npx knip                                      # nem használt fájl és dependency (exportok csak figyelmeztetés)
-npm run test:unit                             # Vitest: unit (534) és golden (66) projekt, 600 teszt
-npm run test:e2e                              # Playwright, 63 teszt (54 funkcionális, 9 axe nézet)
+npm run test:unit                             # Vitest: unit (624) és golden (66) projekt, 690 teszt
+npm run test:e2e                              # Playwright, 65 teszt (56 funkcionális, 9 axe nézet)
 VISUAL=1 npx playwright test --project=visual-1300 --project=visual-390   # 24 kép, csak CI-ban hasonlít (ubuntu)
 npm run bench                                 # analyze(), tryStep, targetOpts, setupFrame, zoneCands, filterCards, glossify
 npm run perf                                  # kezdő letöltés, első tile, long taskok (4x CPU)

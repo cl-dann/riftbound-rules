@@ -1,7 +1,7 @@
 import { FileDown, Link2, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BF, META, TOPICS } from '../../domain/data/store';
-import { DECK, setDeck } from '../../domain/deck/legality';
+import { DECK, anyCopies, setDeck } from '../../domain/deck/legality';
 import { FORMAT, parseDeck } from '../../domain/deck/parse';
 import { b64e } from '../../domain/text/b64';
 import { buildPDF } from './pdf';
@@ -13,7 +13,8 @@ import type { Card } from '../../domain/data/schema';
 import type { DeckRow } from '../../domain/deck/types';
 import { Html } from '../../shared/ui/Html';
 import { loadFonts } from '../../domain/data/load';
-import { editDeck, eur, legendOf, priceOf, rowPrice, searchCards, setPrinting, targetSec } from '../../domain/deck/edit';
+import { deckTotals, editDeck, eur, fixName, legendOf, listName, priceOf, rowPrice, searchCards, setPrinting, targetSec, validPr } from '../../domain/deck/edit';
+import { secKind } from '../../domain/deck/sections';
 import { prPrice } from '../../domain/deck/printing';
 import type { Prices } from '../../domain/deck/prices';
 import { openCard } from '../../shared/lib/events';
@@ -21,44 +22,41 @@ import { deckFromHash } from '../../domain/deck/link';
 import { hasDeck, readDeck, writeDeck } from '../../shared/lib/storage';
 import { loadPrices } from '../../shared/lib/prices';
 
-function deckTotals(P: Prices | null) {
-  let a1 = 0, a7 = 0, n = 0; const miss: string[] = [];
-  if (P) DECK.forEach((s) => { if (/side/i.test(s.name)) return; s.rows.forEach((r) => { if (!r.card) return; const p = rowPrice(P, r); n += r.qty; if (!p) { miss.push(r.card.n); return; } a1 += r.qty * (p.a1 ?? p.a7 ?? 0); a7 += r.qty * (p.a7 ?? p.a1 ?? 0); }); });
-  return { a1, a7, n, miss };
-}
 
 function priceHTML(P: Prices | null): string {
   if (!P) return '<div class="prices"><h3>Cardmarket ár</h3><p class="note">Az árak még nem érhetők el. A Cardmarket publikus árlistájából töltődnek be, a frissítés dátuma a fejlécben látszik.</p></div>';
-  const { a1, a7, n, miss } = deckTotals(P);
+  const { a1, a7, n, miss } = deckTotals(P, DECK);
   return '<div class="prices"><h3>Cardmarket ár<span class="n">' + n + ' lap, sideboard nélkül, a választott nyomat, ennek hiányában névenként a legolcsóbb</span></h3><div class="ptot"><div><span>1 napos átlag</span><b>' + eur(a1) + '</b></div><div><span>7 napos átlag</span><b>' + eur(a7) + '</b></div></div><p class="note">Frissítve: ' + esc(P.updated.slice(0, 10)) + '. A listaár naponta változik, a pontos ár a Cardmarket termékoldalán ellenőrizhető.' + (miss.length ? ' Ár nélkül: ' + [...new Set(miss)].map(esc).join(', ') + '.' : '') + '</p></div>';
 }
 
 /** Nyomat választó a deck sorában: alapérték névenként a legolcsóbb nyomat (normál, ha van), utána nyomatonként normál és foil, áraival. */
-function prSelect(c: Card, r: DeckRow, sec: string, P: Prices | null): string {
+function prSelect(c: Card, r: DeckRow, sec: string, nth: number, P: Prices | null): string {
   const pr = c.pr || []; if (!pr.length) return '';
-  const opt = (v: string, l: string) => '<option value="' + esc(v) + '"' + ((r.pr ? r.pr + (r.foil ? ' foil' : '') : '') === v ? ' selected' : '') + '>' + esc(l) + '</option>';
+  const cur = r.pr && validPr(c, r.pr) ? r.pr + (r.foil ? ' foil' : '') : '';
+  const opt = (v: string, l: string) => '<option value="' + esc(v) + '"' + (cur === v ? ' selected' : '') + '>' + esc(l) + '</option>';
   const o = [opt('', 'Nyomat: alapérték (legolcsóbb' + (priceOf(c, P)?.f ? ', csak foil' : ', normál') + ')')];
   pr.forEach(([code, , set, num, rar]) => [false, true].forEach((foil) => {
     const p = prPrice(P, code, foil); if (foil && !p) return;
     o.push(opt(code + (foil ? ' foil' : ''), set + ' ' + num + ', ' + rar + (foil ? ', foil' : ', normál') + (p ? ', ' + eur(p.a7 ?? p.a1) : '')));
   }));
-  return '<select class="prsel" data-prsec="' + esc(sec) + '" data-card="' + esc(c.n) + '" aria-label="' + esc(c.n) + ' nyomata">' + o.join('') + '</select>';
+  return '<select class="prsel" data-prsec="' + esc(sec) + '" data-nth="' + nth + '" data-card="' + esc(c.n) + '" aria-label="' + esc(c.n) + ' nyomata">' + o.join('') + '</select>';
 }
 
 function deckHTML(P: Prices | null): string {
   if (!DECK.length) return '<div class="panel pad"><h2>Decklista formátum</h2><p class="note" style="margin:8px 0">Illeszd be a decket a bal oldali mezőbe ebben a formában, aztán nyomd meg a Deck feldolgozása gombot. Szekciónként fejléc kettősponttal, alatta soronként darabszám és pontos angol kártyanév. A legend neve Champion, Legend cím alakban szerepel.</p><pre class="fmt">' + esc(FORMAT) + '</pre></div>';
-  const warns: string[] = [], tot: Record<string, number> = {};
+  const warns: string[] = [], tot: Record<string, number> = {}, byN: Record<string, Card> = {};
   DECK.forEach((s) => s.rows.forEach((r) => {
-    if (!r.card) { warns.push('Ismeretlen kártyanév a(z) ' + esc(s.name) + ' szekcióban: <b>' + esc(r.name) + '</b>.' + (r.sug.length ? ' Erre gondoltál? ' + r.sug.map((c) => '<button data-fix="' + esc(r.name) + '" data-to="' + esc(c.a.find((a: string) => a.includes(',')) || c.a[0]) + '">' + esc(c.n) + '</button>').join('') : '')); return; }
+    if (!r.card) { warns.push('Ismeretlen kártyanév a(z) ' + esc(s.name) + ' szekcióban: <b>' + esc(r.name) + '</b>.' + (r.sug.length ? ' Erre gondoltál? ' + r.sug.map((c) => '<button data-fix="' + esc(r.name) + '" data-to="' + esc(listName(c)) + '">' + esc(c.n) + '</button>').join('') : '')); return; }
     if (r.card.ban === 1) warns.push('<b>' + esc(r.card.n) + '</b> tiltott Constructedben (' + (r.card.banNew ? r.card.banf : META.ban_updated) + ').');
     else if (r.card.banf) warns.push('<b>' + esc(r.card.n) + '</b> ' + r.card.banf + '-tól tiltott lesz (<a href="' + BF.url + '">Radiance ban list</a>).');
     if (r.card.ban === 2) warns.push('<b>' + esc(r.card.n) + '</b> a 2v2 Constructed formátumban tiltott (' + META.ban_updated + ').');
-    if (['Unit', 'Gear', 'Spell'].includes(r.card.t) && !/side/i.test(s.name)) tot[r.card.n] = (tot[r.card.n] || 0) + r.qty;
+    const k = secKind(s.name);
+    if (k === 'main' || k === 'champion') { tot[r.card.n] = (tot[r.card.n] || 0) + r.qty; byN[r.card.n] = r.card; }
   }));
-  Object.keys(tot).forEach((n) => { if (tot[n] > 3) warns.push('<b>' + esc(n) + '</b>: ' + tot[n] + ' példány a Main Deckben (Champion zónával együtt). A 103.3.b szabály névenként legfeljebb 3 példányt enged.'); });
+  Object.keys(tot).forEach((n) => { if (tot[n] > 3 && !anyCopies(byN[n])) warns.push('<b>' + esc(n) + '</b>: ' + tot[n] + ' példány a Main Deckben (Champion zónával együtt). A 103.3.b szabály névenként legfeljebb 3 példányt enged.'); });
   const uniq = new Set<Card>(); DECK.forEach((s) => s.rows.forEach((r) => r.card && uniq.add(r.card)));
   const ec = [...uniq].filter((c) => c.err != null).length;
-  const T = deckTotals(P);
+  const T = deckTotals(P, DECK);
   let h = '<div class="panel pad"><div class="sum">' + (P && T.n ? '<span class="chip price" title="Cardmarket, a választott nyomat (alapból névenként a legolcsóbb), sideboard nélkül. 1 napos átlag: ' + eur(T.a1) + '">Deck ár <b>' + eur(T.a7) + '</b> <small>7 napos átlag' + (T.miss.length ? ', ' + new Set(T.miss).size + ' lap ár nélkül' : '') + '</small></span>' : '') + DECK.map((s) => '<span class="chip">' + esc(s.name) + ' <b>' + s.rows.reduce((a: number, r: DeckRow) => a + r.qty, 0) + '</b></span>').join('')
     + '<span class="chip okc">' + uniq.size + ' egyedi kártya</span>' + (ec ? '<span class="chip err">' + ec + ' kártyán errata</span>' : '') + '</div>';
   if (warns.length) h += '<ul class="warns">' + warns.map((w) => '<li>' + w + '</li>').join('') + '</ul>';
@@ -67,11 +65,12 @@ function deckHTML(P: Prices | null): string {
     h += '<div class="sec-title">' + esc(s.name) + '<span class="count">' + s.rows.reduce((a: number, r) => a + r.qty, 0) + ' lap</span></div>';
     s.rows.forEach((r, ri) => {
       const c = r.card;
+      const nth = s.rows.slice(0, ri).filter((x) => x.card && x.card === c).length;
       if (!c) { h += '<details class="drow unk"><summary><span class="q">' + r.qty + '</span><span class="nm">' + esc(r.name) + '</span><span class="ty">ismeretlen</span><span class="rs"></span></summary></details>'; return; }
       const rs = c.tp.map((p) => '<span title="' + esc(TOPICS[p[0]].title) + '">' + TOPICS[p[0]].refs[0] + '</span>').join('');
       h += '<details class="drow" data-s="' + si + '" data-r="' + ri + '"><summary><span class="q">' + r.qty + '</span><span class="nm">' + domDots(c) + ' ' + esc(c.n)
-        + (c.err != null ? ' <span class="chip err mini">errata</span>' : '') + (c.ban ? ' <span class="chip ban mini">ban</span>' : c.banf ? ' <span class="chip ban mini">ban ' + c.banf.slice(5) + '</span>' : '')
-        + '</span><span class="ty">' + esc(typeLine(c)) + '</span><span class="rs">' + rs + '</span><span class="ctl">' + prSelect(c, r, s.name, P) + (() => { const p = rowPrice(P, r); return p ? '<span class="pr" title="7 napos átlag, darabár ' + eur(p.a7 ?? p.a1) + '">' + eur(r.qty * (p.a7 ?? p.a1 ?? 0)) + '</span>' : ''; })()
+        + (c.err != null ? ' <span class="chip err mini">errata</span>' : '') + (c.ban === 2 ? ' <span class="chip ban mini">2v2 ban</span>' : c.ban ? ' <span class="chip ban mini">ban</span>' : c.banf ? ' <span class="chip ban mini">ban ' + c.banf.slice(5) + '</span>' : '')
+        + '</span><span class="ty">' + esc(typeLine(c)) + '</span><span class="rs">' + rs + '</span><span class="ctl">' + prSelect(c, r, s.name, nth, P) + (() => { const p = rowPrice(P, r); return p ? '<span class="pr" title="7 napos átlag, darabár ' + eur(p.a7 ?? p.a1) + '">' + eur(r.qty * (p.a7 ?? p.a1 ?? 0)) + '</span>' : ''; })()
         + '<button class="qb" data-inc="-1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal kevesebb">\u2212</button><button class="qb" data-inc="1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal több">+</button></span></summary><div class="body"></div></details>';
     });
   });
@@ -129,7 +128,7 @@ export function DeckView() {
       if (!s.classList?.contains('prsel')) return;
       const c = DECK.flatMap((x) => x.rows).find((r) => r.card && r.card.n === s.dataset.card)?.card; if (!c) return;
       const [code, foil] = s.value.split(' ');
-      changeRef.current(setPrinting(textRef.current, s.dataset.prsec!, c, code || null, foil === 'foil'));
+      changeRef.current(setPrinting(textRef.current, s.dataset.prsec!, c, code || null, foil === 'foil', +(s.dataset.nth || 0)));
     };
     el.addEventListener('change', on);
     return () => el.removeEventListener('change', on);
@@ -203,7 +202,7 @@ export function DeckView() {
           if (qb) { e.preventDefault(); e.stopPropagation(); const c = DECK.flatMap((s) => s.rows).find((r) => r.card && r.card.n === qb.dataset.card)?.card; if (c) change(editDeck(text, qb.dataset.sec!, c, +qb.dataset.inc!)); return; }
           if (sm) { openCard(sm.dataset.sim as string); return; }
           const b = t.closest('button[data-fix]') as HTMLElement | null;
-          if (b) { const nt = text.split(b.dataset.fix!).join(b.dataset.to!); setText(nt); run(nt); }
+          if (b) { const nt = fixName(text, b.dataset.fix!, b.dataset.to!); setText(nt); run(nt); }
         }}
       >
         <Html html={html} />

@@ -13,7 +13,7 @@ export function LegendFit({ card, onPick }: { card: Card; onPick: (c: Card) => v
   const chosen = new Set(fit.chosen);
   return (
     <section className="lfit">
-      <h3>Melyik legenddel játszható<span className="n">{fit.all ? 'mindegyikkel' : fit.legends.length + ' legend'}</span></h3>
+      <h3>Melyik legenddel játszható<span className="n">{fit.banned ? 'tiltott' : fit.all ? 'mindegyikkel' : fit.legends.length + ' legend'}</span></h3>
       <ul className="lfit-why">{fit.why.map(([r, t]) => <li key={r + t}><span className="lfit-ref">{refLinks(r)}</span><span>{t}</span></li>)}</ul>
       {!fit.all && !!fit.legends.length && (
         <ul className="lfit-grid">

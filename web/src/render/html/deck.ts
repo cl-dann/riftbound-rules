@@ -4,8 +4,9 @@ import { esc } from '../../domain/text/norm';
 import type { Card } from '../../domain/data/schema';
 import type { CardRow } from '../../domain/deck/types';
 import { refHash } from '../../domain/rules/refs';
+import { secKind } from '../../domain/deck/sections';
 export function curveHTML(){
-  const M=DECK.filter(s=>/main|champion/i.test(s.name)).flatMap(s=>s.rows.filter((r):r is CardRow=>!!r.card&&['Unit','Gear','Spell'].includes(r.card.t)));
+  const M=DECK.filter(s=>{const k=secKind(s.name);return k==='main'||k==='champion';}).flatMap(s=>s.rows.filter((r):r is CardRow=>!!r.card&&['Unit','Gear','Spell'].includes(r.card.t)));
   if(!M.length)return '';
   const b=[0,0,0,0,0,0,0,0],bt:Record<string,number>[]=[{},{},{},{},{},{},{},{}];let tot=0,sum=0;
   M.forEach(r=>{const e=r.card.e==null?0:Math.min(7,r.card.e);b[e]+=r.qty;bt[e][r.card.t]=(bt[e][r.card.t]||0)+r.qty;tot+=r.qty;sum+=(r.card.e||0)*r.qty;});

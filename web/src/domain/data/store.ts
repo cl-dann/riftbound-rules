@@ -5,6 +5,9 @@ import type { AppData, BanFut, Card, Meta, Rule, Term, Topic } from './schema';
 export let D: AppData, RULES: Rule[], TOPICS: Topic[], CARDS: Card[], META: Meta, BF: BanFut, BAN_ACTIVE=false, TERMS: Term[]=[], TRE: RegExp|null=null;
 const TODAY=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
 export const byName=new Map<string, Card>();
+/** Tömör kulcs: csak betű és szám (aposztróf, szóköz, írásjel nélkül), a decklista nevének második esélye (Reksai, Kai Sa, KhaZix). */
+const compact=(s: unknown)=>norm(s).replace(/[^a-z0-9]/g,'');
+const byCompact=new Map<string, Card>();
 export let top3:number[]=[];
 export let TERM_RES:RegExp[]=[];
 /** A kártyák részletei (nt, qa, sh, pr) betöltve-e (mergeDetails). */
@@ -17,13 +20,15 @@ export function init(data: Record<string, unknown>){
   TERMS=(D.extra&&D.extra.terms)||[];
   TERM_RES=TERMS.map(x=>new RegExp('^(?:'+x.m+')$','iu'));
   TRE=TERMS.length?new RegExp('(?<![\\p{L}\\[])('+TERMS.map(x=>x.m).sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}])','giu'):null;
-  CARDS.forEach(c=>{c._n=norm(c.n);c._s=norm([c.n].concat(c.a,c.tg||[],c.st||[],[c.t]).join(' '));c._t=norm(c.txt||'');[c.n].concat(c.a).forEach(a=>{const k=norm(a);if(!byName.has(k))byName.set(k,c);});});
+  CARDS.forEach(c=>{c._n=norm(c.n);c._s=norm([c.n].concat(c.a,c.tg||[],c.st||[],[c.t]).join(' '));c._t=norm(c.txt||'');[c.n].concat(c.a).forEach(a=>{const k=norm(a);if(!byName.has(k))byName.set(k,c);const q=compact(a);if(!byCompact.has(q))byCompact.set(q,c);});});
   CARDS.forEach(c=>{c._kw=c.tp.filter(p=>TOPICS[p[0]].g==='kw').map(p=>TOPICS[p[0]].title);});
   heads.length=0;RULES.forEach((r,i)=>{if(isHead(r))heads.push(i);});
 }
 /** A cards-detail.json tartalma a kártyákba (azonos sorrend). Az indexben a részletek helyén null áll, így a kártyaobjektum
     ugyanaz marad (a byName és a többi hivatkozás érvényes), a mezők sorrendje és alakja sem változik. */
 export function mergeDetails(det: Partial<Card>[]){CARDS.forEach((c,i)=>Object.assign(c,det[i]));DETAILS_READY=true;}
+/** Lap a decklista neve alapján: pontos (normalizált) név vagy alias, különben ugyanez aposztróf, szóköz és írásjel nélkül. */
+export const findCard=(name: string): Card | null=>byName.get(norm(name))||byCompact.get(compact(name))||null;
 export const banDate=()=>BAN_ACTIVE?BF.from:META.ban_updated;
 export const heads:number[]=[];
 export const IMGBASE='https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/';
