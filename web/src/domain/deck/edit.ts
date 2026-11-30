@@ -13,14 +13,24 @@ export const SECS = ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Rune Poo
 const secKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '').replace(/s$/, '');
 
 export const pn = (s: string) => s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-export function priceOf(c: Card | null | undefined, P: Prices | null) {
-  if (!P || !c) return null;
-  // A Signature lapokat a Cardmarket a champion neve nélkül listázza (Bullet Time, Miss Fortune -> Bullet Time).
-  return P.cards[pn(c.n)] || P.cards[pn((c.a || []).find((a: string) => a.includes(',')) || '')]
-    || (c.t !== 'Unit' && c.t !== 'Legend' && c.n.includes(',') ? P.cards[pn(c.n.split(',')[0])] : null) || null;
+/** A Signature lap rövid neve: a Cardmarket a champion nevét elhagyja (Bullet Time, Miss Fortune -> Bullet Time; Tibbers, Annie -> Tibbers). */
+const sigShort = (c: Card) => ((c.st || []).includes('Signature') && c.n.includes(',') ? c.n.split(',')[0] : null);
+
+/** A lap neve a Cardmarket termékei között: legendnél a teljes név, Signature lapnál a champion neve nélkül, zárójeles rész nélkül. */
+export function cmName(c: Card): string {
+  const n = sigShort(c) || (c.t === 'Legend' ? (c.a || []).find((a: string) => a.includes(',')) : null) || c.n;
+  return n.replace(/\s*\([^)]*\)/g, '').trim();
 }
 
-/** A decklista sor ára: a választott nyomat (normál vagy foil), különben névenként a legolcsóbb nyomat normál ára. */
+/** Névenként a legolcsóbb nyomat ára. Normál ár, ha van; ha a lap csak foilban kapható, a foil ár ('f' jelölés). */
+export function priceOf(c: Card | null | undefined, P: Prices | null) {
+  if (!P || !c) return null;
+  const sig = sigShort(c);
+  return P.cards[pn(c.n)] || P.cards[pn((c.a || []).find((a: string) => a.includes(',')) || '')]
+    || (sig ? P.cards[pn(sig)] : null) || null;
+}
+
+/** A decklista sor ára: a választott nyomat (normál vagy foil), különben névenként a legolcsóbb nyomat ára (priceOf). */
 export function rowPrice(P: Prices | null, r: Pick<DeckRow, 'card' | 'pr' | 'foil'>) {
   return r.pr ? prPrice(P, r.pr, !!r.foil) : priceOf(r.card, P);
 }
@@ -79,7 +89,7 @@ export function editDeck(text: string, sec: string, c: Card, delta: number) {
   return dump(secs);
 }
 
-/** A sor nyomatának beállítása (üres kód: alapérték, a legolcsóbb nyomat normál ára). */
+/** A sor nyomatának beállítása (üres kód: alapérték, névenként a legolcsóbb nyomat ára). */
 export function setPrinting(text: string, sec: string, c: Card, pr: string | null, foil: boolean) {
   const secs = parse(text);
   const s = secs.find((x) => secKey(x.name) === secKey(sec)); if (!s) return text;
