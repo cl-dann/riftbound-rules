@@ -30,3 +30,21 @@ test('ár chip a rácsban, Cardmarket link, legendek és ártörténet a kártya
   await dlg.locator('.lfit-grid button', { hasText: 'Ahri, Nine-Tailed Fox' }).click();
   await expect(dlg.locator('h2').first()).toContainText('Ahri, Nine-Tailed Fox');
 });
+
+test('tiltott lap: a "Melyik legenddel játszható" blokk egyik legendet sem kínálja, a deck legalitás jelzi (103.3.e)', async ({ page }) => {
+  await page.goto('/#kartya/baited-hook');
+  const dlg = page.locator('[role="dialog"]');
+  await expect(dlg.locator('.lfit h3')).toContainText('tiltott');
+  await expect(dlg.locator('.lfit-why')).toContainText('103.3.e');
+  await expect(dlg.locator('.lfit-grid')).toHaveCount(0);
+});
+
+test('elgépelt név javítása: csak a hibás sor változik, a hasonló nevű sorok nem', async ({ page }) => {
+  await page.goto('/#deck');
+  await page.locator('#deckin').fill('Legend:\n1 Jinx, Loose Cannon\nMainDeck:\n2 Jinx\n1 Jinx, Rebel\n');
+  const fix = page.locator('.warns button[data-fix="Jinx"]').first();
+  await expect(fix).toBeVisible();
+  const to = await fix.getAttribute('data-to');
+  await fix.click();
+  await expect(page.locator('#deckin')).toHaveValue('Legend:\n1 Jinx, Loose Cannon\nMainDeck:\n2 ' + to + '\n1 Jinx, Rebel\n');
+});

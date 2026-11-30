@@ -5,6 +5,8 @@ import { typeLine } from '../../domain/data/cards';
 import { BF, D, META, RULES, TOPICS } from '../../domain/data/store';
 import { DECK, checkDeck } from '../../domain/deck/legality';
 import { prLabel } from '../../domain/deck/printing';
+import { validPr } from '../../domain/deck/edit';
+import { secKind } from '../../domain/deck/sections';
 import { FL } from '../../domain/rules/flags';
 import { isHead } from '../../domain/rules/head';
 import { expand, expandAll, refLabel } from '../../domain/rules/refs';
@@ -31,7 +33,7 @@ export function buildPDF(withRel=false,withGen=false,fonts: Record<string, strin
   }
   const rule=()=>{doc.setDrawColor(150);doc.setLineWidth(0.2);doc.line(ML,y,PW-MR,y);y+=2;};
   
-  const legend=(DECK.find(s=>/legend/i.test(s.name))||{rows:[]}).rows.map(r=>r.card?r.card.n:r.name).join(', ');
+  const legend=(DECK.find(s=>secKind(s.name)==='legend')||{rows:[]}).rows.map(r=>r.card?r.card.n:r.name).join(', ');
   put('Riftbound deck szabály-referencia',{size:20,style:'bold'});
   if(legend)put('Legend: '+legend,{size:12,style:'bold',color:[110,75,0]});
   put('Készült: '+new Date().toISOString().slice(0,10)+'. Források: Riftbound Core Rules (Last Updated '+META.rules_updated+'), Rules Hub ban lista ('+META.ban_updated+', plusz a '+BF.from+'-tól hatályos Radiance ban list), hivatalos errata cikkek, Card Gallery pillanatkép ('+META.cards_snapshot+').',{size:8.5,color:[90,98,115],before:1});
@@ -40,7 +42,7 @@ export function buildPDF(withRel=false,withGen=false,fonts: Record<string, strin
   put('Jelölés a kártyaszövegben: [1] Energy, [A] bármely domain Power, [C] a kártya saját domainjének Power-e, [Exhaust] a kártya kimerítése, Might a harci érték. A szabályszöveg az eredeti angol Core Rules szöveg.',{size:8.5,color:[90,98,115],after:2});
   rule();
   put('Deck összetétel',{size:13,style:'bold',before:1});
-  DECK.forEach(s=>{put(s.name+' ('+s.rows.reduce((a,r)=>a+r.qty,0)+')',{size:9.5,style:'bold',before:1.5});s.rows.forEach(r=>put(r.qty+'  '+(r.card?r.card.n:r.name+'  [ismeretlen kártyanév]')+(r.card&&r.pr?'  ['+prLabel(r.card,r.pr)+(r.foil?', foil':'')+']':'')+(r.card&&r.card.err!=null?'  [errata]':'')+(r.card&&r.card.ban?'  [BANNED]':r.card&&r.card.banf?'  [BANNED '+r.card.banf+'-tól]':''),{size:9,indent:4}));});
+  DECK.forEach(s=>{put(s.name+' ('+s.rows.reduce((a,r)=>a+r.qty,0)+')',{size:9.5,style:'bold',before:1.5});s.rows.forEach(r=>put(r.qty+'  '+(r.card?r.card.n:r.name+'  [ismeretlen kártyanév]')+(r.card&&r.pr&&validPr(r.card,r.pr)?'  ['+prLabel(r.card,r.pr)+(r.foil?', foil':'')+']':'')+(r.card&&r.card.err!=null?'  [errata]':'')+(r.card&&r.card.ban===2?'  [BANNED 2v2]':r.card&&r.card.ban?'  [BANNED]':r.card&&r.card.banf?'  [BANNED '+r.card.banf+'-tól]':''),{size:9,indent:4}));});
   const lc=checkDeck();if(lc.length){put('Deck legalitás (Core Rules 103)',{size:13,style:'bold',before:3});lc.forEach(x=>put((x[0]===null?'INFO':x[0]?'OK':'HIBA')+'   '+(x[1]?x[1]+'  ':'')+x[2],{size:9,indent:2,color:x[0]===false?[160,50,15]:[20,24,34]}));}
   const seen=new Map<Card, string[]>();
   DECK.forEach(s=>s.rows.forEach(r=>{if(!r.card)return;if(!seen.has(r.card))seen.set(r.card,[]);seen.get(r.card)!.push(r.qty+'x '+s.name);}));

@@ -29,6 +29,11 @@ Nincs.
 - Egy explicit `any` maradt: `web/src/features/chain/hooks/useChainLegality.ts` (`tInf`); a pontos típus a
   ChainEditor null-ellenőrzéseinek átírását kívánná.
 - A `react-hooks/exhaustive-deps` 9 figyelmeztetése szándékos függőséglistákból jön (a CI-ban csak figyelmeztetés).
+- Deck legalitás, a Core Rules nem dönt (flag 2): a Neeko, Blending In "choose up to 3 different legends" választását
+  (103.1) a decklista nem követi, a Legend szekcióban továbbra is pontosan 1 legend lehet; a Battlefield-szám csak 1v1
+  (Duel, 487.4.a) módra ellenőrzött, más módban a 103.5.a szerint eltér; a sideboard mérete és a példányszám-limit
+  számítása a Tournament Rules része, csak tájékoztatás; a 2v2 tiltólista (Master Yi, Wuju Bladesman) figyelmeztetés,
+  nem a Duel legalitás része.
 
 ## Ellenőrző körök (ha új kártyaadat jön)
 
@@ -54,5 +59,8 @@ Nincs.
 - 2026-11-19: Cardmarket ár kézi frissítéssel (`prices.yml`), ütemezés nélkül.
 - 2026-11-20: a Practice a learnriftbound.gg /scenarios és /learn működését követi.
 - 2026-11-23: GitHub Actions: ne legyenek elbukó futások; PR nélkül, helyi teljes ellenőrzés után közvetlenül a mainre.
+- 2026-11-30: deck összefüggések. A legalitás, a "Melyik legenddel játszható" blokk, a builder szűrője, a kártya-ablak és
+  a PDF ugyanazt a döntést adja; tiltott lapnál a blokk "tiltott", legend nélkül. A token nem kártya (185), a token
+  Battlefield (Baron Pit, Brush) sem kerülhet a deckbe. A szekciófejlécet egy függvény osztályozza (`sections.ts`).
 - Nem kell (ne javasold újra): kártyakvíz, napi feladvány, húzási valószínűség, mintakéz, szabályzat verziódiff,
   könyvjelzők, Chainből szituáció.
