@@ -181,6 +181,11 @@ def main():
     if not g:
         print('Riftbound idGame nem található, prices.json nem készül'); return 0
     pg = get(f'{BASE}/priceGuide/price_guide_{g}.json')
+    raw_dir = os.environ.get('CM_RAW')
+    if raw_dir:
+        os.makedirs(raw_dir, exist_ok=True)
+        json.dump(prods, open(os.path.join(raw_dir, f'products_singles_{g}.json'), 'w'))
+        json.dump(pg, open(os.path.join(raw_dir, f'price_guide_{g}.json'), 'w'))
     if os.environ.get('CM_DEBUG'):
         print('PRODKEYS', sorted(prods['products'][0].keys()), 'TOP', sorted(k for k in prods if k != 'products'))
         print('PGKEYS', sorted(pg['priceGuides'][0].keys()))
