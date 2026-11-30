@@ -10,8 +10,8 @@ import { isHead } from '../../domain/rules/head';
 import { expand, expandAll, refLabel } from '../../domain/rules/refs';
 import { norm } from '../../domain/text/norm';
 import { DOMS } from '../../render/html/card';
-export function pdfSafe(s: unknown){return String(s).replace(/\t/g,' ').replace(/[^\n\x20-\x7E\xA0-\u017F\u2010-\u2026\u2030\u20AC\u2122\u25B8]/g,'?');}
-export const pdfCardText=(t: string|null|undefined)=>(t||'').replace(/\[S\]/g,'Might').replace(/\[>\]/g,' > ').replace(/\[>>\]/g,' >> ').replace(/\[[TE]\]/g,'[Exhaust]').replace(/\[([RGBOPY])\]/g,(_m,k: string)=>'['+DOMS[k]+']');
+function pdfSafe(s: unknown){return String(s).replace(/\t/g,' ').replace(/[^\n\x20-\x7E\xA0-\u017F\u2010-\u2026\u2030\u20AC\u2122\u25B8]/g,'?');}
+const pdfCardText=(t: string|null|undefined)=>(t||'').replace(/\[S\]/g,'Might').replace(/\[>\]/g,' > ').replace(/\[>>\]/g,' >> ').replace(/\[[TE]\]/g,'[Exhaust]').replace(/\[([RGBOPY])\]/g,(_m,k: string)=>'['+DOMS[k]+']');
 export function buildPDF(withRel=false,withGen=false,fonts: Record<string, string>|null=null,J: typeof jsPDF|null=null){
   
   const doc=new J!({unit:'mm',format:'a4'});
@@ -58,7 +58,7 @@ export function buildPDF(withRel=false,withGen=false,fonts: Record<string, strin
     if(c.sh)put('Röviden: '+c.sh,{size:9.5,indent:3,before:1,color:[110,75,0]});
     if(c.err!=null){put('Errata: a szöveg megváltozott, a fenti a hatályos. Forrás: '+META.articles[c.err].t+', '+META.articles[c.err].u,{size:8.5,style:'italic',color:[110,75,0],indent:3,before:0.5});
       if(c.old)put('Nyomtatott szöveg: '+pdfCardText(c.old).replace(/\n/g,' / '),{size:8.5,color:[90,98,115],indent:3});}
-    if(c.nt){put('Hogyan érinti ezt a lapot (nem hivatalos ruling):',{size:9,style:'bold',before:1.2});
+    if(c.nt){put('Szabályi részletek (nem hivatalos ruling):',{size:9,style:'bold',before:1.2});
       c.nt.forEach(n=>{put(n[0]+'  '+n[2]+(n[1]?'  ['+FL[n[1]]+']':''),{size:9,indent:3});n[0].split(',').forEach(r=>expand(r.trim()).forEach(i=>used.add(i)));});}
     put('Érvényes szabályok:',{size:9,style:'bold',before:1.2});
     if(c.ex&&c.ex.length){put('Név szerint említi a szabályzat: '+c.ex.join(', '),{size:9,indent:3});c.ex.forEach(id=>{const i=RULES.findIndex(r=>r[0]===id);if(i>=0)used.add(i);});}

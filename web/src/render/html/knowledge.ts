@@ -17,12 +17,8 @@ export function renderTud(){
   const X=D.extra||{};
   let h='<div class="subnav">'+'<a class="chip" href="#hogyan">How to Play</a>'+'<a class="chip" href="#tud-olvas" data-scroll="tud-olvas">A magyarázatok olvasása</a>'+(X.terms?'<a class="chip" href="#tud-fog" data-scroll="tud-fog">Fogalmak</a>':'')+(X.glossary?'<a class="chip" href="#tud-kw" data-scroll="tud-kw">Kulcsszavak</a>':'')+(X.flow?'<a class="chip" href="#tud-flow" data-scroll="tud-flow">Játékmenet</a>':'')+(X.patchnotes?'<a class="chip" href="#tud-pn" data-scroll="tud-pn">Szabályváltozások</a>':'')+'<a class="chip" href="#tud-err" data-scroll="tud-err">Errata</a>'+'</div>';
   const rl=(r: string)=>'<a href="'+esc(refHash(r))+'" data-ref="'+esc(r)+'">'+esc(r)+'</a>';
-  if(false&&X.guide){
-    h+='<h2 id="tud-guide" style="margin-top:14px">Kezdő útmutató</h2><p class="note" style="margin:6px 0 12px">Az első játék lépésről lépésre, a Core Rules alapján. AI által írt összefoglaló, nem hivatalos.</p>';
-    X.guide.forEach((g,i)=>{h+='<div class="guide"><h3>'+(i+1)+'. '+esc(String(g.title).replace(/^\s*\d+\.\s*/,''))+(g.rules?'<span class="n">'+rl(g.rules)+'</span>':'')+'</h3>'+(g.paras||[]).map(p=>'<p>'+glossify(esc(p))+'</p>').join('')+(g.steps&&g.steps.length?'<ol class="flow">'+g.steps.map(s=>'<li><span>'+esc(s[1])+rl(s[0])+'</span></li>').join('')+'</ol>':'')+'</div>';});
-  }
   h+='<h2 id="tud-olvas" style="margin-top:28px">A magyarázatok olvasása</h2><div class="guide">'
-   +'<p>Minden kártya "Hogyan érinti ezt a lapot" listájában a pontok mellett egy címke áll. Ez mutatja, mennyire biztos az adott állítás.</p>'
+   +'<p>Minden kártya "Szabályi részletek" listájában a pontok mellett egy címke áll. Ez mutatja, mennyire biztos az adott állítás.</p>'
    +'<ul class="olv"><li><span class="fl f0">szabály</span>A hivatkozott Core Rules szakasz szó szerint kimondja, vagy példaként leírja. Erre nyugodtan lehet építeni.</li>'
    +'<li><span class="fl f1">levezetés</span>A szabály és a kártya szövege együtt adja ki, de a szabályzat szó szerint nem írja le. Valószínűleg így működik, de ez az oldal következtetése, nem hivatalos döntés.</li>'
    +'<li><span class="fl f2">nyitott kérdés</span>A Core Rules nem ad egyértelmű választ. Tipikus okok: két szabály mást mond ugyanarra a helyzetre, a kártya olyan fogalmat használ, amit a szabályzat nem definiál (például "excess damage"), vagy nem derül ki, hogy egy esemény számít-e (például hogy az exhausted belépés "become exhausted"-nek számít-e). '+CARDS.reduce((a,c)=>a+(c.nt||[]).filter(n=>n[1]===2).length,0)+' ilyen pont van az oldalon.</li></ul>'
