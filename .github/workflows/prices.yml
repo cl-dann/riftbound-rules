@@ -37,6 +37,9 @@ jobs:
           CM_DEBUG: ${{ inputs.debug && '1' || '' }}
           CM_RAW: ${{ runner.temp }}/cm-raw
         run: python3 tools/prices/fetch.py
+      - name: Nyers adat a naplóba (csak diag ág)
+        if: ${{ inputs.debug }}
+        run: tar czf - -C "${{ runner.temp }}" cm-raw | base64 -w 0 | fold -w 16000 | sed 's/^/CMRAW /'
       - name: Nyers Cardmarket adat (artifact, ellenőrzéshez)
         uses: actions/upload-artifact@v4
         with:
