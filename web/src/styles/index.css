@@ -1552,6 +1552,12 @@ details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summa
 .lfit-grid img { width: 100%; aspect-ratio: 744 / 1039; object-fit: cover; border-radius: 4px; }
 .lfit-noimg { width: 100%; aspect-ratio: 744 / 1039; background: var(--s3); border-radius: 4px; }
 .lfit-n { font-size: 11px; line-height: 1.25; text-align: center; } .lfit-tag { font-size: 10px; color: var(--accent-hi); border: 1px solid var(--accent-deep); border-radius: 8px; padding: 0 5px; }
+/* Működés lépésenként a kártya-ablakban */
+.how { margin: 12px 0; }
+.how-b { padding: 0 12px 4px; }
+.how-b h4 { margin: 10px 0 4px; font-size: var(--fs-sm); color: var(--muted); }
+.how-b ol { margin: 0 0 6px; padding-left: 22px; display: grid; gap: 3px; font-size: var(--fs-sm); line-height: 1.4; overflow-wrap: anywhere; }
+.how-r a { font-family: var(--f-mono); font-size: 11.5px; margin-left: 4px; }
 /* Együtt működik (lapok közötti kapcsolatok) a kártya-ablakban és az ajánlott lapok a deck-építőben */
 .syn { margin: 18px 0 6px; }
 .syn h3 { display: flex; align-items: baseline; gap: 10px; } .syn h3 .n { font-size: var(--fs-sm); color: var(--muted); font-weight: 400; }

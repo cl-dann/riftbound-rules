@@ -1,0 +1,116 @@
+/* "Működés lépésenként": a lap szövegének számozott lépései, a Chain elemző felbontásával (abilityk, triggerek, költségsor,
+   utasítások, célpontok, művelet). Egy lépés egy mondat, a szabályszám a lépés végén. Az utasítás szövege szó szerint, angolul
+   idézve áll, előtte a művelet magyar neve; a kártya-ablak lustán tölti (shared/ui/HowItWorks.tsx). */
+import { D } from '../data/store';
+import { actOf } from './actions';
+import { abilitiesOf, phrasesTxt, splitInstr } from './parser';
+import { COST_LINE, DK_LINE, KW_HEAD, KW_ONLY, TRIG_LINE, stripRem } from './text';
+import type { CardLike, TargetParam } from './types';
+
+type HowStep = { t: string; r: string };
+export type HowBlock = { title: string; steps: HowStep[] };
+
+/** A művelet magyar neve és szabályszáma (actOf k). Ismeretlen műveletnél csak az idézet áll. */
+const ACT: Record<string, [string, string]> = {
+  draw: ['Húzás', '414'], might: ['Might módosítás', '143.2'], deck: ['A deck lapjai', '437'], token: ['Token létrehozása', '440'],
+  choose: ['Választás', '355.10'], dmg: ['Damage', '418'], dmgM: ['Damage a Might alapján', '418'], dmgKw: ['Damage a keyword értékével', '418'],
+  fight: ['Kölcsönös damage', '418'], kill: ['Kill', '429'], ready: ['Ready', '416'], runes: ['Rune-ok readyzése', '416'], move: ['Mozgatás', '421'],
+  base: ['Mozgatás a base-be', '421'], buff: ['Buff', '427'], hand: ['Kézbe kerül', ''], playcard: ['Kijátszás hatásból', '420.3'], replay: ['Újrakijátszás', '420.3'],
+  banish: ['Banish', '428'], kw: ['Keyword adása', ''], add: ['Erőforrás hozzáadása', '430'], channel: ['Channel', '431'], costmod: ['Költségmódosítás', '356'],
+  cost: ['További költség', '204.2'], stun: ['Stun', '424'], discard: ['Discard', '423'], modal: ['Mód választása', '355.3'], restrict: ['Korlátozás', ''],
+  xp: ['XP', '728'], exhaust: ['Exhaust', '415'], score: ['Pontszerzés', '469'], counter: ['Counter', '426'], delayed: ['Késleltetett hatás', '390'],
+  empower: ['Empower', '442'], disempower: ['Disempower', '443'], reflex: ['Reflexív trigger', '387'], pay: ['Fizetés', '445'], swap: ['Csere', '434'],
+  recall: ['Recall', '456'], setbase: ['Alap Might beállítása', '143.2'], double: ['Duplázás', '433'], saveNext: ['Replacement', '367'], dieRepl: ['Replacement', '367'],
+  attach: ['Attach', '435'], detach: ['Detach', '436'], showoff: ['Show Off', '832'], enterReady: ['Ready belépés', '143.4.a'], nextReady: ['Ready belépés', '143.4.a'],
+  nextAccel: ['Accelerate', '805'], prevent: ['Prevent', '438'], dbldmg: ['Damage duplázása', '433'], win: ['Győzelem', '193'], heal: ['Heal', '419'],
+  extraturn: ['Extra kör', '734'], untgt: ['Célozhatatlanság', '756'], control: ['Kontrollváltás', ''], ctrlUntil: ['Kontrollváltás', ''],
+  mightEq: ['Might módosítás', '143.2'], swapMight: ['Might csere', '434'], spendBuffReady: ['Buff elköltése', '427'], dmgMarked: ['Damage', '418'],
+};
+const REL: Record<string, string> = { friendly: 'saját ', enemy: 'enemy ', any: '' };
+const TYP: Record<string, string> = { unit: 'unit', gear: 'gear', spell: 'spell vagy ability', battlefield: 'battlefield', perm: 'permanent' };
+
+/** A célpontok rövid leírása ("1 enemy unit, legfeljebb 1 saját unit"), vagy null, ha nincs célpont. */
+function targetsHu(e: string): string | null {
+  const L = phrasesTxt(e); if (!L.length) return null;
+  const key = (p: TargetParam) => (p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (TYP[p.type] || p.type);
+  const cnt = new Map<string, number>(); L.forEach((p) => cnt.set(key(p), (cnt.get(key(p)) || 0) + 1));
+  return [...cnt].map(([k, n]) => (k.startsWith('legfeljebb ') ? 'legfeljebb ' + n + ' ' + k.slice(11) : n + ' ' + k)).join(', ');
+}
+const q = (s: string) => '"' + s.replace(/\s+/g, ' ').trim() + '"';
+/** Idézet a mondat végén: ha az idézet ponttal zárul, nincs külön pont. */
+const qe = (s: string) => { const t = s.replace(/\s+/g, ' ').trim(); return q(t) + (/[.!?]$/.test(t) ? '' : '.'); };
+/** Az utasítások sorban, egy lépés egy utasítás. */
+function instrSteps(e: string): HowStep[] {
+  return splitInstr(e).map((t) => { const a = ACT[actOf(t).k]; return { t: (a ? a[0] + ': ' : '') + qe(t), r: a ? a[1] : '' }; });
+}
+function timing(line: string, what: string): HowStep {
+  if (/\[Reaction\]/.test(line)) return { t: '[Reaction]: bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '813' };
+  if (/\[Action\]/.test(line)) return { t: '[Action]: a saját körödben és showdownban is ' + what + '.', r: '806' };
+  return { t: 'Időzítés: csak a saját körödben, üres chainnél, showdownon kívül ' + what + '.', r: '310.1.a' };
+}
+const costTxt = (s: string) => s.replace(/\[>\]/g, '').replace(/\[(?:Reaction|Action)\],?\s*/g, '').trim();
+function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig', tgText = eff): HowStep[] {
+  const out: HowStep[] = [];
+  if (/^(?:you|they) may\b/i.test(eff) && when === 'trig') out.push({ t: 'A "may" döntés a chainre tételkor születik; ha nem élsz vele, a trigger nem csinál semmit.', r: '383.3.a' });
+  const tg = targetsHu(tgText);
+  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak.', r: '355.8' });
+  out.push({ t: chainT, r: chainR });
+  return out.concat(instrSteps(eff));
+}
+const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((x) => x.kw.toLowerCase() === kw.toLowerCase()); return g ? [g.short.split(/(?<=\.)\s/)[0], g.rule] as const : null; };
+
+/** A lap működése lépésenként, blokkonként (kijátszás, keywordök, triggerek, activated abilityk, folyamatos hatások). */
+export function howItWorks(c: CardLike): HowBlock[] {
+  const blocks: HowBlock[] = []; const tok = (c.st || []).includes('Token');
+  const lines = (c.txt || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  const abs = abilitiesOf(c);
+  const kws: HowStep[] = []; const extraCost: HowStep[] = []; const statics: HowStep[] = []; const spellEff: string[] = []; const spellOpts: HowStep[] = []; const optRaw: string[] = [];
+  let last: HowBlock | null = null;
+  lines.forEach((raw) => {
+    const l = stripRem(raw); if (!l) return;
+    if (/^[-\u2014\u2013*]\s+\S/.test(l) && !last && c.t === 'Spell') { const o = l.replace(/^[-\u2014\u2013*]\s*/, ''); optRaw.push(o); spellOpts.push({ t: 'Választható mód: ' + qe(o), r: '355.3' }); return; }
+    if (/^[-\u2014\u2013*]\s+\S/.test(l) && last) { last.steps.push({ t: 'Választható mód: ' + qe(l.replace(/^[-\u2014\u2013*]\s*/, '')), r: '355.3' }); return; }
+    if (KW_ONLY.test(l)) {
+      [...l.matchAll(/\[([A-Za-z' -]+?)(?: (\d+))?\]/g)].forEach((m) => { const g = glossShort(m[1]); if (g) kws.push({ t: '[' + m[1] + (m[2] ? ' ' + m[2] : '') + ']: ' + g[0], r: g[1] }); });
+      return;
+    }
+    if (COST_LINE.test(l)) { extraCost.push({ t: 'További költség, a kijátszáskor fizeted: ' + q(l) + '.', r: '204.2' }); return; }
+    const m = DK_LINE.exec(l) || TRIG_LINE.exec(l);
+    if (m) {
+      const eff = l.slice(m[0].length).trim(); const why = (DK_LINE.test(l) ? '[' + (DK_LINE.exec(l) as RegExpExecArray)[1] + ']' : l.slice(0, m[0].length).replace(/,\s*$/, '')).trim();
+      const dk = /Deathknell/i.test(why);
+      last = { title: 'Triggered ability: ' + q(why), steps: [{ t: dk ? 'Akkor triggerel, amikor ez a lap meghal (a boardról a trashbe kerül).' : 'Akkor triggerel, amikor a feltétel teljesül: ' + q(why) + '.', r: dk ? '808' : '383.1' },
+        ...body(eff, 'A triggered ability a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '383.3, 340.1', 'trig')] };
+      blocks.push(last); return;
+    }
+    const ab = abs.find((a) => !a.empower && !a.equip && l.startsWith(a.cost.trim()) && l.slice(a.cost.trim().length).trim().startsWith(':'));
+    if (ab) {
+      const steps: HowStep[] = [{ t: 'Költség, az aktiváláskor fizeted: ' + q(costTxt(ab.cost)) + '.', r: '377' }, timing(l, 'aktiválható')];
+      if (ab.add) steps.push({ t: 'Erőforrást ad: nem kerül a chainre, azonnal lefut, nem lehet rá reagálni.', r: '430.2' });
+      else steps.push(...body(ab.eff, 'Az ability a chainre kerül, és ha senki nem válaszol, resolve-ol.', '377, 340.1', 'play'));
+      last = { title: 'Activated ability: ' + q(costTxt(ab.cost)), steps }; blocks.push(last); return;
+    }
+    const ke = /^\[(Equip|Empower)\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
+    if (ke) { const g = glossShort(ke[1]); kws.push({ t: '[' + ke[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(ke[2]), r: g ? g[1] : '' }); return; }
+    if (c.t === 'Spell') { spellEff.push(l.replace(KW_HEAD, '').trim()); return; }
+    statics.push({ t: (c.t === 'Battlefield' ? 'Amíg a battlefield játékban van, érvényes: ' : c.t === 'Legend' ? 'Amíg a legend a Legend Zone-ban van, érvényes: ' : 'Amíg a lap a boardon van, érvényes: ') + qe(l), r: c.t === 'Legend' || c.t === 'Battlefield' ? '363' : '363, 365.1' });
+  });
+  /* kijátszás: a spell, a unit és a gear (token nélkül) */
+  if (!tok && ['Spell', 'Unit', 'Gear'].includes(c.t)) {
+    const champ = c.t === 'Unit' && (c.st || []).includes('Champion');
+    const cost = (c.e ?? 0) + ' Energy' + (c.p ? ' és ' + c.p + ' Power' : '');
+    const steps: HowStep[] = [{ t: 'Kijátszod a kezedből' + (champ ? ' (Chosen Championként a Champion Zone-ból is)' : '') + ', a költsége ' + cost + '.', r: champ ? '349, 108.3.d' : '349' },
+      timing(lines.find((x) => KW_ONLY.test(stripRem(x)) || KW_HEAD.test(x)) || '', 'játszható ki'), ...extraCost];
+    if (c.t === 'Spell') {
+      const eff = spellEff.join(' ');
+      if (eff) steps.push(...body(eff, 'A spell a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '340.1', 'play', eff + ' ' + optRaw.join(' ')).filter((x) => !(spellOpts.length && x.t.startsWith(ACT.modal[0]))));
+      if (spellOpts.length) steps.push({ t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; resolve-kor csak az fut le.', r: '355.3' }, ...spellOpts);
+      steps.push({ t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
+    } else if (c.t === 'Unit') steps.push({ t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
+    else steps.push({ t: 'Resolve-kor a gear a boardra kerül, és ott marad, amíg el nem távolítják.', r: '147' });
+    blocks.unshift({ title: 'Kijátszás', steps });
+  } else if (extraCost.length) blocks.unshift({ title: 'Költség', steps: extraCost });
+  if (kws.length) blocks.splice(blocks[0] && blocks[0].title === 'Kijátszás' ? 1 : 0, 0, { title: 'Keywordök', steps: kws });
+  if (statics.length) blocks.push({ title: 'Folyamatos hatás', steps: statics });
+  return blocks;
+}
