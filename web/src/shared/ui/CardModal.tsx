@@ -8,6 +8,7 @@ import type { Card } from '../../domain/data/schema';
 import { Html } from './Html';
 import { Printings } from './Printings';
 import { LegendFit } from './LegendFit';
+import { Synergy } from './Synergy';
 import { on } from '../lib/events';
 import { loadDetails } from '../../domain/data/load';
 
@@ -62,6 +63,7 @@ export function CardModal() {
               <span className="note" role="status">{copied}</span></p>
             <Printings card={card} />
             <LegendFit card={card} onPick={(c) => { setCard(c); document.querySelector('.rb-modal')?.scrollTo(0, 0); }} />
+            <Synergy card={card} onPick={(c) => { setCard(c); document.querySelector('.rb-modal')?.scrollTo(0, 0); }} />
             <Html html={'<h3 class="rb-sep">Erre a kártyára érvényes szabályok</h3>' + cardRulesHTML(card)} />
           </>)}
         </Dialog.Content>

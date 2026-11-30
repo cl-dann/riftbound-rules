@@ -1,6 +1,6 @@
 import { FileDown, Link2, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BF, META, TOPICS } from '../../domain/data/store';
+import { BF, CARDS, IMGBASE, META, TOPICS } from '../../domain/data/store';
 import { DECK, anyCopies, setDeck } from '../../domain/deck/legality';
 import { FORMAT, parseDeck } from '../../domain/deck/parse';
 import { b64e } from '../../domain/text/b64';
@@ -12,7 +12,8 @@ import { typeLine } from '../../domain/data/cards';
 import type { Card } from '../../domain/data/schema';
 import type { DeckRow } from '../../domain/deck/types';
 import { Html } from '../../shared/ui/Html';
-import { loadFonts } from '../../domain/data/load';
+import { loadFonts, loadSynergy } from '../../domain/data/load';
+import type { SynGraph } from '../../domain/synergy/graph';
 import { deckTotals, editDeck, eur, fixName, legendOf, listName, priceOf, rowPrice, searchCards, setPrinting, targetSec, validPr } from '../../domain/deck/edit';
 import { secKind } from '../../domain/deck/sections';
 import { prPrice } from '../../domain/deck/printing';
@@ -42,7 +43,7 @@ function prSelect(c: Card, r: DeckRow, sec: string, nth: number, P: Prices | nul
   return '<select class="prsel" data-prsec="' + esc(sec) + '" data-nth="' + nth + '" data-card="' + esc(c.n) + '" aria-label="' + esc(c.n) + ' nyomata">' + o.join('') + '</select>';
 }
 
-function deckHTML(P: Prices | null): string {
+function deckHTML(P: Prices | null, iso: Set<Card>): string {
   if (!DECK.length) return '<div class="panel pad"><h2>Decklista formátum</h2><p class="note" style="margin:8px 0">Illeszd be a decket a bal oldali mezőbe ebben a formában, aztán nyomd meg a Deck feldolgozása gombot. Szekciónként fejléc kettősponttal, alatta soronként darabszám és pontos angol kártyanév. A legend neve Champion, Legend cím alakban szerepel.</p><pre class="fmt">' + esc(FORMAT) + '</pre></div>';
   const warns: string[] = [], tot: Record<string, number> = {}, byN: Record<string, Card> = {};
   DECK.forEach((s) => s.rows.forEach((r) => {
@@ -69,12 +70,46 @@ function deckHTML(P: Prices | null): string {
       if (!c) { h += '<details class="drow unk"><summary><span class="q">' + r.qty + '</span><span class="nm">' + esc(r.name) + '</span><span class="ty">ismeretlen</span><span class="rs"></span></summary></details>'; return; }
       const rs = c.tp.map((p) => '<span title="' + esc(TOPICS[p[0]].title) + '">' + TOPICS[p[0]].refs[0] + '</span>').join('');
       h += '<details class="drow" data-s="' + si + '" data-r="' + ri + '"><summary><span class="q">' + r.qty + '</span><span class="nm">' + domDots(c) + ' ' + esc(c.n)
-        + (c.err != null ? ' <span class="chip err mini">errata</span>' : '') + (c.ban === 2 ? ' <span class="chip ban mini">2v2 ban</span>' : c.ban ? ' <span class="chip ban mini">ban</span>' : c.banf ? ' <span class="chip ban mini">ban ' + c.banf.slice(5) + '</span>' : '')
+        + (c.err != null ? ' <span class="chip err mini">errata</span>' : '') + (iso.has(c) ? ' <span class="chip mini nosyn" title="Ennek a lapnak a szövege alapján nincs kapcsolata a deck többi lapjával (Együtt működik). Tájékoztatás, nem hiba.">nincs kapcsolat</span>' : '') + (c.ban === 2 ? ' <span class="chip ban mini">2v2 ban</span>' : c.ban ? ' <span class="chip ban mini">ban</span>' : c.banf ? ' <span class="chip ban mini">ban ' + c.banf.slice(5) + '</span>' : '')
         + '</span><span class="ty">' + esc(typeLine(c)) + '</span><span class="rs">' + rs + '</span><span class="ctl">' + prSelect(c, r, s.name, nth, P) + (() => { const p = rowPrice(P, r); return p ? '<span class="pr" title="7 napos átlag, darabár ' + eur(p.a7 ?? p.a1) + '">' + eur(r.qty * (p.a7 ?? p.a1 ?? 0)) + '</span>' : ''; })()
         + '<button class="qb" data-inc="-1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal kevesebb">\u2212</button><button class="qb" data-inc="1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal több">+</button></span></summary><div class="body"></div></details>';
     });
   });
   return h + '</div>';
+}
+
+/** A deck lapjai a kapcsolatgráfban: az ajánlott lapok (a legend Domain Identity-jén belül, tiltott lap nélkül) és a deck
+    lapjai, amelyeknek nincs kapcsolata a deck többi lapjával (Main Deck, Champion, Battlefields, a legenddel együtt nézve). */
+function deckSynergy(G: SynGraph | null) {
+  const iso = new Set<Card>();
+  if (!G) return { iso, recs: null as ReturnType<SynGraph['recommend']> | null, legend: null as Card | null };
+  const rows: [string, Card][] = DECK.flatMap((s) => { const k = secKind(s.name); return k === 'main' || k === 'champion' || k === 'battlefield' || k === 'legend' ? s.rows.flatMap((r): [string, Card][] => (r.card ? [[k, r.card]] : [])) : []; });
+  const L = rows.find(([k, c]) => k === 'legend' && c.t === 'Legend')?.[1] || null;
+  const idx = [...new Set(rows.filter(([k]) => k !== 'legend').map(([, c]) => CARDS.indexOf(c)))].filter((i) => i >= 0);
+  const li = L ? CARDS.indexOf(L) : null;
+  if (idx.length > 1 || li != null) G.isolated(li != null ? idx.concat(li) : idx).forEach((i) => { if (i !== li) iso.add(CARDS[i]); });
+  return { iso, recs: idx.length || li != null ? G.recommend(idx, li) : null, legend: L };
+}
+
+/** Ajánlott lapok a deckhez: súly szerint, a deck lapjaival való kapcsolat okával, "Hozzáadás" gombbal. */
+function DeckRecs({ G, recs, legend, onAdd }: { G: SynGraph; recs: ReturnType<SynGraph['recommend']>; legend: Card | null; onAdd: (c: Card) => void }) {
+  const [more, setMore] = useState(false);
+  const list = recs.slice(0, more ? 40 : 10);
+  return (
+    <section className="drecs" aria-label="Ajánlott lapok a deckhez">
+      <h3>Ajánlott lapok a deckhez<span className="n">{recs.length ? recs.length + ' lap' + (legend ? ', ' + (legend.d || []).join(' + ') : '') : 'nincs'}</span></h3>
+      {!recs.length && <p className="note">A deck lapjainak szövegéből nem adódik legálisan hozzáadható, kapcsolódó lap.</p>}
+      {!!recs.length && <p className="note">A deck lapjaival való kapcsolatok (Együtt működik) összesített súlya szerint, {legend ? 'a legend Domain Identity-jén belül' : 'a deck lapjaival közös legendben'}, tiltott lap nélkül.</p>}
+      <ul>{list.map((r) => { const [d, l] = r.by[0]; return (
+        <li key={r.c.n}>
+          {r.c.img ? <img loading="lazy" src={IMGBASE + r.c.img + '?w=120'} alt="" /> : <span className="lfit-noimg" />}
+          <div><button type="button" className="nm" onClick={() => openCard(r.c.n)}>{r.c.n}</button>
+            <p className="why">{G.reasonWith(l, CARDS[d].n)}{r.by.length > 1 ? ' (+' + (r.by.length - 1) + ' lap a deckből)' : ''}</p></div>
+          <button type="button" className="btn sec sm" onClick={() => onAdd(r.c)} aria-label={'Hozzáadás: ' + r.c.n}><Plus size={13} aria-hidden /> Hozzáadás</button>
+        </li>); })}</ul>
+      {recs.length > list.length && !more && <button type="button" className="linkbtn" onClick={() => setMore(true)}>Több ({Math.min(40, recs.length) - list.length})</button>}
+    </section>
+  );
 }
 
 export function DeckView() {
@@ -104,7 +139,9 @@ export function DeckView() {
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  const html = useMemo(() => deckHTML(P), [ver, P]);
+  const [G, setG] = useState<SynGraph | null>(null);
+  useEffect(() => { let on = true; loadSynergy().then((g) => on && setG(g)); return () => { on = false; }; }, []);
+  const [html, syn] = useMemo(() => { const sy = deckSynergy(G); return [deckHTML(P, sy.iso), sy] as const; }, [ver, P, G]);
   const outRef = useRef<HTMLDivElement>(null);
   // A deck sorai lenyitáskor töltik be a kártya teljes adatlapját.
   useEffect(() => {
@@ -174,6 +211,7 @@ export function DeckView() {
           <label className="chk"><input type="checkbox" checked={legalOnly} onChange={(e) => setLegalOnly(e.target.checked)} /> csak a legend Domain Identity-jébe illő és nem tiltott lapok{legend ? ' (' + (legend.d || []).join(' + ') + ')' : ''}</label>
           {!!hits.length && <ul className="bres">{hits.map((c) => { const p = priceOf(c, P); return (
             <li key={c.n}><button onClick={() => add(c)} title="Hozzáadás a deckhez"><Plus size={13} /><span className="nm" dangerouslySetInnerHTML={{ __html: domDots(c) + ' ' + esc(c.n) }} /><span className="ty">{typeLine(c)}{c.e != null ? ' · ' + c.e : ''}</span><span className="pr">{p ? eur(p.a7 ?? p.a1) : ''}</span></button></li>); })}</ul>}
+          {G && syn.recs && <DeckRecs key={syn.legend?.n || ''} G={G} recs={syn.recs} legend={syn.legend} onAdd={add} />}
         </div>
         <label htmlFor="deckin" className="note">Decklista. Szekciófejléc (<code>Legend:</code>, <code>Champion:</code>, <code>MainDeck:</code>, <code>Battlefields:</code>, <code>Rune Pool:</code>, <code>Sideboard:</code>), alatta soronként darabszám és kártyanév.</label>
         <textarea id="deckin" spellCheck={false} style={{ marginTop: 8 }} value={text} placeholder={FORMAT} onChange={(e) => change(e.target.value)} />

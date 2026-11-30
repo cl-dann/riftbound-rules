@@ -3,9 +3,10 @@ import type { EngineCtx } from './ctx';
 import { esc } from '../../text/norm';
 import { vsCard } from '../../data/store';
 import { numOf } from '../parser';
+import { TOKEN_RE } from '../text';
 
 export function installTokens(X: EngineCtx) {
-  X.createTokens=(t,it,parts,refs,times)=>{const m=/\b(?:[Pp]lay|[Cc]reate)s? (a|an|one|two|three|four|five|six|\d+|that many)\s+(ready\s+)?(?:(\d+) \[S\]\s+)?([A-Z][\w'-]*(?: [A-Z][\w'-]*)*)(?:\s+(unit|gear))?\s+tokens?(\s+exhausted)?(?:\s+with\s+((?:\[[^\]]+\](?:,?\s*(?:and\s+)?)?)+))?([^.]*)/.exec(t);
+  X.createTokens=(t,it,parts,refs,times)=>{const m=TOKEN_RE.exec(t);
     if(!m){parts.push('"'+esc(t)+'": token jön létre (440), az elemzés nem tudja pontosan, milyen.');return [];}
     let n=m[1].toLowerCase()==='that many'?0:numOf(m[1]);n=n*(times==null?1:times);const name=m[4];const card=vsCard(name);const kind=m[5]?m[5].toLowerCase():card&&card.t==='Gear'?'gear':'unit';const kws=(m[7]||'').match(/\[([^\]]+)\]/g)||[];const tail=m[8]||'';
     /* Zilean, Time Mage (replacement, 369.1): körönként egyszer, ha a controllere token unitot játszana ki, mialatt Zilean battlefielden áll,

@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "data": "cd ../src && python3 build_data.py && python3 export_web.py && rm -f data.json",
+    "data": "cd ../src && python3 build_data.py && python3 export_web.py && rm -f data.json && cd ../web && npm run synergy --silent",
+    "synergy": "node ../scripts/synergy.mjs",
     "dev": "vite",
-    "build": "tsc -b && vite build && node ../scripts/card-pages.mjs && node ../scripts/check-dist.mjs",
+    "build": "node ../scripts/synergy.mjs && tsc -b && vite build && node ../scripts/card-pages.mjs && node ../scripts/check-dist.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test",
     "test:unit": "vitest run",

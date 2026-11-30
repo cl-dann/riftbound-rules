@@ -6,8 +6,8 @@ import { expect, test, type Page } from '@playwright/test';
 // A kezdeti kivétellista (S06) kiürült: a hibák javítva (S24 után). Új kivétel csak indoklással kerülhet ide.
 const KNOWN: Record<string, string[]> = {};
 
-async function check(page: Page, view: string) {
-  const r = await new AxeBuilder({ page }).include('body').analyze();
+async function check(page: Page, view: string, sel = 'body') {
+  const r = await new AxeBuilder({ page }).include(sel).analyze();
   const bad = r.violations.filter((v) => (v.impact === 'critical' || v.impact === 'serious') && !(KNOWN[view] || []).includes(v.id));
   expect(bad.map((v) => v.id + ' (' + v.impact + ', ' + v.nodes.length + ' elem): ' + v.help), view).toEqual([]);
 }
@@ -36,3 +36,19 @@ test('axe: Chain akció-menü', async ({ page }) => {
   await expect(page.locator('.cb2-menu').first()).toBeVisible();
   await check(page, 'chain-menu');
 });
+
+for (const w of [1300, 390]) {
+  test(`axe: Együtt működik és ajánlott lapok (${w} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('/#kartya/azir-emperor-of-the-sands');
+    await expect(page.locator('[role="dialog"] .syn-grid li').first()).toBeVisible();
+    await check(page, 'syn-' + w, '[role="dialog"] .syn');
+    await page.goto('/#deck');
+    await page.keyboard.press('Escape');
+    await page.locator('#deckin').fill('Legend:\n1 Azir, Emperor of the Sands\n\nMainDeck:\n3 Arise!\n3 Peak Guardian\n');
+    await expect(page.locator('.drecs li').first()).toBeVisible();
+    await expect(page.locator('.chip.nosyn').first()).toBeVisible();
+    // Csak az új blokk: a deck sorainak summary-jában lévő vezérlők (nested-interactive) a korábbi felépítés részei.
+    await check(page, 'drecs-' + w, '.drecs');
+  });
+}
