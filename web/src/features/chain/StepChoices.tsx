@@ -4,7 +4,7 @@
 import { chainActions, chainStore } from './store';
 import type { ChoicePoint } from '../../domain/chain/engine/ctx';
 
-export function choicesOf(j: number): ChoicePoint[] {
+function choicesOf(j: number): ChoicePoint[] {
   const all = (chainStore.getState().last?.choices || []).filter((c) => c.j === j);
   const m = new Map<string, ChoicePoint>(); all.forEach((c) => m.set(c.key, c)); return [...m.values()];
 }

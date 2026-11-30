@@ -6,7 +6,6 @@ import type { CostCond } from './cost';
 
 /** Kártya vagy kártyaszerű érték: a valódi lap, vagy a Resolve és Kör vége lépés üres lapja, vagy a pályán kívüli célpont. */
 export type CardLike = Partial<Card> & { n: string; t: string };
-export type Pl = string;
 
 /** Célpont-paraméter a lapszövegből ("a unit", "up to two enemy units", "a friendly [Mighty] unit"). */
 export type TargetParam = {
@@ -29,7 +28,7 @@ export type EachCnt = { other?: boolean; st?: string; rel?: string; type?: strin
 /** cnt: a boardról megszámolható; miss: a hiányzó adat, ha nem számolható. */
 export type EachInfo = { cnt?: EachCnt; txt?: string; miss?: string };
 /** Kézi mező a lapnál (num vagy sel), alapértékkel. */
-export type OvField = { type: string; label: string; def: number | string; opts?: string[] | [string, string][]; [k: string]: unknown };
+type OvField = { type: string; label: string; def: number | string; opts?: string[] | [string, string][]; [k: string]: unknown };
 /** Laponkénti kézi hatásleírás (overrides.ts). */
 export type CardOv = { re: RegExp; k: string; d: string; refs: string; open?: boolean; hidden?: boolean; field?: OvField; why?: string; [x: string]: unknown };
 /** Egy utasítás művelete (actOf): k a művelet, a többi a művelet paraméterei. */

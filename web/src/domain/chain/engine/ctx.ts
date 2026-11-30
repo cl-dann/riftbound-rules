@@ -7,9 +7,9 @@ import type { CostCtx } from '../cost';
 import type { allScope } from '../actions';
 
 /** Might módosító (layer-egyszerűsítés): n a változás, min az alsó korlát, dbl a duplázás. */
-export type Mod = { n: number; min?: number | null; dbl?: boolean };
+type Mod = { n: number; min?: number | null; dbl?: boolean };
 /** A boardot elhagyó lap utolsó ismert adatai (last known information). */
-export type LastKnown = { m?: number | null; ctrl?: string | null; loc?: string; kws?: string[]; alone?: boolean | null };
+type LastKnown = { m?: number | null; ctrl?: string | null; loc?: string; kws?: string[]; alone?: boolean | null };
 /** Egy objektum a helyzetben: board lapja, legend, kijátszott lap, célpont, token, zónás lap (zc). */
 export type GameObj = {
   id: string; name: string; card?: CardLike | null; ctrl: string | null; own: string | null; zone: string; type: string;
@@ -35,7 +35,7 @@ export type EStep = ChainStep & StepInfo & {
   illTarget?: boolean; trigBad?: string; pays?: unknown; objId?: string;
 };
 /** A kijátszás triggerjeinek forrása (playTrigs): egy lépés vagy egy létrejött token. */
-export type PlaySrc = { c: CardLike; j: number; pl: string; from?: string; objId?: string };
+type PlaySrc = { c: CardLike; j: number; pl: string; from?: string; objId?: string };
 /** Egy elem a chainen: lépésből (step), triggerből (auto) vagy késleltetett hatásból; a resolve közben jelölések kerülnek rá. */
 export type ChainItem = {
   /** "Once each turn" trigger forrása (383.3.e.1) */
@@ -58,7 +58,7 @@ export type ChainItem = {
   zEachTop?: Record<string, string>; zDisc?: string; zDivine?: boolean; zKeep?: Set<string>; dl?: boolean;
 };
 /** Egy esemény a naplóban (EV): k a fajta, a többi a fajta adatai. */
-export type Ev = {
+type Ev = {
   k: string; id?: string; name?: string; pl?: string | null; n?: number; t?: string; from?: string | number | null; to?: string | number | null; loc?: string;
   by?: string | null; item?: string; baseOf?: string | null; cleanup?: boolean; replay?: boolean; spent?: boolean; kw?: string; all?: string[]; recycle?: boolean;
 };
@@ -66,9 +66,9 @@ export type Ev = {
 /** Döntési pont: a játékos választása, amivel az elemzés számol; a lépés-panel választót mutat hozzá.
     kind: tg (célpont, a lépés dec mezője), may ("you may", dec), zp (kéz, deck, trash, megnézett lapok, a lépés zp mezője), wm (Weaponmaster Equipment). */
 export type ChoicePoint = { j: number; kind: 'tg' | 'may' | 'zp' | 'wm'; key: string; xi?: number; label: string; item: string; opts: { v: string; n: string }[]; cur: string; auto: boolean; none?: string };
-export type Delayed = { t: string; who: string; src: string; srcId: string | null; on: string[]; ids: string[]; n?: number; done?: boolean; /** a trigger feljegyzett locationje ("this battlefield", 359.3.f.3) */ loc?: string };
+type Delayed = { t: string; who: string; src: string; srcId: string | null; on: string[]; ids: string[]; n?: number; done?: boolean; /** a trigger feljegyzett locationje ("this battlefield", 359.3.f.3) */ loc?: string };
 /** Egy lefutott elem eredménye. */
-export type Done = { name: string; pl: string; res: string };
+type Done = { name: string; pl: string; res: string };
 /** Egy unit vagy gear a frame boardján. */
 export type UnitView = {
   id: string; n: string; m: number; dmg: number; ex: boolean; gear: string[]; status: string[]; kind?: string; base?: number;
@@ -76,27 +76,27 @@ export type UnitView = {
   /** Példányszám (#1, #2), ha a lapból több van a pályán. */
   no?: number;
 };
-export type SideView = {
+type SideView = {
   legend?: string; legendEx: boolean; base: UnitView[]; hand: string[]; trash: string[]; banish: string[];
   zids?: { hand: string[]; trash: string[] }; deck?: number;
 };
-export type BfView = { name: string; ctrl: string | null; me: UnitView[]; opp: UnitView[] };
+type BfView = { name: string; ctrl: string | null; me: UnitView[]; opp: UnitView[] };
 /** A mistarget panel adatai. */
 export type MtTarget = { n: string; ok: boolean; skip?: boolean; why?: string };
-export type MtView = { item: string; kind: string; targets: MtTarget[]; instr: { t: string; st: string; ref: string; why: string; man?: boolean }[] };
+type MtView = { item: string; kind: string; targets: MtTarget[]; instr: { t: string; st: string; ref: string; why: string; man?: boolean }[] };
 /** Egy lejátszási frame. */
 export type Frame = {
   label: string; board: { me: SideView; opp: SideView; bfs: BfView[]; chain: string[] }; changes: RecRow[];
   arrows: { from: number; to: string }[]; bfi: number[]; mt: MtView | null; sj?: number;
 };
 /** A zónás választás pillanatképe lépésenként (a pályás építő ehhez igazítja a választható lapokat). */
-export type ZSnap = { board: string[]; ctx: CostCtx; hand: Record<string, string[]>; trash: Record<string, string[]>; deck: Record<string, string[]> };
+type ZSnap = { board: string[]; ctx: CostCtx; hand: Record<string, string[]>; trash: Record<string, string[]>; deck: Record<string, string[]> };
 /** A lefutott elemek összegzése (items). */
-export type ItemView = { name: string; res: string; instr: { k?: string; lk?: boolean; ref: string; st: string; t: string }[]; targets: MtTarget[] };
+type ItemView = { name: string; res: string; instr: { k?: string; lk?: boolean; ref: string; st: string; t: string }[]; targets: MtTarget[] };
 /** Battlefield az elemzésben: a lap és a kontroll. */
-export type BfState = { c: Card | null; ctrl?: string };
+type BfState = { c: Card | null; ctrl?: string };
 /** A riport adatai (nem felsorolható mező a kimeneten). */
-export type Report = {
+type Report = {
   S: EStep[]; O: Record<string, GameObj>; BF: Record<string, BfState>; CS: ChainState; done: Done[]; story: string[]; notes: string[];
   rows: string; rr: string; delayed: Delayed[]; locLabel: (l: string | null | undefined) => string; mightOf: (id: string) => number | null;
 };
@@ -107,9 +107,9 @@ export type ChainResult = {
 /** Az enterReady() eredménye. */
 export type ReadyInfo = { ready: boolean; why: string; note?: string };
 /** A halál helyettesítése (deathRepl). */
-export type DeathRepl = { boss?: boolean; by: string | null; txt: string | undefined; dieTo?: string; save?: boolean; self?: boolean };
+type DeathRepl = { boss?: boolean; by: string | null; txt: string | undefined; dieTo?: string; save?: boolean; self?: boolean };
 /** Szabálysor: [szabályszámok, szöveg, (kézi jelölés)]. */
-export type RecRow = [string, string, number?];
+type RecRow = [string, string, number?];
 /** A játékállapot számolói (ST), a feltételek kiértékeléséhez. */
 export type StateFns = { xpOf: (p: string) => number; scoreOf: (p: string) => number; VS: () => number; diedT: (p: string, gearToo: boolean) => boolean };
 
@@ -128,7 +128,7 @@ export type PlayRun = {
   costV: string | null; pick: [string, string, number][]; trigBad: string | null;
 };
 /** A zónás utasítás jelzői (resolvePlain számolja, resolveZone használja). */
-export type ZoneStep = { zr0: ZoneRef | null; zEach: ZoneRef | null; zpick: string[] | null; amongIt: unknown; zTopUse: unknown; restM: unknown; eachOn: unknown };
+type ZoneStep = { zr0: ZoneRef | null; zEach: ZoneRef | null; zpick: string[] | null; amongIt: unknown; zTopUse: unknown; restM: unknown; eachOn: unknown };
 /** A linked utasítás előzménye (ResolveRun.lastT). */
 type PrevInstr = ResolveRun['lastT'];
 

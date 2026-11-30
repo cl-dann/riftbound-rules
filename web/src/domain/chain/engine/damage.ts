@@ -8,7 +8,7 @@ export function installDamage(X: EngineCtx) {
   X.dealDmg=(v,n,parts,refs,note?)=>{const ob=X.O[v];const base=Math.max(0,n);const rp:string[]=[];
     if(X.PREVSA.on&&base>0){X.EV.push({k:'prevented',id:v,name:ob.name,n:base});parts.push(esc(ob.name)+': '+base+' spell vagy ability damage megelőzve (Unyielding Spirit, 438.1.b.1.b, 438.4; levezetés).');refs.push('438.4');return 0;}
     const sh=(ob.shields||[]).map((x)=>Object.assign({},x));const pv=sh.reduce((q:number,x)=>q+x.n,0);
-    const run=(order:'pd'|'dp')=>{let d=base;let left=pv;const step=()=>{const k=Math.min(d,left);d-=k;left-=k;return k;};let prevd=0;
+    const run=(order:'pd'|'dp')=>{let d=base;let left=pv;const step=()=>{const k=Math.min(d,left);d-=k;left-=k;return k;};let prevd:number;
       if(order==='pd'){prevd=step();if(ob.dbl)d=d*2;}else{if(ob.dbl)d=d*2;prevd=step();}return {d,prevd,left:pv>=99?'All':left};};
     let r=run('pd');
     if(ob.dbl&&pv>0&&base>0){const A=run('pd'),B=run('dp');refs.push('372','467.2.c.5','433.1.b');

@@ -4,7 +4,7 @@ import type { Card } from '../data/schema';
 import type { CardRow, DeckCheck, DeckSection } from './types';
 export let DECK: DeckSection[]=[];
 export const setDeck=(d: DeckSection[])=>{DECK=d;};
-export const secOf=(re: RegExp)=>DECK.filter(s=>re.test(s.name)).flatMap(s=>s.rows.filter((r): r is CardRow=>!!r.card));
+const secOf=(re: RegExp)=>DECK.filter(s=>re.test(s.name)).flatMap(s=>s.rows.filter((r): r is CardRow=>!!r.card));
 export function checkDeck(){
   const L=secOf(/legend/i),CH=secOf(/champion/i),M=secOf(/main/i),B=secOf(/battle/i),RN=secOf(/rune/i),SB=secOf(/side/i);
   const sum=(a: CardRow[])=>a.reduce((x,r)=>x+r.qty,0);const out: DeckCheck[]=[];
@@ -19,7 +19,7 @@ export function checkDeck(){
   const main=M.concat(CH);const n=sum(main);
   add(n>=40,'103.3','A Main Deck legalább 40 lap, a Chosen Championnel együtt. Most: '+n+'.');
   const wrong=main.filter(r=>!['Unit','Gear','Spell'].includes(r.card.t)||(r.card.st||[]).includes('Token'));
-  add(!wrong.length,'103.3','A Main Deckben csak Unit, Gear és Spell lehet.'+(wrong.length?' Nem odavaló: '+wrong.map(r=>r.card.n).join(', ')+'.':''));
+  add(!wrong.length,'103.3','A Main Deckben csak Unit, Gear és Spell lehet.'+(wrong.length?' Nem odavaló: '+wrong.map(r=>r.card.n+((r.card.st||[]).includes('Token')?' (token)':'')).join(', ')+'.':''));
   const cnt: Record<string, number>={};main.forEach(r=>cnt[r.card.n]=(cnt[r.card.n]||0)+r.qty);
   const over=Object.keys(cnt).filter(k=>cnt[k]>3);
   add(!over.length,'103.3.b','Azonos nevű lapból legfeljebb 3 lehet, a Chosen Championt is beleszámolva.'+(over.length?' Túllépi: '+over.map(k=>k+' ('+cnt[k]+')').join(', ')+'.':''));

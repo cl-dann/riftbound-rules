@@ -21,7 +21,7 @@ export function condOf(e:string):Cond|null{const m=/^(?:then,?\s*)?if (you've pl
   const hd=HIDDEN_COND.find(x=>x[0].test(c));if(hd)return {t:c,how:'hidden',why:hd[1]};
   return {t:c,how:'hidden',why:'a feltétel builderen kívüli előzménytől függ'};}
 /** A játékállapotból (builder mezők és a lépésekből számolt értékek) kiértékelhető feltételek; a második elem a szükséges állapotmező. */
-export const STATE_COND:[RegExp,string][]=[
+const STATE_COND:[RegExp,string][]=[
   [/^Level \d+$/i,'xp'],[/^Legion$/i,'played'],[/score is (?:not )?within 3 points of the Victory Score/i,'score'],
   [/^you control (?:\d+ or (?:fewer|more)|exactly \d+) runes$/i,'runes'],[/^your Rune Deck is empty$/i,'runeDeck'],[/^you can't$/i,'runeDeck'],[/^you couldn't channel \d+ runes? this way$/i,'runeDeck'],
   [/^it's your Beginning Phase$/i,'phase'],[/^you've played a non-token unit, a non-token gear, and a spell this turn$/i,'played'],[/^you've played a spell this turn$/i,'played'],
@@ -33,13 +33,11 @@ export const STATE_COND:[RegExp,string][]=[
   [/^there's an enemy unit alone at that battlefield$/i,'board'],[/^it's already stunned$/i,'board'],[/^there are \d+ or more units there$/i,'board'],
   [/^it's your turn and you played this from face down$/i,'board'],[/^if your score is not within/i,'score']];
 /** A Core Rules által nem definiált fogalomra épülő feltételek: nyitott kérdés (flag 2), a lapnál állítható, alapból nem teljesül. */
-export const OPEN_COND:[RegExp,string,string][]=[[/^you assigned \d+ or more excess damage(?: to enemy units)?$/i,'az "excess damage" fogalmat a Core Rules nem definiálja','467.2.c']];
+const OPEN_COND:[RegExp,string,string][]=[[/^you assigned \d+ or more excess damage(?: to enemy units)?$/i,'az "excess damage" fogalmat a Core Rules nem definiálja','467.2.c']];
 /** Rejtett adattól függő feltételek (kéz, deck, felfedett lap, builderen kívüli előzmény): a lapnál kis mezővel, alapértékkel. */
-export const HIDDEN_COND:[RegExp,string][]=[
+const HIDDEN_COND:[RegExp,string][]=[
   [/^it's an? (?:gear|spell|unit)$|^it is a unit$/i,'a felfedett vagy húzott lap típusa (deck, rejtett)'],[/^you revealed /i,'a felfedett lapok (deck, rejtett)'],
   [/^it has that type$/i,'a megtippelt lap típusa (kéz, rejtett)'],[/cards in hand/i,'a kéz mérete (rejtett)'],[/^there are four spells banished with me$/i,'a Jhinnel banishelt spellek száma (builderen kívüli előzmény)']];
-/** Feltételek, amelyeket az elemzés ténylegesen kiértékel. */
-export const KNOWN_COND=/^if (?:you do|you played this from your hand|you paid the additional cost|it's an equipment|this kills|it dies)\b/i;
 /** A lap saját "enter ready" sora: how = 'always', 'board' (a boardról eldönthető), 'user' (nem követett adattól függ, a builderben állítható). */
 export function enterReadyCond(c:CardLike|null|undefined){if(!c||c.t!=='Unit')return null;const L=(c.txt||'').split('\n').map(stripRem).flatMap((l:string)=>/^If you do, I enter ready/i.test(l.split(/(?<=\.)\s+/).pop()||'')?l.split(/(?<=\.)\s+/).slice(-1):[l]);
   for(const l of L){if(!/\benter ready\b/i.test(l)||/^(?:other|your|friendly|units)\b/i.test(l))continue;

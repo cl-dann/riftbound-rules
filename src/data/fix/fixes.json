@@ -109,14 +109,14 @@
   "old_text": "The first time you choose a friendly unit with a spell here each turn, draw 1.",
   "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata/"
  },
- "Rek'Sai, Void Burrower": {
+ "Void Burrower": {
   "tags": null,
   "domains": null,
   "type_note": "",
   "text": null,
   "old_text": "When you conquer, you may exhaust me to reveal the top 2 cards of your Main Deck. You may play one. Then recycle the rest.",
   "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata",
-  "note": "Errata article lists it as \"Void Burrower\" (Spiritforged section)."
+  "note": "Errata article lists it as \"Void Burrower\" (Spiritforged section). Key = card fullName (build_data.py looks up FIX by fullName); the base printing sfd-187-221 carries this old text in the Card Gallery feed (abilityOriginal), the overnumbered sfd-243-221 already prints the errata text."
  },
  "Reinforce": {
   "tags": null,

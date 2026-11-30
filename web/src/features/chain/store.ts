@@ -8,7 +8,7 @@ import type { ChainResult } from '../../domain/chain/engine/ctx';
 import type { ChainFrame } from './chainBuild';
 
 export type TrigAdd = { n: string; src: string; pl: 'A' | 'B'; eff: string; why: string; loc?: string };
-export type CombatOut = { bf: string; dead: string[]; recall: string[]; ctrl: '' | 'A' | 'B'; label: string };
+type CombatOut = { bf: string; dead: string[]; recall: string[]; ctrl: '' | 'A' | 'B'; label: string };
 /** A legacy builder műveletei, az initChain() tölti fel. */
 export type ChainActions = {
   moveUnit: (uid: string, loc: string) => string | null;
@@ -35,7 +35,7 @@ export type ChainStore = {
   ready: boolean;
   api: ChainActions;
 };
-export const EMPTY_CS = (): ChainState => ({ lg: { A: '', B: '' }, bf: [{ n: '', c: '' }, { n: '', c: '' }], bd: [], steps: [], hand: { A: [], B: [] }, ch: { A: '', B: '' } });
+const EMPTY_CS = (): ChainState => ({ lg: { A: '', B: '' }, bf: [{ n: '', c: '' }, { n: '', c: '' }], bd: [], steps: [], hand: { A: [], B: [] }, ch: { A: '', B: '' } });
 
 export const chainStore = createStore<ChainStore>(() => ({ cs: EMPTY_CS(), last: null, frames: [], ver: 0, internal: false, ready: false, api: {} as ChainActions }));
 /** Rövidítések a pályás építőnek: az aktuális helyzet és a builder műveletei. */

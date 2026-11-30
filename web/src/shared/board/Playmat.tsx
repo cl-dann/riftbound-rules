@@ -14,7 +14,7 @@ export type PSide = {
 export type PBoard = { me: PSide; opp: PSide; bfs: { name: string; ctrl?: string | null; me?: PUnit[]; opp?: PUnit[]; facedown?: string | null; fdn?: string | null }[]; chain?: string[]; note?: string };
 
 /** A pálya zónái a Core Rules 105-108 alapján. */
-export const ZONES: Record<string, { t: string; d: string; r: string }> = {
+const ZONES: Record<string, { t: string; d: string; r: string }> = {
   base: { t: 'Base', d: 'Minden játékosnak saját base-e van. Itt állnak az általad kontrollált permanentek (unitok, gearek) és a rune-jaid. A base egy location, a tartalma nyilvános.', r: '107.1' },
   bfs: { t: 'Battlefield Zone', d: 'A battlefieldek helye a pálya közepén. Minden battlefield külön location: ide mozognak a unitok, itt van showdown és combat, a kontrollálásuk ad pontot (conquer, hold).', r: '107.2' },
   facedown: { t: 'Facedown Zone', d: 'Minden battlefieldhez tartozik egy, legfeljebb 1 lapnyi hely. Ide rejtheted el a Hidden lapot, ha a battlefieldet te kontrollálod. Ha elveszíted a battlefieldet, a lap a következő cleanupkor kikerül.', r: '107.3' },
@@ -47,7 +47,7 @@ const STATUS: Record<string, [string, string, string]> = {
 };
 /** Dinamikus címke: "kw:Assault 2" alakú státusz a kapott keywordhöz. */
 const statusOf = (s: string): [string, string, string] | undefined => STATUS[s] || (s.startsWith('kw:') ? [s.slice(3), 'buf', 'Ebben a körben kapott keyword: ' + s.slice(3) + '.'] : undefined);
-export const PickCtx = createContext<(u: PUnit, side: 'me' | 'opp', where: string) => void>(() => {});
+const PickCtx = createContext<(u: PUnit, side: 'me' | 'opp', where: string) => void>(() => {});
 
 /** Kattintható célpont a pályán (szituációk "act" lépéseihez). loc: 'base', 'obase' (ellenfél base), 'bf0', 'bf1', ... */
 export type PTarget =
@@ -281,46 +281,6 @@ function UnitInfo({ u, side, where }: { u: PUnit; side: 'me' | 'opp'; where: str
       </div>
     </div>
   );
-}
-
-/** Lépésről lépésre: mi változott a pályán (emberi nyelven). */
-export function diffBoards(a: PBoard | undefined, b: PBoard): string[] {
-  if (!a) return [];
-  const out: string[] = [];
-  const loc = (B: PBoard) => {
-    const m = new Map<string, { u: PUnit; where: string; side: string }>();
-    for (const side of ['me', 'opp'] as const) {
-      (B[side].base || []).forEach((u) => m.set(side + ':' + u.n, { u, where: 'base', side }));
-      B.bfs.forEach((f) => (f[side] || []).forEach((u) => m.set(side + ':' + u.n, { u, where: f.name, side })));
-    }
-    return m;
-  };
-  const A = loc(a), Bm = loc(b);
-  const who = (k: string) => (k.startsWith('me:') ? 'Saját ' : 'Ellenfél ');
-  for (const [k, x] of Bm) {
-    const y = A.get(k); const n = x.u.n;
-    if (!y) { out.push(who(k) + n + ' megjelent itt: ' + (x.where === 'base' ? 'base' : x.where) + '.'); continue; }
-    if (y.where !== x.where) out.push(n + ' átkerült: ' + (y.where === 'base' ? 'base' : y.where) + ' → ' + (x.where === 'base' ? 'base' : x.where) + '.');
-    if (y.u.m !== x.u.m) out.push(n + ' Mightja ' + y.u.m + ' → ' + x.u.m + '.');
-    if ((y.u.dmg || 0) !== (x.u.dmg || 0)) out.push(n + ' damage: ' + (y.u.dmg || 0) + ' → ' + (x.u.dmg || 0) + '.');
-    if (!!y.u.ex !== !!x.u.ex) out.push(n + (x.u.ex ? ' exhausted lett.' : ' ready lett.'));
-    const ns = (x.u.status || []).filter((t) => !(y.u.status || []).includes(t) && t !== 'new' && STATUS[t]);
-    if (ns.length) out.push(n + ': ' + ns.map((t) => STATUS[t][0]).join(', ') + '.');
-  }
-  for (const [k, y] of A) if (!Bm.has(k)) out.push(who(k) + y.u.n + ' elhagyta a pályát.');
-  for (const side of ['me', 'opp'] as const) {
-    const L = side === 'me' ? 'Te' : 'Ellenfél';
-    const ra = a[side].runes, rb = b[side].runes;
-    if (ra && rb && (ra.ready !== rb.ready || ra.exhausted !== rb.exhausted)) out.push(L + ' rune-ok: ' + ra.ready + ' ready, ' + ra.exhausted + ' exhausted → ' + rb.ready + ' ready, ' + rb.exhausted + ' exhausted.');
-    if ((a[side].score ?? 0) !== (b[side].score ?? 0)) out.push(L + ' pontszám: ' + (a[side].score ?? 0) + ' → ' + (b[side].score ?? 0) + '.');
-    const ha = a[side].hand ? a[side].hand!.length : a[side].handCount ?? 0, hb = b[side].hand ? b[side].hand!.length : b[side].handCount ?? 0;
-    if (ha !== hb) out.push(L + ' kéz: ' + ha + ' → ' + hb + ' lap.');
-    if ((a[side].trash || []).length !== (b[side].trash || []).length) out.push(L + ' trash: ' + (b[side].trash || []).slice((a[side].trash || []).length).join(', ') + ' bekerült.');
-  }
-  b.bfs.forEach((f, i) => { const g = a.bfs[i]; if (g && g.ctrl !== f.ctrl) out.push(f.name + ' irányítása: ' + (g.ctrl === 'me' ? 'te' : g.ctrl === 'opp' ? 'ellenfél' : 'senki') + ' → ' + (f.ctrl === 'me' ? 'te' : f.ctrl === 'opp' ? 'ellenfél' : 'senki') + '.'); });
-  const ca = (a.chain || []).length, cb = (b.chain || []).length;
-  if (ca !== cb) out.push(cb > ca ? 'Chainre került: ' + (b.chain || [])[0] + '.' : cb === 0 ? 'A chain kiürült, minden feloldódott.' : 'A chain legfelső eleme feloldódott.');
-  return out;
 }
 
 const mightSum = (us?: PUnit[]) => (us || []).filter((u) => u.kind !== 'gear').reduce((a, u) => a + (u.m || 0), 0);

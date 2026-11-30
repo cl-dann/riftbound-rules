@@ -23,7 +23,7 @@ export const need = (u: CU): number | null => {
 export const exempt = (u: CU) => u.opt.nodmg;
 /** Kiosztási prioritás a javaslathoz: Tank előbb (815.1.b), Backline utoljára (826.3), a nem sebezhető unit kívül esik a kötelező sorrenden.
     Több controller esetén a javaslat ezt egyben alkalmazza; az ellenőrzés (check) controllerenként nézi. */
-export const tier = (u: CU) => (exempt(u) ? 3 : u.opt.tank ? 0 : u.opt.back ? 2 : 1);
+const tier = (u: CU) => (exempt(u) ? 3 : u.opt.tank ? 0 : u.opt.back ? 2 : 1);
 
 function check1(recv: CU[], asg: Record<string, number>, pool: number): Err[] {
   const out: Err[] = [];

@@ -27,7 +27,7 @@ export function legalityHTML(){
   return '<h3>Deck legalitás (Core Rules 103)<span class="n">'+(bad?bad+' hiba':'nincs hiba')+'</span></h3><ul class="chk-list">'+c.map(x=>'<li><span class="st '+(x[0]===null?'inf':x[0]?'ok':'bad')+'">'+(x[0]===null?'INFO':x[0]?'OK':'HIBA')+'</span><span>'+(x[1]?'<a href="'+refHash(x[1])+'" data-ref="'+x[1]+'" style="font-family:var(--f-mono);font-size:12px">'+x[1]+'</a> ':'')+esc(x[2])+'</span></li>').join('')+'</ul>';
 }
 /** [esemény, szabályszám, kiváltó minta (null: lap típus szerint), reagáló minta] */
-export const EVENTS:[string,string,RegExp|null,RegExp][]=[
+const EVENTS:[string,string,RegExp|null,RegExp][]=[
  ['Move','421',/\bmove (?:a|an|up to|me|it|that|two|any|them|another|all)\b|\[Ganking\]/i,/when (?:i|you|a friendly unit|an? (?:enemy )?unit)[^.]{0,40}\bmoves?\b/i],
  ['Discard','423',/\bdiscard (?:\d|a|your|that)/i,/when you discard|when i(?:'m| am) discarded/i],
  ['Draw','414',/\bdraws? \d|\bdraw (?:it|a|that)/i,/when you draw/i],

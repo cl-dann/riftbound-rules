@@ -26,7 +26,7 @@ Rune Pool:
 
 Sideboard:
 2 Kártyanév`;
-export function suggest(name: string){
+function suggest(name: string){
   const k=norm(name);const sc: [number, Card][]=[];
   byName.forEach((c,key)=>{const d=key.includes(k)||k.includes(key)?1:lev(k,key);if(d<=Math.max(2,Math.floor(k.length*0.34)))sc.push([d,c]);});
   sc.sort((a,b)=>a[0]-b[0]);

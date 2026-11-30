@@ -3,7 +3,7 @@ import { isHead } from '../rules/head';
 import { norm } from '../text/norm';
 import type { AppData, BanFut, Card, Meta, Rule, Term, Topic } from './schema';
 export let D: AppData, RULES: Rule[], TOPICS: Topic[], CARDS: Card[], META: Meta, BF: BanFut, BAN_ACTIVE=false, TERMS: Term[]=[], TRE: RegExp|null=null;
-export const TODAY=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
+const TODAY=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
 export const byName=new Map<string, Card>();
 export let top3:number[]=[];
 export let TERM_RES:RegExp[]=[];

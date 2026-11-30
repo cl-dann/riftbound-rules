@@ -264,7 +264,7 @@ export function CombatPanel({ board, frameLabel, bfi, isLast = true, focus }: { 
     };
   };
   const addTrig = (list: (TrigAdd & { key: string })[]) => {
-    chainActions().addTriggers?.(list.map(({ key: _k, ...t }) => t), cbOut()); // eslint-disable-line @typescript-eslint/no-unused-vars
+    chainActions().addTriggers?.(list.map(({ key: _k, ...t }) => t), cbOut());
     setAdded((x) => ({ ...x, ...Object.fromEntries(list.map((t) => [t.key, true])) }));
   };
 
