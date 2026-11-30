@@ -1,7 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "src/app/main.tsx",
     "unit/**/*.test.ts",
     "unit/**/*.bench.ts",
     "e2e/**/*.spec.ts"
@@ -12,8 +11,7 @@
     "e2e/**/*.ts"
   ],
   "ignore": [
-    "unit/elozo/**",
-    "src/generated/**"
+    "unit/elozo/**"
   ],
   "ignoreDependencies": [
     "tailwindcss"

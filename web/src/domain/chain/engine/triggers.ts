@@ -83,7 +83,7 @@ export function installTriggers(X: EngineCtx) {
   X.playTrigs=(s)=>{const res:ChainItem[]=[];const ty=s.c.t.toLowerCase();
     Object.keys(X.O).forEach(id=>{const ob=X.O[id];if(!ob.card||id==='s'+s.j||id===s.objId)return;
       const fromTrash=ob.zone==='trash'&&X.ZC;if(!(ob.zone==='board'||ob.zone==='legend'||fromTrash))return;
-      (ob.card.txt||'').split('\n').forEach((l:string)=>{const L0=stripRem(l);const once=/^once each turn,\s*/i.test(L0);const L=L0.replace(/^once each turn,\s*/i,'');let m:RegExpExecArray|null;let types:string[];let cond='';let eff='';let who='';
+      (ob.card.txt||'').split('\n').forEach((l:string)=>{const L0=stripRem(l);const once=/^once each turn,\s*/i.test(L0);const L=L0.replace(/^once each turn,\s*/i,'');let m:RegExpExecArray|null;let types:string[];let cond:string;let eff:string;let who:string;
         const mm=/^when (you|an opponent|a player) plays? a unit, gear, or activated ability([^,]*),\s*(.*)$/i.exec(L);
         if(mm){who=mm[1].toLowerCase();types=['unit','gear'];cond=mm[2];eff=mm[3];}
         else{m=/^when (you|an opponent|a player) plays? (?:a |an )?(card|spell|unit|gear)s?([^,]*),\s*(.*)$/i.exec(L);if(!m)return;who=m[1].toLowerCase();types=[m[2].toLowerCase()];cond=m[3];eff=m[4];}

@@ -8,8 +8,8 @@ import { GROUPS, topicBlock, whyOf } from './rules';
 import type { Card } from '../../domain/data/schema';
 import { refHash } from '../../domain/rules/refs';
 export const DOMS:Record<string,string>={R:'Fury',G:'Calm',B:'Mind',O:'Body',P:'Chaos',Y:'Order'};
-export const SYMT:Record<string,[string,string]>={A:['A','Power, bármely domain'],C:['C','Power, a kártya saját domainje'],S:['Might','Might'],T:['Exhaust','Exhaust (a kártya kimerítése költségként)'],E:['Exhaust','Exhaust (a kártya kimerítése költségként)']};
-export function cardText(t:string|null|undefined){
+const SYMT:Record<string,[string,string]>={A:['A','Power, bármely domain'],C:['C','Power, a kártya saját domainje'],S:['Might','Might'],T:['Exhaust','Exhaust (a kártya kimerítése költségként)'],E:['Exhaust','Exhaust (a kártya kimerítése költségként)']};
+function cardText(t:string|null|undefined){
   if(!t)return '<p class="rem">Nincs szabályszöveg.</p>';
   return t.split('\n').map((line:string)=>{
     let h=esc(line);
@@ -39,7 +39,7 @@ export function notesHTML(c:Card){
   if(c.qa&&c.qa.length)return '<details class="tp ntd"><summary><span class="tt">Szabályi részletek</span><span class="why">'+c.nt.length+' pont szabályszámmal, judge szintű pontosítások</span></summary>'+body+'</details>';
   return '<h3>Hogyan érinti ezt a lapot<span class="n">'+c.nt.length+' pont, nem hivatalos ruling</span></h3>'+body;
 }
-export function similarHTML(c:Card){
+function similarHTML(c:Card){
   const L=similar(c,8);if(!L.length)return '';
   return '<h3>Hasonló lapok<span class="n">közös kulcsszó, tag, típus és hatás alapján</span></h3><div class="simgrid">'+L.map(([,o,w])=>'<button class="simc" data-sim="'+esc(o.n)+'"><b>'+domDots(o)+' '+esc(o.n)+'</b><span>'+esc(typeLine(o))+(o.e!=null?' · Energy '+o.e:'')+'</span>'+(w.length?'<span class="w">'+w.map(esc).join(', ')+'</span>':'')+'</button>').join('')+'</div>';
 }

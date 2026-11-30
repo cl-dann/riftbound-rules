@@ -4,7 +4,7 @@ import { COST_LINE, DK_LINE, KW_HEAD, KW_ONLY, TRIG_LINE, stripRem } from './tex
 import type { Ability, CardLike, CostInfo, TargetParam, Trigger } from './types';
 
 /** Egy utasításforrás: k = opt, cost, trig, act, spell; e a szöveg. */
-export type InstrSource = { k: string; e: string; why?: string; cost?: string };
+type InstrSource = { k: string; e: string; why?: string; cost?: string };
 
 /** Egy lap utasításforrásai: spell sorok, play effect, triggered és activated abilityk hatása (a lefedettségi statisztikához és a builderhez). */
 export function instrSources(c:CardLike|null|undefined){const out:InstrSource[]=[];if(!c)return out;
@@ -55,7 +55,7 @@ export function triggersOf(c:CardLike|null|undefined,extraEff?:string){const out
     if((m=TRIG_LINE.exec(l))){const why=l.slice(0,m[0].length).replace(/,\s*$/,'');const ef=l.slice(m[0].length);out.push({label:why+': '+ef.slice(0,50),eff:ef,why,modal:/\bchoose one\b(?! of\b)/i.test(ef)&&!/based on/i.test(ef),opts:[]});}void li;});
   return out;}
 
-export const NUMW:Record<string,number>={one:1,two:2,three:3,four:4,five:5,six:6};
+const NUMW:Record<string,number>={one:1,two:2,three:3,four:4,five:5,six:6};
 export const numOf=(x:string)=>x==null?1:/^\d+$/.test(x)?+x:NUMW[String(x).toLowerCase()]||1;
 /** Célpont-kifejezések: "a unit", "up to two enemy units", "a friendly [Mighty] unit", "an Equipment", "a unit you control at another location". */
 /** A régi (feltétel-tagmondatot is célpontnak vevő) felismerés, csak a régi lépések célpont-indexeinek átszámolásához (migrateTg). */

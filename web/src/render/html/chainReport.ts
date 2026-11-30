@@ -13,7 +13,7 @@ import type { Card } from '../../domain/data/schema';
 const EMPTY='<h2>Chain elemzés</h2><p class="note">Nem találok felismert kártyát vagy abilityt. Válassz a listából.</p>';
 
 /** A riport HTML-je egy runChain() eredményből. */
-export function chainReportHTML(out: ChainResult): string {
+function chainReportHTML(out: ChainResult): string {
   if(out.empty)return EMPTY;
   const {S,O,BF,CS,done,story,notes,rows,rr,locLabel,mightOf}=out.report!;
   const stat:Record<string,[string,string]>={ok:['stok','lefutott'],partial:['stok','részben futott le'],fizzle:['stbad','hatás nélkül'],countered:['stbad','counterelve'],removed:['stbad','lekerült']};

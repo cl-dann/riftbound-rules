@@ -6,9 +6,9 @@ import type { CardLike } from './types';
 /** A választott lap a zónában (a hívó játékobjektuma): tulajdonos, irányító, lap. */
 export type ZoneObj={own?:string|null;ctrl?:string|null;card?:CardLike|null};
 export type ZoneRef={mightRel?:number;counts?:Record<string,number>;z:'trash'|'hand'|'deck'|'among'|'choose';who:'you'|'they'|'any'|'each';n:number;type:string[];tags:string[];target:boolean;act:string;opt:boolean;top:boolean;t:string;cost?:CostCond|null};
-export const ZNUM:Record<string,number>={a:1,an:1,one:1,two:2,three:3,four:4,five:5};
+const ZNUM:Record<string,number>={a:1,an:1,one:1,two:2,three:3,four:4,five:5};
 export function zoneRefOf(t0:string,cardName?:string|null):ZoneRef|null{const r=zoneRef0(t0,cardName);if(r){const cc=costCondOf(r.t);if(cc)r.cost=cc;}return r;}
-export function zoneRef0(t0:string,cardName?:string|null):ZoneRef|null{const t=stripRem(String(t0||'')).replace(/^[-\u2014\u2013]\s*/,'');let m:RegExpExecArray|null;
+function zoneRef0(t0:string,cardName?:string|null):ZoneRef|null{const t=stripRem(String(t0||'')).replace(/^[-\u2014\u2013]\s*/,'');let m:RegExpExecArray|null;
   const typesOf=(s:string)=>{const out:string[]=[];if(/\bunits?\b/i.test(s))out.push('unit');if(/\bspells?\b/i.test(s))out.push('spell');if(/\b(gear|equipment)\b/i.test(s))out.push('gear');return out;};
   const nOf=(s:string)=>{const u=/\bup to (\d+|one|two|three|four|five)\b/i.exec(s);if(u)return /^\d+$/.test(u[1])?+u[1]:ZNUM[u[1].toLowerCase()];const d=/\b(\d+|one|two|three)\s+(?:cards?|units?|spells?|gear)\b/i.exec(s);if(d)return /^\d+$/.test(d[1])?+d[1]:ZNUM[d[1].toLowerCase()];return 1;};
   const act=actOfCard(t,cardName).k;const opt=/\byou may\b|\bup to\b/i.test(t);

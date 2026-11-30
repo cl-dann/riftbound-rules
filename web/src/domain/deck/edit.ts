@@ -9,7 +9,7 @@ import type { Card } from '../data/schema';
 // így a megosztható link, a PDF és a legalitás-ellenőrzés változatlanul működik.
 
 
-export const SECS = ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Rune Pool', 'Sideboard'];
+const SECS = ['Legend', 'Champion', 'MainDeck', 'Battlefields', 'Rune Pool', 'Sideboard'];
 const secKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '').replace(/s$/, '');
 
 export const pn = (s: string) => s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -35,7 +35,7 @@ export function rowPrice(P: Prices | null, r: Pick<DeckRow, 'card' | 'pr' | 'foi
   return r.pr ? prPrice(P, r.pr, !!r.foil) : priceOf(r.card, P);
 }
 
-export function listName(c: Card) {
+function listName(c: Card) {
   return c.t === 'Legend' ? ((c.a || []).find((a: string) => a.includes(',')) || c.n) : c.n;
 }
 

@@ -3,7 +3,7 @@ import type { Arrow } from './chainBuild';
 
 export const STEP_MS = 1200;
 /** Nyílszín a chain elem helye szerint (0 = legfelső). */
-export const COLORS = ['#b07ef2', '#5fa1ff', '#f59a45', '#4fcf8a', '#e9cb4d'];
+const COLORS = ['#b07ef2', '#5fa1ff', '#f59a45', '#4fcf8a', '#e9cb4d'];
 
 /** SVG overlay: nyíl a chain elem jelölőjétől a célpontig (unit, másik chain elem vagy battlefield). */
 export function Arrows({ host, arrows, tick }: { host: HTMLDivElement | null; arrows: Arrow[]; tick: number }) {

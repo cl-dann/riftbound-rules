@@ -15,7 +15,7 @@ export function usePrices() {
 type Row = PriceRow;
 /** Cardmarket keresés a lap Cardmarket-nevével (cmName). A termékoldal URL-je a Cardmarket nyilvános adataiban (product catalog,
     price guide) nem szerepel, az idProduct alapú cím nem igazolható, ezért keresésre mutat. */
-export const cmSearch = (n: string) => 'https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=' + encodeURIComponent(n);
+const cmSearch = (n: string) => 'https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=' + encodeURIComponent(n);
 
 /** A nyomat típusa a gyűjtői számból: betűs utótag alternatív kép, a szett méreténél nagyobb szám Overnumbered. */
 function kind(num: string, rar: string) {

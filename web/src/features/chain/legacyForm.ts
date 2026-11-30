@@ -22,7 +22,7 @@ import { locsOf, locLabelOf, bdLabelOf, tgOptionsOf, stateKeysOf, normZones, reo
 const $=(id:string)=>document.getElementById(id) as HTMLElement;
 const openModal=(c:Card)=>openCard(c.n);
 const hideTip=()=>emit('rb:hide-tip');
-export const CHAIN_MARKUP=`<div class="cb2">
+const CHAIN_MARKUP=`<div class="cb2">
       <div class="cb2-bar">
         <div class="cb2-ex" id="cb-tplslot"></div>
         <div class="cb2-tbr"><button type="button" class="btn sec" id="cb-link">Helyzet linkként</button><button type="button" class="btn ghost danger" id="cb-clear">Minden törlése</button></div>

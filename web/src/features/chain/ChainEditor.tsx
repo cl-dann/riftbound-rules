@@ -28,7 +28,7 @@ import { StepChoices } from './StepChoices';
 import '../../styles/practice.css';
 
 /** A varázsló "extra mezők" lépése csak akkor jelenik meg, ha a lapnak ilyen mezője van (a hely és a forrás a lépés-panelben állítható). */
-export const EXTRA_SEL = '[data-accel],[data-rep],[data-repn],[data-modek],[data-mode],[data-spl],[data-addc],[data-cost],[data-cnd],[data-hv],[data-mp],[data-plc],[data-so],[data-soh],[data-erd],[data-sub],[data-dest],[data-pay],[data-eloc],[data-ai],[data-ti2],[data-mfrom]';
+const EXTRA_SEL = '[data-accel],[data-rep],[data-repn],[data-modek],[data-mode],[data-spl],[data-addc],[data-cost],[data-cnd],[data-hv],[data-mp],[data-plc],[data-so],[data-soh],[data-erd],[data-sub],[data-dest],[data-pay],[data-eloc],[data-ai],[data-ti2],[data-mfrom]';
 
 /** A Chain pályás építője: a pálya a lejátszással, akció-menü, kártyakereső, célzás kattintással, idővonal, lépés-panel. */
 export function ChainEditor({ frames, csv }: { frames: ChainFrame[]; csv: number }) {

@@ -49,7 +49,7 @@ export function actOf(t:string):Act{const e=String(t||'').replace(/^[-\u2014\u20
   if(/\bdeals? damage equal to (?:its|their|my|that unit's|that card's) (?:Energy|Power) cost\b/i.test(e))return {k:'dmg',n:null,unsure:'a damage értéke egy költségtől függ, ezt az elemzés nem számolja'};
   if(/^\[Show Off\]/i.test(e))return {k:'showoff'};
   if(DELAY_RE.test(e)&&!/\bthis turn\b/i.test(e.replace(/at the end of this turn/i,'')))return r({k:'delayed',inner:actOf(e.replace(new RegExp(DELAY_RE.source,'gi'),'')).k});
-  if((m=/\bcounter (?:a|an|that|it|the|any|target)?\b[^.]{0,50}?\b(spell|ability|abilities)/i.exec(e))||/^counter (?:it|that)\b/i.test(e))return {k:'counter',unless:/unless its controller pays/i.test(e)};
+  if(/\bcounter (?:a|an|that|it|the|any|target)?\b[^.]{0,50}?\b(spell|ability|abilities)/i.test(e)||/^counter (?:it|that)\b/i.test(e))return {k:'counter',unless:/unless its controller pays/i.test(e)};
   if(/\byou control (?:it|that \w+|them) until\b/i.test(e))return {k:'ctrlUntil',until:/until I leave the board/i.test(e)?'src':'other'};
   if(/\b(?:gain|take)s? control of\b/i.test(e))return r({k:'control'});
   if(/\blose control of\b/i.test(e))return {k:'loseCtrl'};
@@ -71,7 +71,7 @@ export function actOf(t:string):Act{const e=String(t||'').replace(/^[-\u2014\u20
   if(/^buffs? give\b/i.test(e))return {k:'other',unsure:'buffok erősítése (folyamatos hatás), az elemzés nem számolja'};
   if(/\bbuff\b/i.test(e))return r({k:'buff'});
   if(/\bdouble\b[^.]*\bMight\b/i.test(e))return r({k:'double'});
-  if((m=/\bgive[^.]*?\+\s*\[S\] equal to (?:its|their|that unit's) Might/i.exec(e)))return r({k:'mightEq'});
+  if(/\bgive[^.]*?\+\s*\[S\] equal to (?:its|their|that unit's) Might/i.test(e))return r({k:'mightEq'});
   if((m=/\b(?:give|gets?|has|have)\b[^.]*?([+-]\d+) \[S\]/i.exec(e))){const mn=/to a minimum of (\d+) \[S\]/i.exec(e);return r({k:'might',n:+m[1],min:mn?+mn[1]:null,self:/\bgive me\b|\bI (?:get|have)\b/i.test(e)});}
   if((m=/\b(?:give|gains?)\b[^.]*\[(Assault|Shield|Tank|Backline|Ganking|Deflect|Temporary|Vision|Hidden)(?: (\d+))?\]/i.exec(e))){const all=[...e.matchAll(/\[(Assault|Shield|Tank|Backline|Ganking|Deflect|Temporary|Vision|Hidden)(?: (\d+))?\]/gi)].map(x=>x[1]+(x[2]?' '+x[2]:''));return r({k:'kw',kw:m[1],n:m[2]?+m[2]:null,all,self:/\bgive me\b/i.test(e)});}
   if(/\bready (?:your |up to \d+ |\d+ )?(?:friendly )?runes?\b|\bready (?:your|their) runes\b/i.test(e))return r({k:'runes'});

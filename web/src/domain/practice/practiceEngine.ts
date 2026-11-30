@@ -16,50 +16,50 @@ import type { Card } from '../data/schema';
 
 export type Side = 'me' | 'opp';
 export type PUnit = { n: string; m: number; ex?: boolean; dmg?: number; tags?: string[]; gear?: boolean };
-export type PRune = { d: string; ex?: boolean };
-export type PSide = {
+type PRune = { d: string; ex?: boolean };
+type PSide = {
   legend?: string | null; champion?: string | null; legendEx?: boolean; base: PUnit[]; runes: PRune[];
   hand?: string[]; handCount?: number; score: number; pool?: { e: number; p: Record<string, number> };
 };
-export type PBf = { name: string; ctrl: Side | null; me: PUnit[]; opp: PUnit[]; fd?: Side | null; fdCard?: string | null };
-export type PChain = { card: string; owner: Side; note?: string };
+type PBf = { name: string; ctrl: Side | null; me: PUnit[]; opp: PUnit[]; fd?: Side | null; fdCard?: string | null };
+type PChain = { card: string; owner: Side; note?: string };
 export type PBoard = { turn: Side; me: PSide; opp: PSide; bfs: PBf[]; chain: PChain[] };
 
 /** Egy pályaművelet a szituáció adatából (learn.json): op a fajta, a többi a paraméterei. */
-export type Op = {
+type Op = {
   op: string; side?: Side; ref?: string; ex?: boolean; to?: string; set?: number; add?: number | string[]; n?: number; rm?: string[];
   tags?: string[]; bf?: number; card?: string; m?: number; gear?: boolean; fromHand?: boolean; note?: string; d?: string | string[];
   e?: number; p?: Record<string, number>;
 };
 /** 'next': következő lépés; 'stay': marad a lépésben; bármi más: kimenet (outcome) azonosító. */
-export type Go = string;
-export type TargetSpec = {
+type Go = string;
+type TargetSpec = {
   title?: string; text: string; min?: number; max: number; opts: string[]; illegal?: Record<string, string>;
   correct: string[]; wrong?: Record<string, Go>; wrongSet?: Go; do?: Op[]; go?: Go; cancel?: boolean;
 };
-export type Res = { go?: Go; do?: Op[]; target?: TargetSpec; msg?: string; to?: string };
-export type Btn = Res & { l: string; dis?: string; kind?: 'gold' | 'primary' | 'ghost' };
+type Res = { go?: Go; do?: Op[]; target?: TargetSpec; msg?: string; to?: string };
+type Btn = Res & { l: string; dis?: string; kind?: 'gold' | 'primary' | 'ghost' };
 export type TState = 'open' | 'closed' | 'showdown' | 'sclosed';
-export type PanelStep = {
+type PanelStep = {
   t: 'panel'; tag: string; title?: string; letter?: string; text: string; card?: string; clash?: number; chain?: boolean;
   btns?: Btn[]; cards?: (Res & { card: string; dis?: string })[]; pre?: Op[]; st?: TState;
 };
-export type FreeStep = {
+type FreeStep = {
   t: 'free'; st?: TState; mode?: 'awaken' | 'pay'; hint?: string; acts?: Record<string, Res>; need?: string[];
   confirm?: Res; partial?: Go; pass?: Res; sol?: string[]; bbtn?: Res & { l: string; at: string }; end?: Res; pre?: Op[];
   budget?: string[]; deadEnd?: Go; orderWhy?: string; fdReady?: boolean; toast?: string; lockMsg?: string;
 };
-export type TargetStep = TargetSpec & { t: 'target'; tag?: string; pre?: Op[] };
-export type AssignStep = { t: 'assign'; tag?: string; text: string; bf: number; side: Side; amount: number; first?: Record<string, Go>; do?: Op[]; pre?: Op[]; go?: Go };
-export type AutoStep = { t: 'auto'; toast: string; pre?: Op[]; do?: Op[] };
+type TargetStep = TargetSpec & { t: 'target'; tag?: string; pre?: Op[] };
+type AssignStep = { t: 'assign'; tag?: string; text: string; bf: number; side: Side; amount: number; first?: Record<string, Go>; do?: Op[]; pre?: Op[]; go?: Go };
+type AutoStep = { t: 'auto'; toast: string; pre?: Op[]; do?: Op[] };
 export type Step = PanelStep | FreeStep | TargetStep | AssignStep | AutoStep;
-export type Outcome = { kind: 'good' | 'bad'; title: string; text: string; opt?: string };
+type Outcome = { kind: 'good' | 'bad'; title: string; text: string; opt?: string };
 export type Scn = {
   id: string; title: string; topic: string; level?: string; intro: string; brief: string; rules?: string; hint?: string;
   board: PBoard; pool?: boolean; steps: Step[]; outcomes: Record<string, Outcome>; optimal: string; fallback: Go; order?: Go; lockMsg?: string;
 };
 
-export type MenuItem = { label: string; act: string; dis?: string; tone?: 'energy' | 'power'; pay?: boolean };
+type MenuItem = { label: string; act: string; dis?: string; tone?: 'energy' | 'power'; pay?: boolean };
 export type Menu = { ref: string; title: string; speed?: string; cost?: string; items: MenuItem[] };
 export type ES = {
   scn: Scn; b: PBoard; i: number; started: boolean; done: string[]; pend: string[];
@@ -73,7 +73,7 @@ export const speedOf = (n: string): '' | 'Action' | 'Reaction' => {
   const t: string = card(n).txt || '';
   return /\[Reaction\]/.test(t) ? 'Reaction' : /\[Action\]/.test(t) ? 'Action' : '';
 };
-export const costOf = (n: string) => { const c = card(n); return { e: +c.e! || 0, p: +c.p! || 0, d: (c.d || []) as string[] }; };
+const costOf = (n: string) => { const c = card(n); return { e: +c.e! || 0, p: +c.p! || 0, d: (c.d || []) as string[] }; };
 const entersReady = (n: string) => /\bI enter ready\b/.test(card(n).txt || '');
 const isHidden = (n: string) => /\[Hidden\]/.test(card(n).txt || '');
 
@@ -94,7 +94,7 @@ export function locate(b: PBoard, ref: string): Loc | null {
   const hi = (b.me.hand || []).indexOf(ref); if (hi >= 0) return { side: 'me', zone: 'hand', idx: hi };
   return null;
 }
-export const unitOf = (b: PBoard, n: string) => locate(b, n)?.u;
+const unitOf = (b: PBoard, n: string) => locate(b, n)?.u;
 /** A célpont-választó csoportfelirata. */
 export function groupOf(b: PBoard, ref: string): string {
   const l = locate(b, ref); if (!l) return '';
@@ -118,7 +118,7 @@ function removeUnit(b: PBoard, n: string): PUnit | null {
 function place(b: PBoard, side: Side, u: PUnit, to: string) { if (to === 'base') b[side].base.push(u); else b.bfs[+to.slice(2)][side].push(u); }
 const sideOfUnit = (b: PBoard, n: string): Side => (locate(b, n)?.side || 'me');
 
-export function applyOps(b0: PBoard, ops: Op[] | undefined): PBoard {
+function applyOps(b0: PBoard, ops: Op[] | undefined): PBoard {
   if (!ops || !ops.length) return b0;
   const b = clone(b0);
   for (const o of ops) {
@@ -163,7 +163,7 @@ const RULE_STATE: Record<TState, string> = {
 };
 export const stateLabel = (s: TState) => RULE_STATE[s];
 /** Miért nem játszható ki a lap most a sebessége és a turn állapota miatt (null: kijátszható). */
-export function timingBlock(n: string, st: TState, turn: Side): string | null {
+function timingBlock(n: string, st: TState, turn: Side): string | null {
   const sp = speedOf(n);
   if (st === 'closed' || st === 'sclosed') return sp === 'Reaction' ? null : 'Amíg a chainen van valami, Closed State van: ilyenkor csak [Reaction] lap játszható ki {{309.1.a}}.';
   if (st === 'showdown') return sp ? null : 'Showdownban csak [Action] vagy [Reaction] lap játszható ki {{308.1.a}} {{343.1.a}}.';
@@ -171,7 +171,7 @@ export function timingBlock(n: string, st: TState, turn: Side): string | null {
   return null;
 }
 /** Kifizethető-e a lap: pool módban a Rune Poolból, egyébként a ready rune-ok exhaustolásával és rune recycle-lel. */
-export function payBlock(b: PBoard, n: string, poolMode: boolean): string | null {
+function payBlock(b: PBoard, n: string, poolMode: boolean): string | null {
   const c = costOf(n);
   const pool = b.me.pool || { e: 0, p: {} };
   if (poolMode) {
@@ -187,7 +187,7 @@ export function payBlock(b: PBoard, n: string, poolMode: boolean): string | null
   return null;
 }
 /** Automatikus fizetés: Energyért ready rune-ok exhaustolása (előbb a Powerhez nem kellő domainek), Powerért előbb exhausted rune recycle. */
-export function autoPay(b0: PBoard, n: string, opt: { e?: number; p?: number; any?: boolean } = {}): PBoard {
+function autoPay(b0: PBoard, n: string, opt: { e?: number; p?: number; any?: boolean } = {}): PBoard {
   const b = clone(b0); const c = costOf(n); let e = opt.e ?? c.e; let p = opt.p ?? c.p;
   const doms = opt.any ? ['*'] : c.d;
   const pool = b.me.pool || { e: 0, p: {} };
@@ -305,7 +305,7 @@ function menuRaw(es: ES, ref: string): Menu | null {
   return null;
 }
 /** Az akció-azonosító normalizált alakja (rune indexek helyett domain és állapot), ezt használja az adat. */
-export function actKey(es: ES, act: string): string {
+function actKey(es: ES, act: string): string {
   const m = act.match(/^(energy|power):(\d+)$/);
   if (m) { const r = es.b.me.runes[+m[2]]; if (!r) return act; return m[1] === 'energy' ? 'energy:' + r.d : (r.ex ? 'power:' : 'rpower:') + r.d; }
   return act;
@@ -553,7 +553,7 @@ export function solve(scn: Scn, max = 200): ES {
   return es;
 }
 /** Adatbeli kulcsból (energy:Fury, power:Fury) konkrét rune index. */
-export function rawAct(es: ES, key: string): string {
+function rawAct(es: ES, key: string): string {
   const m = key.match(/^(energy|power|rpower):(\w+)$/);
   if (!m) return key;
   const rs = es.b.me.runes;

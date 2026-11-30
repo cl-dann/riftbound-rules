@@ -27,7 +27,7 @@ import { Art, other, WHO, LOCK, lineH } from './labels';
 
 /** A chain lefuttatása a helyzetből (CS): frame-ek, szabálysorok, eseménynapló, objektumok. HTML-t nem készít
     (out.html üres); a riportot a render/html/chainReport.ts analyze() függvénye teszi hozzá. */
-export { type ChainResult, type EngineCtx, WHO, lineH };
+export { type ChainResult, WHO, lineH };
 export function runChain(CS:ChainState):ChainResult{
   // Minden mező előre, rögzített sorrendben: így az objektum alakja (V8 hidden class) nem változik a futás alatt,
   // a mezőelérés gyors marad (a fokozatosan bővülő, 100 feletti mezős objektum lassú szótár módba váltana).
