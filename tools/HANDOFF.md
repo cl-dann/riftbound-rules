@@ -23,6 +23,9 @@ Nincs.
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
 - Gyakori kérdések: a második ellenőrző kör még nem futott.
+- Szövegezés: a 105 megmaradt flag 2 jegyzet egységes alakban (kérdés, két értelmezés eredménnyel, a szabály betűje,
+  teendő); a short, a többi jegyzet és a Gyakori kérdések teljes átírása lapról lapra nem történt meg, a "Működés
+  lépésenként" blokk minden lapnál gépi, a Chain elemző felbontásából.
 - Azir, Emperor of the Sands: az alap (sfd-197-221) és az Overnumbered (sfd-247-221) nyomat szövege eltér ("Your Sand
   Soldiers have [Weaponmaster]" és "Sand Soldiers you play have [Weaponmaster]"), errata cikk nem említi. Az oldal a
   hosszabb, újabb szöveget használja; hivatalos forrás nélkül nincs errata jelölés.
@@ -66,5 +69,7 @@ Nincs.
   mintáival), lustán töltődik; csak a lapszövegből (errata után) vagy a lap adataiból igazolható kapcsolat; alapból a közös
   legendben játszható lapok (`legendsFor`), a tiltott partner jelölve, a végén. A deck-építő ajánlása a legend Domain
   Identity-jén belül, tiltott lap nélkül; a "nincs kapcsolat" jelzés tájékoztatás, nem hiba.
+- 2026-11-30: "Működés lépésenként" minden lapnál, a Chain elemzőből generálva (nem kézi szöveg), lusta chunk; a flag 2
+  jegyzetek egységes szerkezetben, a Core Rules által eldöntött esetek flag 1-re javítva.
 - Nem kell (ne javasold újra): kártyakvíz, napi feladvány, húzási valószínűség, mintakéz, szabályzat verziódiff,
   könyvjelzők, Chainből szituáció.

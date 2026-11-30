@@ -1,0 +1,2336 @@
+{
+ "qa": {
+  "Akshan, Mischievous": [
+   [
+    "Kit lophatok el?",
+    "Bármely ellenséges geart, a unitra csatolt Equipmentet is. Ha Equipment, ingyen Akshanra csatolódik.",
+    "355.10,718.5.b,435.1.f,435.4"
+   ],
+   [
+    "Mikor fizetem a 2 Body Powert?",
+    "Kijátszáskor, optional additional costként. Ha nem fizeted ki, a play effect nem kerül chainre.",
+    "356.2.b.1,383.2.a.1"
+   ],
+   [
+    "Meddig az enyém a gear, és mi van, ha Akshan előbb eltűnik?",
+    "Amíg Akshan a boardon van. Ha a resolve előtt elhagyja, a kontrollt adó ability létre sem jön.",
+    "391.5.b,359.3.e.16"
+   ],
+   [
+    "Csökken az Equip cost a lap saját domainjére szóló Powerrel?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Armed Assailant": [
+   [
+    "Mit fizetek az Accelerate költségeként?",
+    "1 Energy és 1 Fury Power, a Power csak a unit saját domainjéből.",
+    "805.1.b,805.1.b.1"
+   ],
+   [
+    "Rácsatolhatok másik unitról Equipmentet?",
+    "Igen, onnan leválik.",
+    "435.1.f"
+   ],
+   [
+    "Mi van, ha az Equipmentnek nincs Equip költsége?",
+    "Nem csatolható, mert nincs mit csökkenteni.",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken az Equip cost a lap saját domainjére szóló Powerrel?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Azir, Emperor of the Sands": [
+   [
+    "Mikor aktiválhatom a Sand Soldier tokent adó képességet?",
+    "Csak a saját Main Phase-edben, showdownon kívül, és ha ebben a körben már kijátszottál Equipmentet. Az opponent körében és combat alatt nem megy.",
+    "381.1,308.1.a,377.2.b"
+   ],
+   [
+    "Aktiválhatom, ha az Equipmentemet counterelték?",
+    "Igen: a feltételt az aktiváláskor nézi a játék, és counterelt Equipment után is aktiválhatod.",
+    "377.2.b,420.4.b"
+   ],
+   [
+    "Mennyivel olcsóbb a Weaponmasteres Equip, ha a cost Energyből és saját domainű Powerből áll?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ],
+   [
+    "A Weaponmasterrel csatolt Equipment kiváltja a targetelésre figyelő triggereket?",
+    "Nem: a Sand Soldier nem chosen, és az Equip ability sem aktiválódik, csak a csatolás történik meg.",
+    "821.1.c.6"
+   ]
+  ],
+  "Combat Chef": [
+   [
+    "Melyik Equipmentet csatolhatom a Weaponmasterrel?",
+    "Egy saját Equipmentedet, amelynek van Equip costja, másik unitról is. Az Equip szokásos időzítése nem számít.",
+    "821.1.c,821.1.b"
+   ],
+   [
+    "Mennyit spórol?",
+    "1 bármilyen domainű Powert. Ha az Equip costban nincs Power, nincs kedvezmény, Equip cost nélküli Equipment nem csatolható.",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken a domainhez kötött Power Equip cost?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ],
+   [
+    "Mi van, ha nem tudom kifizetni az Equip costot?",
+    "Az Equipment ott marad, ahol volt.",
+    "821.1.c.5"
+   ]
+  ],
+  "Jagged Cutlass": [
+   [
+    "Mikor és mennyiért equipelhetem a Cutlasst?",
+    "1 Body Powerrel egy saját unitra, csak a saját Main Phase-edben, showdownon kívül. Másik unitra rakva a régiről leválik, és az Equip costot újra ki kell fizetni.",
+    "818.1.c.2,818.1.b.1,151.2,435.1.f"
+   ],
+   [
+    "Mit ad a felszerelt unitnak?",
+    "+2 Mightot, és ellenséges spell vagy ability nem mozgathatja. A saját effecteid, a Standard Move és a Recall működnek, mert a Recall nem Move.",
+    "136.2.b,136.2.c,435.1.e,421.1,458.1"
+   ],
+   [
+    "Védi a unitot, ha a Cutlasst leszedik?",
+    "Nem, a védelem csak addig él, amíg a Cutlass rajta van: az opponent előbb leszedheti vagy megölheti, utána már mozgathatja a unitot.",
+    "718.5.b,148.1.a.4"
+   ],
+   [
+    "Ingyenes az Equip Weaponmaster unitnál?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c,821.1.c.3"
+   ]
+  ],
+  "Jax, Unrelenting": [
+   [
+    "Mennyivel olcsóbb a Weaponmaster Equip?",
+    "Ha az Equip costban van bármilyen domainű Power, 1-gyel kevesebbet fizetsz, ha nincs, a cost kifizethető, de nem csökken.",
+    "821.1.c,821.1.c.3"
+   ],
+   [
+    "Csökken a lap saját domainjéhez kötött Power cost?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6.c"
+   ],
+   [
+    "Mikor húzhatok Jax miatt?",
+    "Ha 1 Energyt fizetsz, valahányszor te csatolsz rá Equipmentet: Equip, Weaponmaster és Quick-Draw is kiváltja. Counterelt triggernél a fizetett Energy nem jár vissza.",
+    "818.2,819.1.d,426.1.c"
+   ],
+   [
+    "Jár húzás a már rajta lévő Equipment újbóli felszereléséért?",
+    "Nem, az újbóli rácsatolás nem csinál semmit, ezért nem is triggerel.",
+    "435.1.g"
+   ]
+  ],
+  "Lucian, Merciless": [
+   [
+    "Mennyivel olcsóbb a Weaponmaster Equip?",
+    "Ha az Equip cost tartalmaz bármilyen domainű Powert, 1-gyel. Ha nem, teljes áron fizethető, és ha nem fizethető ki, az Equipment a helyén marad.",
+    "821.1.c.3,821.1.c.5"
+   ],
+   [
+    "Csökken az Equip cost, ha a lap saját domainjének Powere szerepel benne?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ],
+   [
+    "Mikor lesz ready Lucian, és mit tud utána?",
+    "Körönként az első conquerre, ahol ott van, akkor is, ha a pont elmarad. Ganking nélkül battlefieldről csak a base-be léphet.",
+    "383.1,383.4.c.2.a,383.4.c.2.c,144.4.b,810.1.b"
+   ]
+  ],
+  "Master Bingwen": [
+   [
+    "Melyik Equipmentet csatolhatom Bingwenre?",
+    "Bármelyik általad kontrollált Equipmentet, akkor is, ha másik unitra van csatolva, onnan leválik. Az Equip szokásos időzítése nem számít.",
+    "821.1.c,821.1.b,435.1.f"
+   ],
+   [
+    "Mennyivel olcsóbb az Equip?",
+    "Ha az Equip cost tartalmaz bármilyen domainű Powert, 1-gyel. Ha nem, nem lesz olcsóbb, Equip cost nélküli Equipment nem csatolható.",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken az Equip cost, ha a lap saját domainjének Powere szerepel benne?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Ornn, Forge God": [
+   [
+    "Mely gearek adnak +1 Mightot?",
+    "Minden általad kontrollált gear, bárhol: a csatolt Equipment és a gear token is. Folyamatosan újraszámolódik, sebzett unitnál gear elvesztése megölheti.",
+    "150.4,718.5,479.4.b,142.4.b"
+   ],
+   [
+    "Hogyan működik a Weaponmaster?",
+    "Kijátszáskor egy általad kontrollált Equipmentet csatolhatsz rá, akár más unitról is, arról leválik. Az Equip szokásos időzítése nem számít.",
+    "821.1.c,821.1.b,435.1.f"
+   ],
+   [
+    "Mi van, ha az Equip cost nem tartalmaz bármilyen domainű Powert?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken a saját domainre szóló Power az Equip costban?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Riven, Shattered": [
+   [
+    "Hányszor sebez az attack trigger?",
+    "Egyszer, egyetlen sebzésként: három Equipmenttel 6 damage-et ad, nem háromszor 2-t. A Bonus Damage is csak egyszer adódik hozzá.",
+    "418.8,715.1"
+   ],
+   [
+    "Mikor számolja az Equipmenteket?",
+    "Resolve-kor. Equipment nélkül nincs sebzés. A triggerre Quick-Draw-val kijátszott Equipment is beleszámít.",
+    "418.1.e,715.4,819.1.c"
+   ],
+   [
+    "Mi van, ha a célpont Deflectes?",
+    "A rá célzó enemy abilityre vonatkozó plusz Power cost ezt az attack triggert is terheli, a Powert te fizeted.",
+    "809.1.c,809.1.d"
+   ],
+   [
+    "Csökken a Weaponmaster domainhez kötött Equip costja?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Sentinel Adept": [
+   [
+    "Mit csatolhatok vele, és mikor?",
+    "Egy saját Equipmentet, kijátszáskor, az Equip szokásos időzítésétől függetlenül. Másik unitról is átrakhatod.",
+    "821.1.b,435.1.f,821.1.c"
+   ],
+   [
+    "Mit jelent az 1-gyel olcsóbb Equip cost?",
+    "Az Equip cost 1 bármilyen domainű Powerrel csökken. Ha az Equip costban nincs ilyen Power, például csak Energy van benne, nem lesz olcsóbb. Equip cost nélküli Equipment pedig nem csatolható.",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken a domainhez kötött Power az Equip costban?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Veteran Poro": [
+   [
+    "Mit csinál a Weaponmaster?",
+    "Kijátszáskor egy saját Equipmentedet ráteheted a Porora, akár másik unitról is, olcsóbb Equip costtal. Az Equip szokásos időzítése nem számít.",
+    "821.1.c,821.1.b,435.1.f"
+   ],
+   [
+    "Mi van, ha az Equip cost csak Energy?",
+    "Akkor nincs kedvezmény. Equip cost nélküli Equipment pedig nem csatolható.",
+    "821.1.c.3,821.1.c.4"
+   ],
+   [
+    "Csökken az Equip cost, ha saját domainű Powerből áll?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Yone, Blademaster": [
+   [
+    "Mikor triggerel Yone conquer képessége?",
+    "Ha Yone ott van a battlefielden, és az senki által nem kontrollált volt. Olyan is számít, ahol álltak unitok, de senki sem kontrollálta.",
+    "383.4.c.2.a,170.11.b,170.11.c"
+   ],
+   [
+    "Melyik unitot sebezheti meg?",
+    "Csak base-ben álló enemy unitot. Ha nincs ilyen, a trigger chainre kerülve rögtön lekerül róla, így nem fut le.",
+    "355.9.b,355.8,403.4"
+   ],
+   [
+    "Mennyit sebez, és mi van, ha Yone közben elhagyja a boardot?",
+    "Yone resolve-kori Mightját, a csatolt Equipment bónuszával együtt. Ha a resolve előtt elhagyja a boardot, a sebzés ignorálódik.",
+    "710,359.3.e.12"
+   ],
+   [
+    "Csökken a Weaponmaster kedvezménnyel a domainhez kötött Power is?",
+    "Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power, ezért \"tartalmaz [A]-t\". Eredmény: a [C] Equip költség [A]-val csökken, a [C] része ingyenes lesz. 2. értelmezés: a [C] nem [A], a 821.1.c.3 csak az [A]-t tartalmazó költséget csökkenti. Eredmény: a [C] Equip költséget teljes áron fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.3,135.2.e.6"
+   ]
+  ],
+  "Hextech Gauntlets": [
+   [
+    "Mennyibe kerül az Equip?",
+    "3 Energy és 1 Power, de az Energy rész a választott unit aktuális Mightjával csökken. 3 vagy több Mightú unitra csak a Power kell.",
+    "818.1.c.4,356.4.g,356.6"
+   ],
+   [
+    "Mikor húzok a conquerrel?",
+    "Csak ha 3 vagy több excess damage-et osztottál. A feltétel a trigger része, ha nem teljesül, a trigger chainre sem kerül.",
+    "383.4.c,383.2.a.1"
+   ],
+   [
+    "Mi számít excess damage-nek?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel a Gauntlets hatásánál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c.4"
+   ],
+   [
+    "Bármelyik legend mellé befér a deckbe?",
+    "Nem, Signature lap: csak olyan legend mellé, amelynek Champion tagja Vi, és mindkét domainje megvan.",
+    "103.3.d,103.2.b.4"
+   ]
+  ],
+  "Sivir, Ambitious": [
+   [
+    "Mikor triggerel Sivir?",
+    "Attackerként nyert combat után conquerelve, ha a feltétel teljesül. Üres battlefield elfoglalása vagy defenderként nyert combat nem elég.",
+    "383.2.a.1,468.5.d"
+   ],
+   [
+    "Mikor keletkezik excess damage?",
+    "Csak ha már minden enemy unitra ki van osztva a lethal damage, mert addig egy unitra sem tehető a szükségesnél több.",
+    "467.2.c.4"
+   ],
+   [
+    "Hogyan számolódik az excess damage Tank vagy prevent mellett?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel és Sivir hatása gyakrabban jön. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c.4"
+   ],
+   [
+    "Mit célozhat a sebzés?",
+    "Enemy unitot bárhol, base-ben is. Ha nincs választható enemy unit, a trigger nem fut le.",
+    "355.10,355.8"
+   ]
+  ],
+  "Trapping Grounds": [
+   [
+    "Mikor kapom a Bird tokent?",
+    "Ha itt conquerelsz combatban, és legalább 3 excess damage-et osztottál ki. Combat nélküli conquernél nem.",
+    "383.2.a.1,467.2.c"
+   ],
+   [
+    "Mi számít excess damage-nek?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel és gyakrabban jön a Bird token. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c.4"
+   ],
+   [
+    "Hova kerül a Bird?",
+    "A base-edbe vagy egy általad kontrollált battlefieldre, exhausted.",
+    "355.2.a,187.7"
+   ]
+  ],
+  "Tryndamere, Barbarian": [
+   [
+    "Mikor triggerel?",
+    "Ha Tryndamere ott van a battlefielden, amikor combat után conquerelsz. Üres battlefieldre besétálva nem.",
+    "383.4.c.2.a,468.5.d"
+   ],
+   [
+    "Mikor számít valami excess damage-nek?",
+    "Csak akkor oszthatsz ki többletet, ha már minden enemy unit megkapta a lethal damage-et. Ami ezen felül marad, az az excess.",
+    "467.2.c.4"
+   ],
+   [
+    "A prevent által elnyelt damage beleszámít az 5-be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel és gyakrabban jön a pont. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c.5"
+   ],
+   [
+    "Nyerhetek ezzel a ponttal?",
+    "Igen, nem conquerből származik, ezért a Final Point megkötései nem vonatkoznak rá.",
+    "473.1.a.1"
+   ]
+  ],
+  "Vi, Piltover Enforcer": [
+   [
+    "Mikor triggerel?",
+    "Conquerkor, ha legalább 3 excess damage-et assignoltál. Ez a trigger feltétele, ha nem teljesül, a trigger fel sem kerül a chainre.",
+    "383.2.a.1"
+   ],
+   [
+    "Mit számít excess damage-nek?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel Vi hatásánál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c.4"
+   ],
+   [
+    "Működik üres battlefield elfoglalásakor?",
+    "Nem, mert nincs combat, nem assignolsz damage-et, így a trigger nem fut le.",
+    "316.8.b.1"
+   ],
+   [
+    "Melyik unitot readyzhatok, és mire jó?",
+    "Bármelyik unitot, target. Haszna: a Standard Move-tól exhausted attacker újra ready lesz, és ugyanabban a körben tovább mozoghat.",
+    "355.10,416.1.c,144.2"
+   ]
+  ],
+  "Yeti Brawler": [
+   [
+    "Mikor kapom meg a két Gold tokent?",
+    "Conquerkor, ha a conquer pillanatában legalább 3 excess damage-et osztottál ki. Ha nem teljesül, a trigger nem kerül chainre.",
+    "383.2.a.1,383.4.c.2.a"
+   ],
+   [
+    "Kapok Goldot, ha üres battlefieldet foglalok el?",
+    "Nem. Combat nélküli conquer nem oszt ki damage-et. A feltétel a te összes kiosztott damage-edet nézi, nem csak a Yetiét.",
+    "467.2.c,468.5.d"
+   ],
+   [
+    "Mi számít excess damage-nek?",
+    "Nincs hivatalos döntés. 1. értelmezés: a lethal fölött kiosztott combat damage, ami csak akkor lehetséges, ha minden más unit már lethalt kapott (467.2.c.4). Eredmény: csak az utolsó unitra kiosztott többlet számít, prevent és Tank esetén a kiosztás szerint (467.2.c.5). 2. értelmezés: minden damage, ami a unitot a halálán túl éri, a prevent és a korábbi damage figyelembevétele nélkül. Eredmény: könnyebben teljesül a feltétel és gyakrabban jön a két Gold. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c"
+   ],
+   [
+    "Hova kerülnek a Gold tokenek, és mire jók?",
+    "Exhausted állapotban a base-edbe, és csak ready állapotban adnak Powert.",
+    "187.5,184.1"
+   ]
+  ],
+  "Reckless Innovator": [
+   [
+    "Triggerel, ha exhausted lép be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a belépés exhausted állapotban már \"exhausted lett\". Eredmény: a \"when I become exhausted\" jellegű ability belépéskor is triggerel. 2. értelmezés: csak az Exhaust game action (415.1) tesz exhausted állapotúvá egy boardon lévő objektumot; a belépés nem az. Eredmény: belépéskor nem triggerel, csak egy későbbi exhaustnál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "143.4"
+   ],
+   [
+    "Kiváltja a triggert egy Standard Move?",
+    "Igen, a Standard Move costja a unit exhaustolása, ezért a mozgás is kiváltja.",
+    "144.2,415.3.a"
+   ],
+   [
+    "Mikor választom ki a módot?",
+    "A trigger chain-re kerülésekor, nem a resolve-kor.",
+    "355.3"
+   ],
+   [
+    "Húzhatok, ha nem fizetem ki a Chaos Powert?",
+    "Nem, a \"Pay Chaos Power to draw 1\" cost within instructions, fizetés nélkül nincs húzás.",
+    "204.3"
+   ]
+  ],
+  "Riven, Broken Blade": [
+   [
+    "Mikor triggerel?",
+    "Minden exhaustolásnál, így Standard Move-nál is. Már exhausted unitnál nincs trigger.",
+    "144.2,415.3.a,415.1.b"
+   ],
+   [
+    "Mikor választom a módot, és mi van buff nélkül?",
+    "A trigger chain-re kerülésekor, mindhárom mód körönként egyszer. A második és harmadik mód buff nélkül nem ad semmit.",
+    "355.3,702.2.b.1,203.3"
+   ],
+   [
+    "Triggerel, ha exhausted lép be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a belépés exhausted állapotban már \"exhausted lett\". Eredmény: a \"when I become exhausted\" jellegű ability belépéskor is triggerel. 2. értelmezés: csak az Exhaust game action (415.1) tesz exhausted állapotúvá egy boardon lévő objektumot; a belépés nem az. Eredmény: belépéskor nem triggerel, csak egy későbbi exhaustnál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "143.4"
+   ],
+   [
+    "Mikor fizetem a \"Spend my buff\" costot?",
+    "Nincs hivatalos döntés. 1. értelmezés: a mód választása a finalizáláskor történik, a buff elköltése akkor esedékes. Eredmény: ha a resolve előtt elveszíted a buffot, a mód már ki van fizetve. 2. értelmezés: a \"choose one\" után álló költség a mód végrehajtásakor, a resolve-kor fizetendő. Eredmény: ha a resolve-kor nincs buffod, a mód nem hajtható végre. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.3.b,204.3.a"
+   ]
+  ],
+  "Riven, Deserter": [
+   [
+    "Mi váltja ki az első abilityt?",
+    "Egy másik saját unit exhaustolódása, így a Standard Move costja is.",
+    "415.3.a,144.2"
+   ],
+   [
+    "Mikor aktiválhatom a második abilityt?",
+    "Csak a saját Main Phase-edben, showdownon kívül, körönként egyszer.",
+    "381.1,377.2.b"
+   ],
+   [
+    "Exhaustolhatom magát Rivent costként?",
+    "Igen, ready friendly unit lehet, a costként exhaustolt unit nem target. Ha másik unitot exhaustolsz, Riven +1 Mightot is kap.",
+    "415.4,355.10.c,415.3.a"
+   ],
+   [
+    "Triggerel, ha exhausted lép be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a belépés exhausted állapotban már \"exhausted lett\". Eredmény: a \"when I become exhausted\" jellegű ability belépéskor is triggerel. 2. értelmezés: csak az Exhaust game action (415.1) tesz exhausted állapotúvá egy boardon lévő objektumot; a belépés nem az. Eredmény: belépéskor nem triggerel, csak egy későbbi exhaustnál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "143.4"
+   ]
+  ],
+  "Seraphine, Not Alone": [
+   [
+    "Mikor kapok Recruit tokent?",
+    "Kijátszáskor, és minden Standard Move-nál, mert a cost az exhaust. A token a base-edbe érkezik.",
+    "383.4.a.2,187.1,144.2,415.3.a"
+   ],
+   [
+    "Triggerel, ha már exhausted?",
+    "Nem, már exhausted Seraphine nem exhaustolható újra, amíg ready nem lesz.",
+    "415.1.b,415.1.c"
+   ],
+   [
+    "Triggerel a belépéskor, ha exhausted lép be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a belépés exhausted állapotban már \"exhausted lett\". Eredmény: a \"when I become exhausted\" jellegű ability belépéskor is triggerel. 2. értelmezés: csak az Exhaust game action (415.1) tesz exhausted állapotúvá egy boardon lévő objektumot; a belépés nem az. Eredmény: belépéskor nem triggerel, csak egy későbbi exhaustnál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "143.4"
+   ],
+   [
+    "Mikor számít a +1 Might?",
+    "Folyamatosan: minden más exhausted saját unit után, bárhol is áll. Ha ready lesznek, a bónusz eltűnik.",
+    "364,415.2"
+   ]
+  ],
+  "Strigian Oracle": [
+   [
+    "Mikor triggerel a Strigian Oracle?",
+    "Valahányszor exhausted lesz. Minden Standard Move kiváltja, mert a cost a unit exhaustolása.",
+    "144.2,415.3.a"
+   ],
+   [
+    "Triggerelhet újra, ha már exhausted?",
+    "Nem, már exhausted unit nem exhaustolható újra, amíg nem lesz ready.",
+    "415.1.b,415.1.c"
+   ],
+   [
+    "Triggerel, ha exhausted állapotban lép be?",
+    "Nincs hivatalos döntés. 1. értelmezés: a belépés exhausted állapotban már \"exhausted lett\". Eredmény: a \"when I become exhausted\" jellegű ability belépéskor is triggerel. 2. értelmezés: csak az Exhaust game action (415.1) tesz exhausted állapotúvá egy boardon lévő objektumot; a belépés nem az. Eredmény: belépéskor nem triggerel, csak egy későbbi exhaustnál. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "143.4"
+   ],
+   [
+    "Mikor döntök arról, hogy recycle-ölöm a lapot?",
+    "A resolve közben, miután megnézted a Main Deck felső lapját. Üres decknél nem történik semmi, Burn Out sincs.",
+    "437.1,383.3.a.3,437.4.a"
+   ]
+  ],
+  "Blind Fury": [
+   [
+    "Mi a különbség a nyomtatott és a mostani szöveg közt?",
+    "Errata: nem lehet kihagyni, a lapot banisheled, aztán kijátszod. Ha nem játszható ki, a Banishmentben marad.",
+    "420.3.c,428.1"
+   ],
+   [
+    "Kijátszható showdown alatt unit vagy Action nélküli spell?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4"
+   ],
+   [
+    "Kijátszhatok más domainű lapot?",
+    "Kijátszhatod, mert az Energy és a Power cost is nulla.",
+    "356.1.b.1,356.1.b.3"
+   ],
+   [
+    "Ki kontrollálja a kijátszott lapot?",
+    "Te, de ha később trashbe vagy kézbe kerül, a tulajdonosa zónájába megy.",
+    "191.2,056.2"
+   ]
+  ],
+  "Clocktower Guardian": [
+   [
+    "Mikor triggerel a Predict 3?",
+    "Kijátszáskor, és amikor a Guardian egy általad holdolt battlefielden áll.",
+    "383.4.a.2,383.4.d.2.a"
+   ],
+   [
+    "Kötelező a Deathknell banish-e, és mikor döntök a kijátszásról?",
+    "A banish kötelező, üres Main Decknél Burn Out. Hogy kijátszod-e a lapot, resolve-kor dől el.",
+    "432.1.b,383.3.a.3"
+   ],
+   [
+    "Mennyit fizetek a banishelt lapért?",
+    "Csak az Energy cost nulla, a Power costot ki kell fizetni.",
+    "356.1.b.2"
+   ],
+   [
+    "Kijátszható a lap a saját körömön kívül, ha ekkor hal meg a Guardian?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4"
+   ]
+  ],
+  "Drakehound Packmaster": [
+   [
+    "Kinek a deckjét nézem meg, és célzok valamit?",
+    "Minden ellenfél Main Deckjének felső lapját felfordítod, és a felfedettek közül a resolve közben választasz. Nincs target. Ha egy ellenfél decke üres, nála nincs mit felfedni, Burn Out nélkül.",
+    "355.10.a,355.18,432.1.c"
+   ],
+   [
+    "Mennyit fizetek a lapért, és kié lesz?",
+    "Az Energy és a Power cost nulla, additional costok viszont rákerülhetnek. Te kontrollálod, de a tulajdonosa az ellenfél marad, ha elhagyja a boardot, az ő zónájába megy.",
+    "356.1.b.1,356.1.b.3,191.2,056.2"
+   ],
+   [
+    "Mi van, ha a lapot nem lehet kijátszani?",
+    "Például targetes spell érvényes target nélkül: a Banishmentben marad. 1v1-ben nincs rest, nincs mit recycle-ölni.",
+    "420.3.c"
+   ],
+   [
+    "Kijátszható a felfordított spell, ha a chain nem üres?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "358.4,420.3.b"
+   ]
+  ],
+  "Jayce, Man of Progress": [
+   [
+    "Mit ölhetek meg a trigger alatt?",
+    "Egy saját geart, token is lehet (Gold). A kill instruction, nem cost, a gear target, és a finalizáláskor választod.",
+    "383.3.a,355.10,148.1.a.4,185.2.d"
+   ],
+   [
+    "Mit játszhatok ki ingyen?",
+    "Ebben a körben egy legfeljebb 7 Energyes geart a kezedből, az Energy költsége nélkül. A Power költséget ki kell fizetni.",
+    "356.1.b.2,206"
+   ],
+   [
+    "Mi van, ha a gear megölése elmarad?",
+    "Ha a kill negálódik vagy lecserélődik, nem kapod meg az engedélyt. Ha a gear a resolve előtt illegális target lesz, a rá épülő rész is elmarad.",
+    "359.3.e.14.b,359.3.e.14.a"
+   ],
+   [
+    "A normál időzítéshez kötött az ingyenesen kijátszott gear?",
+    "Nincs hivatalos döntés. 1. értelmezés: az engedély csak a költséget módosítja, a kijátszás továbbra is a gear normál időzítése. Eredmény: a gear csak a saját körödben, üres chainnél, showdownon kívül jöhet. 2. értelmezés: az engedély bármikor használható a kör hátralévő részében. Eredmény: a gear showdownban is kijátszható ebben a körben. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.2.a"
+   ]
+  ],
+  "Ambessa, Matriarch of War": [
+   [
+    "Triggerel, ha már Empowered állapotú legenddel empowerelek valamit?",
+    "Nincs hivatalos döntés. 1. értelmezés: az empower utasítás végrehajtása elég, akkor is, ha nem történik semmi. Eredmény: Ambessa empowerelődik. 2. értelmezés: csak az számít, ha az objektum ténylegesen Empowered lesz. Eredmény: nem triggerel. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "442.2.a,442.1.c,424.1.a.1,702.3.a"
+   ],
+   [
+    "Mikor használhatom a ready képességet?",
+    "Csak a saját Main Phase-edben, showdownon kívül, és csak Empowered, ready legenddel. 1 bármilyen domainű Power kell hozzá.",
+    "381.1,443.1.a,415.4"
+   ],
+   [
+    "Kinek a unitját hozhatom ready állapotba?",
+    "Bárkiét. Már ready uniton nem történik semmi, a cost nem jár vissza.",
+    "355.10,416.1.c"
+   ]
+  ],
+  "Angler Wyrm": [
+   [
+    "Mikor aktiválhatom a képességét?",
+    "Csak a saját Main Phase-edben, showdownon kívül. Exhausted lép be, így a kijátszás körében nem megy.",
+    "381.1,145.2"
+   ],
+   [
+    "Ki választja ki a mozgatandó unitot?",
+    "Az ellenfél, a resolve-kor. Nem target, ezért Deflect és can't be chosen nem számít.",
+    "355.7,355.10.e,355.10.f"
+   ],
+   [
+    "Mi történik, ha a Wyrm az én battlefieldemen áll?",
+    "Az odamozgatott unit Contested státuszt okoz, combat indul, és az ellenfél az Attacker.",
+    "190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Használható, ha a Wyrm base-ben van?",
+    "Nincs hivatalos döntés. 1. értelmezés: a hivatkozott információ nem érhető el, ezért null (359.3.e.12). Eredmény: az utasítás nem hajtódik végre, az ellenfél nem mozgat. 2. értelmezés: a base is a Wyrm helye, a mozgatás oda szól. Eredmény: a mozgatás nem lehetséges, mert battlefieldre szól, tehát ugyanúgy elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.f.2,359.3.e.12"
+   ]
+  ],
+  "Azir, Sovereign": [
+   [
+    "Honnan mozgathatom a token unitokat?",
+    "Bárhonnan: base-ből és másik battlefieldről is, exhausted állapotban is. Őket a trigger chain-re kerülésekor nevezed meg, ők a targetek.",
+    "355.5,355.5.b"
+   ],
+   [
+    "Mi történik, ha Azirt elmozdítják, mielőtt a trigger resolve-ol?",
+    "Nincs hivatalos döntés. 1. értelmezés: a trigger feltételéből rögzített hely, ahol Azir támadott (359.3.f.3). Eredmény: a token unitok a támadás battlefieldjére mennek. 2. értelmezés: Azir resolve-kori helye (359.3.f.2). Eredmény: a token unitok Azir új helyére mennek, vagy ha base-ben van, a mozgatás elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.f.3,359.3.f.2"
+   ],
+   [
+    "Kell exhaustolni a tokeneket, és lefutnak a move triggerek?",
+    "Nem kell exhaustolni, mert ez effect általi Move. A when I move triggerek lefutnak, és az érkező tokenek a cleanupban Attacker designationt kapnak.",
+    "421.1,466.2.c.3.a"
+   ]
+  ],
+  "Back-Alley Bar": [
+   [
+    "Kinek a unitjára és milyen mozgásra működik?",
+    "Minden innen induló Move-ra, az ellenfél unitjánál is, nincs may. Standard Move és effect általi mozgatás is számít.",
+    "421.1,144.2,190.6.a"
+   ],
+   [
+    "A Recall vagy a kézbe vétel számít mozgásnak?",
+    "Nem, ezekre nem triggerel.",
+    "458.1"
+   ],
+   [
+    "Számít a bónusz a combatban, ha a unit innen másik battlefieldre megy?",
+    "Számít, mert +1 Might a kör végéig tart, tehát Gankinggel vagy effecttel odamenve már él.",
+    "317.2.c"
+   ],
+   [
+    "Mi van, ha a battlefieldet senki sem kontrollálja a trigger pillanatában?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 190.6.b szerint a Turn Player kezeli a battlefieldet. Eredmény: a Turn Player kapja a hatást. 2. értelmezés: a 190.6.d szerint a játékost nem nevesítő instruction ignorálódik. Eredmény: nincs +1. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "190.6.b,190.6.d"
+   ]
+  ],
+  "Baited Hook": [
+   [
+    "Kell hozzá friendly unit?",
+    "Kell: a Kill itt effect, nem cost, ezért a unit target. Friendly unit nélkül az ability nem aktiválható.",
+    "355.10,355.8"
+   ],
+   [
+    "Mi van, ha a megölendő unitot válaszul kézbe veszik?",
+    "Nem hal meg, a Mightja null. Megnézed az 5 lapot, de unitot nem választhatsz, mindet recycle-ölöd.",
+    "359.3.e.12"
+   ],
+   [
+    "Milyen Mightú unitot hozhatok?",
+    "Legfeljebb 1-gyel nagyobb Mightút, mint a megölt unit halála előtti Mightja, buffokkal együtt. A deckből választott unit nem target.",
+    "359.3.e.13,710,355.10.a,711"
+   ],
+   [
+    "Mi van, ha a kill negálódik, például replacement effect miatt?",
+    "Nincs hivatalos döntés. 1. értelmezés: a linked instruction Negated után is végrehajtódik (359.3.e.14.b), a Might visszatekintéssel számít. Eredmény: választhatsz unitot a megmentett unit Mightja alapján. 2. értelmezés: nincs megölt unit, így a hivatkozás null. Eredmény: a választás elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.e.14.b"
+   ]
+  ],
+  "Baron Nashor": [
+   [
+    "Hova érkezik, ha a Baron Pit már a boardon van?",
+    "Nem adsz hozzá újat, az if you do nem teljesül, ezért a normál érvényes helyre lép be.",
+    "369.3"
+   ],
+   [
+    "Az ellenfél minden effectje elkerüli?",
+    "Enemy spell és ability nem választhatja, de a nem választó effectek, például az all units, hatnak rá.",
+    "757.1"
+   ],
+   [
+    "Kikre vonatkozik a +2 Might?",
+    "Minden másik friendly unitra, bármelyik locationön. Önmagára nem.",
+    "365.1"
+   ],
+   [
+    "A Baron Pit számít a Final Pointhoz szükséges minden battlefield feltételbe?",
+    "Nincs hivatalos döntés. 1. értelmezés: a Baron Pit battlefield, tehát beleszámít. Eredmény: a Final Pointhoz a Baron Pitet is meg kell szerezni. 2. értelmezés: csak a játék eleji battlefieldek számítanak. Eredmény: a Baron Pit nélkül is megszerezhető a Final Point. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "473.1.b.1"
+   ]
+  ],
+  "Bedeviling Stranger": [
+   [
+    "Mikor számolja a játék a 4 unitot?",
+    "A resolve-kor. Ha válaszul elvisznek onnan egy unitot és 4 alá csökken, nem történik semmi. Minden unit számít, a tieid és a Stranger is.",
+    "135.2.b.3,383.3.a.3"
+   ],
+   [
+    "Mikor választom a battlefieldet?",
+    "Nem kijátszáskor, hanem a trigger chain-re kerülésekor.",
+    "355.5.b"
+   ],
+   [
+    "Melyik battlefieldet választhatom, ha facedown-ból játszom ki?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 811.1.d.3 megkötése a battlefield választásra is vonatkozik. Eredmény: csak azt a battlefieldet választhatod, ahol el volt rejtve. 2. értelmezés: a 811.1.d.3 csak a unit célpontokra szól. Eredmény: bármelyik battlefield választható. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "811.1.d.3"
+   ],
+   [
+    "Kézből is kijátszhatom?",
+    "Kézből, teljes costért is, és ilyenkor nincs célzási megkötés.",
+    "811.3"
+   ]
+  ],
+  "Brawl": [
+   [
+    "Mennyi Assaultot kap?",
+    "Annyit, amennyi a unit Mightja a resolve-kor, a korábbi buffokkal együtt.",
+    "359.3.f.2"
+   ],
+   [
+    "Mit csinál, ha a unit védekezik?",
+    "Semmit, az Assault csak attackerként ad Mightot. A meglévő Assault értékéhez hozzáadódik.",
+    "807.1.c,807.1.d.1,807.2"
+   ],
+   [
+    "Követi az Assault a unit későbbi Might változásait?",
+    "Nincs hivatalos döntés. 1. értelmezés: a resolve-kori érték rögzül (359.3.f.2). Eredmény: a későbbi Might változás nem módosítja. 2. értelmezés: a hatás folyamatosan a unit aktuális Mightját nézi. Eredmény: a Might változásával az Assault is változik. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.f.2"
+   ]
+  ],
+  "Call to Battle": [
+   [
+    "Melyik unitot hova mozgathatom?",
+    "Egy saját unitot egy általad kontrollált battlefieldre, ami nem a mostani helye, különben nem játszható ki.",
+    "355.10,355.4,355.8"
+   ],
+   [
+    "Ki választja az ellenfél unitját, és ki lesz az attacker?",
+    "Az ellenfél, resolve-kor, ezért nem target. Az ő unitja érkezik hozzád, így ő az attacker, te a defender.",
+    "355.10.e,355.18,190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Mi van, ha a saját unitom illegális target lesz a resolve előtt?",
+    "Nincs hivatalos döntés. 1. értelmezés: a \"same battlefield\" az első utasításra hivatkozik, linked instruction (359.3.e.14.a). Eredmény: mindkét mozgatás elmarad. 2. értelmezés: az ellenfél mozgatása önálló utasítás. Eredmény: az ellenfél unitja mozog, a tiéd nem. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.e.14.a"
+   ],
+   [
+    "Mikor játszható ki?",
+    "Csak a saját körödben, showdownon kívül.",
+    "155"
+   ]
+  ],
+  "Card Sharp": [
+   [
+    "Mikor dől el, hogy kérek-e Goldot?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a döntés a chainre tételkor születik (383.3.a). Eredmény: mindenki a finalizáláskor dönt, a resolve előtt. 2. értelmezés: nem, mert az ellenfél is dönt, a 383.3.a csak a forrás irányítóját nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.3.a"
+   ],
+   [
+    "Mennyi Goldot kap az ellenfél?",
+    "Ő a saját Gold tokenjét játssza ki és kontrollálja. 1v1-ben a legjobb eset neked 2 Gold, neki 1.",
+    "182,183"
+   ],
+   [
+    "Használható a Gold azonnal?",
+    "Nem, exhausted lép be, a saját Exhaust costú abilityje abban a körben nem használható.",
+    "187.5,184.1"
+   ]
+  ],
+  "Cataclysmic Duel": [
+   [
+    "Ki mit tarthat meg, és számít a hely?",
+    "Minden játékos egy saját unitot választ, minden más unit meghal, bárhol áll. A gearek megmaradnak.",
+    "355.10.e,355.5.a"
+   ],
+   [
+    "Védi a Deflect a unitomat?",
+    "Nincs target, ezért a Deflect és a can't be chosen nem számít.",
+    "355.10.e,355.18"
+   ],
+   [
+    "Mi lesz a megölt unitok Equipmentjével?",
+    "Leválik és a helyén marad, battlefieldről a következő cleanupban a base-be recallolódik. A Deathknellek chainre kerülnek.",
+    "719.5,436.4.a,429.1.a.1.b"
+   ],
+   [
+    "Ki választ előbb?",
+    "Nincs hivatalos döntés. 1. értelmezés: a Turn Player választ előbb, a másik látja. Eredmény: az ellenfél a te választásod ismeretében dönt. 2. értelmezés: a választás egyszerre és rejtve történik. Eredmény: egyik játékos sem igazodhat a másikhoz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.18"
+   ]
+  ],
+  "Counter Strike": [
+   [
+    "Kit választhatok?",
+    "Bármelyik unitot, ellenségest is.",
+    "355.10.c"
+   ],
+   [
+    "Mennyi damage-et véd ki?",
+    "A következő damage eseményt teljes egészében, értékétől függetlenül. Utána az effect elhasználódik.",
+    "438.7,438.4"
+   ],
+   [
+    "Combatban kihagyhatja az ellenfél a védett unitra osztást?",
+    "Nem, a unit továbbra is kaphat damage-et, a kötelező lethal damage kiosztás megmarad.",
+    "467.2.c.10"
+   ],
+   [
+    "Mennyi damage számít lethalnak a védett unitnál?",
+    "Nincs hivatalos döntés. 1. értelmezés: a teljes Prevent miatt végtelen, a unitra nem kell lethalt kiosztani. Eredmény: a többi unitra is oszthatsz, mielőtt ez lethalt kapna. 2. értelmezés: a Prevent nem számít a lethalba, a nyomtatott Might szerint kell kiosztani. Eredmény: a damage nagy része elnyelődik. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "438.5.a,467.2.c.10"
+   ]
+  ],
+  "Dancing Grenade": [
+   [
+    "Ki játszhatja újra, és mennyit sebez?",
+    "A sebzett unit controllere 1 bármilyen Powerért. Aki újrajátssza, az új controller, ő választ targetet, saját unitodra te is. A sebzés 2, 3, 4, így nő.",
+    "156,191.3.a,356.1.a,714,715.1"
+   ],
+   [
+    "Mikor játszható ki kézből?",
+    "Nincs Action vagy Reaction: csak a saját körödben, Open State-ben, showdownon kívül játszható ki.",
+    "155"
+   ],
+   [
+    "Mi történik, ha a unit illegális targetté válik?",
+    "A sebzés ignorálódik, és a controllere sem játszhatja újra a spellt.",
+    "359.3.e.14.a"
+   ],
+   [
+    "Hogyan megy pontosan az újrajátszás?",
+    "Nincs hivatalos döntés. 1. értelmezés: a számláló a példányt követi, minden újrakijátszás ugyanannak a spellnek a folytatása. Eredmény: a Bonus Damage halmozódik. 2. értelmezés: minden újrakijátszás új objektum, a számláló újraindul. Eredmény: nincs halmozódó Bonus Damage. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3"
+   ]
+  ],
+  "Darius, Trifarian": [
+   [
+    "Mikor triggerel?",
+    "Amikor a körben a második lapod kijátszása befejeződik, a boardon bárhol. Az ellenfél körében is, ha ott játszol ki két lapot, és akkor is, ha maga Darius a második lap.",
+    "420.4.a,384.2,383.2.c.1"
+   ],
+   [
+    "Lefut a trigger, ha a második lapomat counterelik?",
+    "Nem, a counterelt lap a kijátszásra triggerelő képességeknek nem számít kijátszottnak, ezért a trigger nem fut le rá.",
+    "420.4.a.1,426.1.b"
+   ],
+   [
+    "Mi van, ha Darius már ready?",
+    "A ready rész nem csinál semmit, a +2 Might így is jár.",
+    "416.1.c"
+   ],
+   [
+    "Counterelt második lap után a következő lap második vagy harmadik?",
+    "Nincs hivatalos döntés. 1. értelmezés: beleszámít, mert finalizálódott (420.4.b). Eredmény: a counterelt lap után a következő a harmadik lapod. 2. értelmezés: nem számít, mert nem számít kijátszottnak (426.1.b). Eredmény: a counterelt lap után a következő a második lapod, és Darius triggerel. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.4.b,426.1.b"
+   ]
+  ],
+  "Dazzling Aurora": [
+   [
+    "Mikor triggerel, és választhatok unitot?",
+    "A saját köröd Ending Stepjében, kötelezően. Nem választasz: az első felfedett unit jön, a deck nem Public zóna, nincs target.",
+    "317.1.a,355.10.a"
+   ],
+   [
+    "Mi lesz a felfedett többi lappal?",
+    "A nem unit lapok véletlen sorrendben a Main Deck aljára kerülnek.",
+    "417.5"
+   ],
+   [
+    "Mi van, ha a kijátszás meghiúsul?",
+    "A unit a Banishmentben marad, nem megy vissza a deck aljára, és nem kézből érkezik.",
+    "428.1,420.4.a"
+   ],
+   [
+    "Mi történik, ha nincs unit a deckben?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 432.1.c.1 szerint a további instructionök negálódnak. Eredmény: a felfedett lapok a helyükön maradnak. 2. értelmezés: a recycle külön instruction, a Burn Out után is végrehajtódik. Eredmény: a lapok véletlen sorrendben a deck aljára kerülnek. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "432.1.c.1"
+   ]
+  ],
+  "Demacian Illuminators": [
+   [
+    "Hányszor triggerel több halálnál?",
+    "Egyszer, ha több friendly unit hal meg ugyanabban a game actionben. Külön eseményekben külön. Token halála is számít, banish és kézbe vétel nem.",
+    "383.2.c,370.1.a.2,428.2.a,186.1"
+   ],
+   [
+    "Kit buffolhat?",
+    "Egy friendly unitot, magát az Illuminatorst is. Már buffoltra nem kerül második buff.",
+    "355.10,355.8,427.1.c"
+   ],
+   [
+    "Triggerel, ha maga is meghal a többiekkel?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 383.2.c.2 szerint az egyszerre távozó objektum nem értékelheti a feltételét. Eredmény: nem triggerel. 2. értelmezés: a feltétel a saját halálát is tartalmazza, ezért a 383.2.c.3 szerint a távozás előtt értékelődik. Eredmény: triggerel, és egy friendly unit buffot kap. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.2.c,383.2.c.2,383.2.c.3"
+   ]
+  ],
+  "Divine Judgment": [
+   [
+    "Mit tarthatok meg?",
+    "Mindenki 2 unitot, 2 gear-t, 2 rune-t és 2 kézben lévő lapot. Akinek egy fajtából legfeljebb 2 van, mindet megtartja. A csatolt Equipment is gear.",
+    "429.1,150.4"
+   ],
+   [
+    "Védi a Deflect vagy a can't be chosen?",
+    "Nem, semmi sem target, mindenki a resolve-kor választ.",
+    "355.10.e,355.18"
+   ],
+   [
+    "Ez kill, fut a Deathknell?",
+    "Nem, a recycle nem kill, a unitok nem a trashbe mennek. A nem megtartott tokenek megszűnnek létezni.",
+    "429.1,185.2.e,186.1"
+   ],
+   [
+    "Csak a saját lapjaim közül választhatok?",
+    "Nincs hivatalos döntés. 1. értelmezés: csak saját, mert a választás a játékos saját dolgaira szól. Eredmény: mindenki a sajátjából választ. 2. értelmezés: bármelyik játékosé lehet. Eredmény: a választó másokét is megtarthatja. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.18"
+   ]
+  ],
+  "Eclipse Herald": [
+   [
+    "Mikor triggerel a Herald?",
+    "Ha te stunnolsz egy enemy unitot a spelleddel vagy abilityddel. Az ellenfél által stunnolt unitra és a saját unitod stunolására nem.",
+    "412.4,412.1"
+   ],
+   [
+    "Stunnolható újra a már stunnolt unit?",
+    "Nem. Ha ilyet választasz, a stun nem történik meg, és a Herald nem triggerel.",
+    "424.1.a.1"
+   ],
+   [
+    "Mi van, ha a Herald már ready?",
+    "A ready rész nem csinál semmit, de a +1 Might jár. Base-ben is működik, a boardon kell lennie.",
+    "416.1.c,384.2"
+   ],
+   [
+    "Hányszor triggerel, ha egyszerre több unitot stunnolok?",
+    "Nincs hivatalos döntés. 1. értelmezés: minden stunolt unit külön esemény. Eredmény: több trigger, több ready és +1 [S]. 2. értelmezés: egy game action egy esemény (370.1.a.2). Eredmény: egy trigger. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "370.1.a.2,383.3.d"
+   ]
+  ],
+  "Encore": [
+   [
+    "Mikor választom a módokat?",
+    "A finalizáláskor, a targetekkel együtt, utólag nem változtathatod. Targetes módot csak érvényes targettel választhatsz, az up to two units mód target nélkül is.",
+    "355.3,355.8"
+   ],
+   [
+    "Választhatom kétszer ugyanazt a módot?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a szöveg nem tiltja. Eredmény: egy módot kétszer is végrehajthatsz. 2. értelmezés: nem, a két választásnak különbözőnek kell lennie. Eredmény: két különböző mód fut le. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.3"
+   ],
+   [
+    "Hova kerül a Recruit token?",
+    "A base-edbe vagy általad kontrollált battlefieldre, exhausted lép be, 1 Mightú és domain nélküli.",
+    "187.1,355.2.a"
+   ],
+   [
+    "Mikor játszható ki, és milyen deckbe?",
+    "Csak a saját körödben, showdownon kívül. Signature lap: legfeljebb 3 lehet a deckben, mind a Seraphine Champion tagjét viselje.",
+    "155,103.3.d"
+   ]
+  ],
+  "Entrenched Boar": [
+   [
+    "Mit jelent, ha ready lép be?",
+    "Abban a körben nem mozoghat, Standard Move sem. Csak nem mozgáshoz kötött célra jó, például exhaust cost.",
+    "369.3,144.2"
+   ],
+   [
+    "Mikor döntök a ready belépésről?",
+    "Nincs hivatalos döntés. 1. értelmezés: a kijátszáskor (355.1). Eredmény: a döntés a kijátszás előtti helyzetből születik. 2. értelmezés: a belépés pillanatában (369.3). Eredmény: a belépéskori helyzet alapján döntesz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.1,369.3"
+   ],
+   [
+    "Mozgató spell vagy Recall hat rá?",
+    "Mozgató spell kijátszható rá, de a Move negálódik. A Recall nem Move, azt a tiltás nem akadályozza.",
+    "358.3.a,458.3"
+   ]
+  ],
+  "Ezreal, Prodigal Explorer": [
+   [
+    "Mikor húzhatok a legenddel?",
+    "Reaction, bárki körében, ha abban a körben már kétszer kiválasztottál enemy unitot vagy geart spellel vagy unit abilityvel. Chainre kerül, lehet rá reagálni. Exhausted legenddel nem megy.",
+    "377.2.b,813.1.c.2,415.4"
+   ],
+   [
+    "Mi számít kiválasztásnak?",
+    "Csak a targetelés, spellel vagy unit abilityvel. Az all enemy units jellegű, target nélküli hatások nem. Legend, gear vagy battlefield abilityvel targetelt unit nem számít.",
+    "383.4.b.3,355.7,002"
+   ],
+   [
+    "Egy két enemy unitot célzó spell egynek vagy kettőnek számít?",
+    "Nincs hivatalos döntés. 1. értelmezés: két választás, mert két célpontot választottál. Eredmény: egy spell elég az ability feltételéhez. 2. értelmezés: egy választás, mert egy spell egyszer választ. Eredmény: két külön spell vagy ability kell. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.10"
+   ]
+  ],
+  "Flame Chompers": [
+   [
+    "Mikor triggerel a Chompers?",
+    "Ha a kezedből eldobod, költségként is (például Brazen Buccaneer). Burnre és a boardon meghalásra nem.",
+    "423.1.b,441.1,423.3"
+   ],
+   [
+    "Mikor fizetem az 1 Fury Powert?",
+    "A trigger finalizálásakor. Ha nem fizetsz, a trigger lekerül a chainről.",
+    "383.3.a,383.3.b"
+   ],
+   [
+    "Mi van, ha a Chompers elhagyja a trasht a resolve előtt?",
+    "Nem játszható ki, a kifizetett Power elvész.",
+    "359.3.e.2"
+   ],
+   [
+    "Kell-e fizetni a 3 Energyt is a kijátszáshoz?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a szöveg nem mondja, hogy \"ignoring its cost\". Eredmény: a [C] mellett a 3 Energyt is fizeted. 2. értelmezés: nem, a [C] a teljes költség. Eredmény: csak a [C]-t fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "356.1.a"
+   ]
+  ],
+  "Forge of the Future": [
+   [
+    "Mikor használhatom a Kill this képességet?",
+    "Csak a saját Main Phase-edben, showdownon kívül, a kijátszás körében is. Exhaust nem kell hozzá.",
+    "429.1.a.1,151.2"
+   ],
+   [
+    "Kinek a trashéből recycle-ölhetek?",
+    "Bármelyik játékoséból, 0 és 4 közötti lapot. Minden lap a saját tulajdonosa Main Deckjének aljára megy.",
+    "355.13,417.1.c"
+   ],
+   [
+    "Kapok Recruit tokent, ha counterelik?",
+    "Nem, counterelt Forge után nincs play effect.",
+    "420.4.a.1"
+   ],
+   [
+    "A recycle-ölt lapok targetek?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a trashben választott lap célpont (355.9.a). Eredmény: a kijátszáskor kell választani, és célzásra figyelő hatások látják. 2. értelmezés: nem, a \"Recycle X from [Zone]\" nem céloz (417.6). Eredmény: a resolve-kor választasz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.9.a,417.6"
+   ]
+  ],
+  "Forgotten Monument": [
+   [
+    "Mit tilt pontosan a Forgotten Monument?",
+    "Mindkét scoring módot: a saját harmadik köröd előtt itt sem conquerrel, sem holddal nem szerzel pontot, és a triggerek sem futnak le.",
+    "470,471,473.2"
+   ],
+   [
+    "Szerezhetek itt controlt?",
+    "Igen, a battlefieldet elfoglalhatod és tarthatod, facedown lapot is rejthetsz ide, csak pont nem jár érte.",
+    "190.4,468.5"
+   ],
+   [
+    "Miért fontos ez a Final Pointnál?",
+    "Conquerrel nem szerezhető meg az utolsó pont, amíg itt nem score-olhatsz.",
+    "473.1.b.1"
+   ],
+   [
+    "Számít az Additional Turn a harmadik körbe?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, minden saját kör számít. Eredmény: az extra kör után hamarabb jön a hatás. 2. értelmezés: nem, csak a rendes körök. Eredmény: az extra kör nem számít. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "736,735"
+   ]
+  ],
+  "Grand Strategem": [
+   [
+    "Mire kell rámutatni?",
+    "Semmire: nincs target, a spell minden friendly unitot érint, base-ben és battlefielden is. Unit nélkül is kijátszható.",
+    "355.5.a"
+   ],
+   [
+    "Megöli a sebzett unitot a +5 lejárta?",
+    "Nem, mert a kör végi cleanupban a damage előbb healelődik.",
+    "317.2.b,317.2.c"
+   ],
+   [
+    "Megkapja a +5-öt a resolve után kijátszott unit?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, csak a resolve-kor a boardon lévők (355.5.a). Eredmény: a később jövő unit nem kapja meg. 2. értelmezés: igen, a hatás a kör végéig minden friendly unitra szól. Eredmény: a később jövő unit is megkapja. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.5.a"
+   ]
+  ],
+  "Heimerdinger, Academy Instructor": [
+   [
+    "Mikor működik?",
+    "Csak amíg Heimerdinger battlefielden áll, base-ben nem. Unit tokenre hat, gear tokenre (például Gold) nem.",
+    "364.3.a,370.1.a.1"
+   ],
+   [
+    "Kötelező lecserélni a tokent?",
+    "Nem, a may miatt minden alkalommal te döntesz.",
+    "369.1,371.2"
+   ],
+   [
+    "Milyen a Mech token?",
+    "3 Mightú, domain nélküli unit token Mech taggel.",
+    "187.4"
+   ],
+   [
+    "Megkapja a Mech a token leírásába írt kulcsszót, például a Deflectet?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a módosítás a kijátszásra szól (375). Eredmény: a Mech a kulcsszóval jön. 2. értelmezés: nem, a kulcsszó az eredeti token része. Eredmény: a Mech a 187.4 szerinti alap Mech. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "375,187.4"
+   ]
+  ],
+  "Heisho, Shell of the World": [
+   [
+    "Kire vonatkozik a Deflect ignorálása?",
+    "Mindkét játékosra, és minden itt lévő dologra: unitra, a rá csatolt gearre és a battlefieldre.",
+    "199.1,809.1.c,356.2.a.2"
+   ],
+   [
+    "Eltűnik a Deflect a unitról?",
+    "Nem, az ignorálás csak a fizetésre szól. A unitnak van Deflectje, a Deflectet figyelő effectek látják.",
+    "767,766"
+   ],
+   [
+    "Mi van, ha a spell az itt lévő dolog mellett máshol álló Deflectes unitot is választ?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a Deflect a fizetés egészére ignorált. Eredmény: egyik célpontért sem fizetsz felárat. 2. értelmezés: csak az itt lévő célpontok felára marad el. Eredmény: a máshol lévő Deflect felárat fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "809.1.c,766"
+   ]
+  ],
+  "Highlander, Yi": [
+   [
+    "Mit csinál a célzott unittal?",
+    "A következő halála helyett meggyógyul, exhausted lesz, és a base-be recallolódik. Deathknell és más halál triggerek nem futnak le.",
+    "383.2.c.3.a,808.1.d.1,419.1,458.1,458.3"
+   ],
+   [
+    "Hány halált véd ki?",
+    "Csak a következőt, és csak ebben a körben.",
+    "103.3.d"
+   ],
+   [
+    "Kit választhatok?",
+    "Egy friendly unitot, ez target.",
+    "355.10.c"
+   ],
+   [
+    "Mi van, ha a unitot egy lap kijátszásának costjaként ölik meg?",
+    "Ha a kill a kijátszás costja, az kifizetettnek számít, a unit pedig megmenekül.",
+    "357.2.a"
+   ],
+   [
+    "Mi van, ha egy resolve közbeni kill a cost within instructions része?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a 357.2.a minden lecserélt költségre áll. Eredmény: a költség kifizetett, a hatás végrehajtódik. 2. értelmezés: a 357.2.a csak a kijátszás költségére szól. Eredmény: a költség nem fizetett, a hatás elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "357.2.a,204.3"
+   ]
+  ],
+  "Hungry Wolf": [
+   [
+    "Mikor aktiválhatom a Hungry Wolf képességét?",
+    "Csak a saját Main Phase-edben, showdownon kívül, combat közben nem. Kell hozzá, hogy a körben már választottál ellenséges unitot, és az abilityt még nem használtad ebben a körben.",
+    "145.2,381.1,377.2.b"
+   ],
+   [
+    "Mit jelent az, hogy már választottam ellenséges unitot?",
+    "Nincs hivatalos döntés. 1. értelmezés: a célzást (383.4.b.3 a triggerekre). Eredmény: csak a célzó spell vagy ability számít. 2. értelmezés: bármilyen választást, a nem célzót is. Eredmény: az \"all enemy units\" típusú hatás is elég. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.4.b.3"
+   ],
+   [
+    "Mivel fizetek a Hungry Wolf képességéért?",
+    "1 Order Powerrel: Order rune recycle-jéből vagy bármely domain costjára elkölthető Powerből (például Gold token). Energyvel vagy más domain Powerével nem.",
+    "135.2.e.6,135.2.e.5.b"
+   ],
+   [
+    "Mi van, ha a Wolf már ready, amikor aktiválom?",
+    "A ready rész nem csinál semmit, de a +1 Might így is jár.",
+    "416.1.c"
+   ]
+  ],
+  "Hwei, Brooding Painter": [
+   [
+    "Mikor triggerel Hwei?",
+    "Minden Move-ra: Standard Move-ra és effect általi mozgatásra is. Recallra nem, mert az nem Move.",
+    "421.1,458.1"
+   ],
+   [
+    "Dobhatom a most húzott lapot, és mi számít az eldobott lapból?",
+    "Igen, a draw és a discard kötelező, de te választod, melyiket dobod. Csak a típusa számít: spellnél draw 1, gearnél rune ready, unitnál +3 Might Hweinek a kör végéig.",
+    "423.2.a,423.1.a,423.1,148.2.b"
+   ],
+   [
+    "Mikor választom ki a rune-okat a gear ághoz?",
+    "Nincs hivatalos döntés. 1. értelmezés: a chainre tételkor, mert célpontok (355.10). Eredmény: a dobás előtt kell megnevezni őket. 2. értelmezés: a resolve-kor. Eredmény: a dobás ismeretében választasz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.10,355.13,355.5.b"
+   ],
+   [
+    "Mi van, ha Hwei a resolve előtt elhagyja a boardot?",
+    "A húzás és a dobás megtörténik, de a +3 Might ág ignorálódik.",
+    "359.3.e.12"
+   ]
+  ],
+  "Immortal Phoenix": [
+   [
+    "Mikor játszhatom ki a Phoenixet a trashből?",
+    "Ha egy spelleddel unitot ölsz meg, és kifizetsz 1 Energyt meg 1 Fury Powert. Akkor is, ha a spelled épp magát a Phoenixet ölte meg.",
+    "385.2,383.2.c.1,383.3.a,383.3.b"
+   ],
+   [
+    "Milyen kill számít spell általi killnek?",
+    "A kill instructiont tartalmazó spell, a damage spell (ha a unit a következő cleanupban meghal), és a spell saját do this abilityje is. Combat damage és ability általi kill nem.",
+    "429.5.b,429.5.c,429.5.d"
+   ],
+   [
+    "Kell a Phoenix saját costját is fizetni?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a fizetés csak a kijátszás feltétele. Eredmény: a [1][C] és a Phoenix költsége is fizetendő. 2. értelmezés: nem, a [1][C] a teljes költség (420.3.b.1). Eredmény: csak a [1][C]-t fizeted. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "356.1.a,420.3.b.1"
+   ],
+   [
+    "Számít, ha az ellenfél unitját ölöm meg?",
+    "Igen, bármelyik játékos unitja megfelel, a sajátod is. Több példány a trashben külön-külön triggerel.",
+    "740.1.a,429.5.b"
+   ]
+  ],
+  "Ivern, Green Father": [
+   [
+    "Mit fizetek a Brush cseréjéért?",
+    "A legend exhaustolását, a trigger base costjaként, a finalizáláskor. Mivel a legend exhausted lesz, körönként jellemzően egy battlefield cserélhető.",
+    "383.3.a,383.3.b"
+   ],
+   [
+    "Kinek ad bónuszt a Brush?",
+    "Bármelyik játékos Bird, Cat, Dog, Poro és Ivern unitja +1 Mightot kap itt. Az eredeti battlefield abilityjei a csere idejére megszűnnek.",
+    "187.8"
+   ],
+   [
+    "Ki cserélheti vissza az eredeti battlefieldet?",
+    "Aki a Brushban score-ol, akár az opponent is, eldöntheti, hogy visszahozza-e. Ez a Brush saját triggere.",
+    "187.8,439.7.b,190.6.d"
+   ],
+   [
+    "Target-e a lecserélt battlefield?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, a trigger feltételéből jön (355.10.c). Eredmény: a célzásra figyelő hatások nem látják. 2. értelmezés: igen, a Replace [X] része célpont (439.3.a). Eredmény: a célzásra figyelő hatások (például Deflect) számítanak. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.10.c,439.3.a"
+   ]
+  ],
+  "Jarvan IV, Royal Heir": [
+   [
+    "Kit hozhat oda Jarvan támadáskor?",
+    "Egy saját unitot base-ből vagy másik battlefieldről, ami még nincs Jarvan battlefieldjén. Exhausted is jó, mert nem Standard Move.",
+    "355.10,355.4.a"
+   ],
+   [
+    "Támadóként csatlakozik a mozgatott unit?",
+    "Igen, a következő cleanupban Attacker designationt kap, a saját attack triggere és Assaultja is működik.",
+    "323.2.a,383.4.e.2"
+   ],
+   [
+    "Lefutnak a mozgatott unit when I move triggerei?",
+    "Igen, ez Move, ezért lefutnak (például Jhin, Akali).",
+    "421.1"
+   ],
+   [
+    "Mi van, ha Jarvan elmozdul a resolve előtt?",
+    "Nincs hivatalos döntés. 1. értelmezés: a finalizáláskor rögzített Move cél (355.4). Eredmény: a unit az eredeti helyre megy. 2. értelmezés: a \"my battlefield\" resolve-kori értéke (359.3.f.2). Eredmény: a unit Jarvan új helyére megy. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.4,359.3.f.2"
+   ]
+  ],
+  "Jhin, Meticulous Killer": [
+   [
+    "Mikor játszhatom ki 1 Mind Powerért?",
+    "Ha ebben a körben már elköltöttél legalább 4-et egy spell kijátszására. Ez a base cost helyére lép: 4 Energy helyett 1 Mind Power. Kézből és Champion Zone-ból is működik.",
+    "356.1.a,366.2.a,103.3.a.1"
+   ],
+   [
+    "Mit számít a 4 elköltése?",
+    "Nincs hivatalos döntés. 1. értelmezés: a ténylegesen kifizetett Energyt egy spellre. Eredmény: a kedvezmény csökkenti, a több spell nem adódik össze. 2. értelmezés: az összes kifizetett erőforrást, akár több spellre. Eredmény: könnyebben teljesül. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "206"
+   ],
+   [
+    "Elkerüli az olcsóbb ár a plusz költségeket?",
+    "Nem, csak a base costot váltja ki. Additional costok és cost növelések ettől még rákerülhetnek.",
+    "356.1.b.3"
+   ],
+   [
+    "Mikor játszható ki így?",
+    "Az időzítés nem változik: a saját körödben, Open State-ben, showdownon kívül.",
+    "308.1.a"
+   ]
+  ],
+  "Jhin, Virtuoso": [
+   [
+    "Mikor banisholhatom a spellt?",
+    "Ha legalább 4-et költöttél a kijátszására, a spell resolve-ja után. Counterelt spellre nem triggerel. Ha nem banisheled, a Then rész sem fut le.",
+    "420.4.a,420.4.a.1,383.2.a.1,383.3.a,383.3.a.2"
+   ],
+   [
+    "Mi történik a negyedik banishelt spellnél?",
+    "Mind a négy a trashbe kerül, channelelsz 4 rune-t és húzol 1 lapot. Kevesebb rune-nál annyi jön, amennyi van.",
+    "135.2.b.5.b,431.2.a,431.3"
+   ],
+   [
+    "Mely spellek számítanak a négybe?",
+    "Csak az ezzel a legenddel banishelt spellek, más hatással banishelt lapok nem.",
+    "428.3,428.3.a"
+   ],
+   [
+    "Mit számít a 4 elköltésébe?",
+    "Nincs hivatalos döntés. 1. értelmezés: csak az Energy számít. Eredmény: a Power és a Repeat nem számít. 2. értelmezés: minden kifizetett erőforrás számít. Eredmény: a Repeat költsége is beleszámít. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "206"
+   ]
+  ],
+  "Kai'Sa, Rebel": [
+   [
+    "Mikor számít egy unit showdownban lévőnek?",
+    "Nincs hivatalos döntés. 1. értelmezés: ha azon a battlefielden áll, ahol a showdown vagy combat zajlik. Eredmény: máshol állva nem ad [Reaction]-t. 2. értelmezés: ha a játék showdown állapotban van (343.1). Eredmény: bárhol állva ad [Reaction]-t. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "343.1"
+   ],
+   [
+    "Csak Kai'Sa battlefieldjére célozhatok a spelljeimmel?",
+    "Nem, a Reaction csak időzítést ad. A spell targetjei nem korlátozódnak Kai'Sa battlefieldjére, és a cost sem változik.",
+    "813.3"
+   ],
+   [
+    "Mi történik, ha Kai'Sa közben kikerül a showdownból?",
+    "Ha a legality check idejére a feltétel nem teljesül, a kijátszás visszavonódik, és a lap visszakerül oda, ahonnan jött.",
+    "813.4.b"
+   ]
+  ],
+  "Karthus, Eternal": [
+   [
+    "Mit duplázik pontosan?",
+    "Minden általad kontrollált Deathknellt: kétszer kerül chainre, külön targettel, és külön lehet rájuk reagálni.",
+    "808.1.c,808.2"
+   ],
+   [
+    "Kell hozzá, hogy battlefielden álljon?",
+    "Nem, base-ben is működik. Passzív, csak addig él, amíg Karthus a boardon van.",
+    "365.1"
+   ],
+   [
+    "Mi van, ha Karthus egyszerre hal meg a Deathknelles unittal?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a Deathknell a távozás előtt dolgozódik fel (383.2.c.3), akkor Karthus még a boardon van. Eredmény: a Deathknell kétszer triggerel. 2. értelmezés: nem, Karthus a halállal egy időben távozik. Eredmény: egyszer triggerel. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.2.c.2,370.4"
+   ],
+   [
+    "Az Empowered állapotú Deathknell is duplázódik?",
+    "Igen, az is Deathknell effect, ezért duplázódik, ha a unit Empowered állapotban hal meg.",
+    "828.1.b.1"
+   ]
+  ],
+  "Keeper of Masks": [
+   [
+    "Mikor halnak meg a Keeper és a másolatai?",
+    "Temporary miatt a következő köröd elején, pontozás előtt, ezért hold pontot nem tudnak tartani.",
+    "816.1.b"
+   ],
+   [
+    "Lefut a másolatok kijátszáskori hatása is?",
+    "Nem, a tokenek Reflectionként érkeztek, a másolás külön lépésben történik utánuk, ezért nincs láncreakció.",
+    "383.4.a.2"
+   ],
+   [
+    "Hogyan működik a Hidden?",
+    "A saját körödben, showdownon kívül 1 tetszőleges Powerért elrejtheted egy saját battlefielden, ahol még nincs facedown lapod. A következő körtől Reactionként, költség nélkül játszható ki.",
+    "811.1.b,811.6"
+   ],
+   [
+    "Mi van, ha a Keeper a resolve előtt elhagyja a boardot?",
+    "Nincs hivatalos döntés. 1. értelmezés: az utolsó ismert helyre és jellemzőkre. Eredmény: a másolatok létrejönnek az utolsó helyen. 2. értelmezés: nincs forrás, a hivatkozás null. Eredmény: a másolatok nem jönnek létre. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "811.1.d.3.a"
+   ]
+  ],
+  "Kraken Hunter": [
+   [
+    "Milyen buffokat költhetek el kijátszáskor?",
+    "Csak az általad kontrollált unitok buffjait, amennyit akarsz. Mindegyik 1 Body Powerrel csökkenti a costot, 0 alá nem mehet.",
+    "702.2.b.2,356.4.b,356.6"
+   ],
+   [
+    "A unit, amelyről elköltöm a buffot, target?",
+    "Nem, sem a buff, sem a hordozója nem target. A buffok számát a kijátszás választási lépésében döntöd el.",
+    "355.10.c,355.1.a"
+   ],
+   [
+    "Mit ad az Accelerate?",
+    "1 Energy és 1 Body Power additional costért ready lép be. A Power csak a unit saját domainjéből fizethető.",
+    "805.1.b,805.1.b.1"
+   ],
+   [
+    "Csökkentheti a harmadik buff kedvezménye az Accelerate Powerét is?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a kedvezmény additional costot is csökkenthet. Eredmény: az Accelerate [C] része is csökken. 2. értelmezés: nem, a szöveg \"my cost\". Eredmény: csak az alapköltség csökken. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "356.4.f"
+   ]
+  ],
+  "Lonely Poro": [
+   [
+    "Mikor húzok a Deathknellel?",
+    "Ha halálkor nem volt másik friendly unit ugyanazon a locationön. Az enemy unitok nem számítanak.",
+    "808.1.c.2,740.2.a"
+   ],
+   [
+    "Mi van, ha a base-ben hal meg?",
+    "A base is location: ha ott van más saját unitod, nem volt egyedül, így nem húzol. Ha egyedül állt a base-ben, húzol.",
+    "198.1"
+   ],
+   [
+    "Mi van, ha másik unittal egyszerre hal meg ugyanott?",
+    "Nincs hivatalos döntés. 1. értelmezés: a másik unit a halál pillanatában még ott volt. Eredmény: nem alone, nincs húzás. 2. értelmezés: az egyszerre halók nem számítanak. Eredmény: alone, húzol. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "808.1.d.3,370.1.a.2"
+   ],
+   [
+    "Lefut, ha a Stalking Wolf costjaként ölöm meg?",
+    "Igen, a Deathknell lefut, és ha egyedül volt, húzol.",
+    "143.1.b"
+   ]
+  ],
+  "Loyal Poro": [
+   [
+    "Mikor húzok lapot Loyal Poro halálakor?",
+    "Ha mellette állt másik saját unit ugyanazon a helyen. Enemy unit nem számít, a base is helynek számít.",
+    "808.1.c.2,740.2.a,198.1"
+   ],
+   [
+    "Mi van, ha a Poro és az egyetlen társa egyszerre hal meg?",
+    "Nincs hivatalos döntés. 1. értelmezés: a társ a halál pillanatában ott volt. Eredmény: húzol. 2. értelmezés: az egyszerre halók nem számítanak. Eredmény: nincs húzás. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "808.1.d.3,370.1.a.2"
+   ]
+  ],
+  "Lux, Crownguard": [
+   [
+    "Mire költhetem a 2 Energyt?",
+    "Csak spell kijátszására, a Total Costjára, az additional cost Energy része is beleszámít. Unit, gear, ability cost (Equip, Empower) vagy Hide nem fizethető belőle.",
+    "154,356.2,820.1.c.1"
+   ],
+   [
+    "Használhatom abban a körben, amikor kijátszottam?",
+    "Nem, exhausted lép be, az Exhaust cost csak ready unittal fizethető, hacsak egy effect nem readyzi.",
+    "143.4,415.4"
+   ],
+   [
+    "Mikor aktiválható, és lehet rá reagálni?",
+    "Reaction Add ability: bárki körében, fizetés közben is aktiválható. Azonnal resolve-ol, nem lehet rá reagálni.",
+    "430.3,430.2"
+   ],
+   [
+    "Hogyan tartom nyilván a megkötött Energyt a Rune Poolban?",
+    "Nincs hivatalos döntés. 1. értelmezés: külön jelölővel, ahogy a 166.3 megengedi. Eredmény: az ellenfél is látja, mennyi Energy kötött. 2. értelmezés: jelölő nélkül, szóban. Eredmény: vita esetén nehéz bizonyítani. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "166,166.3"
+   ]
+  ],
+  "Maduli the Gatekeeper": [
+   [
+    "Hogyan mozog Maduli, ha nem lehet ready-vé tenni?",
+    "Exhausted unit nem fizeti ki a Standard Move costját, ezért gyakorlatilag csak a saját abilityjével mozog: 1 Chaos Power, exhaust nélkül.",
+    "144.2,415.1.b,381.1,377.1"
+   ],
+   [
+    "Mikor aktiválhatom az abilityjét?",
+    "Csak a saját Main Phase-edben, showdownon kívül, de körönként többször is.",
+    "381.1,377.1"
+   ],
+   [
+    "Mikor nézi a játék a Might feltételt?",
+    "A resolve-kor, aktuális értékekkel. Ha addigra Maduli nem nagyobb az ott álló enemy unitok összegénél, nem mozdul, a Power elveszett.",
+    "710,359.3.f.2"
+   ],
+   [
+    "Hat rá az 'enter ready' effect, például az Accelerate?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, a ready belépés replacement, nem readying (369.3). Eredmény: Maduli exhausted lép be. 2. értelmezés: igen, a végeredmény ready állapot. Eredmény: Maduli ready lép be. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "369.3,805.6"
+   ]
+  ],
+  "Mageseeker Warden": [
+   [
+    "Mit tilt pontosan az első ability?",
+    "Az opponent csak a base-ébe játszhat ki unitot. Az open battlefieldre játszás és a facedown unit kijátszása sem megy.",
+    "355.17.b,054.2"
+   ],
+   [
+    "Megakadályozza a kör eleji felállást?",
+    "Nem, csak spellek és abilityk ready-jét tiltja. Az Awaken Phase ready-je és az enter ready megtörténik.",
+    "315.1.b,369.3"
+   ],
+   [
+    "Kijátszható egy ready tiltású spell?",
+    "Kijátszható, a ready rész a resolve-kor negálódik, a spell többi része végrehajtódik.",
+    "358.3.a,359.3.e.14.b"
+   ],
+   [
+    "Elbukik a 'play a token here' effect battlefielden?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a tokent is kijátsszák (185.2.a). Eredmény: a token nem jön létre ott. 2. értelmezés: nem, a token létrehozás nem a Warden által tiltott kijátszás. Eredmény: a token létrejön. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "185.2.a"
+   ]
+  ],
+  "Mischievous Marai": [
+   [
+    "Mikor sebez Marai a play effecttel?",
+    "Csak ha battlefieldre játszod ki, base-be játszva a trigger nem fut le. 2 damage egy ott álló enemy unitnak.",
+    "383.2.a.1,355.10"
+   ],
+   [
+    "Hogyan sebezhet combat közben?",
+    "Elrejted facedown egy általad kontrollált battlefielden, és a következő körtől Reactionként játszod ki. Ott enemy unit jellemzően csak combat alatt áll.",
+    "811.1.b,811.6,355.2.a"
+   ],
+   [
+    "Mi van, ha Marai a resolve előtt elhagyja a boardot?",
+    "Kézből kijátszva a here helye null, ezért a damage elmarad. Facedown-ból kijátszva a trigger mistargetel.",
+    "359.3.e.12,811.1.d.3.a"
+   ],
+   [
+    "Mit jelent a 'here', ha facedown-ból játszva Marai másik battlefieldre mozog?",
+    "Nincs hivatalos döntés. 1. értelmezés: a kijátszás helye. Eredmény: a hatás az eredeti battlefielden fut. 2. értelmezés: Marai új helye (359.3.f.2). Eredmény: a hatás az új helyen fut. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "811.1.d.3.a"
+   ]
+  ],
+  "Mournful Witness": [
+   [
+    "Mikor lesz Empowered?",
+    "Ha túlél egy combatot, amiben részt vett. A trigger a combat végén fut, ezért a +2 Might abba a combatba még nem számít bele.",
+    "468.7.b,365.1"
+   ],
+   [
+    "Lejár az Empowered állapot a kör végén?",
+    "Nem. A +2 Might addig marad, amíg a boardon van és nem disempowerelik. Attackerként és defenderként is megszerzi.",
+    "442.1.a,124.1"
+   ],
+   [
+    "Mi történik, ha már Empowered?",
+    "Az újabb empower nem csinál semmit.",
+    "442.1.c"
+   ],
+   [
+    "Triggerel, ha combat közben elmozdítják a battlefieldről?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, részt vett a combatban. Eredmény: a hatás lefut. 2. értelmezés: nem, a combat végén már nem volt ott. Eredmény: nincs hatás. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "468.7"
+   ]
+  ],
+  "Needlessly Large Yordle": [
+   [
+    "Mennyivel lesz olcsóbb?",
+    "Holdolt battlefieldenként 2 Energyvel és 1 Calm Powerrel: egy hold után 8 Energy és 2 Power, kettő után 6 és 1, három után 4 és 0.",
+    "356.6,315.2.b.2"
+   ],
+   [
+    "Mikor ismert a kedvezmény?",
+    "A hold a Beginning Phase-ben történik, ezért a Main Phase-ben már ismert. Más effektek a nyomtatott 10 Energy és 3 Power costot látják.",
+    "356.4.g,206"
+   ],
+   [
+    "Számít a hold triggerből kapott extra pont?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, holdból ered. Eredmény: beleszámít. 2. értelmezés: nem, csak a hold alap pontja. Eredmény: nem számít bele. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "470.2"
+   ],
+   [
+    "Mekkora a Might védekezéskor?",
+    "Defenderként 10 Might a Shield 5 miatt, és a Tank miatt neki kell először halálos combat damage-et kiosztani.",
+    "814.1.c,815.1.b"
+   ]
+  ],
+  "Noxus Saboteur": [
+   [
+    "Mit tilt pontosan, és mikor hasznos?",
+    "Az opponent ott lévő facedown lapjai nem fordíthatók fel, így nem játszhatók ki. Facedown lap csak a controllere battlefieldjén lehet, ezért gyakorlatban támadóként hat.",
+    "422.4,054.1,107.3.c,466.2.c.1"
+   ],
+   [
+    "Hat a saját facedown lapjaimra?",
+    "Nem. Csak az opponentek lapjaira hat, a Hide actiont sem tiltja.",
+    "811.1.c.2"
+   ],
+   [
+    "Mi van, ha megölik vagy elmozdul?",
+    "A tiltás azonnal megszűnik, az opponent újra kijátszhatja a facedown lapját.",
+    "365.1"
+   ],
+   [
+    "Megakadályozza, hogy a facedown lap trashbe kerüljön?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a lap felfedés nélkül kerül a trashbe. Eredmény: a lap rejtve marad. 2. értelmezés: nem, a cleanup felfed. Eredmény: a lap felfedve a trashbe kerül. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "323.6.a"
+   ]
+  ],
+  "Ornn's Forge": [
+   [
+    "Mit csökkent pontosan?",
+    "A kör első friendly non-token gearét 1 Energyvel. 0 alá nem mehet, a Power costot nem érinti.",
+    "356.4.b,356.6"
+   ],
+   [
+    "Számít a token gear?",
+    "Nem, a token gear nem kap kedvezményt, és nem is használja el az első gear helyet.",
+    "185.1"
+   ],
+   [
+    "Működik az opponent körében?",
+    "Igen: az opponent körében Reaction-nel kijátszott első geared is olcsóbb. A gear a finalizálásával számít kijátszottnak.",
+    "420.4.b"
+   ],
+   [
+    "Mi van, ha a kör első gearét a control megszerzése előtt játszottam?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, a kör első gearje már megvolt. Eredmény: nincs kedvezmény. 2. értelmezés: igen, a kedvezmény a kontroll megszerzésétől számol. Eredmény: a következő gear olcsóbb. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "386.3"
+   ]
+  ],
+  "Ornn, Fire Below the Mountain": [
+   [
+    "Mire költhetem a kapott Powert?",
+    "Csak gear kijátszására vagy gear ability használatára. Az Equip a gear activated abilityje, ezért az Equip cost Power részére is jó. Unitra és spellre nem.",
+    "002,818.1.c.2,150.3"
+   ],
+   [
+    "Mikor használhatom?",
+    "Bármikor, akár fizetés közben is, és nem lehet rá reagálni.",
+    "430.3,430.2"
+   ],
+   [
+    "Fizethetem vele Weaponmaster Equip costját?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, az Equip ability nem aktiválódik (821.1.c.6). Eredmény: a Power erre nem költhető. 2. értelmezés: igen, az Equip költségét fizeted. Eredmény: a Power erre is költhető. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "821.1.c.6"
+   ]
+  ],
+  "Piercing Light": [
+   [
+    "Mit célozhat a két damage?",
+    "Az első target kötelező, battlefielden álló unit. A második legfeljebb egy másik unit, bárhol, akár base-ben, és elhagyható.",
+    "355.8,355.9.b,355.13"
+   ],
+   [
+    "Mikor játszható ki a Piercing Light?",
+    "Csak a saját körödben, Open State-ben, showdownon kívül, mert nincs Action vagy Reaction.",
+    "155"
+   ],
+   [
+    "Mi történik, ha az első target a resolve előtt illegális lesz?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, a \"then ... other unit\" linked, Ignored (359.3.e.14.a). Eredmény: egyik sem kap damage-et. 2. értelmezés: igen, önálló utasítás. Eredmény: a második unit megkapja. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.e.5,359.3.e.14.a"
+   ],
+   [
+    "Mire jó a Repeat, és célozhatom ugyanazt a unitot?",
+    "Plusz 2 Energy és 1 Fury Power árán a hatás újra lefut, akár ugyanazokra a unitokra, így egy unit 4 damage-et is kaphat.",
+    "820.2.a"
+   ]
+  ],
+  "Piltovan Forge": [
+   [
+    "Melyik abilitykre vonatkozik a kedvezmény?",
+    "A kör első gear activated abilityjére, például az Equipre, ami 1 Energyvel olcsóbb. Csak amíg te kontrollálod a battlefieldet.",
+    "818.1,818.1.c.4,190.4.c"
+   ],
+   [
+    "Az opponent körében is jár a kedvezmény?",
+    "Igen, az \"each turn\" miatt az opponent körében aktivált Reaction gear abilitydre is.",
+    "190.4.c"
+   ],
+   [
+    "Rune-ra vagy legend abilityjére jár?",
+    "Nem, a rune nem gear, a legend sem. Az ő abilityjeik nem számítanak, és nem is használják el a kedvezményt.",
+    "161.1"
+   ],
+   [
+    "Mi van, ha a kör első gear abilityje nem kerül Energybe?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, az első gear ability. Eredmény: a későbbi ability nem olcsóbb. 2. értelmezés: nem, csak az Energy költségű számít. Eredmény: a kedvezmény megmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "187.5"
+   ]
+  ],
+  "Pirate's Haven": [
+   [
+    "Mikor ad +1 Mightot a Pirate's Haven?",
+    "Ha egy exhausted friendly unit tényleg ready lesz. Minden readyzett unit külön triggert kap, a már ready unitra adott ready nem váltja ki.",
+    "416.1.c,355.10.c"
+   ],
+   [
+    "Működik, ha a unit eleve ready lép be?",
+    "Nem, az Accelerate-tel ready belépő unit nem \"becomes ready\", ezért a Haven nem triggerel.",
+    "805.6,805.6.a"
+   ],
+   [
+    "Triggerel a kör eleji Awaken Phase readyzésre?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, te readyzed őket. Eredmény: minden kör elején triggerel. 2. értelmezés: nem, ez a játékszabály lépése. Eredmény: nem triggerel. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "416.3.a"
+   ],
+   [
+    "Egy unit többször is kaphat +1 Mightot?",
+    "Igen, ha többször lesz ready, a bónusz összeadódik, és a kör végén lejár.",
+    "317.2.c"
+   ]
+  ],
+  "Prepared Neophyte": [
+   [
+    "Mikor kap +4 Mightot a Prepared Neophyte?",
+    "Ha ebben a körben már költöttél legalább 4 Energyt egy spell kijátszására, a kör végéig +4 Mightot kap. Counterelt spell után is jár.",
+    "364.3.a,420.4.b"
+   ],
+   [
+    "Számít a sorrend, ha előbb a spellt játszom ki?",
+    "Nem, visszamenőleg működik: ha előbb a spell, utána a Neophyte jön, belépéskor már 5 Mightú.",
+    "365.1"
+   ],
+   [
+    "Összeadódik a több spell költése a 4 Energyhez?",
+    "Nincs hivatalos döntés. 1. értelmezés: egy spellre kifizetett Energy. Eredmény: csak egyetlen drága spell elég. 2. értelmezés: a körben összesen kifizetett Energy. Eredmény: több olcsó spell is elég. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "206,356.5"
+   ]
+  ],
+  "Rek'Sai, Breacher": [
+   [
+    "Mely unitjaim kapnak Accelerate-et?",
+    "Amiket nem kézből játszol ki: trashből, deckből, Banishmentből, facedownból vagy Champion Zone-ból. Rek'Sainak a boardon kell lennie.",
+    "420.1.a,108.3.d,365.1"
+   ],
+   [
+    "Milyen Powerrel fizetem a kapott Accelerate-et?",
+    "A kijátszott unit saját domainjéből. Domain nélküli unitnál bármilyen Power jó.",
+    "805.1.b.1,805.1.b.2"
+   ],
+   [
+    "Megkapják az Accelerate-et a tokenek?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, nem kézből érkeznek. Eredmény: ready léphetnek be. 2. értelmezés: nem, a token nem kijátszott kártya. Eredmény: nincs Accelerate. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "185.2.a,440.2.c"
+   ],
+   [
+    "Kérhetek Accelerate-et ingyen kijátszott uniton?",
+    "Igen, \"ignoring its cost\" mellett is kérhető, de azt ki kell fizetni.",
+    "356.1.b.3"
+   ]
+  ],
+  "Renata Glasc, Industrialist": [
+   [
+    "Mit csinál a tokenjeimmel?",
+    "Replacement effect: a tokenjeid eleve ready lépnek be. Csak a tieid, és csak amíg Renata a boardon van.",
+    "369.3,365.1"
+   ],
+   [
+    "Mi van, ha egy effect exhausted tokent hoz létre?",
+    "Nincs hivatalos döntés. 1. értelmezés: az effect saját előírása (184.1). Eredmény: a token exhausted. 2. értelmezés: Renata szövege. Eredmény: a token ready. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "184.1"
+   ],
+   [
+    "Mozoghat rögtön a token unit?",
+    "Igen, így a belépésének körében ki tudja fizetni a Standard Move costját.",
+    "185.2.d,144.2"
+   ]
+  ],
+  "Revna the Lorekeeper": [
+   [
+    "Mit jelent az \"if you spent 4 or more\"?",
+    "Nincs hivatalos döntés. 1. értelmezés: a ténylegesen kifizetett Energy, a kedvezmény után. Eredmény: a kedvezmény miatt elmaradhat. 2. értelmezés: a nyomtatott költség (206). Eredmény: a kedvezmény nem számít. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "356.5"
+   ],
+   [
+    "Counterelt spellre ready lesz?",
+    "Nem, csak ha a spell kijátszása a resolve-val befejeződött.",
+    "420.4.a,420.4.a.1"
+   ],
+   [
+    "Mozoghat újra ugyanabban a körben?",
+    "Igen, mozgás után egy 4+ Energyért kijátszott spell ready-vé teszi, így a Gankinggel még egy battlefieldre léphet.",
+    "144.2,810.1.b"
+   ]
+  ],
+  "Runeblade Anvil": [
+   [
+    "Mikor triggerel az Anvil?",
+    "Kétszer: kijátszáskor és amikor elhagyja a boardot, bármilyen módon. Az engedély akkor is él, ha az Anvil már nincs a boardon.",
+    "383.4.a.2,383.2.c.3,393"
+   ],
+   [
+    "Kötelező a banish, ha üres a Main Deck?",
+    "Igen, a banish kötelező. Üres Main Decknél Burn Out következik.",
+    "432.1.b"
+   ],
+   [
+    "Meddig játszhatom ki a banishelt lapot?",
+    "Nincs hivatalos döntés. 1. értelmezés: saját körben a jelen kör Ending Phase-e. Eredmény: az engedély a kör végéig tart. 2. értelmezés: mindig a következő saját köröd vége. Eredmény: egy teljes körig tart. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "317.1.a"
+   ],
+   [
+    "Kedvezményt kapok a banishelt lapra?",
+    "Nem, a teljes costot ki kell fizetni, az időzítés sem változik. Action vagy Reaction nélküli spell csak a saját körödben megy.",
+    "155,420.1.a"
+   ]
+  ],
+  "Sandstone Chimera": [
+   [
+    "Rám is vonatkozik a korlát, vagy csak az ellenfélre?",
+    "Minden játékosra, rád is. Mindenki csak 1 rune-t kap a Channel Phase-ben.",
+    "315.3.b"
+   ],
+   [
+    "Hat, ha base-ben áll?",
+    "Nem, csak battlefielden.",
+    "315.3.b,365.1"
+   ],
+   [
+    "Korlátozza a lapokból jövő channelt is?",
+    "Nem, csak a Channel Phase channeljét. Az effectek által adott channel nem tartozik ide.",
+    "431.4.b"
+   ],
+   [
+    "Mi van, ha Seraphic Wyvern is a boardon van?",
+    "Nincs hivatalos döntés. 1. értelmezés: egymás után alkalmazva 1 plusz 1 exhausted rune. Eredmény: két rune. 2. értelmezés: csak az egyik replacement alkalmazható. Eredmény: egy rune. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "369.1"
+   ]
+  ],
+  "Sett, Kingpin": [
+   [
+    "Mely unitok után kap +1 Mightot?",
+    "Minden buffolt friendly unit után, ami vele egy battlefielden áll. A base nem battlefield, ott nulla a bónusz.",
+    "364.1,198.1"
+   ],
+   [
+    "Egy unit után többet is kaphat?",
+    "Nem, uniton egy buff lehet, ezért unitonként legfeljebb +1 jár.",
+    "702.3,703"
+   ],
+   [
+    "Számolja saját magát, ha buffolt?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, ugyanaz a controller. Eredmény: +1 [S] magáért is. 2. értelmezés: nem, a friendly két objektum viszonya (740.1.a). Eredmény: csak a többiekért. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "740.1.a"
+   ],
+   [
+    "Mi van, ha a buffolt társ elmegy vagy meghal?",
+    "Sett Mightja azonnal csökken, és a rajta lévő damage halálossá válhat.",
+    "142.4.b"
+   ]
+  ],
+  "Shadow Order Disciple": [
+   [
+    "Triggerel recallra?",
+    "Nem. Minden Move-ra triggerel, Standard Move-ra és effect általi mozgatásra is, recallra nem.",
+    "421.1,458.1"
+   ],
+   [
+    "Mikor fizetem a Burnt?",
+    "A finalizáláskor, a Main Deck felső lapja ekkor megy a trashbe. Ha nem kéred, a trigger lekerül a chainről.",
+    "383.3.a,383.3.b"
+   ],
+   [
+    "Mi van, ha Disciple elhagyja a boardot a resolve előtt?",
+    "A lapot ettől még elburnölted, mert a cost a finalizáláskor elment.",
+    "203"
+   ],
+   [
+    "Fizethetem a Burnt üres Main Decknél?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a Burn annyit tesz, amennyit tud (432.1.b). Eredmény: kifizetve, de Burn Out következik. 2. értelmezés: nem, a költségnek teljesíthetőnek kell lennie (417.3 mintájára). Eredmény: nem fizethető. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "432.1.b"
+   ]
+  ],
+  "Sprite Mother": [
+   [
+    "Hová kerül a Sprite, amit a Mother hoz?",
+    "A Mother akkori helyére (here), vele egy helyre, ready állapotban. A játék ezt a resolve-kor ellenőrzi.",
+    "359.3.f.1,359.3.f.2"
+   ],
+   [
+    "Mi történik, ha a Mother a resolve előtt elhagyja a boardot?",
+    "Nincs hivatalos döntés. 1. értelmezés: a Mother utolsó ismert helyére. Eredmény: a token létrejön ott. 2. értelmezés: nincs hely, null. Eredmény: a token nem jön létre. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.f.2,359.3.f.2.a"
+   ],
+   [
+    "Jó a Sprite holdolásra?",
+    "Nem. Ready érkezik, ezért még abban a körben mozoghat, de a következő Beginning Phase-ed elején, a scoring előtt meghal.",
+    "187.2,816.1.b"
+   ]
+  ],
+  "Stealthy Pursuer": [
+   [
+    "Milyen mozgásnál mehet a Pursuer a társával?",
+    "Bármilyen Move-nál: Standard Move-nál és effect általinál is. A követése effect általi Move, ezért exhausted állapotban is megy. Recallra nem triggerel.",
+    "421.1,144.2,458.1"
+   ],
+   [
+    "Mikor döntök arról, hogy vele megyek-e?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a chainre tételkor döntesz. Eredmény: a döntés előre születik. 2. értelmezés: nem, a resolve-kor döntesz. Eredmény: a helyzet ismeretében döntesz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.3.a"
+   ],
+   [
+    "Mi van, ha a társ nem általam kontrollált battlefieldre megy?",
+    "A Pursuer is oda érkezik, és részt vesz az ottani showdownban vagy combatban.",
+    "452"
+   ],
+   [
+    "Játszható versenyen a Stealthy Pursuer?",
+    "Az adatbázis szerint bannolt. A deckbe tehetőség a Format legalitási listájától függ, ezt ellenőrizd.",
+    "103.3.e"
+   ]
+  ],
+  "Strike Down": [
+   [
+    "Mit választhatok a Strike Downhoz?",
+    "Egy saját, csatolt Equipmenttel felszerelt unitot és egy enemy unitot. Equipped unit nélkül a spell nem játszható ki.",
+    "355.9.b,355.8"
+   ],
+   [
+    "Üt vissza az enemy unit, és számít az Equipment bónusza?",
+    "Nem üt vissza, a sebzést csak a unit okozza. A sebzés a detach előtt történik, így az Equipment Might bónusza még benne van.",
+    "418.6.b.3,435.1.d"
+   ],
+   [
+    "Mi van, ha a resolve előtt leválik az egyetlen Equipment?",
+    "A unit már nem equipped, illegális target, a Mightja null, nincs sebzés.",
+    "818.3.b,359.3.e.2,359.3.e.12"
+   ],
+   [
+    "Mikor kell kiválasztani a leválasztott Equipmentet?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a boardon választott objektum célpont (355.10). Eredmény: a kijátszáskor kell választani. 2. értelmezés: nem, a 436.3 detach része. Eredmény: a resolve-kor választasz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "436.3,355.10"
+   ]
+  ],
+  "Sun Disc": [
+   [
+    "Mikor használhatom a Sun Discet?",
+    "Csak a saját Main Phase-edben, showdownon kívül. Ready lép be a unit, így a kijátszás körében már használható.",
+    "151.2,149.1"
+   ],
+   [
+    "Mi számít bele a Legion feltételébe?",
+    "Ebben a körben már kijátszott másik kártyát, a Sun Disc saját kijátszása nem számít. A counterelt lap is számít.",
+    "812.1.b.1,812.1.c,420.4.b"
+   ],
+   [
+    "Aktiválható, ha a Legion nem teljesül?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, csak a hatás inaktív. Eredmény: a gear exhaustolódik, hatás nincs. 2. értelmezés: nem, az ability nem aktív. Eredmény: nem aktiválható. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "727.1.b,812.1.b,727.1.c.3"
+   ],
+   [
+    "A token unit is elhasználja a next unit effectet?",
+    "Igen, a token kijátszása is rendes Play, ezért a következő token unit lép be ready.",
+    "185.2.a,440.2.c"
+   ]
+  ],
+  "Syndra, Transcendent": [
+   [
+    "Mikor él a Syndra passive abilityje?",
+    "Amíg Syndra olyan battlefielden áll, ahol showdown zajlik, a combat showdownja is számít. Base-ben állva nem ad semmit.",
+    "343.1,316.8.a"
+   ],
+   [
+    "Mely spellek kapják meg a Repeatet?",
+    "Showdownban csak Action vagy Reaction spell játszható ki, így a gyakorlatban csak ezek.",
+    "308.1.a"
+   ],
+   [
+    "Kell, hogy a spell targetje Syndra battlefieldjén legyen?",
+    "Nem, a passive csak azt köti a showdownhoz, hogy a spelljeid Repeatet kapjanak.",
+    "355.9.b"
+   ],
+   [
+    "Melyik domain Power kell a kapott Repeathez?",
+    "Nincs hivatalos döntés. 1. értelmezés: a spellé, mert a kulcsszó a spellen van. Eredmény: több domainű spellnél bármelyik domain jó. 2. értelmezés: Syndráé (Chaos). Eredmény: Chaos Powert kell fizetni. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "135.2.e.6,135.2.e.6.c,135.2.e.6.b"
+   ]
+  ],
+  "The Dreaming Tree": [
+   [
+    "Kinek a unitjára vonatkozik a trigger?",
+    "A spellt kijátszó játékos saját (vagy csapattársa) itt álló unitjára. Abilityvel választás nem számít.",
+    "740.1.a"
+   ],
+   [
+    "Ki húz a The Dreaming Tree miatt?",
+    "Bármely játékos, aki spellel a saját itt álló unitját választja, nem csak a battlefield gazdája.",
+    "383.4.b"
+   ],
+   [
+    "Kiváltja egy all units típusú spell?",
+    "Nem, a spellnek ténylegesen targetelnie kell az itt lévő friendly unitot.",
+    "383.4.b,383.4.b.3"
+   ],
+   [
+    "A first time each turn játékosonként vagy összesen számít?",
+    "Nincs hivatalos döntés. 1. értelmezés: játékosonként. Eredmény: mindkét játékos megkaphatja. 2. értelmezés: összesen egyszer körönként. Eredmény: csak az első kap. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "386.1"
+   ]
+  ],
+  "Thousand-Tailed Watcher": [
+   [
+    "Választhatok célpontot, és véd ellene a Deflect?",
+    "Nem, minden enemy unitra hat, nincs target. Deflect és can't be chosen nem véd.",
+    "355.5.a"
+   ],
+   [
+    "Meddig csökkenhet a Might?",
+    "Legfeljebb 1-ig. A már sebzett unit meghalhat, ha a rajta lévő damage eléri az új Mightját.",
+    "142.4.b,143.2.b,479.4.b"
+   ],
+   [
+    "Megkapja a -3-at a körben később érkező enemy unit?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, csak a resolve-kor a boardon lévők (355.5.a). Eredmény: a későbbi unit érintetlen. 2. értelmezés: igen, a hatás a kör végéig szól. Eredmény: a későbbi unit is megkapja. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.5.a"
+   ],
+   [
+    "Mit ad az Accelerate?",
+    "Kijátszáskor 1 Energy és egy Mind Power additional costért ready lép be.",
+    "805.1.b,805.1.b.1"
+   ]
+  ],
+  "Twisted Fate, Gambler": [
+   [
+    "Ki választja a módot, és mikor nevezem meg a targetet?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a célpontot előre kell választani (355.8). Eredmény: mindkét mód célpontját előre megnevezed. 2. értelmezés: nem, a mód a resolve-kor dől el. Eredmény: a resolve-kor választasz. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.3"
+   ],
+   [
+    "Mi történik Chaos rune-nál?",
+    "Semmi, Chaos rune-hoz nincs mód. A Rune Deckben csak a legended Domain Identity-jébe tartozó rune lehet, és ez a lap Chaos, ezért csak a legend másik domainje adhat módot.",
+    "103.4.a.1,103.2.b.3"
+   ],
+   [
+    "Melyik enemy unitokat érinti a Fury és az Order mód?",
+    "A Fury csak az ott lévő enemy unitokat. Az Order stunja bármelyik enemy unitra mehet, base-ben lévőre is.",
+    "355.9.b"
+   ],
+   [
+    "Mi van, ha üres a Rune Deck?",
+    "Nincs mit felfedni, az effect nem csinál semmit.",
+    "055"
+   ]
+  ],
+  "Udyr, Wildman": [
+   [
+    "Mikor használható, és mi a cost?",
+    "Csak a saját Main Phase-edben, showdownon kívül. A cost Udyr saját buffjának elköltése, buff nélkül nem aktiválható.",
+    "381.1,702.2.b,702.2.b.1"
+   ],
+   [
+    "Mikor választom a módot?",
+    "Aktiváláskor, nem resolve-kor. Egy körben minden mód csak egyszer választható.",
+    "355.3"
+   ],
+   [
+    "Melyik unitot célozhatja a sebző és a stunoló mód?",
+    "Battlefielden lévő unitot, bárkiét. Base-ben álló unit nem választható.",
+    "355.9.b"
+   ],
+   [
+    "Mi van, ha counterelik az abilityt?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a választás megtörtént. Eredmény: a módot ebben a körben már nem választhatod. 2. értelmezés: nem, a counter miatt nem hajtódott végre. Eredmény: újra választható. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "426.1.c"
+   ]
+  ],
+  "Vilemaw": [
+   [
+    "Játszhatom válaszként, és hova?",
+    "Ambush miatt olyan battlefieldre, ahol van unitod, Reactionként, bárki körében. Base-be játszva nincs Reactionje.",
+    "822.1.b,813.1.c.1"
+   ],
+   [
+    "Mely enemy unitokra hat a passzív?",
+    "Az ott lévő, nála kisebb Mightú unitokra, a combat damage pillanatában mért aktuális Mighttal. Assault, Shield, buff és bónusz mindkét oldalon számít.",
+    "467.2.a,710"
+   ],
+   [
+    "Mi van, ha Vilemaw a combat damage előtt elhagyja a battlefieldet?",
+    "A passzív megszűnik, és az a unit rendesen sebez, amelynek Mightja legalább akkora, mint Vilemaw aktuális Mightja.",
+    "365.1"
+   ],
+   [
+    "Pontosan hogyan működik a “don’t deal combat damage”?",
+    "Nincs hivatalos döntés. 1. értelmezés: nem, a Stun mintájára (424.1.b). Eredmény: kevesebb damage osztható. 2. értelmezés: igen, csak ő nem dealel. Eredmény: a teljes Might kiosztható. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "467.2.c,424.1.b"
+   ]
+  ],
+  "Volibear, Imposing": [
+   [
+    "Mikor húzok vele?",
+    "Ha az opponent Standard Move-val vagy saját effectjével mozgat olyan battlefieldre, ahol Volibear nem áll. Recall és battlefieldre kijátszás nem Move.",
+    "412.1,412.4,421.1,458.1"
+   ],
+   [
+    "Mi van, ha Volibear a base-ben van?",
+    "Akkor bármelyik battlefieldre mozgás kiváltja, mert egyik sem az, ahol Volibear áll.",
+    "198.1"
+   ],
+   [
+    "Hány lapot húzok, ha több unit mozog egyszerre?",
+    "Nincs hivatalos döntés. 1. értelmezés: egy, mert egy game action (144.3). Eredmény: egy trigger. 2. értelmezés: unitonként egy. Eredmény: több trigger. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "144.3"
+   ],
+   [
+    "Kötelező a húzás?",
+    "Kötelező, nincs “may”. Üres Main Deck esetén Burn Outot okoz.",
+    "414.4"
+   ]
+  ],
+  "Whirling Twirligig": [
+   [
+    "Hányszor használható körönként?",
+    "Mindhárom ability költségében ott az exhaust, ezért ready-zó effect nélkül csak az egyik. Csak a saját Main Phase-edben, showdownon kívül.",
+    "415.4,151.2"
+   ],
+   [
+    "Feláldozhatok tokent?",
+    "Feláldozhatsz: az előző körben kapott Goldból Recruit, egy Recruitból 3 Mightú Mech lehet.",
+    "185.2.d"
+   ],
+   [
+    "A költségként megölt unit Deathknelle lefut?",
+    "Lefut, mert a megölt unit a cost része, nem target, és a Deathknell chain-re kerül.",
+    "355.10.c,429.1.a.1.b"
+   ],
+   [
+    "Megölheti magát a Twirligig a “friendly gear” costtal?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, nincs \"another\". Eredmény: magát is megölheti. 2. értelmezés: nem, a friendly két objektum viszonya (740.1.a). Eredmény: másik gear kell. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "357.2"
+   ]
+  ],
+  "Wild Claw": [
+   [
+    "Mit választhatok a felső 5 lapból, és az target?",
+    "Egy unitot vagy geart. A deck nem Public zóna, a kiválasztott lap nem target.",
+    "355.10.a"
+   ],
+   [
+    "Mennyivel lesz olcsóbb a kijátszott lap?",
+    "5 Energyvel, 0 alá nem megy. A Power costot ki kell fizetni.",
+    "356.4.c.2,356.6"
+   ],
+   [
+    "Mikor és hogyan jön az Empower?",
+    "Reflexive Trigger: a spell hatásai után jön sorra, és a finalizálásakor döntöd el, élsz-e vele.",
+    "388.4,158.3.a"
+   ],
+   [
+    "Már a boardon van a lap, amikor az Empower resolve-ol?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a spell resolve-ja előbb befejeződik (158.3.a). Eredmény: empowerelhető. 2. értelmezés: nem, még a chainen van. Eredmény: az Empower elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "389.1,158.3.a"
+   ]
+  ],
+  "Zenith Blade, Leona": [
+   [
+    "Mikor játszható ki a spell?",
+    "A saját körödben és showdown alatt bárki körében. Closed State-ben, egy másik spellre válaszul nem.",
+    "806.1.c.1,358.4"
+   ],
+   [
+    "Milyen unitokat célozhat a spell?",
+    "Egy battlefielden álló enemy unitot, és kijátszáskor egy friendly unitot is választasz, attól függetlenül, hogy a resolve-kor mozgatod-e.",
+    "355.10,355.9.b,355.12"
+   ],
+   [
+    "Mi történik, ha a mozgatott unitom nem a tiéd battlefieldre érkezik?",
+    "Ha az a battlefield még nem Contested, combat indul, és te vagy az attacker. A Stunned enemy unit nem oszt combat damage-et.",
+    "452,466.2.c.1,466.2.c.3.a,424.1.b"
+   ],
+   [
+    "Kijátszható, ha nincs másik helyen friendly unitom?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a mozgatás \"You may\", nem kötelező célpont. Eredmény: csak a stun történik. 2. értelmezés: nem, minden célpontot meg kell nevezni (355.8). Eredmény: nem játszható ki. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.8,355.4.a"
+   ]
+  ],
+  "Fiora, Grand Duelist": [
+   [
+    "Mikor triggerel a legend?",
+    "Amikor egy unit Mightja 5 alattiról 5-re vagy fölé változik. Ideiglenes bónusz is beindítja, de a már 5+ Mightú unit további erősítése nem.",
+    "709,710"
+   ],
+   [
+    "Mikor kell exhaustolnom a legendet?",
+    "A finalizáláskor, ez a trigger base costja. Exhausted legenddel nem megy, így körönként jellemzően egy rune jön.",
+    "383.3.a,383.3.b,415.4"
+   ],
+   [
+    "Az így kapott exhausted rune használható?",
+    "Energyt abban a körben csak akkor ad, ha egy hatás readyzi. Powerért viszont azonnal recycle-ölhető.",
+    "164.2.b"
+   ],
+   [
+    "Számít, ha a unit eleve 5+ Mighttal lép a boardra?",
+    "Nem számít. A kézben már Mighty volt (711), a \"becomes Mighty\" csak az 5 alatti Might 5 fölé emelkedése (709).",
+    "709,711"
+   ]
+  ],
+  "Fiora, Worthy": [
+   [
+    "Mikor kell fizetni az 1 Order Powert?",
+    "A trigger finalizálásakor. Ha nem fizetsz, a trigger lekerül a chainről.",
+    "383.3.a,383.3.b"
+   ],
+   [
+    "Mi indítja be a triggert?",
+    "Minden Might változás, ami 5-re vagy fölé visz: buff, this turn bónusz, Equipment, vagy a Shield, amikor a unit Defender lesz. Fiora saját magára is triggerel.",
+    "814.1.c,710"
+   ],
+   [
+    "Mi van, ha a unit már ready?",
+    "Nem történik semmi, a kifizetett Power elveszett.",
+    "416.1.c"
+   ],
+   [
+    "Számít, ha a unit eleve 5+ Mighttal lép a boardra?",
+    "Nem számít. A kézben már Mighty volt (711), a \"becomes Mighty\" csak az 5 alatti Might 5 fölé emelkedése (709).",
+    "709,711"
+   ]
+  ],
+  "Zhonya's Hourglass": [
+   [
+    "Muszáj aktiválnom, ha egy unitom meghalna?",
+    "Igen, nincs 'may': az első friendly unit halálára kötelezően aktiválódik, tokenre is. Nem tartogathatod értékesebb unitnak.",
+    "370.1"
+   ],
+   [
+    "Mi történik a megmentett unittal és a death triggerekkel?",
+    "A unit healelve, exhausted állapotban a base-be kerül, ez Recall, nem Move. Deathknell és 'when I die' triggerek lekerülnek a chainről.",
+    "458.1,460.1,808.1.d.1,383.2.c.3.a"
+   ],
+   [
+    "Hogyan működik a Hidden?",
+    "1 bármely Powerért facedown tehető, a következő körtől Reactionnel, a base cost nélkül játszható, akár kill spellre válaszul. A következő cleanup recallolja.",
+    "811.1.b,811.1.d.1.a,149.3"
+   ],
+   [
+    "Hány unitot ment meg, ha többen halnának meg egyszerre?",
+    "Mindet. Egy replacement effect egy sorozatban az összes egyidejű eseményre alkalmazható (373.2); a Hourglass egyszer hal meg.",
+    "373.2,370.2"
+   ]
+  ],
+  "Unyielding Spirit": [
+   [
+    "Mit előz meg?",
+    "A kör végéig minden spell és ability damage-et, minden játékos unitjain. A combat damage-et nem, mert annak forrása a unit.",
+    "355.5.a,438.1.b.1.b,438.3.c,418.6.c"
+   ],
+   [
+    "Mikor játszom ki?",
+    "Reactionként, a damage spellre válaszul, hogy előbb resolve-oljon. Csak a resolve utáni damage-re hat.",
+    "813.1.c.1"
+   ],
+   [
+    "Megelőzi azt a damage-et, amit egy spell egy unit nevében oszt?",
+    "Nem. Ilyenkor a damage-et a megnevezett unit dealeli, nem a spell (418.6.b.3), így ez nem spell damage.",
+    "418.6.b.3"
+   ],
+   [
+    "Triggerel a megelőzött damage?",
+    "Nem, a megelőzött damage nem számít dealeltnek, a when I take damage triggerek nem futnak le.",
+    "438.4"
+   ]
+  ],
+  "Ziggs, Short-Fused": [
+   [
+    "Melyik battlefieldre kerül a Bomb?",
+    "Bármelyikre, enemy által elfoglaltra is.",
+    "383.4.a.2,830.1.b.1"
+   ],
+   [
+    "Mennyit sebez a Bomb Ziggs mellett?",
+    "3 sebzést 2 helyett, mert a Deathknell gear ability, és Ziggs 1 Bonus Damage-et ad hozzá.",
+    "418.6.b.2,715.1"
+   ],
+   [
+    "Mi van, ha Ziggs elhagyja a boardot a Deathknell resolve-ja előtt?",
+    "A passive csak addig él, amíg Ziggs a boardon van, ezért a sebzés 2 marad.",
+    "365.1"
+   ],
+   [
+    "Számít friendly gear abilitynek a csatolt Equipment képessége?",
+    "Nem. A csatolt Equipment Effect Textje a unit Rules Textjéhez adódik (719.1), így az ability a unité, nem a gearé.",
+    "719.1"
+   ]
+  ],
+  "Wraith of Echoes": [
+   [
+    "Az opponent körében is húzok?",
+    "Húzol, körönként egyszer, minden körben, az opponent körében is.",
+    "383.1"
+   ],
+   [
+    "Mi van, ha egyszerre több unitom hal meg?",
+    "Te választod ki, melyik halál a trigger. Az ability így is csak egyszer fut le.",
+    "383.1.b"
+   ],
+   [
+    "A Wraith saját halála is kiváltja?",
+    "Nem. A vele egy időben távozó objektum nem értékelheti a feltételét (383.2.c.2), ezért a saját halála nem triggerel.",
+    "383.2.c.2,002"
+   ]
+  ],
+  "Endless Riches": [
+   [
+    "Mi történik kijátszáskor?",
+    "Kötelezően banisheled a kezed és a trashed, majd Burn 7. A burnölt lapok a trashbe kerülnek és onnan kijátszhatók. 7-nél kevesebb lapnál Burn Out jön, ami 1 pontot ad egy ellenfélnek.",
+    "383.4.a.2,441.4,369.1,432.2.b"
+   ],
+   [
+    "Bármikor játszhatok lapot a trashből?",
+    "Nem, a trashből kijátszás csak a zónát bővíti. A costot ki kell fizetni, és az időzítés marad: Action vagy Reaction nélküli lap csak a saját körödben.",
+    "420.1.a,155"
+   ],
+   [
+    "Mi banishelődik a trash helyett?",
+    "Minden lap, ami nem a Main Deckből menne a trashbe: resolve-olt spell, meghaló unit vagy gear, discard. A trashből kijátszott lap tehát csak egyszer használható.",
+    "370.1.b"
+   ],
+   [
+    "Mi történik, ha maga az Endless Riches hal meg?",
+    "A saját replacement effectje rá is vonatkozik, mert az egyidejű távozásra alkalmazható (370.4). A lap a Banishmentbe kerül, nem a trashbe.",
+    "370.4"
+   ]
+  ],
+  "Fae Dragon": [
+   [
+    "Hány unit kaphat buffot kijátszáskor, és kik?",
+    "0 és 4 közötti friendly unit, a Fae Dragon is lehet köztük. Aki már buffolt, nem kap másodikat.",
+    "355.13,427.1.c"
+   ],
+   [
+    "Mikor kapok Gold tokent?",
+    "Valahányszor elköltesz egy buffot, vagyis leveszel egy buff countert egy általad kontrollált unitról, jellemzően egy másik lap costjaként.",
+    "702.2.b"
+   ],
+   [
+    "Kapok Goldot, ha a buffolt unit meghal?",
+    "Nem: ha a buff azért tűnik el, mert a unit elhagyja a boardot, az nem spend.",
+    "705"
+   ],
+   [
+    "Több buff egyszerre elköltésekor hány Gold jár?",
+    "Annyi Gold, ahány buffot elköltesz: minden buff elköltése külön esemény (702.2.b), ezért külön triggerel.",
+    "702.2.b"
+   ]
+  ]
+ }
+}

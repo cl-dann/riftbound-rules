@@ -9,6 +9,7 @@ import { Html } from './Html';
 import { Printings } from './Printings';
 import { LegendFit } from './LegendFit';
 import { Synergy } from './Synergy';
+import { HowItWorks } from './HowItWorks';
 import { on } from '../lib/events';
 import { loadDetails } from '../../domain/data/load';
 
@@ -59,6 +60,7 @@ export function CardModal() {
           </Dialog.Close>
           {card && (<>
             <Html html={cardHeadHTML(card, 'h2')} />
+            <HowItWorks card={card} />
             <p className="rb-share"><button type="button" className="btn sec sm" onClick={copyLink}><Link2 size={14} aria-hidden /> Link másolása</button>
               <span className="note" role="status">{copied}</span></p>
             <Printings card={card} />
