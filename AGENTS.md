@@ -26,7 +26,8 @@ Fülek (`web/src/app/router.ts`):
 src/                    Python adat pipeline
   build_data.py         nyers kártya- és szabályadat összefésülése, override rétegek
   export_web.py         web/src/generated/*.json kiírása
-  build.sh              teljes adatépítés
+  build.sh              teljes adatépítés (ugyanaz, mint a web/ alatt az npm run data)
+  rule.py, parse_rules.py, check_notes.py   szabálykereső a parancssorban, rules.txt -> rules.json, jegyzetköteg ellenőrzése
   tests/test_export.py  pytest: két futás azonos kimenet, 1101 lap, kötelező kulcsok, index és részletek
   data/                 forrásadatok (cards.json, rules.json, learn.json, formats.json, glossary.json, ...)
   data/audit/           ellenőrző körök kimenetei és javításai (lásd lent)
@@ -54,15 +55,17 @@ web/                    Vite + React 19 + TypeScript + Tailwind v4 frontend
   public/prices.json    Cardmarket árak (commitolva, kézzel frissítve)
   unit/                 Vitest: unit tesztek (Core Rules példák, combat, esetek, felismerés, lefedettség, szabályszámok, invariánsok,
                         séma), golden/ (karakterizációs tesztek rögzített dátummal), bench/ (mérések)
-  e2e/                  Playwright: funkcionális, a11y (axe), visual (képek CI-ban, __screenshots__), perf
+  e2e/                  Playwright: funkcionális, a11y (axe), visual (képek CI-ban, __screenshots__; rögzített árfájl: e2e/fixtures), perf
   lint/                 ESLint és dependency-cruiser külön csomagban (TypeScript 6 API), rétegszabályok és baseline
 tools/
   HANDOFF.md            munkaállapot, döntések naplója
   learn/scenarios_build.py  a Practice szituációk generátora (src/data/learn.json "scenarios"), kiinduló pályák: learn/scenarios_v1.json
-  audit/                ellenőrző körök briefjei és szkriptjei (RBRIEF.md, gen2.py, lint.py, check.py)
+  audit/                ellenőrző körök briefje és szkriptjei (RBRIEF.md, gen2.py, lint.py, check.py)
+  img/                  nyomtatott lapról leolvasás briefjei (IBRIEF.md, CBRIEF.md), eredmény: src/data/audit/printed.json
   prices/fetch.py       Cardmarket árletöltő; history.py: ártörténet hozzáfűzése
 .github/workflows/      tests.yml (teljes tesztkör, workflow_call), e2e.yml (PR és kézi indítás, update-snapshots bemenettel a vizuális
-                        baseline-t commitolja), deploy.yml (a tests.yml után build és Pages), prices.yml (kézi árfrissítés)
+                        baseline-t commitolja), deploy.yml (a tests.yml után build és Pages), prices.yml (kézi árfrissítés);
+                        actions v7 (Node 24), permissions alapból contents: read, írás csak az azt igénylő jobnál, timeout minden jobon
 ```
 
 Rétegszabályok (dependency-cruiser, `web/lint/.dependency-cruiser.cjs`, a CI-ban hiba): körkörös import nincs; a domain csak domaint és a
@@ -89,7 +92,7 @@ Jegyzet formátum (`nt`): `[szabályszámok vesszővel, flag, szöveg]`. Flag: 0
 - **Kártya rövid leírás és jegyzetek:** 22 ellenőrző kör agentekkel, a briefek a `tools/audit/RBRIEF.md`-ben. Kész kritérium: két egymást követő kör nem talál hibát. Ez mind az 1101 lapra teljesült (a 22. kör 0 javítás).
 - **Gyakori kérdések:** 3940 kérdés-válasz pár, generálva a már ellenőrzött short és notes alapján, utána egy ellenőrző kör (kb. 260 javítás, 0 törlés). Második ellenőrző kör még nem futott.
 - **Practice szituációk:** adatvezérelt motor (`practiceEngine.ts`): a menüpontok legalitását a Core Rules szerint számolja (Standard Move 144, a lap sebessége és a turn állapota 308.1.a, 309.1.a, költség 164.2), a lépések sorrendjét őrzi, a rossz döntés OUTCOME panelt ad optimális sorral. A `unit/practice.test.ts` minden szituáció elvárt sorát végigjátssza, és ellenőrzi a kimeneteket, szabályszámokat, lapneveket.
-- **How to Play, Practice, formátum oldalak:** saját szöveg a Core Rules alapján, minden állítás mellett szabályszám (`{{szám}}` jelölés). Minden hivatkozott szabályszám létezik a `rules.json`-ban (gépi ellenőrzés, 2026-11-19).
+- **How to Play, Practice, formátum oldalak:** saját szöveg a Core Rules alapján, minden állítás mellett szabályszám (`{{szám}}` jelölés). Minden hivatkozott szabályszám létezik a `rules.json`-ban (gépi ellenőrzés: jegyzetek, Gyakori kérdések, learn, formats, glossary, terms, flow és a TypeScript forrás, 2026-11-30).
 - Mérvadó forrás mindig a `rules.json` szövege és a lap hivatalos szövege. A `RBRIEF.md` "Ismert, ellenőrzött tények" része sorolja fel azokat a pontokat, amelyeket korábban tévesen hibának jelöltek.
 
 ## Stílus és tartalmi szabályok (a megrendelő kéri, reviewnál ezt is nézd)
@@ -140,7 +143,7 @@ cd web && npm ci && npm run lint:install      # függőségek (a lint/ külön c
 npm run build                                 # tsc -b (a domain külön, strict tsconfiggal), vite build, lapoldalak, check-dist
 npm run lint                                  # ESLint (bulk suppression baseline: eslint-suppressions.json) és dependency-cruiser
 npx knip                                      # nem használt fájl és dependency (exportok csak figyelmeztetés)
-npm run test:unit                             # Vitest: unit (533) és golden (66) projekt, 599 teszt
+npm run test:unit                             # Vitest: unit (534) és golden (66) projekt, 600 teszt
 npm run test:e2e                              # Playwright, 63 teszt (54 funkcionális, 9 axe nézet)
 VISUAL=1 npx playwright test --project=visual-1300 --project=visual-390   # 24 kép, csak CI-ban hasonlít (ubuntu)
 npm run bench                                 # analyze(), tryStep, targetOpts, setupFrame, zoneCands, filterCards, glossify
@@ -155,9 +158,10 @@ A golden tesztek (`unit/golden/`) a chain elemzés teljes kimenetét, a kártya 
 Függvényméret: az engine-ben egyetlen függvény sem hosszabb 80 sornál; kivétel csak az install<Csoport>() modulkeret, ami a csoport
 függvényeit rendeli az EngineCtx-hez.
 
-Típusosság: egyik fájlban sincs `@ts-nocheck`, explicit `any` nincs (a domain strict tsconfiggal fordul), az ESLint baseline-ban 10
-suppression marad (no-useless-assignment 6, no-unused-vars 2, no-constant-condition 1, no-constant-binary-expression 1). Új kódba ne
-kerüljön any vagy suppression; a baseline csak fogyhat (`eslint src --prune-suppressions`).
+Típusosság: egyik fájlban sincs `@ts-nocheck`, a domain strict tsconfiggal fordul, explicit `any` egy helyen maradt
+(`features/chain/hooks/useChainLegality.ts`, `tInf`, eslint-disable sorral). Az ESLint baseline (`eslint-suppressions.json`) üres
+(2026-11-30), a `react-hooks/exhaustive-deps` 9 szándékos figyelmeztetése marad. Új kódba ne kerüljön any vagy suppression.
+A knip nem talál nem használt fájlt, függőséget vagy exportot.
 
 Megjegyzés: `npx tsc --noEmit -p .` nem azonos a CI-vel, mindig `npm run build`-del ellenőrizz. Ahol a Playwright saját böngészője nem tölthető le, a rendszer Chrome-ja megadható: `PW_CHROME=/usr/bin/google-chrome npm run test:e2e`. A commit előtti hook (`.githooks/pre-commit`, a `npm ci` bekapcsolja) a kötőjel-ellenőrzést futtatja.
 

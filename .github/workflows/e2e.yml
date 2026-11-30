@@ -11,6 +11,10 @@ on:
         type: boolean
         default: false
 
+# Alapból csak olvasás; a baseline commit joga a baseline jobé.
+permissions:
+  contents: read
+
 # Ugyanarra az ágra érkező újabb futás leállítja a korábbit (nincs párhuzamos, elavult piros futás).
 concurrency:
   group: tests-${{ github.ref }}
@@ -26,11 +30,12 @@ jobs:
     needs: test
     if: ${{ inputs.update-snapshots }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: visual-baseline
           path: web/e2e/__screenshots__
