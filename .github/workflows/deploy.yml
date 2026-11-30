@@ -5,26 +5,28 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Alapból csak olvasás; a Pages írás és az OIDC token csak a deploy jobé.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Egyszerre egy élesítés; a közben érkező újabb futás megvárja a folyamatban lévőt (a GitHub Pages ajánlása:
+# a megkezdett élesítést nem szakítjuk meg), a sorban állók közül csak a legutóbbi fut le.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  # Piros tesztnél nincs élesítés: a build megvárja a teljes tesztkört (tests.yml).
+  # Piros tesztnél nincs élesítés: a build megvárja a teljes tesztkört (tests.yml, benne a kötőjel-ellenőrzés is).
   test:
     uses: ./.github/workflows/tests.yml
 
   build:
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Adatok előállítása (kártyák, szabályok, magyarázatok)
@@ -33,9 +35,7 @@ jobs:
           python3 build_data.py
           python3 export_web.py
           rm -f data.json
-      - name: Kötőjel-ellenőrzés (U+2013, U+2014)
-        run: node scripts/check-dashes.mjs
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -45,16 +45,20 @@ jobs:
         run: |
           npm ci
           npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

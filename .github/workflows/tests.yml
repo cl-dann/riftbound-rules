@@ -12,9 +12,10 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Python ellenőrzés (ruff)
@@ -23,7 +24,7 @@ jobs:
           ruff check src/ tools/
       - name: Adatok és pytest (a pipeline kétszer fut, a kimenet azonos kell legyen)
         run: python3 -m pytest src/tests -q
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -47,7 +48,7 @@ jobs:
           ANALYZE: '1'
         run: npm run build
       - name: Bundle térkép feltöltése
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bundle-stats
           path: web/stats.html
@@ -55,6 +56,11 @@ jobs:
       - name: Unit tesztek
         working-directory: web
         run: npx vitest run
+      - name: Playwright böngésző cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
       - name: Playwright
         working-directory: web
         run: |
@@ -74,7 +80,7 @@ jobs:
         run: npx playwright test --project=visual-1300 --project=visual-390 --update-snapshots=all --reporter=line
       - name: Vizuális baseline feltöltése
         if: ${{ inputs.update-snapshots }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: visual-baseline
           path: web/e2e/__screenshots__
@@ -85,14 +91,14 @@ jobs:
         run: CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" npm run lhci
       - name: Lighthouse riportok
         if: ${{ !inputs.update-snapshots }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lighthouse
           path: web/lhci
           if-no-files-found: ignore
       - name: Hibás tesztek képei
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-test-results
           path: web/test-results
