@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { IMGBASE } from '../../domain/data/store';
 import type { Card } from '../../domain/data/schema';
-import { eur, pn } from '../../domain/deck/edit';
+import { cmName, eur, pn } from '../../domain/deck/edit';
 import type { PriceRow, Prices } from '../../domain/deck/prices';
 import { SETN } from '../../domain/deck/printing';
 import { PriceChart } from './PriceChart';
@@ -13,7 +13,8 @@ export function usePrices() {
 }
 
 type Row = PriceRow;
-/** Cardmarket keresés a lap nevével. A termékoldal idProduct alapú URL-je a Cardmarket nyilvános adataiból nem igazolható, ezért keresésre mutat. */
+/** Cardmarket keresés a lap Cardmarket-nevével (cmName). A termékoldal URL-je a Cardmarket nyilvános adataiban (product catalog,
+    price guide) nem szerepel, az idProduct alapú cím nem igazolható, ezért keresésre mutat. */
 export const cmSearch = (n: string) => 'https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=' + encodeURIComponent(n);
 
 /** A nyomat típusa a gyűjtői számból: betűs utótag alternatív kép, a szett méreténél nagyobb szám Overnumbered. */
@@ -56,7 +57,7 @@ export function Printings({ card }: { card: Card }) {
               <b>{set}</b> <span className="mono">{num}</span>
               <span className="kind">{kind(num, rar)}</span>
               <span className="price">{P ? priceCell(P.pr?.[code]) : <span className="na">ár betöltése</span>}</span>
-              <a className="cmlink" href={cmSearch(card.n)} target="_blank" rel="noopener noreferrer">Cardmarket keresés</a>
+              <a className="cmlink" href={cmSearch(cmName(card))} target="_blank" rel="noopener noreferrer">Cardmarket keresés</a>
             </figcaption>
           </figure>
         ))}

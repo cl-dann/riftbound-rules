@@ -33,11 +33,11 @@ function priceHTML(P: Prices | null): string {
   return '<div class="prices"><h3>Cardmarket ár<span class="n">' + n + ' lap, sideboard nélkül, a választott nyomat, ennek hiányában névenként a legolcsóbb</span></h3><div class="ptot"><div><span>1 napos átlag</span><b>' + eur(a1) + '</b></div><div><span>7 napos átlag</span><b>' + eur(a7) + '</b></div></div><p class="note">Frissítve: ' + esc(P.updated.slice(0, 10)) + '. A listaár naponta változik, a pontos ár a Cardmarket termékoldalán ellenőrizhető.' + (miss.length ? ' Ár nélkül: ' + [...new Set(miss)].map(esc).join(', ') + '.' : '') + '</p></div>';
 }
 
-/** Nyomat választó a deck sorában: alapérték a legolcsóbb nyomat normál ára, utána nyomatonként normál és foil, áraival. */
+/** Nyomat választó a deck sorában: alapérték névenként a legolcsóbb nyomat (normál, ha van), utána nyomatonként normál és foil, áraival. */
 function prSelect(c: Card, r: DeckRow, sec: string, P: Prices | null): string {
   const pr = c.pr || []; if (!pr.length) return '';
   const opt = (v: string, l: string) => '<option value="' + esc(v) + '"' + ((r.pr ? r.pr + (r.foil ? ' foil' : '') : '') === v ? ' selected' : '') + '>' + esc(l) + '</option>';
-  const o = [opt('', 'Nyomat: alapérték (legolcsóbb, normál)')];
+  const o = [opt('', 'Nyomat: alapérték (legolcsóbb' + (priceOf(c, P)?.f ? ', csak foil' : ', normál') + ')')];
   pr.forEach(([code, , set, num, rar]) => [false, true].forEach((foil) => {
     const p = prPrice(P, code, foil); if (foil && !p) return;
     o.push(opt(code + (foil ? ' foil' : ''), set + ' ' + num + ', ' + rar + (foil ? ', foil' : ', normál') + (p ? ', ' + eur(p.a7 ?? p.a1) : '')));

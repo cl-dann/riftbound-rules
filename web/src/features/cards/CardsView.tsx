@@ -187,7 +187,7 @@ export function CardsView({ active }: { active: boolean }) {
                         {c.img && <img loading="lazy" alt="" src={IMGBASE + c.img + '?w=300'} onError={(e) => { (e.currentTarget.parentNode as HTMLElement).classList.add('noimg'); e.currentTarget.remove(); }} />}
                         <span className="ph"><b>{c.n}</b><span dangerouslySetInnerHTML={{ __html: domDots(c) + ' ' + esc(typeLine(c)) }} /><span>{stats}</span></span>
                         <span className="bdg"><Badges c={c} /></span>
-                        {(() => { const p = priceOf(c, P); const v = p && (p.a7 ?? p.a1); return v != null ? <span className="pchip" title="Cardmarket, a legolcsóbb nyomat normál ára (7 napos átlag)">{eur(v)}</span> : null; })()}
+                        {(() => { const p = priceOf(c, P); const v = p && (p.a7 ?? p.a1); return v != null ? <span className="pchip" title={'Cardmarket, a legolcsóbb nyomat ' + (p?.f ? 'foil ára, normálban nem kapható' : 'normál ára') + ' (7 napos átlag)'}>{eur(v)}</span> : null; })()}
                       </span>
                       <span className="cap"><b>{c.n}</b><span>{typeLine(c)}{stats ? ' · ' + stats : ''}</span></span>
                     </button>

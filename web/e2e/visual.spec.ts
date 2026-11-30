@@ -1,7 +1,8 @@
 /* Vizuális regresszió (toHaveScreenshot), csak a "visual-1300" és "visual-390" projektben (VISUAL=1).
    A baseline CI-ban (ubuntu) készül: e2e.yml, workflow_dispatch, update-snapshots bemenet. Helyben a renderelés eltér,
    ezért ott a baseline nem készül és nem hasonlít. Külső források: Riot CDN helyett üres kép, Google Fonts tiltva,
-   a dátum rögzített (a ban és az árfrissítés jelzése a mai naptól függ). */
+   a dátum rögzített (a ban és az árfrissítés jelzése a mai naptól függ). Az árfájl és az ártörténet a baseline idején
+   commitolt változat (e2e/fixtures, 2026-11-22), így a kézi árfrissítés (prices.yml) nem változtatja meg a képeket. */
 import { expect, test, type Page } from '@playwright/test';
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -10,6 +11,8 @@ test.beforeEach(async ({ page, context }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await context.route(/cmsassets\.rgpub\.io/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\/prices\.json$/, (r) => r.fulfill({ path: 'e2e/fixtures/prices-2026-11-22.json', contentType: 'application/json' }));
+  await context.route(/\/price-history\.json$/, (r) => r.fulfill({ path: 'e2e/fixtures/price-history-2026-11-22.json', contentType: 'application/json' }));
   await page.clock.setFixedTime(new Date('2026-11-20T12:00:00Z'));
 });
 test.afterEach(() => { expect(errors, 'nincs JS hiba').toEqual([]); errors.length = 0; });

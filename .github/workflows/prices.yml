@@ -1,11 +1,10 @@
 name: Cardmarket árak
 
-# Kézzel indítható (GitHub, Actions fül, Cardmarket árak, Run workflow). Letölti a Cardmarket
+# Kézzel indítható (GitHub, Actions fül, Cardmarket árak, Run workflow), ütemezés nincs (döntés). Letölti a Cardmarket
 # publikus árlistáját, a web/public/prices.json-t és az ártörténetet (price-history.json, hozzáfűzés) commitolja,
-# majd elindítja a deployt.
-# A deploy maga nem tölt le árat. Heti időzítéshez a schedule blokkot kell visszatenni:
-#   schedule:
-#     - cron: '17 4 * * 1'
+# majd elindítja a deployt. A deploy maga nem tölt le árat. Commit csak a main ágon, diagnosztikai futásnál nincs.
+# A nyers Cardmarket letöltés (product catalog, price guide) minden futásnál artifact (cardmarket-raw, 30 nap);
+# diagnosztikai futásnál a naplóba is kiíródik (CMRAW sorok, tar.gz base64), ahonnan artifact letöltés nélkül is visszafejthető.
 on:
   workflow_dispatch:
     inputs:
@@ -18,12 +17,18 @@ permissions:
   contents: write
   actions: write
 
+# Két futás egyszerre ne commitoljon: a második megvárja az elsőt.
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
 jobs:
   prices:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Kártyaadat az illesztés ellenőrzéséhez
@@ -35,9 +40,20 @@ jobs:
       - name: Árak letöltése
         env:
           CM_DEBUG: ${{ inputs.debug && '1' || '' }}
+          CM_RAW: ${{ runner.temp }}/cm-raw
         run: python3 tools/prices/fetch.py
+      - name: Nyers adat a naplóba (diagnosztika)
+        if: ${{ inputs.debug }}
+        run: tar czf - -C "${{ runner.temp }}" cm-raw | base64 -w 0 | fold -w 16000 | sed 's/^/CMRAW /'
+      - name: Nyers Cardmarket adat (artifact)
+        uses: actions/upload-artifact@v7
+        with:
+          name: cardmarket-raw
+          path: ${{ runner.temp }}/cm-raw
+          retention-days: 30
+          if-no-files-found: ignore
       - name: Commit és deploy indítása
-        if: ${{ !inputs.debug }}
+        if: ${{ !inputs.debug && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -47,5 +63,6 @@ jobs:
           git add web/public/prices.json web/public/price-history.json
           if git diff --cached --quiet; then echo "Nincs változás"; exit 0; fi
           git commit -m "Cardmarket árak heti frissítése"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
           gh workflow run deploy.yml --ref main

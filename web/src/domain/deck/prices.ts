@@ -7,8 +7,8 @@ const num = z.nullable(z.number());
 export const PriceRowSchema = z.looseObject({ a1: num, a7: num, f1: z.optional(num), f7: z.optional(num), id: z.number(), s: z.optional(z.nullable(z.string())) });
 export const PricesSchema = z.looseObject({
   updated: z.string(),
-  /** Névenként a legolcsóbb nyomat (normalizált név szerint). */
-  cards: z.record(z.string(), z.looseObject({ a1: num, a7: num, id: z.number() })),
+  /** Névenként a legolcsóbb nyomat (normalizált név szerint): normál ár, vagy ha a lapnak nincs normál ára, foil ár, f: 1. */
+  cards: z.record(z.string(), z.looseObject({ a1: num, a7: num, id: z.number(), f: z.optional(z.number()) })),
   /** Nyomatonként, kártyakód szerint. */
   pr: z.optional(z.record(z.string(), PriceRowSchema)),
   /** Különleges változatok névenként. */

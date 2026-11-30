@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS, byName } from '../src/domain/data/store';
 import { parseDeck } from '../src/domain/deck/parse';
-import { rowPrice, setPrinting, priceOf } from '../src/domain/deck/edit';
+import { cmName, rowPrice, setPrinting, priceOf } from '../src/domain/deck/edit';
 import { splitPr, withPr, prPrice } from '../src/domain/deck/printing';
 import { legendsFor } from '../src/domain/deck/legends';
 import { decodeSeries, printingSeries } from '../src/domain/deck/historyData';
@@ -29,6 +29,17 @@ describe('nyomat a decklistában', () => {
     expect(rowPrice(P, { card: c, pr: 'ogn-119a-298', foil: true })).toEqual({ a1: 6, a7: 7 });
     expect(prPrice(P, 'ogn-119a-298', false)).toEqual({ a1: 4, a7: 5 });
     expect(prPrice(P, 'nincs', false)).toBeNull();
+  });
+  it('Signature lap (unit is) a champion neve nélkül, csak foil lap f jelöléssel', () => {
+    const Q = { updated: '2026-11-29', cards: { tibbers: { a1: 0.4, a7: 0.81, id: 847540 }, 'bullet time': { a1: 4, a7: 3, id: 847468 },
+      'ahri confident': { a1: 0.1, a7: 0.15, id: 917243, f: 1 } } } as unknown as Prices;
+    expect(priceOf(card('Tibbers, Annie'), Q)?.id).toBe(847540);
+    expect(priceOf(card('Bullet Time, Miss Fortune'), Q)?.id).toBe(847468);
+    expect(priceOf(card('Ahri, Confident'), Q)?.f).toBe(1);
+    expect(priceOf(card('Heisho, Shell of the World'), { ...Q, cards: { heisho: { a1: 1, a7: 1, id: 9 } } } as unknown as Prices)).toBeNull();
+    expect(cmName(card('Tibbers, Annie'))).toBe('Tibbers');
+    expect(cmName(card('Recruit (DE)'))).toBe('Recruit');
+    expect(cmName(card('Ahri, Confident'))).toBe('Ahri, Confident');
   });
   it('setPrinting a szövegbe írja, és vissza is állítható', () => {
     const c = card('Ahri, Inquisitive');
