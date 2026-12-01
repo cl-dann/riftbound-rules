@@ -21,10 +21,9 @@ a nyitott pontokat és a korábbi döntéseket rögzíti.
 Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és push a munkaágra, és ennek a szakasznak a frissítése.
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
-- Ág: `forgatokonyvek` (a main cc65cb1 utáni állapotából).
-- Feladat: minden lapra (805, amelyiknek van Interakciók esete) 1-3 forgatókönyv valós ellenlappal, futtatható Chain helyzettel,
-  unit teszttel; ahol az elemző nem futtatja, szöveges, és listázva. Kötegek: 1. S és A legendek, lapjaik, versenydeckek gyakori
-  lapjai; 2. B és C legendek és lapjaik; 3. a többi domainenként. Köteg végén helyi verify, 100-150 laponként merge a mainre.
+- Ág: `forgatokonyvek`, minden köteg a mainen (utolsó: 3. köteg, Chaos, Order és domain nélküli lapok).
+- Feladat kész: minden Interakciók esettel bíró lapra forgatókönyv (805 lapból 801 generált, 4 a kézi forgatókönyvekkel és a Példákkal
+  lefedett); 998 futtatható 763 lapon (534 lapon 1, 223 lapon 2, 6 lapon 3), 38 szöveges. Lusta chunkok gzip: 12, 15,5 és 44,7 KB.
 - Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 [DOMS=Fury,Calm] npx vitest run --config
   unit/gen/vitest.config.ts unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json` (tömör helyzet,
   `domain/chain/genScenarios.ts` `genCs`), elvárt eredmény `web/unit/gen/expect_1..3.json`, teszt `unit/forgatokonyvek.test.ts`.
@@ -38,9 +37,9 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   is elvitte, "move me" a kézből) javítva; 2. köteg 17/20 (Akali "can't be chosen", Ivern ellenőrizetlen feltétel: kiszűrve,
   Akali szöveges); 3. köteg 18/20 (Level trigger, költség-sor a listában: javítva).
 - Merge-terv: 1. köteg (115 lap), 2. köteg (130), 3. köteg három részben: Fury+Calm, Mind+Body, Chaos+Order+domain nélküli.
-- Következő lépés: a mainen: 1. köteg (c127425), 2. köteg (1423ebc), 3a Fury és Calm (01d8480); 3b (Mind, Body) verify zöld, merge; utána `BATCH=3 DOMS=Fury,Calm`, verify, merge, majd `DOMS=Fury,Calm,Mind,Body`, végül a teljes 3. köteg.
+- Következő lépés (ha kérik): battlefield trigger a Chain építőben, akkor a 28 battlefield forgatókönyve is futtatható lehet.
 - Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
-- Tesztek: `unit/forgatokonyvek.test.ts` zöld (1. köteg).
+- Tesztek: teljes `npm run verify` zöld minden merge előtt (unit és golden 748, e2e 76, visual 24 összevetés nélkül).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
