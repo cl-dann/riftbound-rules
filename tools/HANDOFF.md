@@ -38,7 +38,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   is elvitte, "move me" a kézből) javítva; 2. köteg 17/20 (Akali "can't be chosen", Ivern ellenőrizetlen feltétel: kiszűrve,
   Akali szöveges); 3. köteg 18/20 (Level trigger, költség-sor a listában: javítva).
 - Merge-terv: 1. köteg (115 lap), 2. köteg (130), 3. köteg három részben: Fury+Calm, Mind+Body, Chaos+Order+domain nélküli.
-- Következő lépés: 1. köteg a mainen (c127425, CI zöld), 2. köteg merge; utána `BATCH=3 DOMS=Fury,Calm`, verify, merge, majd `DOMS=Fury,Calm,Mind,Body`, végül a teljes 3. köteg.
+- Következő lépés: 1. köteg (c127425) és 2. köteg (1423ebc) a mainen; 3a (Fury, Calm) verify zöld, merge; utána `BATCH=3 DOMS=Fury,Calm`, verify, merge, majd `DOMS=Fury,Calm,Mind,Body`, végül a teljes 3. köteg.
 - Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
 - Tesztek: `unit/forgatokonyvek.test.ts` zöld (1. köteg).
 
