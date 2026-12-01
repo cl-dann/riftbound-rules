@@ -25,8 +25,9 @@ const COLS_NC = ['Mielőtt aktiválod', 'Resolve után'];
 /** triggered vagy activated kulcsszó: a sor a kulcsszó meglétét vizsgálja, a triggere vagy aktiválása a fejléc szerint a chainre kerül */
 const COLS_KWT = ['Hatás a kulcsszó meglétére (a chainre kerülést lásd fent)'];
 /** a "Chainre kerül" sor: a szöveg a szabályszámokkal, a számok linkként */
-const chLine = (t: string): ReactNode[] => t.split(/(\([\d., a-z]+\))/).map((x, i) => (/^\([\d., a-z]+\)$/.test(x)
-  ? <span key={i}>({refLinks(x.slice(1, -1)).flatMap((a, j) => (j ? [', ', a] : [a]))})</span> : <span key={i}>{x}</span>));
+/** a "Chainre kerül" sor: a szöveg a zárójeles szabályszámok nélkül, a számok a sor végén linkként (mint a jegyzeteknél) */
+const chLine = (t: string): ReactNode[] => { const refs = (t.match(/\(([\d., a-z]+)\)/g) || []).map((x) => x.slice(1, -1)).join(', ');
+  return [t.replace(/\s*\([\d., a-z]+\)/g, ''), <span key="r" className="how-r"> {refLinks(refs)}</span>]; };
 /** a cella fajtájának jele: a szín mellett jel és szöveg is hordozza a jelentést */
 const MT_KIND: Record<MtKind, string> = { h: 'hat', n: 'nem hat', x: 'nem fordulhat elő', u: 'nem számolt' };
 const KMARK: Record<MtKind, string> = { h: '!', n: '=', x: '×', u: '?' };
