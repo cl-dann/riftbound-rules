@@ -27,7 +27,10 @@ const DBG: Record<string, string[]> = {}; let CUR = ''; const MISSING: string[] 
 /** A kézi forgatókönyvekkel és a Példák kérdéseivel már lefedett lapok. */
 const COVERED = new Set<string>([...SCENARIOS.flatMap((s) => s.cards), ...HARD_EXAMPLES.flatMap((e) => { const cs: any = e.cs(); return [cs.lg.A, cs.lg.B, ...cs.bd.map((b: any) => b.n), ...cs.steps.map((x: any) => x.n)].filter(Boolean); })]);
 const run = (cs: Cs) => { try { const r = analyze(JSON.parse(JSON.stringify(genCs(cs)))) as any; if (bad(r)) (DBG[CUR] ||= []).push(JSON.stringify(cs.s).slice(0, 160) + ' => ' + (r.rows.filter((x: any) => /nincs megadva|szabályos/.test(x[1])).map((x: any) => x[1]).join(' / ').slice(0, 300) || (r.empty ? 'üres' : ''))); return r; } catch (e) { (DBG[CUR] ||= []).push('HIBA ' + String(e).slice(0, 200)); return null; } };
-const bad = (r: any) => !r || r.empty || r.rows.some((x: any) => /nincs megadva|Nem szabályos|nem szabályos/.test(x[1]));
+/* nem szabályos lépés, hiányzó adat, vagy az elemző maga jelzi, hogy valamit nem követ vagy feltételez: ilyen helyzetből nincs forgatókönyv */
+const condUnchecked = (r: any) => r.items.some((i: any) => i.instr.some((x: any) => x.st === 'executed' && /\bif\b(?! you do)/i.test(x.t))
+  && !r.rows.some((y: any) => String(y[1]).includes(i.name + ' resolve-ol') && /feltétel/.test(y[1])));
+const bad = (r: any) => !r || r.empty || r.rows.some((x: any) => /nincs megadva|Nem szabályos|nem szabályos|nem követi|nem követett|feltételez/.test(x[1])) || condUnchecked(r);
 const DASH = new RegExp('\\s*[' + String.fromCharCode(0x2013, 0x2014) + ']\\s*', 'g');
 const q = (s: string) => '"' + s.replace(/\s+/g, ' ').replace(DASH, ': ').trim() + '"';
 const REF = /\b(here|my|I|I'm)\b|(?<!\b(?:besides|other than|except|than) )\bme\b/;
@@ -152,6 +155,7 @@ function targetGone(c: Card, lgA: string, srcStep: any, extraBd: any[], label: s
 
 /** A forrás eltávolítása: B Star-Crossed-dal az X unitot és a saját unitját kézbe küldi, mielőtt X triggere vagy abilityje resolve-ol. */
 function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: string, label: string, sid: string): Sc | null {
+  if (/can't be chosen/i.test(c.txt || '')) return null; // a választhatósági tiltást a helyzet nem modellezi
   const own = ['b1', 'b7', 'b5'].find((v) => !(srcStep.tg || []).includes(v))!;
   const resp = { k: 'card', n: 'Star-Crossed', pl: 'B', from: 'hand', tg: [own, xid], ext: {} };
   const OWN: Record<string, string> = { b1: 'Shipyard Skulker', b7: 'Recruit', b5: 'Vanguard Sergeant' };
@@ -175,6 +179,7 @@ function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: str
 
 /** Deathknell és "when I die": az ellenfél a saját körében Vengeance-szel megöli X-et. */
 function dies(c: Card, lgA: string, label: string): Sc | null {
+  if (/can't be chosen/i.test(c.txt || '')) return null;
   const cs = { ...mk(lgA, [...BASE_BD(), { n: c.n, pl: 'A', loc: 'bf0' }], [{ k: 'card', n: 'Vengeance', pl: 'B', from: 'hand', tg: [XID], ext: {} }]), t: 'B' };
   const r = run(cs);
   if (bad(r) || r.items[0]?.name !== 'Vengeance') return null;
@@ -192,6 +197,7 @@ function dies(c: Card, lgA: string, label: string): Sc | null {
 }
 /** Deflect: az ellenfél Vengeance-szel választaná X-et, ezért plusz Powert fizet. */
 function deflect(c: Card, lgA: string): Sc | null {
+  if (/can't be chosen/i.test(c.txt || '')) return null;
   const cs = { ...mk(lgA, [...BASE_BD(), { n: c.n, pl: 'A', loc: 'bf0' }], [{ k: 'card', n: 'Vengeance', pl: 'B', from: 'hand', tg: [XID], ext: {} }]), t: 'B' };
   const r = run(cs);
   if (bad(r) || !r.rows.some((x: any) => /Deflect/.test(x[1]))) return null;
@@ -221,6 +227,7 @@ function stays(c: Card, lgA: string, step: any, label: string, sid: string): Sc 
 }
 /** Unit vagy gear, amelyre más archetípus nem illik: az ellenfél a saját körében megöli (Vengeance, illetve An Offer You Can't Refuse). */
 function killed(c: Card, lgA: string): Sc | null {
+  if (/can't be chosen/i.test(c.txt || '')) return null;
   const unit = c.t === 'Unit'; const k = unit ? 'Vengeance' : "An Offer You Can't Refuse";
   const loc = unit || /\[Deploy\]/.test(c.txt || '') ? 'bf0' : 'base';
   const cs = { ...mk(lgA, [...BASE_BD(), { n: c.n, pl: 'A', loc }], [{ k: 'card', n: k, pl: 'B', from: 'hand', tg: [XID], ext: {} }]), t: 'B' };
@@ -274,6 +281,15 @@ const TEXT: Record<string, { q: string; a: string; r: string; f: number; why: st
   'Vi, Piltover Enforcer': { f: 2, r: '467.2.c.4, 467.2.c.5', why: 'az "excess damage" feltételt az elemző nem dönti el, a Core Rules nem definiálja',
     q: 'Combatban 4 damage-et osztasz egy 3 Mightú enemy unitra, amelyen már 2 damage van, és conquerelsz. Triggerel Vi legendje?',
     a: 'Nyitott kérdés: mennyi az "excess damage".\n1. értelmezés: a lethalhoz szükséges damage fölötti rész. A unitnak 1 kellett, így 3 a többlet. Eredmény: Vi triggerel, és readyzhetsz egy unitot.\n2. értelmezés: a Might fölötti rész. 4 - 3 = 1. Eredmény: nem triggerel.\nVersenyen a head judge dönt, a Tournament Rules szerint az ő döntése végleges.' },
+  'Akali, Silent': { f: 0, r: '355.9.b', why: 'a választhatósági tiltást az alap-pályás helyzet nem modellezi',
+    q: 'Az ellenfél a Vengeance lappal választaná Akalit, amikor nincs combatban. Megteheti?',
+    a: '1. Nem: Akali, Silent nem választható enemy spellel vagy abilityvel, amíg nincs combatban, ezért nem érvényes célpont (355.9.b).\n2. Combat közben már választható, így a Vengeance csak ekkor célozhatja.' },
+  Hush: { f: 0, r: '340.1, 426.1.a, 426.1.c', why: NOTRUN,
+    q: 'Az ellenfél kijátssza a Vengeance lapot (Power költsége [A][A]), te válaszként a Hush lappal counterelnéd. Sikerül?',
+    a: '1. A Hush később került a chainre, ezért előbb resolve-ol (340.1).\n2. A feltétele teljesül, mert a Vengeance Power költsége legalább [A][A]; a Vengeance counterelve, semmit nem csinál (426.1.a).\n3. Egy 0 Power költségű spell, például a Gust ellen a Hush nem használható.\n4. Az ellenfél kifizetett költsége nem jár vissza (426.1.c).' },
+  'Crumbling Sands': { f: 1, r: '340.1, 426.1.a', why: NOTRUN,
+    q: 'Az ellenfél ebben a körben már kijátszott egy Gustot, most a Vengeance lapot játssza ki. Counterelheted a Crumbling Sands lappal?',
+    a: '1. Igen: a feltétel az, hogy az ellenfél ebben a körben már kijátszott egy másik spellt, és a Gust ilyen.\n2. A Crumbling Sands előbb resolve-ol (340.1), a Vengeance counterelve (426.1.a).\n3. Ha a Vengeance lett volna az ellenfél első spellje a körben, a feltétel nem teljesülne.' },
   'Jhin, Virtuoso': { f: 1, r: '108.6, 359.3.e.12', why: 'a vele banishelt spellek száma builderen kívüli előzmény',
     q: 'Kijátszol egy [4] költségű spellt, és Jhin triggerén banisheled. Az ellenfél ezután a Vengeance lappal megöli Jhint. Mi lesz a vele banishelt spellekkel?',
     a: '1. A "banished with me" kapcsolat Jhinhez mint objektumhoz kötődik (108.6).\n2. Ha Jhin elhagyja a boardot, az új objektum már nem ismeri a korábban vele banishelt lapokat, ezért egy később kijátszott Jhin nem számolja őket (359.3.e.12).\n3. A banishelt spellek a Banishmentben maradnak.' },
