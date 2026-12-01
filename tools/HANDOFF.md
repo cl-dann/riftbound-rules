@@ -110,16 +110,27 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     (Frostcoat Cub, Nami), a Burn Away "Might 3 fölött" esete. Mind javítva, utána a mintában hibás cella nem maradt.
   - Maradt (nem számolt): battlefield conquer és hold triggerek alaphelyzete, a buff elköltése (Call to Glory), az ellenfél
     unitjának buffja, a legend és gear ready vagy exhaust próbája, a play trigger counterje, Resonating Strike.
-- UTÁNA következő feladat (a felhasználó, 2026-12-01, a teljes táblázatos átállás után): lapról lapra átnézés és javítás.
-  Exportáló script laponként szöveges fájlba (a kártya-ablak renderelt tartalma: Röviden, jegyzetek, Gyakori kérdések, Működés
-  lépésenként, "Mi történik, ha..." táblázat, forgatókönyvek, Együtt működik, Melyik legenddel játszható); kötegenként kb. 40 lap
-  végigolvasása (értelmes magyar mondat, illik a lapra, nincs ellentmondás, csonka vagy sablonmaradvány, a szabályszám
-  alátámasztja az állítást); mintahiba a forrásnál, egyedi hiba az override rétegben, forrással vagy szabályszámmal; kb. 150-200
-  laponként zöld verify után merge. Nyilvántartás: "Lapátnézés" szakasz (hol tart a cards.json sorrendjében, átnézett lapok,
-  hibák mintánként, következő lap). Állapot: még nincs elkezdve (0 lap).
+- KÖVETKEZŐ FELADAT: lapról lapra átnézés és javítás (a felhasználó, 2026-12-01: "Nézzed át a lapoknál egyesével pontosan mi az amit
+  írtál és javítsd őket"). Állapot: a "Lapátnézés" szakaszban lent.
 - Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
   hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
   sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.
+
+## Lapátnézés
+
+- Eszköz: `scripts/export-cards.mjs` (a repó gyökeréből; előtte `cd web && npm run build && npx vite preview --port 4179`):
+  `node scripts/export-cards.mjs /tmp/lapok <első index> <db>`; laponként `NNNN_<slug>.txt`, a kártya-ablak szövege minden
+  lenyitható résszel (Röviden, Működés lépésenként, Melyik legenddel játszható, Interakciók: "Mi történik, ha..." táblázat soronként
+  "effekt | előtte | chainen | utána", forgatókönyvek; Együtt működik; Gyakori kérdések; Szabályi részletek). A nyomatok, árak, a
+  Core Rules szakaszok és a hasonló lapok kimaradnak. Sorrend: a `cards.json` sorrendje (0 = Abandon). Egy lap kb. 1,5 s.
+- Módszer: kötegenként kb. 40 lap teljes végigolvasása (értelmes magyar mondat, a lapra illik, nincs ellentmondás, nincs csonka
+  sablonmaradvány, a szabályszám alátámasztja); mintahiba a forrásnál (generátor, sablon) és az összes érintett lap ellenőrzése;
+  egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
+- Hol tart: 0. lapnál (Abandon), átnézve 0 lap; az első 40 lap exportja kész volt /tmp/lapok alatt (újraindulás után újra kell).
+  Első benyomás (nem számít átnézésnek): Abandon és Abandoned Hall szövege értelmes; a táblázat spell sorainak "nem fordulhat elő"
+  oka ismétlődő, ez szándékos (teljes táblázat).
+- Hibák mintánként: még nincs.
+- Következő lap: 0000 Abandon.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

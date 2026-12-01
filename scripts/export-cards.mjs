@@ -33,7 +33,7 @@ for (let i = +from; i < Math.min(CARDS.length, +from + +n); i++) {
   });
   /* az átnézés tárgya: Röviden, jegyzetek, Gyakori kérdések, Működés lépésenként, Melyik legenddel játszható, Interakciók,
      Együtt működik; a nyomatok, árak és a Core Rules szakaszok szövege kimarad */
-  const cut = txt.replace(/\nLink másolása\n[\s\S]*?\n(?=Melyik legenddel játszható\n)/, '\n').replace(/\nHasonló lapok[\s\S]*$/, '\n');
+  const cut = txt.replace(/\nLink másolása\n[\s\S]*?\n(?=Melyik legenddel játszható\n)/, '\n').replace(/\n(?:Példák ezzel a kártyával|A szabályzat név szerint említi|A szövegből következő további szabályok|Kártyatípus szabályai|Hasonló lapok)[\s\S]*$/, '\n');
   writeFileSync(out + '/' + String(i).padStart(4, '0') + '_' + slug(c.n) + '.txt', c.n + '\n' + cut.replace(/\n{3,}/g, '\n\n'));
 }
 await b.close();
