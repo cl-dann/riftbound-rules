@@ -152,7 +152,9 @@ export function installBuild(X: EngineCtx) {
     X.copyEnd().forEach((t)=>{X.REC!.push(['479.1.b',t]);X.ALL.push(X.REC![X.REC!.length-1]);});
     dead.forEach(id=>{const r=X.killObj(id,'lethal damage, cleanup',parts,refs);names.push(X.O[id].name+(r==='neg'?' (helyettesítve)':''));});
     if(dead.length){X.REC!.push(['323.4, 142.4.b, 429.1.a.2','Cleanup: '+plainOf(parts.join(' '))]);X.ALL.push(X.REC![X.REC!.length-1]);}
-    const rc=Object.keys(X.O).filter(id=>{const g=X.O[id];return g.zone==='board'&&!g.on&&((g.type==='gear'&&g.loc!=='base')||(g.loc==='base'&&g.baseOf&&g.ctrl&&g.baseOf!==g.ctrl));});
+    /* a Deploy gear (és a Bomb token, 187.12) nem recall-olódik a battlefieldről (830.1.b.3) */
+    const deploy=(g:{card?:{txt?:string|null}|null;name:string;token?:boolean})=>/\[Deploy\]/.test((g.card&&g.card.txt)||'')||(!!g.token&&/^Bomb\b/.test(g.name));
+    const rc=Object.keys(X.O).filter(id=>{const g=X.O[id];return g.zone==='board'&&!g.on&&((g.type==='gear'&&g.loc!=='base'&&!deploy(g))||(g.loc==='base'&&g.baseOf&&g.ctrl&&g.baseOf!==g.ctrl));});
     rc.forEach(id=>{const g=X.O[id];const why=g.loc!=='base'?'csatolatlan gear battlefielden':'nem a saját irányítója base-ében áll';g.loc='base';g.baseOf=g.ctrl;X.EV.push({k:'recall',id,name:g.name,cleanup:true});
       X.REC!.push(['323.6'+(why[0]==='c'?', 436.4.a':''),g.name+': '+why+', ezért a cleanupban recall-olódik a base-be.']);X.ALL.push(X.REC![X.REC!.length-1]);names.push(g.name+' recall');X.story.push(Art(g.name)+' a cleanupban a base-be kerül ('+why+').');});
     X.flushPend(X.stack);if(names.length)X.snap('Cleanup: '+names.join(', '),X.stack);};

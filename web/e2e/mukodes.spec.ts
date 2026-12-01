@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('kártya-ablak: Működés lépésenként (kézzel írt és gépi)', async ({ page }) => {
   await page.goto('/#kartya/reksai-void-burrower');
-  const how = page.locator('[role="dialog"] details.how');
+  const how = page.locator('[role="dialog"] details.how:not(.inter)');
   await expect(how.locator('summary')).toContainText('Működés lépésenként');
   await expect(how.locator('ol li').first()).toContainText('Amikor conquerelsz');
   await expect(how.locator('ol li').first().locator('a[data-ref="471.1"]')).toBeVisible();

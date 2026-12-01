@@ -1,0 +1,19 @@
+/* Interakciók a kártya-ablakban: gépi esetek, kézi megjegyzések, forgatókönyv "Kipróbálom a Chainben" gombbal (#c=), 1300 és 390 px. */
+import { expect, test } from '@playwright/test';
+
+for (const w of [1300, 390]) {
+  test(`The Ball: Interakciók és Kipróbálom a Chainben (${w} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('/#kartya/the-ball');
+    const box = page.locator('[role="dialog"] details.inter');
+    await box.locator('summary').click();
+    await expect(box).toContainText('"Deal 2 to enemy units here" utasítás Ignored');
+    const sc = box.locator('.inter-sc li', { hasText: 'Deal 2 to enemy units here' }).first();
+    await expect(sc.locator('a[data-ref="359.3.e.12"]')).toBeVisible();
+    await sc.getByRole('link', { name: 'Kipróbálom a Chainben' }).click();
+    await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+    await expect(page.locator('.view.on')).toContainText('Ravenbloom Prefect');
+    await expect(page.locator('.view.on')).toContainText('Ignored');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+  });
+}

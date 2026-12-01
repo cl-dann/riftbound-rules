@@ -24,13 +24,15 @@ export function stepInfo(CS:ChainCS,s:ChainStep):StepInfo|null{
   if(s.k==='ab'){const sc=srcCard(CS,s.src);const ab=abilitiesOf(sc)[s.ai||0];if(!ab)return {c,ab:null,eff:'',list:[],trig:false,isAb:true};
     return {c:sc!,ab,eff:ab.eff,list:ab.add?[]:ab.equip?[{type:'unit',rel:'friendly',max:null,bf:false,opt:false},...(COPY_EQUIP.test(sc!.txt||'')?[{type:'unit',rel:'friendly',max:null,bf:false,opt:true,another:true,copySrc:true}]:[])]:phrasesTxt(ab.eff),trig:false,isAb:true,may:/^you may\b/i.test(ab.eff)};}
   const cost=costOf(c);
-  let pt=/(?:^|\n)\s*when you play (?:me|this)( from face down)?(?: or [^,.]*)?[,.]\s*([^\n]*)/i.exec(c.txt||'');const fdOnly=!!(pt&&pt[1]);if(pt)pt=[pt[0],pt[2]] as unknown as RegExpExecArray;
+  let pt=/(?:^|\n)\s*when you play (?:or move )?(?:me|this)( from face down)?(?: or [^,.]*)?[,.]\s*([^\n]*)/i.exec(c.txt||'');const fdOnly=!!(pt&&pt[1]);if(pt)pt=[pt[0],pt[2]] as unknown as RegExpExecArray;
   let ptE=pt?stripRem(pt[1]):'';
   if(!pt&&/^\[Quick-Draw\]/m.test(c.txt||'')){ptE='Attach this to a unit you control.';pt=[ptE,ptE] as unknown as RegExpExecArray;}
   let cond:string|null=fdOnly?'facedown':null;const cm=/^if you paid the additional cost,\s*/i.exec(ptE);if(cm){cond='paid';ptE=ptE.slice(cm[0].length);ptE=ptE[0].toUpperCase()+ptE.slice(1);}
   /* "When you play me, if X, ...": az "if" a trigger feltételének része (383.2.a.1); ha a játékállapotból vagy a boardról kiértékelhető, a kijátszáskor dől el, triggerel-e */
   let tcond:Cond|null=null;if(!cm){const ic=/^if ([^,]+),\s*/i.exec(ptE);const cd=ic?condOf(ptE):null;if(ic&&cd&&(cd.how==='state'||cd.how==='board')){tcond=cd;ptE=ptE.slice(ic[0].length);ptE=ptE[0].toUpperCase()+ptE.slice(1);}}
   let modes:string[]=[];let e=ptE;
+  /* nem spell play trigger "choose one" móddal (The Ball: "When you play or move this, choose one"): a mód a kijátszáskor dől el (355.3) */
+  if(c.t!=='Spell'&&pt&&/\bchoose one\b/i.test(ptE)){const all=(c.txt||'').split('\n').map(stripRem);const i0=all.findIndex((l:string)=>/^when you play\b/i.test(l));const L=[ptE,...all.slice(i0+1).filter((l:string)=>/^[-\u2014\u2013]\s+/.test(l))];const md=modalSplit(L,s.mode);modes=md.opts;e=stripRem(md.lines.join(' '));}
   if(c.t==='Spell'){const L=(c.txt||'').split('\n').map(stripRem).filter((l:string)=>l&&!KW_ONLY.test(l)&&!COST_LINE.test(l)&&!/^\[Repeat\]/.test(l)).map((l:string)=>l.replace(KW_HEAD,'').trim());const md=modalSplit(L,s.mode);modes=md.opts;e=stripRem(md.lines.join(' ')+(c.eff?' '+c.eff:''));
     /* [Repeat] (820): minden kifizetett ismétlési költség egy további végrehajtás, új választásokkal (820.1.d.1, 820.2, 820.2.a) */
     const rl=/^\[Repeat\]\s*(?:\u2014\s*)?([^(\n]*)/m.exec(c.txt||'');
