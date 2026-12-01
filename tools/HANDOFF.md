@@ -70,6 +70,14 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   sora, Amateur Recital hold trigger, Trifarian War Camp folyamatos hatás), javítás után 27/30.
 - Engine ebben a körben még: "your units here" hatókör (`allScope`), "here" hivatkozás keyword adásnál (`kw`) Ignored, ha a forrás
   elhagyta a boardot.
+- Javítás a jelentés után (2026-12-01): a "Banish" sor eddig Thrill of the Hunt volt (banish és visszajátszás); most a címe
+  "Banish és visszajátszás (..., Thrill of the Hunt vagy Temporal Breach)". Végleges banish sor nincs: az egyetlen ilyen lap, a Burn
+  Away, Action sebességű, és az elemző a "unit with 3 [S] or less or a gear" választást két kötelező célpontnak olvassa (javítandó,
+  utána a sor visszatehető). Szabályszámok a generátor mintáiban: megmarad 340.1, 433.1.a; a statikus "megmarad" 142.2, 142.3;
+  "nem aktiválható" 380 (eddig 365.1); a felszerelés leválása 719.5, 436.4.b, 436.1.e (eddig 143.5.b, ami a unittá váló gearről
+  szól); célpontos "lefut" 359.3.e.5, 359.3.e.6; a return előtti "nem triggerel" halál-triggernél csak 808.1.d. 50 véletlen cella
+  szúrópróbája (/tmp/mt/audit.js, mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
+  mintán is 0/50. 2248 cella változott a 7608-ból.
 - Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
   hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
   sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.

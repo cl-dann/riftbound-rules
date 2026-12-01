@@ -78,7 +78,10 @@ function unitEffs(rel: string, on: 'src' | 'tg'): Eff[] {
         : own(v) ? card('Retreat', 'A', [v]) : card('Star-Crossed', 'A', ['b4', v]) },
     { e: 'Kill (' + rel + ')', on, must: true, zone: true, ref: '359.3.f.2',
       step: (v, t) => t === 1 || own(v) ? card('Deathgrip', CTRL[v], [v, mate(v)]) : card('Hidden Blade', 'A', [v]) },
-    { e: 'Banish (' + rel + ')', on, must: true, zone: true, ref: '359.3.e.4',
+    /* végleges banish sor nincs: az egyetlen ilyen lap, a Burn Away ("a unit with 3 [S] or less or a gear") Action sebességű, és az elemző a
+       "unit ... or a gear" választást két kötelező célpontnak olvassa, így nem futtatható (lásd HANDOFF) */
+    /* banish és visszajátszás új objektumként (359.3.e.4) */
+    { e: 'Banish és visszajátszás (' + rel + ', Thrill of the Hunt vagy Temporal Breach)', on, must: true, zone: true, ref: '359.3.f.2',
       step: (v, t) => t === 1 || own(v) ? card('Thrill of the Hunt', CTRL[v], [v]) : card('Temporal Breach', 'A', [v]) },
     { e: 'Move (' + rel + ', a base-be)', on, ref: '359.3.f.2', step: (v, t) => (t !== 0 && own(v) && AT_BF.has(v) ? card('Flash', 'A', [v]) : null) },
     { e: 'Might csökkentés (' + rel + ')', on, ref: '359.3.f.2', step: (v, t) => t === 1 ? card('Mesmerize', opp(CTRL[v]), [v], { mode: 1 }) : own(v) ? null : card('Mesmerize', 'A', [v], { mode: 1 }) },
@@ -87,10 +90,10 @@ function unitEffs(rel: string, on: 'src' | 'tg'): Eff[] {
   ];
 }
 /** gearre ható effekt: Reaction sebességű gear-eltávolítás nincs a kártyakészletben (a teszt ellenőrzi), a chainen nem jöhet */
-const gearEffs = (rel: string, on: 'src' | 'tg'): Eff[] => [{ e: 'Kill (' + rel + ')', on, must: true, zone: true, ref: '359.3.f.2', step: (v, t) => (t === 1 ? null : card("An Offer You Can't Refuse", 'A', [v])) }];
+const gearEffs = (rel: string, on: 'src' | 'tg'): Eff[] => [{ e: 'Kill (' + rel + ')', on, must: true, zone: true, ref: '359.3.f.2', step: (v, t) => (t === 1 ? null : card("An Offer You Can't Refuse", 'A', [v])) },];
 /** ki és mivel: a cella részletes magyarázatához */
 const whoWhat = (e: Step) => (e.pl === 'A' ? 'Te' : 'Az ellenfél') + ' a ' + e.n + ' lappal' + (e.mode === 1 ? ' (-2 Might mód)' : '');
-const NOCH_W: Record<string, string> = { Stun: 'a chainen stun csak facedownból jöhet (Back Off), és csak az ottani unitra', Kill: 'Reaction sebességű, geart eltávolító lap vagy ability nincs a kártyakészletben; a chainen csak egy másik lap triggere teheti meg (lásd a forgatókönyveket)', 'Might csökkentés': 'a saját unitodra -Might hatású saját lap nincs, és a chainen kívül az ellenfél nem játszhat ki lapot (310.1.a)', Move: 'a chainre kerülés előtt elmozdított forrás vagy célpont más helyzet, nem ugyanaz a hatás' };
+const NOCH_W: Record<string, string> = { Stun: 'a chainen stun csak facedownból jöhet (Back Off), és csak az ottani unitra', Kill: 'Reaction sebességű, geart eltávolító lap vagy ability nincs a kártyakészletben; a chainen csak egy másik lap triggere teheti meg (lásd a forgatókönyveket)', Banish: 'végleg banishelő Reaction vagy facedown lap nincs a kártyakészletben, a chainen nem jöhet', 'Might csökkentés': 'a saját unitodra -Might hatású saját lap nincs, és a chainen kívül az ellenfél nem játszhat ki lapot (310.1.a)', Move: 'a chainre kerülés előtt elmozdított forrás vagy célpont más helyzet, nem ugyanaz a hatás' };
 const prevent: Eff = { e: 'Prevent', on: 'spell', step: (_v, t) => (t === 2 ? null : card('Unyielding Spirit', t === 1 ? 'B' : 'A', [])), ref: '438' };
 const NOCH = (w: string, f = '309.1.a, 813.1.c.1'): Cell => ({ r: 'nem fordulhat elő', w, f });
 /** A lap a választott geart unittá teszi (178.1.a.1): a gear egy korábbi választásból már unit gear (a pre lépések), így unitként
@@ -123,6 +126,7 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
   const rows: any[] = []; const exp: any[] = [];
   const name = (r: any) => pick(r.items.filter((i: any) => i.name === bIt.name));
   const lefutW = (on: string) => (on === 'src' ? 'nem hivatkozik a forrásra, ezért lefut' : on === 'tg' ? 'a célpont a resolve-kor is legális' : 'a hatás nem érinti');
+  const lefutF = (on: string, ref: string) => (on === 'tg' ? '359.3.e.5, 359.3.e.6' : ref);
   const det = (e: Step, c: any) => ({ ...c, l: whoWhat(e) + '. ' + (c.l || '') });
   for (const { E, v } of effs) {
     const key = E.e.split(' (')[0];
@@ -137,7 +141,7 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
       /* halálra triggerelő ability: a kiváltó esemény maga a halál; a chainen és utána a forrás már a trashben van (808.1.d.2) */
       if (!e0) continue; const s0 = spec(lg, x, [...pre, e0]); r0 = run(s0); if (!r0 || unsure(r0)) continue;
       const fired = r0.items.some((i: any) => i.name.startsWith(CUR));
-      c0 = { r: fired ? 'triggerel' : 'nem triggerel', w: fired ? 'a forrás meghal, ez maga a kiváltó esemény' : 'a forrás nem hal meg, csak elhagyja a boardot', f: fired ? '808.1.d, 808.1.d.2' : '808.1.d, 428.2.a', s: s0, l: whoWhat(e0) + '.' };
+      c0 = { r: fired ? 'triggerel' : 'nem triggerel', w: fired ? 'a forrás meghal, ez maga a kiváltó esemény' : 'a forrás nem hal meg, csak elhagyja a boardot', f: fired ? '808.1.d, 808.1.d.2' : E.e.startsWith('Banish') ? '808.1.d, 428.2.a' : '808.1.d', s: s0, l: whoWhat(e0) + '.' };
       const nc = NOCH('a trigger akkor kerül a chainre, amikor a forrás már a trashben van', '808.1.d.2');
       rows.push({ e: E.e, c: [c0, nc, nc] }); exp.push({ e: E.e, s1: 'NA', s0: null }); continue;
     }
@@ -148,7 +152,7 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
       s1 = spec(lg, x, [...pre, S, e1]); r1 = run(s1);
       if (illegal(r1) || unsure(r1)) r1 = null;
       else {
-        const it = name(r1); c1 = det(e1, { ...summ(it, E.ref, lefutW(E.on)), s: s1 });
+        const it = name(r1); c1 = det(e1, { ...summ(it, lefutF(E.on, E.ref), lefutW(E.on)), s: s1 });
         if (E.on === 'spell') { if (r1.rows.some((y: any) => /megelőz/i.test(y[1]))) c1 = det(e1, { r: 'megelőzve', w: 'a damage-et az Unyielding Spirit megelőzi, a többi utasítás lefut', f: '438, 438.1', l: c1!.l, s: s1 }); else c1 = null; }
         /* a célpont elhagyta a boardot, de az elemző a hatást mégis végrehajtja: ezt a cellát nem írjuk (nem számolt) */
         if (E.on === 'tg' && E.zone && it && it.instr.every((y: any) => y.st === 'executed') && r1.objs[v] && r1.objs[v].zone !== 'board') { c1 = { r: 'nem számolt', w: 'az elemző ezt a választást nem követi célpontként', f: '355.7' }; UNTRACKED.push(CUR + ' / ' + E.e); }
@@ -165,12 +169,12 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
         const ill = illegal(r0); const why0 = ill ? (r0.rows.find((y: any) => /Nem szabályos/.test(y[1]))?.[1] || '') : '';
         if (E.on === 'tg' && offB(v)) c0 = { r: 'nem választható', w: 'a célpont már nincs a boardon, másikat kell választani', f: '355.8, 355.9.a', s: s0 };
         else if (gone) c0 = E.e.startsWith('Banish') ? { r: 'új objektum', w: 'a visszajátszott lap új objektum; ' + (kind === 'ab' ? 'az abilityje újra aktiválható, ha a költsége fizethető' : 'a triggere csak új kiváltó esemény után triggerel'), f: '124, 359.3.e.4', s: s0 }
-          : { r: kind === 'ab' ? 'nem aktiválható' : 'nem triggerel', w: 'a forrás már nincs a boardon', f: kind === 'ab' ? '365.1' : '384.2', s: s0 };
+          : { r: kind === 'ab' ? 'nem aktiválható' : 'nem triggerel', w: 'a forrás már nincs a boardon', f: kind === 'ab' ? '380' : '384.2', s: s0 };
         else if (ill && /Költség|költség|Energy|Power|rune/i.test(why0)) c0 = null; // a próba költsége miatt nem szabályos: nem számolt
         else if (ill) c0 = { r: kind === 'ab' ? 'nem aktiválható' : kind === 'spell' || kind === 'play' ? 'nem játszható ki így' : 'nem triggerel', w: why0.replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, '').slice(0, 140), f: '358', s: s0 };
         else if (E.on === 'spell' && r0.rows.some((y: any) => /megelőz/i.test(y[1]))) c0 = { r: 'megelőzve', w: 'az Unyielding Spirit az egész körre megelőzi a spell és ability damage-et', f: '438, 438.1', s: s0 };
         else if (E.on === 'spell') c0 = null;
-        else c0 = { ...summ(name(r0), E.ref, lefutW(E.on)), s: s0 };
+        else c0 = { ...summ(name(r0), lefutF(E.on, E.ref), lefutW(E.on)), s: s0 };
         if (c0) c0 = det(e0, c0);
       }
     }
@@ -183,10 +187,10 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
           /* a lap hatása nyomot hagyott-e az objektumon (Might módosítás, buff, stun, keyword, unit gear, csatolás; a célponton a ready állapot is) */
           const o = base.objs[v]; const touched = !!o && !!((o.mods || []).length || o.bu || o.st || (o.kws || []).length || o.ug || o.on || (v !== xid && o.ex) || Object.values(base.objs).some((g: any) => g.on === v && g.zone === 'board'));
           const eq = Object.keys(base.objs).find((k) => base.objs[k].on === v && base.objs[k].zone === 'board');
-          if (E.zone && eq && r2.objs[eq] && r2.objs[eq].zone === 'board' && !r2.objs[eq].on) { c2 = det(e2, { r: 'leválik', w: 'a felszerelés leválik és a boardon marad, a Might bónusza megszűnik', f: '143.5.b, 435.1.h.2', s: s2 }); }
+          if (E.zone && eq && r2.objs[eq] && r2.objs[eq].zone === 'board' && !r2.objs[eq].on) { c2 = det(e2, { r: 'leválik', w: 'a felszerelés leválik és a boardon marad, a Might bónusza megszűnik', f: '719.5, 436.4.b, 436.1.e', s: s2 }); }
           else c2 = det(e2, E.zone && touched ? { r: 'megszűnik', w: 'ami a lap hatásából rajta volt, elvész: a zónát váltó lap új objektum', f: '124', s: s2 }
-            : { r: 'megmarad', w: 'ami már végrehajtódott, az nem változik', f: '340.1', s: s2 });
-        } else if (base.objs[v] && base.objs[v].zone !== 'board') c2 = { r: 'nem fordulhat elő', w: 'a lap hatására már nincs a boardon', f: '340.1' };
+            : { r: 'megmarad', w: 'a resolve lezárult, a végrehajtott utasítás nem vonódik vissza; az időtartamos hatás a saját időtartamáig tart', f: '340.1, 433.1.a', s: s2 });
+        } else if (base.objs[v] && base.objs[v].zone !== 'board') c2 = { r: 'nem fordulhat elő', w: 'a lap hatására már nincs a boardon, így nem választható', f: '355.9.a' };
       }
     }
     if (!c0 && (!c1 || c1.r === 'nem fordulhat elő') && (!c2 || c2.r === 'nem fordulhat elő')) continue;
@@ -241,17 +245,17 @@ function staticRows(lg: string, x: any[], isUnit: boolean, xid: string) {
     /* "A hatás közben": az effekt a próba chainjén történik; "A hatás megszűnése": a próba resolve-ja után, a lap már nem hat */
     const E: [string, Step, Step | null][] = [['Return (a forrásra)', card('Star-Crossed', 'B', ['b5', xid]), card('Retreat', 'A', [xid])],
       ['Kill (a forrásra)', card('Deathgrip', 'A', [xid, 'b0']), card('Deathgrip', 'A', [xid, 'b0'])],
-      ['Banish (a forrásra)', card('Thrill of the Hunt', 'A', [xid]), card('Thrill of the Hunt', 'A', [xid])],
+      ['Banish és visszajátszás (a forrásra, Thrill of the Hunt)', card('Thrill of the Hunt', 'A', [xid]), card('Thrill of the Hunt', 'A', [xid])],
       ['Stun (a forrásra)', card('Back Off', 'A', [xid], { from: 'facedown', loc: 'bf0' }), null],
       ['Might csökkentés (a forrásra)', card('Mesmerize', 'B', [xid], { mode: 1 }), null]];
     for (const [e, during, after] of E) {
       const sp2 = spec(lg, x, [PROBE, during]); const r2 = run(sp2);
       if (!r2 || illegal(r2) || unsure(r2)) continue;
       const gone = snap(r2) === snap(r0); const same = snap(r2) === snap(r1);
-      const c0 = { r: gone ? 'megszűnik' : same ? 'érvényes marad' : 'módosul', w: gone ? 'a lap a próba resolve-ja előtt elhagyta a boardot, a hatása már nem érvényes' : same ? 'a hatás a resolve-kor is érvényes' : 'a hatás a resolve-kor más eredményt ad', f: '365.1', l: whoWhat(during) + '. ' + det + ' Az effekttel: ' + snap(r2) + '.', s: sp2 };
+      const c0 = { r: gone ? 'megszűnik' : same ? 'érvényes marad' : 'módosul', w: gone ? 'a lap a próba resolve-ja előtt elhagyta a boardot, a hatása már nem érvényes' : same ? (/^Banish/.test(e) ? 'a visszajátszott lap új objektumként a boardon van, a hatása érvényes' : 'a hatás a resolve-kor is érvényes') : 'a hatás a resolve-kor más eredményt ad', f: /^Banish/.test(e) && same ? '365.1, 124' : '365.1', l: whoWhat(during) + '. ' + det + ' Az effekttel: ' + snap(r2) + '.', s: sp2 };
       let c1: Cell = null;
-      if (after) { const sp3 = spec(lg, x, [PROBE, { k: 'res' }, after]); const r3 = run(sp3);
-        if (r3 && !illegal(r3) && !unsure(r3)) c1 = { r: snap(r3) === snap(r1) ? 'megmarad' : 'módosul', w: 'a már kiosztott damage nem változik; a következő hatásra a lap már nem hat', f: '340.1, 124', l: whoWhat(after) + '.', s: sp3 }; }
+      if (after) { const sp3 = spec(lg, x, [PROBE, { k: 'res' }, after]); const r3 = run(sp3); const rp = /^Banish/.test(e);
+        if (r3 && !illegal(r3) && !unsure(r3)) c1 = { r: snap(r3) === snap(r1) ? 'megmarad' : 'módosul', w: rp ? 'a már kiosztott damage a unitokon marad; a visszajátszott lap új objektumként újra hat' : 'a már kiosztott damage a unitokon marad; a következő hatásra a lap már nem hat', f: rp ? '142.2, 142.3, 124' : '142.2, 142.3, 365.1', l: whoWhat(after) + '.', s: sp3 }; }
       rows.push({ e, c: [c0, c1] });
     }
   }
