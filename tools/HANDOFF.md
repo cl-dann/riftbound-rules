@@ -159,6 +159,20 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
      Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
   14. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
+- Ellenőrzési pont minden lapnál (a felhasználó, 2026-12-01: "kerülhet-e chainre az adott lapnak a képessége vagy sem?"):
+  minden ability-blokk fejlécében generált "Chainre kerül: igen/nem/részben" sor okkal és szabályszámmal (`mtgen.gen.ts` `CH`,
+  `kwChain`: a kulcsszó fajtája a rules.json 8xx.1 mondatából; teszt: `unit/mitortenik.test.ts`, független orákulummal). Spell
+  (328.1, 329), trigger (383.3), activated ability (377): igen; unit és gear play trigger: a lap maga azonnal resolve-ol (337.2), a
+  play trigger külön kerül a chainre (383.4.a.2); erőforrást adó ability: igen, de azonnal resolve-ol (430.2, 337.2), "A chainen"
+  oszlop nélkül (`nc`); passive, replacement, kiegészítő költség, kijátszásra ható sor és passive kulcsszó: nem (328.1, 365.1,
+  366.1, 368.1); [Hidden]: az elrejtés nem nyit chaint (811.1.c.2); [Deploy]: részben (830.1). Eloszlás: Trigger 492, Spell 271,
+  Ability 167 + 22 erőforrást adó, Kulcsszó 185 nem, 77 igen, 14 részben, Folyamatos hatás 210, Kijátszáskor érvényes 72,
+  Kijátszási költség 29, Replacement 18. Működés lépésenként: unit és gear kijátszásnál új lépés (337.2).
+  Eltérés és hiba ebből a szempontból (javítva): az erőforrást adó ability "nem kerül a chainre" (a 430.2 és 337.2 szerint a
+  chainre kerül, de azonnal resolve-ol): 22 ability táblázata, a Működés lépésenként, az elemző riportja (`engine/build.ts`), a
+  régi gépi esetek (`interact.ts`), 21 forgatókönyv és a kaisa-add Példa; 29 kiegészítő költség sor és 18 replacement
+  "Folyamatos hatás" címmel, "megszűnik" cellákkal; 91 triggered vagy activated kulcsszó blokk egyoszlopos, "folyamatos hatás"
+  fejléccel. A GYIK és a jegyzetek "nem kerül chainre" mondatai (20) mind helyesek (intervening if, replacement).
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).

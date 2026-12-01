@@ -79,12 +79,12 @@ export const HARD_EXAMPLES: HardExample[] = [
   {
     id: 'kaisa-add', cat: 'Reakció-ablak', lg: ["Kai'Sa, Daughter of the Void", "Rek'Sai, Void Burrower"], flag: 0,
     q: "Az ellenfél Falling Starral lő két unitodra. Reagálhat a Kai'Sa legend Add-jára, és válaszolhatsz vele Retreattel?",
-    a: "Az Add ability nem kerül a chainre: a finalizálás után azonnal resolve-ol, ezért rá nem lehet reagálni (401.2, 430.2). A kapott Power a Retreathez használható, mert az spell (a legend szövege: \"Use only to play spells\"). A Retreat a Ravenbloom Studentet a kézbe viszi és 1 rune-t channelöl exhausted állapotban; a Falling Star erre szóló utasítása Ignored, a Kai'Sa, Survivorra szóló végrehajtódik (359.3.e.2, 359.3.e.6, 359.3.e.8).",
-    refs: '401.2, 430.2, 359.3.e.2, 359.3.e.6, 359.3.e.8', src: [S_KAISA, S_REKSAI],
+    a: "Az Add ability a finalizálás után azonnal resolve-ol, ezért a chainen nincs reakció-ablak, rá nem lehet reagálni (401.2, 430.2, 337.2). A kapott Power a Retreathez használható, mert az spell (a legend szövege: \"Use only to play spells\"). A Retreat a Ravenbloom Studentet a kézbe viszi és 1 rune-t channelöl exhausted állapotban; a Falling Star erre szóló utasítása Ignored, a Kai'Sa, Survivorra szóló végrehajtódik (359.3.e.2, 359.3.e.6, 359.3.e.8).",
+    refs: '401.2, 430.2, 337.2, 359.3.e.2, 359.3.e.6, 359.3.e.8', src: [S_KAISA, S_REKSAI],
     cs: () => base({ turn: 'B', lg: { A: "Kai'Sa, Daughter of the Void", B: "Rek'Sai, Void Burrower" },
       bd: [{ n: "Kai'Sa, Survivor", pl: 'A', loc: 'bf0' }, { n: 'Ravenbloom Student', pl: 'A', loc: 'bf0' }],
       steps: [card('Falling Star', 'B', ['b0', 'b1']), ab('LA', 0, "Kai'Sa, Daughter of the Void", 'A'), card('Retreat', 'A', ['b1'])] }),
-    expect: { items: ['Retreat', 'Falling Star'], st: { 'Falling Star': ['executed', 'ignored'] }, has: ['Erőforrást ad: azonnal resolve-ol, nem kerül a chainre'] },
+    expect: { items: ['Retreat', 'Falling Star'], st: { 'Falling Star': ['executed', 'ignored'] }, has: ['Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol'] },
   },
   {
     id: 'vex-nsf', cat: 'Reakció-ablak', lg: ['Vex, Gloomist', "Kai'Sa, Daughter of the Void"], flag: 0,

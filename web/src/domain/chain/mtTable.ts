@@ -17,11 +17,12 @@ export type MtBase = { l: string; f?: string; d?: string; x?: GenSpec['x']; pre:
     alaphelyzetből és az időpontból áll össze), d = facedown lap az 1. battlefielden, s = teljes, eltérő helyzet. */
 export type MtCellRaw = { i: number; l?: string; e?: ChainStep[]; d?: string; s?: GenSpec };
 export type MtRowRaw = [number, string, MtCellRaw[]];
-export type MtBlockRaw = { ab: string; k?: 'stat'; b?: MtBase; rows: MtRowRaw[] };
+/** ch: "Chainre kerül" sor (igen vagy nem, ok, szabályszám); nc: a chainre kerül, de azonnal resolve-ol, nincs "A chainen" oszlop */
+export type MtBlockRaw = { ab: string; k?: 'stat'; ch?: string; nc?: 1; b?: MtBase; rows: MtRowRaw[] };
 export type MtChunk = { D: [MtKind, string, string, string][]; C: Record<string, MtBlockRaw[]> };
 
 export type MtCell = { k: MtKind; r: string; w: string; f: string; l?: string; s?: GenSpec };
-export type MtBlock = { ab: string; k?: 'stat'; tg?: string[]; rows: { e: string; c: MtCell[] }[] };
+export type MtBlock = { ab: string; k?: 'stat'; ch?: string; nc?: 1; tg?: string[]; rows: { e: string; c: MtCell[] }[] };
 
 /** A próba-pálya lapjai a szerepükkel (genScenarios GEN_BASE; b8 a vizsgált lap; s1 a counter spellek próbájában a chainen álló spell). */
 export const MT_PROBE: Record<string, string> = { b0: 'a saját Shipyard Skulker', b1: 'az ellenfél Shipyard Skulkere', b2: "a saját Doran's Ring", b3: "az ellenfél Doran's Ringje",
@@ -41,7 +42,7 @@ export function mtSpec(b: MtBase, e: ChainStep[], t: number, d?: string): GenSpe
 /** A chunk egy lapjának blokkjai olvasható alakban. */
 export function mtDecode(ch: MtChunk, name: string): MtBlock[] | null {
   const bl = ch.C[name]; if (!bl) return null;
-  return bl.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.b && (b.b.S as { tg?: string[] }).tg?.length ? { tg: ((b.b.S as { tg?: string[] }).tg || []).map((x) => MT_PROBE[x] || x) } : {}), rows: b.rows.map(([e, o, cs]) => ({ e: MT_EFF[e] + (o ? ' (' + o + ')' : ''),
+  return bl.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b && (b.b.S as { tg?: string[] }).tg?.length ? { tg: ((b.b.S as { tg?: string[] }).tg || []).map((x) => MT_PROBE[x] || x) } : {}), rows: b.rows.map(([e, o, cs]) => ({ e: MT_EFF[e] + (o ? ' (' + o + ')' : ''),
     c: cs.map((c, t) => { const [k, r, w, f] = ch.D[c.i]; return { k, r, w, f, ...(c.l ? { l: c.l } : {}),
       ...(c.s ? { s: c.s } : c.e && b.b ? { s: mtSpec(b.b, c.e, t, c.d) } : {}) }; }) })) }));
 }

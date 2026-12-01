@@ -72,6 +72,28 @@ describe('Mi történik, ha... táblázat', () => {
     /* mind a négy cellafajta előfordul */
     expect(Math.min(cnt.h, cnt.n, cnt.x, cnt.u)).toBeGreaterThan(1000);
   });
+  it('minden blokk fejlécében "Chainre kerül" sor a Core Rules szerint, létező szabályszámmal; az azonnal resolve-oló abilitynél nincs "A chainen" oszlop', () => {
+    /* független orákulum: a blokk fajtája és a kulcsszó típusa a rules.json 8xx.1 mondatából */
+    const kwType = (kw: string) => { const r = RULES.find((x) => new RegExp('^' + kw.replace(/[-]/g, '\\-') + ' is ', 'i').test(x[1]) && /^8\d\d\.1$/.test(x[0])); return r ? r[1] : ''; };
+    const bad: string[] = []; const cnt: Record<string, number> = {};
+    Object.entries(T).forEach(([n, bl]) => bl.forEach((b) => {
+      const ch = b.ch || ''; const yes = /^igen/.test(ch); const key = b.ab.split(/[:(]/)[0].trim(); cnt[key + ' ' + (yes ? 'igen' : 'nem')] = (cnt[key + ' ' + (yes ? 'igen' : 'nem')] || 0) + 1;
+      if (!/^(igen|nem|részben)/.test(ch)) { bad.push(n + ' / ' + b.ab + ': nincs "Chainre kerül" sor'); return; }
+      (ch.match(/\(([\d., a-z]+)\)/g) || []).flatMap((x) => x.slice(1, -1).split(/,\s*/)).forEach((x) => { if (!ids.has(x)) bad.push(n + ': ' + x); });
+      if (DASH.test(ch)) bad.push(n + ': kötőjel');
+      if (/^(Spell|Trigger:|Ability:)/.test(b.ab) && !yes) bad.push(n + ' / ' + b.ab + ': spell, trigger és ability a chainre kerül');
+      if (b.nc && !/430\.2/.test(ch)) bad.push(n + ' / ' + b.ab + ': azonnal resolve-ol, de nem erőforrást adó');
+      if (b.nc) cnt.nc = (cnt.nc || 0) + 1;
+      if (/^(Folyamatos hatás|Kijátszási költség|Kijátszáskor érvényes|Replacement):/.test(b.ab) && yes) bad.push(n + ' / ' + b.ab + ': passive ability nem kerül a chainre');
+      const kw = /^Kulcsszó: \[([A-Za-z' -]+?)(?: \d+)?\]/.exec(b.ab);
+      if (kw) { const t = kwType(kw[1]);
+        const want = kw[1] === 'Hidden' ? 'nem' : /Passive Ability and a Triggered/i.test(t) ? 'részben' : /Triggered Ability|Activated Ability/i.test(t) ? 'igen' : 'nem';
+        if (!ch.startsWith(want)) bad.push(n + ' / ' + b.ab + ': ' + want + ' kellene (' + t.slice(0, 60) + ')'); }
+    }));
+    expect(bad.slice(0, 20)).toEqual([]);
+    expect(Object.keys(cnt).length).toBeGreaterThan(5);
+    expect(cnt.nc).toBeGreaterThan(15); // az erőforrást adó abilityk (rune-ok nélkül: Gold, Seal gearek, legendek)
+  });
   it('a "nem fordulhat elő" okok mind ellenőrzöttek, és a kártyakészletre igazak', () => {
     const why = new Set<string>();
     Object.values(T).forEach((bl) => bl.forEach((b) => b.rows.forEach((r) => r.c.forEach((c) => { if (c.k === 'x') why.add(c.w); }))));

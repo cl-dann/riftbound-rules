@@ -257,7 +257,7 @@ function addAb(c: Card, lgA: string, ai: number, srcId: string, xBd: any[]): Sc 
   return {
     id: '', c: c.n, kind: 'add', f: 0, cs, x: { items: r.items.map((i: any) => i.name), st: { 'Falling Star': fs.instr.map((x: any) => x.st) }, has: ['Erőforrást ad'] },
     q: 'Az ellenfél Falling Starral lő két unitodra (Shipyard Skulker és Recruit). Aktiválod ' + art(c.n) + ' erőforrást adó abilityjét, és a kapott erőforrással Retreattel kézbe veszed a Recruitot. Reagálhat az ellenfél az abilityre?',
-    a: ['1. Az erőforrást adó ability nem kerül a chainre: azonnal resolve-ol, ezért rá nem lehet reagálni (430.2).', '2. A Retreat később került a chainre, ezért előbb resolve-ol (340.1): a Recruit a kezedbe kerül.', '3. A Falling Star resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l), '4. A kapott erőforrás csak arra költhető, amire a lap szövege engedi.'].join('\n'),
+    a: ['1. Az erőforrást adó ability a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért rá nem lehet reagálni (430.2, 337.2).', '2. A Retreat később került a chainre, ezért előbb resolve-ol (340.1): a Recruit a kezedbe kerül.', '3. A Falling Star resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l), '4. A kapott erőforrás csak arra költhető, amire a lap szövege engedi.'].join('\n'),
     r: sumRefs(refs),
   };
 }

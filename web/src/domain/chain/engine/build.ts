@@ -51,7 +51,7 @@ export function installBuild(X: EngineCtx) {
     let illegal:string|null=null;
     if(s.k==='ab'&&!s.ab)illegal='nincs kiválasztva ability';
     else if(s.k==='tg'&&!s.tr)illegal='nincs kiválasztva trigger';
-    else if(s.k==='ab'&&s.ab!.add){X.rows+=X.line('430.2, 337.2',esc(Verb)+' '+what+'. Erőforrást ad: azonnal resolve-ol, nem kerül a chainre, és nem lehet rá válaszolni.',0);X.story.push(Verb+' '+what+': azonnal erőforrást ad, nem kerül a chainre.');return true;}
+    else if(s.k==='ab'&&s.ab!.add){X.rows+=X.line('430.2, 337.2',esc(Verb)+' '+what+'. Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, és nem lehet rá válaszolni.',0);X.story.push(Verb+' '+what+': azonnal erőforrást ad, nem kerül a chainre.');return true;}
     else if(s.k!=='tg'&&!empty&&!(tm==='reaction'||tm==='hidden'&&s.from==='facedown'||X.ambushOK(s,c))&&(s.illTiming=true))illegal=X.ambushWhy(s,c)||(s.k==='ab'?'az ability':'a lap')+' nem [Reaction]'+(tm==='hidden'?' (kézből; csak facedown-ból kapna [Reaction]-t)':'')+', ezért amíg van valami a chainen, nem jöhet';
     if(!illegal&&s.k==='tg'&&s.src&&X.O[s.src!]&&!['board','legend'].includes(X.O[s.src!].zone)&&!s.tr!.dk)illegal='a trigger forrása nincs a boardon';
     if(!illegal&&s.repBad){illegal=s.repBad;}

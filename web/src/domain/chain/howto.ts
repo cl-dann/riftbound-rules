@@ -96,7 +96,7 @@ export function howItWorks(c: CardLike): HowBlock[] {
     const ab = abs.find((a) => !a.empower && !a.equip && l.startsWith(a.cost.trim()) && l.slice(a.cost.trim().length).trim().startsWith(':'));
     if (ab) {
       const steps: HowStep[] = [{ t: 'Költség, az aktiváláskor fizeted: ' + q(costTxt(ab.cost)) + '.', r: '377' }, timing(l, 'aktiválható')];
-      if (ab.add) steps.push({ t: 'Erőforrást ad: nem kerül a chainre, azonnal lefut, nem lehet rá reagálni.', r: '430.2' });
+      if (ab.add) steps.push({ t: 'Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért nem lehet rá reagálni.', r: '430.2, 337.2' });
       else steps.push(...body(ab.eff, 'Az ability a chainre kerül, és ha senki nem válaszol, resolve-ol.', '377, 340.1', 'play'));
       last = { title: 'Activated ability: ' + q(costTxt(ab.cost)), steps }; blocks.push(last); return;
     }
@@ -116,8 +116,10 @@ export function howItWorks(c: CardLike): HowBlock[] {
       if (eff) steps.push(...body(eff, 'A spell a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '340.1', 'play', eff + ' ' + optRaw.join(' ')).filter((x) => !(spellOpts.length && x.t.startsWith(ACT.modal[0]))));
       if (spellOpts.length) steps.push({ t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; resolve-kor csak az fut le.', r: '355.3' }, ...spellOpts);
       steps.push({ t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
-    } else if (c.t === 'Unit') steps.push({ t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
-    else steps.push({ t: 'Resolve-kor a gear a boardra kerül, és ott marad, amíg el nem távolítják.', r: '147' });
+    } else if (c.t === 'Unit') steps.push({ t: 'A unit a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
+      { t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
+    else steps.push({ t: 'A gear a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
+      { t: 'Resolve-kor a gear a boardra kerül, és ott marad, amíg el nem távolítják.', r: '147' });
     blocks.unshift({ title: 'Kijátszás', steps });
   } else if (extraCost.length) blocks.unshift({ title: 'Költség', steps: extraCost });
   if (kws.length) blocks.splice(blocks[0] && blocks[0].title === 'Kijátszás' ? 1 : 0, 0, { title: 'Keywordök', steps: kws });

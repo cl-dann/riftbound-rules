@@ -33,7 +33,7 @@ describe('Működés lépésenként', () => {
   });
   it('keyword a szójegyzékből, Add ability chain nélkül, Choose one módok', () => {
     expect(steps('Kennen, Keeper of Balance')[1]).toMatch(/^Keywordök: \[Hidden\]: /);
-    expect(howItWorks(findCard("Kai'Sa, Daughter of the Void")!)[0].steps[2]).toEqual({ t: 'Erőforrást ad: nem kerül a chainre, azonnal lefut, nem lehet rá reagálni.', r: '430.2' });
+    expect(howItWorks(findCard("Kai'Sa, Daughter of the Void")!)[0].steps[2]).toEqual({ t: 'Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért nem lehet rá reagálni.', r: '430.2, 337.2' });
     expect(steps('Rocket Barrage').join(' ')).toContain('Választható mód: "Deal 4 to a unit in a base." | Választható mód: "Kill a gear."');
   });
   it('kézzel írt lépéssor (ws): a meta lapoknál megvan, a szabályszámok léteznek, egy lépés egy mondat, kötőjel nélkül', () => {

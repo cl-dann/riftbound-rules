@@ -63,7 +63,7 @@ export function interactions(c: CardLike): IBlock[] {
     const opts: string[] = []; for (let j = i + 1; j < src.length && src[j].k === 'opt'; j++) opts.push(src[j].e);
     const title = s.k === 'trig' ? 'Trigger: ' + q(s.why || '') : s.k === 'act' ? 'Activated ability: ' + q((s.cost || '').replace(/\[>\]/g, '').trim()) : 'Spell';
     const cs = cases(c, s.k, s.e, opts);
-    if (s.k === 'act' && /\[Add\]/.test(s.e)) cs.unshift({ t: 'Erőforrást ad: nem kerül a chainre, azonnal lefut, ezért nem lehet rá reagálni és nem counterelhető.', r: '430.2' });
+    if (s.k === 'act' && /\[Add\]/.test(s.e)) cs.unshift({ t: 'Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért nem lehet rá reagálni és nem counterelhető.', r: '430.2, 337.2' });
     if (cs.length) out.push({ title, cases: cs });
   });
   const txt = c.txt || ''; const gen: ICase[] = [];

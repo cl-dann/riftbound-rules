@@ -224,7 +224,7 @@ const TG_EFF: Record<string, number[]> = { unit: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 
 const ZONE = new Set([0, 2, 3, 4]);
 
 /* ---------- egy ability blokk ---------- */
-type Raw = { ab: string; k?: 'stat'; b?: MtBase; rows: [number, string, Cell[]][]; nm?: string; pk?: number; bs?: string };
+type Raw = { ab: string; k?: 'stat'; ch?: string; nc?: 1; b?: MtBase; rows: [number, string, Cell[]][]; nm?: string; pk?: number; bs?: string };
 const UNTRACKED: string[] = [];
 function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string, kind: Ctx['kind'], src: Obj, pre: Step[] = [], death = false): Raw {
   const tg0 = tgOf(eff); const tg = tg0 || [];
@@ -483,7 +483,10 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     else cell = U('nincs próba');
     rows.push([ei, ei === 10 ? (kw ? 'a kulcsszóra' : 'a folyamatos hatásra') : ei === 11 ? 'a lap damage-ére' : kind === 'legend' ? 'a legendre' : kind === 'bf' ? 'a battlefieldre' : 'a forrásra', [cell]]);
   }
-  return { ab: kw ? 'Kulcsszó: ' + line.replace(/\s+/g, ' ').trim() : (addc ? 'Kijátszási költség: "' : playLine ? 'Kijátszáskor érvényes: "' : 'Folyamatos hatás: "') + clean(line) + '"', k: 'stat', rows };
+  const trigLike = unparsed && !repl && !playLine && /\b(when|whenever|at the (?:start|end)|the first time)\b/i.test(line);
+  const replLike = !kw && !addc && !playLine && (repl || (/\bwould\b/i.test(line) && !trigLike));
+  const ch = kw ? kwChain(kw) : addc ? CH.addc : playLine ? CH.playLine : replLike ? CH.repl : trigLike ? CH.trigUnparsed : CH.passive;
+  return { ab: kw ? 'Kulcsszó: ' + line.replace(/\s+/g, ' ').trim() : (addc ? 'Kijátszási költség: "' : playLine ? 'Kijátszáskor érvényes: "' : trigLike ? 'Trigger (az elemző nem bontja): "' : replLike ? 'Replacement: "' : 'Folyamatos hatás: "') + clean(line) + '"', k: 'stat', ch, rows };
 }
 const gearX = (ei: number) => ei === 1 ? XR.gearRecall : ei === 4 ? XR.unitOnly('a banish és visszajátszás (Thrill of the Hunt, Temporal Breach, Arcane Shift, Portal Rescue)', '428.1') : ei === 5 ? XR.stunUnit : ei === 6 ? XR.gearMove : ei === 9 ? XR.gearMight : ei === 12 ? XR.copyUnit : XR.buffUnit;
 const KW_TRIG: Record<string, string> = { Temporary: 'Triggered', Vision: 'Triggered', Hunt: 'Triggered', Disarm: 'Triggered', 'Quick-Draw': 'Triggered', Weaponmaster: 'Triggered', Deploy: 'Triggered' };
@@ -526,6 +529,33 @@ function staticLines(c: Card): [string, string | null][] {
 let CURWHY = '';
 const LOCT: [RegExp, string, string][] = [[/\bWhen I conquer\b/i, 'a conquer', '383.4.c.2.a'], [/\bWhen I hold\b/i, 'a hold', '383.4.d'], [/\bWhen I (?:attack or defend|defend)\b/i, 'a támadás vagy a védekezés', '383.4.e, 383.4.f'],
   [/\bWhen I attack\b/i, 'a támadás', '383.4.e'], [/\bWhen I win a combat\b/i, 'a combat', '468.3.a']];
+/* "Chainre kerül" sor blokkonként (a felhasználó kérése, 2026-12-01): a Core Rules szerint, szabályszámmal; a kulcsszó fajtája a
+   rules.json 8xx.1 mondatából ("X is a Passive Ability keyword"), így generált és a teszt ellenőrzi */
+export const CH = {
+  spell: 'igen: a spell kijátszáskor a chainre kerül, a resolve előtt lehet rá reagálni (328.1, 329)',
+  trig: 'igen: a triggered ability a chainre kerül, a resolve előtt lehet rá reagálni (383.3)',
+  playTrig: 'igen: a lap maga a finalizálás után azonnal resolve-ol, nincs rá reakció-ablak (337.2); a play trigger utána külön kerül a chainre, arra lehet reagálni (383.4.a.2)',
+  ab: 'igen: az activated ability a chainre kerül, a resolve előtt lehet rá reagálni (377)',
+  add: 'igen, de azonnal resolve-ol: az erőforrást adó ability a finalizálás után rögtön lefut, nem lehet rá reagálni (430.2, 337.2)',
+  addc: 'nem: kiegészítő költség, a lap kijátszásának része, külön nem kerül a chainre (328.1)',
+  playLine: 'nem: a kijátszásra vagy a belépésre ható passive ability, külön nem kerül a chainre (366.1, 328.1)',
+  repl: 'nem: replacement effect, passive ability, a helyettesített esemény helyett történik, nem kerül a chainre (368.1, 328.1)',
+  trigUnparsed: 'igen: triggered ability, amikor triggerel, a chainre kerül (383.3); az elemző ezt a sort nem bontja',
+  passive: 'nem: passive ability, amíg a lap a boardon van, folyamatosan érvényes, nem kerül a chainre (365.1, 328.1)',
+};
+const RULES: [string, string][] = JSON.parse(readFileSync('src/generated/rules.json', 'utf8'));
+export function kwChain(kw: string): string {
+  const r = KW_RULE[kw] || ''; const t = (RULES.find((x) => x[0] === r) || [])[1] || ''; const k = '[' + kw + ']';
+  if (kw === 'Hidden') return 'nem: az elrejtés nem nyit chaint (811.1.c.2); a facedownból kijátszott lap ezután rendesen a chainre kerül (328.1)';
+  if (/Deck Constraint/i.test(t)) return 'nem: a ' + k + ' decképítési szabály (' + r + ')';
+  if (/Passive Ability and a Triggered Ability/i.test(t)) return 'részben: a ' + k + ' passive és triggered ability kulcsszó (' + r + '); a triggered része a chainre kerül (383.3), a passive része nem (328.1)';
+  if (/Triggered Ability keyword/i.test(t)) return 'igen: a ' + k + ' triggered ability kulcsszó (' + r + '); amikor triggerel, a chainre kerül (383.3)';
+  if (/Activated Ability keyword/i.test(t)) return 'igen: a ' + k + ' activated ability kulcsszó (' + r + '); az aktiválása a chainre kerül (377)';
+  if (/Passive Ability keyword/i.test(t)) return 'nem: a ' + k + ' passive ability kulcsszó (' + r + '), folyamatosan érvényes, nem kerül a chainre (328.1)';
+  if (/Optional Additional Cost keyword/i.test(t)) return 'nem: a ' + k + ' kiegészítő költség (' + r + '), a lap kijátszásának része, külön nem kerül a chainre (328.1)';
+  if (/Dependent Keyword/i.test(t)) return 'nem önállóan: a ' + k + ' függő kulcsszó (' + r + '), a hozzá kapcsolt szöveg része';
+  return 'nem: a ' + k + ' kulcsszó (' + r + '), nem kerül a chainre (328.1)';
+}
 const SP_PRE: Step[] = [card('Rune Prison', 'A', ['b1']), card('Gust', 'B', ['b0'])];
 /* ---------- kötegek ---------- */
 function batch1(): Set<string> {
@@ -551,7 +581,7 @@ function cardBlocks(c: Card): Raw[] {
     /* spellt választó lap (counter, Mystic Reversal): az ellenfél Gust spellje a chainen (te Rune Prisonnel kezdtél), erre választ */
     const spT = (tgOf(eff) || []).includes('s0'); const pre = spT ? SP_PRE : [];
     const a = blockFor(lg, [], (t) => card(c.n, 'A', t.map((x) => (x === 's0' && spT ? 's1' : x))), eff, 'spell', srcObj('s' + pre.length, 'spell', false), pre);
-    if (a) blocks.push({ ...a, ab: 'Spell' });
+    if (a) blocks.push({ ...a, ab: 'Spell', ch: CH.spell });
   } else {
     (triggersOf(c) as any[]).forEach((t, ti) => {
       const isPlay = /^when you play (?:or move )?(?:me|this)\b(?! or at\b)/i.test(t.why || '') && !isLegend;
@@ -559,15 +589,15 @@ function cardBlocks(c: Card): Raw[] {
       const pre = UG[c.n] || []; CURWHY = t.why || '';
       const a = blockFor(lg, isPlay ? [] : xBd, (tg) => (isPlay ? card(c.n, 'A', tg, { loc, ...(t.modal ? { mode: 0 } : {}), ...(/^you may pay [^.]*as an additional cost/im.test(stripRem(c.txt || '')) || /^as you play (?:me|this), you may pay/im.test(c.txt || '') ? { addc: true } : {}) }) : { k: 'tg', src: srcId, ti, pl: 'A', tg, ...(t.modal ? { mode: 0 } : {}) }),
         eff, isPlay ? 'play' : isLegend ? 'legend' : 'trig', isPlay ? srcObj('s' + pre.length, kind0, loc === 'base') : srcObj(srcId, kind0, loc === 'base'), pre, /^(?:Deathknell|When I die)\b/i.test(t.why || ''));
-      if (a) blocks.push({ ...a, ab: 'Trigger: "' + clean(t.why || t.label) + '"' });
+      if (a) blocks.push({ ...a, ab: 'Trigger: "' + clean(t.why || t.label) + '"', ch: isPlay && (c.t === 'Unit' || c.t === 'Gear') ? CH.playTrig : CH.trig });
     });
     (abilitiesOf(c) as any[]).forEach((ab, ai) => {
-      if (ab.add) { /* az erőforrást adó [Reaction] ability azonnal resolve-ol, nem kerül a chainre (445.2.c): a chainen oszlop nem fordulhat elő */
+      if (ab.add) { /* az erőforrást adó ability a finalizálás után azonnal resolve-ol (430.2, 337.2): a chainen oszlop nem fordulhat elő, a felület elrejti (nc) */
         const f = fallback(ab.eff, isLegend ? 'legend' : 'ab', srcObj(srcId, kind0, loc === 'base'), [], false, 'az erőforrást adó ability próbáját az elemző nem futtatja');
-        f.rows.forEach((r) => { if (r[0] === 10) r[1] = 'az abilityre'; r[2][1] = X('az erőforrást adó ability azonnal resolve-ol, nem kerül a chainre, így közben nincs mire reagálni', '445.2.c, 430.3'); });
-        blocks.push({ ...f, ab: 'Ability: "' + clean(ab.label || ab.cost) + '"' }); return; }
+        f.rows.forEach((r) => { if (r[0] === 10) r[1] = 'az abilityre'; r[2][1] = X('az erőforrást adó ability a finalizálás után azonnal resolve-ol, így a chainen nincs reakció-ablak', '430.2, 337.2'); });
+        blocks.push({ ...f, ab: 'Ability: "' + clean(ab.label || ab.cost) + '"', ch: CH.add, nc: 1 }); return; }
       const a = blockFor(lg, xBd, (tg) => ({ k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg }), ab.eff, isLegend ? 'legend' : 'ab', srcObj(srcId, kind0, loc === 'base'));
-      if (a) { a.rows.forEach((r) => { if (r[0] === 10) r[1] = 'az abilityre'; }); blocks.push({ ...a, ab: 'Ability: "' + clean(ab.label || ab.cost) + '"' }); }
+      if (a) { a.rows.forEach((r) => { if (r[0] === 10) r[1] = 'az abilityre'; }); blocks.push({ ...a, ab: 'Ability: "' + clean(ab.label || ab.cost) + '"', ch: CH.ab }); }
     });
     let probed = false;
     if (!staticLines(c).length && !blocks.length) blocks.push(staticBlock(c, clean(c.txt || ''), null)); // csak emlékeztető szöveg (Reflection)
@@ -588,7 +618,7 @@ it('táblázat', () => {
     mkdirSync('src/domain/chain/mitortenik', { recursive: true });
     for (let n = 0; n < MT_CHUNKS; n++) {
       const D = new Map<string, number>(); const DA: any[] = []; const C: Record<string, any> = {};
-      Object.keys(all).filter((k) => mtChunkOf(k) === n).sort().forEach((k) => { C[k] = all[k].map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map((cl) => enc(cl, D, DA))]) })); });
+      Object.keys(all).filter((k) => mtChunkOf(k) === n).sort().forEach((k) => { C[k] = all[k].map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map((cl) => enc(cl, D, DA))]) })); });
       writeFileSync('src/domain/chain/mitortenik/mt_' + n + '.json', JSON.stringify({ D: DA, C }));
     }
     return;
@@ -602,7 +632,7 @@ it('táblázat', () => {
     const blocks = cardBlocks(c);
     stat.cards++; stat.blocks += blocks.length;
     blocks.forEach((b) => b.rows.forEach((r) => { stat.rows++; r[2].forEach((x) => { stat[x.k]++; }); }));
-    out[c.n] = blocks.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map(({ v: _v, ...rest }) => rest)] as [number, string, Cell[]]) }));
+    out[c.n] = blocks.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map(({ v: _v, ...rest }) => rest)] as [number, string, Cell[]]) }));
     EXP[c.n] = blocks.map((b) => ({ nm: b.nm, pk: b.pk, bs: b.bs, v: b.rows.map((r) => r[2].map((x) => (x.v ? x.k + ':' + x.v : x.k))) }));
   });
   const path = only ? '/tmp/mt/only_' : 'unit/gen/mtraw_';
