@@ -48,7 +48,7 @@ export function Interactions({ card, onLeave }: { card: Card; onLeave: () => voi
       if (!on) return;
       const gen = ([...g1.default, ...g2.default, ...g3.default] as GenSc[]).filter((x) => x.c === card.n)
         .map((x): Sc => ({ id: x.id, q: x.q, a: x.a, refs: x.r, flag: x.f, cs: x.cs ? () => G.genCs(x.cs!) : null, why: x.why }));
-      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => ((P.default as Record<string, string[]>)[x.id] || []).includes(card.n) && mentions(x.q + ' ' + x.a + ' ' + (x.note || ''), card.n)), ...gen];
+      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => ((P.default as Record<string, string[]>)[x.id] || []).includes(card.n) && mentions(x.q + ' ' + x.a, card.n)), ...gen];
       setD({ blocks: mt ? [] : I.interactions(card), mt, notes: S.NOTES[card.n] || [], sc });
       if (mt) setGc(() => G.genCs);
     });

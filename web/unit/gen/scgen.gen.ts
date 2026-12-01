@@ -298,10 +298,12 @@ const TEXT: Record<string, { q: string; a: string; r: string; f: number; why: st
     a: '1. A "banished with me" kapcsolat Jhinhez mint objektumhoz kötődik (108.6).\n2. Ha Jhin elhagyja a boardot, az új objektum már nem ismeri a korábban vele banishelt lapokat, ezért egy később kijátszott Jhin nem számolja őket (359.3.e.12).\n3. A banishelt spellek a Banishmentben maradnak.' },
 };
 const PLAYER_ONLY = /\b(draw|channel|score|ready your legend|Gold gear token|\[Add\]|discard)\b/i;
-function bfText(c: Card): Sc {
+function bfText(c: Card): Sc | null {
   const line = (c.txt || '').split('\n').map(stripRem).filter(Boolean)[0] || '';
   const trig = /^(When|At the start)\b/i.test(line);
   const units = /\b(unit|units)\b/i.test(line) && !PLAYER_ONLY.test(line);
+  /* activated ability ("[A][A]: Draw 1", Black Market) vagy unitra nem ható folyamatos hatás (Aspirant's Climb): a unit kézbe vétele nem érinti, nincs forgatókönyv */
+  if (!trig && (!units || /^[^.]*\]:/.test(line))) return null;
   const qq = trig ? Art(c.n) + ' triggere (' + q(line.split(',')[0]) + ') a chainen van. Az ellenfél válaszként a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?'
     : 'A ' + q(line) + ' hatás érvényes ' + art(c.n) + ' battlefielden. Az ellenfél a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?';
   const a = trig ? (units
@@ -364,7 +366,7 @@ function forCard(c: Card, lgA: string): { sc: Sc[]; text: Sc[] } {
   if (!sc.length && !COVERED.has(c.n)) {
     const t = TEXT[c.n];
     if (t) text.push({ id: '', c: c.n, kind: 'szoveg', ...t });
-    else if (c.t === 'Battlefield') text.push(bfText(c));
+    else if (c.t === 'Battlefield') { const b = bfText(c); if (b) text.push(b); }
     else MISSING.push(c.n);
   }
   return { sc, text };

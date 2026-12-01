@@ -78,7 +78,9 @@ function summ(it: any, bIt: any = null): Cell {
     return H('teljesen lefut', was.length ? 'most minden utasítás végrehajtódik, az alapesetben elmaradt: ' + was.map(qi).join(', ') : 'most minden utasítás végrehajtódik, az alapesetben nem', refs || '359.3.e.6');
   }
   if (!st.includes('executed') && !st.includes('partial')) return H('nem fut le', 'egyik utasítás sem hajtódik végre: ' + not.map((x: any) => qi(x) + ' (' + (ST_W[x.st] || x.st) + ')').join(', '), refs || '359.3.e.6');
-  return H('részben lefut', 'nem fut le teljesen: ' + not.map((x: any) => qi(x) + ' (' + (ST_W[x.st] || x.st) + ')').join(', '), refs || '359.3.e.6');
+  /* ami most lefut, de az alapesetben nem (Blood Money kontrollváltás után: a "friendly" ág az "enemy" helyett) */
+  const nw = bIt ? it.instr.filter((x: any, i: number) => x.st === 'executed' && bIt.instr[i] && bIt.instr[i].st !== 'executed') : [];
+  return H('részben lefut', 'nem fut le teljesen: ' + not.map((x: any) => qi(x) + ' (' + (ST_W[x.st] || x.st) + ')').join(', ') + (nw.length ? '; helyette végrehajtódik: ' + nw.map(qi).join(', ') : ''), refs || '359.3.e.6');
 }
 
 /* ---------- a kártyakészletre igaz "nem fordulhat elő" okok (a teszt a kártyakészleten ellenőrzi) ---------- */
@@ -123,7 +125,9 @@ const TGO: Record<string, Omit<Obj, 'o' | 'src'>> = { b0: { id: 'b0', kind: 'uni
   b5: { id: 'b5', kind: 'unit', ctrl: 'B', base: false }, b6: { id: 'b6', kind: 'unit', ctrl: 'A', base: false }, b7: { id: 'b7', kind: 'unit', ctrl: 'B', base: false } };
 const card = (n: string, pl: 'A' | 'B', tg: string[], o: any = {}) => ({ k: 'card', n, pl, from: 'hand', tg, ext: {}, ...o });
 /** egy másik friendly unit a Deathgrip második célpontjához */
-const mate = (o: Obj) => (o.ctrl === 'A' ? ['b0', 'b6', 'b4'] : ['b5', 'b7', 'b1']).find((x) => x !== o.id)!;
+/* a lap hatása után már nem a boardon lévő lap nem lehet a második célpont (Beast Below: a Shipyard Skulker #1 kézbe ment) */
+let GONE = new Set<string>();
+const mate = (o: Obj) => { const c = (o.ctrl === 'A' ? ['b0', 'b6', 'b4'] : ['b5', 'b7', 'b1']).filter((x) => x !== o.id); return c.find((x) => !GONE.has(x)) || c[0]; };
 const opp = (p: 'A' | 'B') => (p === 'A' ? 'B' : 'A');
 const art = (n: string) => (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(n) ? 'az ' : 'a ');
 const whoWhat = (e: Step) => (e.pl === 'A' ? 'Te ' : 'Az ellenfél ') + art(e.n) + e.n + ' lappal' + (e.from === 'facedown' ? ' (facedownból)' : '');
@@ -247,6 +251,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   const S = mkS(tg); TGIDS = tg;
   const B: MtBase = { l: lg, ...(BF ? { f: BF } : {}), ...(x.length ? { x } : {}), pre, S };
   const base = tg0 === null ? null : run(mtSpec(B, [], 1));
+  GONE = new Set(base && base.objs ? Object.keys(base.objs).filter((k) => base.objs[k].zone !== 'board') : []);
   const pick = (a: any[]) => (pre.length ? a[a.length - 1] : a[0]);
   const bIt = base && !illegal(base) && !unsure(base) ? pick(base.items.filter((i: any) => i.name.startsWith(CUR))) : null;
   /* az alaphelyzet nem futtatható: a szabályból levezetett cellák maradnak, a többi "nem számolt" az okkal */
@@ -255,7 +260,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   /* a feltételezést kimondó tagmondat (például "Te választása: nincs megadva") */
   const unsWhy = niceWhy((unsRow.split(/(?<=[^0-9]\.)\s+|;\s*/).find((x) => /nincs megadva|nem követi|nem követett|feltételez/.test(x)) || '').replace(/^"[^"]*":\s*/, ''));
   if (!bIt) return fallback(eff, kind, src, tg, death, tg0 === null ? 'az elemző a lap célpontjait nem bontja próbahelyzetre, így a próbák nem futnak'
-    : !base ? 'az elemző hibával állt meg' : illegal(base) ? (illWhy ? 'a próba-pályán a lap nem használható szabályosan (' + illWhy + '), így a próbák nem futnak'
+    : !base ? 'az elemző hibával állt meg' : illegal(base) ? (src.kind === 'bf' && /nincs kiválasztva ability/.test(illWhy) ? 'a Chain építő a battlefield activated abilityjét a próba-pályán nem aktiválja, így a próbák nem futnak' : illWhy ? 'a próba-pályán a lap nem használható szabályosan (' + illWhy + '), így a próbák nem futnak'
       : src.kind === 'bf' ? 'a Chain építő a battlefield triggerét a próba-pályán nem teszi a chainre, így a próbák nem futnak' : 'a lap eleme a próba-pályán nem kerül a chainre, így a próbák nem futnak')
     : unsure(base) ? 'a lap hatása olyan adattól függ, amit a próba-pálya nem ad meg' + (unsWhy ? ' (' + unsWhy + ')' : '') + ', így a próbák nem futnak'
     : 'a trigger feltétele a próba-pályán nem teljesül, így a próbák nem futnak', tg0 !== null);
@@ -379,6 +384,9 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
      az nem bizonyíték (a hivatkozás a 359.3.e.12 szerint elmaradhat), ezért nem számolt */
   if (o.src && (ZONE.has(ei) || ei === 1 || ei === 6) && /\b(?:my|me|I|I'm|here|there)\b/.test(c.eff.replace(/\b(?:besides|other than|except|than) me\b/g, '')) && sig(it) === sig(bIt) && resText(r, it) === resText(base, bIt))
     return U('az ability a forrására hivatkozik ("my", "me", "here"); hogy a hivatkozás a forrás távozása vagy helyváltása után elmarad-e, azt az elemző itt nem bontja');
+  /* a chainen visszajátszott forrás play triggere újra triggerel (Bilgewater Tracker, Blastcone Fae): a különbség az új trigger, nem ez az elem */
+  if (ei === 4 && o.src && c.kind === 'play' && sig(it) === sig(bIt)) { const { ex: _x, ...cb2 } = cellBase;
+    return H('új trigger', 'ez az elem ugyanúgy lefut; a visszajátszott lap új objektum, a play triggere újra triggerel, a célpontját újra választod', '359.3.e.4, 383.4.a.2', { ...cb2, l: W + '. ' + long(it), v: sig(it) }); }
   return cmp(r, it, base, bIt, o.src ? 'nem hivatkozik a forrásra, ezért ugyanígy lefut' : o.kind === 'spell' ? 'a hatás ugyanígy lefut' : 'a célpont a resolve-kor is legális, ugyanígy lefut', o.src ? '359.3.f.2' : '359.3.e.5, 359.3.e.6', W, cellBase, ei, 0);
 }
 const who = (P: Plan) => P.who || P.e.map(whoWhat).join(', utána ');
@@ -412,7 +420,10 @@ function stateDiff(base: R, r: R, excl: Set<string>): string[] {
 /** a resolve sor eltérése mondatonként: mi marad el, mi jön helyette */
 function textDiff(a: string, b: string): string {
   const sp = (s: string) => clean(s).replace(/\s*\((?:\d{3}[\d.a-z]*(?:, )?)+\)/g, '').split(/(?<=\.)\s+|\s*\|\s*/).map((x) => x.trim()).filter((x) => x && !/resolve-ol\.?$/.test(x));
-  const A = sp(a); const B = sp(b); const rem = A.filter((x) => !B.includes(x)); const add = B.filter((x) => !A.includes(x));
+  const A = sp(a); const B = sp(b);
+  /* multihalmaz: az ismétlődő mondat (Bellows Breath: még egy "Lethal damage") is különbség */
+  const minus = (X: string[], Y: string[]) => { const y = Y.slice(); return X.filter((x) => { const i = y.indexOf(x); if (i < 0) return true; y.splice(i, 1); return false; }); };
+  const rem = minus(A, B); const add = minus(B, A);
   const cut = (L: string[]) => { const t = L.join(' '); return t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '...' : t; };
   if (rem.length && add.length) return 'az alapeset helyett: ' + cut(add) + ' (alapesetben: ' + cut(rem) + ')';
   if (rem.length) return 'elmarad: ' + cut(rem);

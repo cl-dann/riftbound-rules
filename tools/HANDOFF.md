@@ -128,8 +128,9 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0079 végigolvasva (80 lap, Abandon ... Battlefield Armorer);
-  ebben a munkamenetben 40 lap (0040-0079); export /tmp/lapok 0-79.
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
+  ebben a munkamenetben 80 lap (0040-0119); export /tmp/lapok 0-119. Szűkített olvasat: `python3 /tmp/rv/slim.py <rd kimenet>`
+  (az Együtt működik azonos okú partnerei közül 3).
   Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
   Újragenerálás: `/tmp/rv/regen.sh` (a 4 köteg és a PACK, kb. 1,5 perc), `/tmp/rv/regensc.sh` (forgatókönyvek és part.json),
   utána `npm run build` (synergy.json) és az export. Elemző próba: `/tmp/rv/pr.sh '<spec tömb>'` (ROWS=1 OBJS=1; a
@@ -200,6 +201,30 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      JAVÍTVA (csak az alapesettől eltérő állapotú utasítás).
   30. Együtt működik: költségfeltétel "kijátszására épít" a megnézett lapok közüli húzásnál (Fate Weaver: "kiválasztására") és a
      "When you play me, ... kill a gear with cost" mondatnál (Pickpocket, nem kijátszás): JAVÍTVA.
+  31. (0080-tól) "choose a battlefield ... an enemy unit there" (Bedeviling Stranger, Crescent Strike, For Demacia!, Moonfall,
+     Siphon Power): a "there" a forrás helyének számított, a célpont Ignored lett: JAVÍTVA (`engine/targeting.ts`: a választott
+     battlefield).
+  32. Próba második célpontja (Deathgrip) a lap hatására már kézben lévő unit volt ("nem használható", Beast Below): JAVÍTVA
+     (`mate` a boardon maradt unitot választja).
+  33. "lefut, más eredménnyel: ... a resolve sor eltér" homályos összegzés, ha csak egy mondat ismétlődik (Bellows Breath: még egy
+     "Lethal damage"): JAVÍTVA (multihalmaz különbség).
+  34. A chainen visszajátszott forrás play triggere új triggert ad, a cella a másik trigger mellékhatását írta ki (Bilgewater
+     Tracker, Blastcone Fae): JAVÍTVA ("új trigger": ez az elem ugyanúgy lefut).
+  35. Példák: a belső `note` mező is számított említésnek (Rek'Sai és Sanctum példa a Bilgewater Trackernél): JAVÍTVA
+     (`Interactions.tsx`: csak a kérdés és a válasz).
+  36. Battlefield szöveges forgatókönyve activated abilityre és unitra nem ható passive-ra ("A folyamatos hatás mindig arra hat,
+     ami éppen ott van", Black Market, Aspirant's Climb): JAVÍTVA, ilyenkor nincs forgatókönyv (`bfText`).
+  37. Működés lépésenként: a TRIG_LINE-nal nem bontott trigger ("For each player, the first time each turn ...", Black Rose
+     Sanctum) "Folyamatos hatás" volt: JAVÍTVA ("Triggered ability" blokk).
+  38. "Choose one and banish it" (Blind Fury, Drakehound Packmaster) módválasztásnak (355.3) számított: JAVÍTVA (`actions.ts`,
+     `parser.ts`, a lépéssorban "Választás a megnézett vagy felfedett lapok közül", 355.18).
+  39. Spell reflexív "then do this:" kettőspontja activated ability költségeként (Bone Skewer, Arise!, Mirror Image, Death from
+     Below, Disintegrate, Dragon's Rage, Guards!, Wild Claw, Alpha Strike): JAVÍTVA (`abilitiesOf`).
+  40. Összegzés: ami az alapesethez képest most lefut, "helyette végrehajtódik" (Blood Money kontrollváltás után a "friendly" ág).
+- Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
+  ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
+  lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
+  Blighted Battleaxe és más Equipment Effect Text triggere nem kap blokkot a táblázatban.
 - Ellenőrzési pont minden lapnál (a felhasználó, 2026-12-01: "kerülhet-e chainre az adott lapnak a képessége vagy sem?"):
   minden ability-blokk fejlécében generált "Chainre kerül: igen/nem/részben" sor okkal és szabályszámmal (`mtgen.gen.ts` `CH`,
   `kwChain`: a kulcsszó fajtája a rules.json 8xx.1 mondatából; teszt: `unit/mitortenik.test.ts`, független orákulummal). Spell
@@ -217,7 +242,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
-- Következő lap: 0080 Beast Below.
+- Következő lap: 0120 Brush.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

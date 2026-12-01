@@ -112,6 +112,9 @@ export function howItWorks(c: CardLike): HowBlock[] {
     /* a COST_LINE-on kívüli kiegészítő költség ("You may exhaust your legend as an additional cost to play me", Bard, Mercurial) */
     if (/\bas an additional cost\b/i.test(l) && c.t !== 'Spell') { extraCost.push({ t: 'További költség, a kijátszáskor fizeted: ' + q(l) + '.', r: '204.2' }); return; }
     if (SELF_PLAY.test(l) && PLAY_MOD.test(l) && ['Unit', 'Gear'].includes(c.t)) { const er = /enters? ready/i.test(l); playMods.push({ t: (er ? 'Belépéskor érvényes: ' : 'Kijátszáskor érvényes: ') + qe(l), r: er || /\bI enter\b/i.test(l) ? '369.3' : '366.2.a' }); if (er) enterReady.push(l); return; }
+    /* a TRIG_LINE-nal nem bontott trigger ("For each player, the first time each turn ... dies here", Black Rose Sanctum) nem folyamatos hatás */
+    if (/\b(?:when|whenever|the first time|at the (?:start|end) of)\b/i.test(l.replace(/"[^"]*"/g, '')) && !/\bwould\b/i.test(l) && !/^(?:while|as long as)\b/i.test(l)) {
+      blocks.push({ title: 'Triggered ability', steps: [{ t: 'Akkor triggerel, amikor a feltétel teljesül: ' + qe(l), r: '383.1' }, { t: 'A triggered ability a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', r: '383.3, 340.1' }] }); return; }
     statics.push({ t: (c.t === 'Battlefield' ? 'Amíg a battlefield játékban van, érvényes: ' : c.t === 'Legend' ? 'Amíg a legend a Legend Zone-ban van, érvényes: ' : 'Amíg a lap a boardon van, érvényes: ') + qe(l), r: c.t === 'Legend' || c.t === 'Battlefield' ? '363' : '363, 365.1' });
   });
   /* kijátszás: a spell, a unit és a gear (token nélkül) */
@@ -133,6 +136,8 @@ export function howItWorks(c: CardLike): HowBlock[] {
     blocks.unshift({ title: 'Kijátszás', steps });
   } else if (extraCost.length) blocks.unshift({ title: 'Költség', steps: extraCost });
   if (kws.length) blocks.splice(blocks[0] && blocks[0].title === 'Kijátszás' ? 1 : 0, 0, { title: 'Keywordök', steps: kws });
+  /* "Choose one and banish it" (Blind Fury, Drakehound Packmaster): a felfedett lapok közüli választás, nem mód (355.3 csak felsorolt módoknál) */
+  if (!/choose one[^.\n]*(?:\u2014|:)\s*$|choose one\s*(?:\u2014|:)/im.test(c.txt || '')) blocks.forEach((b) => b.steps.forEach((st) => { if (st.t.startsWith(ACT.modal[0] + ':')) { st.t = 'Választás a megnézett vagy felfedett lapok közül: ' + st.t.slice(ACT.modal[0].length + 2); st.r = '355.18'; } }));
   if (playMods.length) blocks.push({ title: 'Kijátszáskor és belépéskor', steps: playMods });
   if (statics.length) blocks.push({ title: 'Folyamatos hatás', steps: statics });
   return blocks;

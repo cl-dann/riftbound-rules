@@ -21,7 +21,7 @@ export function actOf(t:string):Act{const e=String(t||'').replace(/^[-\u2014\u20
   if(/^for each friendly unit, you may spend its buff to ready it\b/i.test(e))return {k:'spendBuffReady'};
   if(/^ignore \[deflect\] while paying\b/i.test(e))return {k:'costmod'};
   if(/\bthat many\b/i.test(e))return {k:/\bbanish\b/i.test(e)?'banish':'other',unsure:'a mennyiség a kifizetett költségtől ("that many") függ, ezt az elemzés nem követi'};
-  if(/^(?:then,?\s*)?(?:you may )?choose one\b(?! of\b)|^do one of the following\b/i.test(e))return /based on/i.test(e)?{k:'modal',unsure:'a mód a lap egy tulajdonságától függ, ezt az elemzés nem követi'}:{k:'modal'};
+  if(/^(?:then,?\s*)?(?:you may )?choose one\b(?! of\b| and\b)|^do one of the following\b/i.test(e))return /based on/i.test(e)?{k:'modal',unsure:'a mód a lap egy tulajdonságától függ, ezt az elemzés nem követi'}:{k:'modal'};
   if((m=/^(?:then,?\s*)?(?:(if [^,]+|for each [^,]+),\s*)?(?:you may )?do this(?: (\w+) times)?:\s*(.*)$/i.exec(e))){const inner=actOf(m[3]);return {k:'reflex',body:m[3],inner:inner.k,unsure:inner.k==='other'?'a reflexív trigger hatását nem ismerem fel':inner.unsure,cond:m[1]&&/^if/i.test(m[1])?condOf(m[1]+','):null};}
   if(/\bthe next time (?:it|that unit) takes damage this turn\b/i.test(e))return {k:'delayed'};
   if(/\bthe next time (?:it|that unit) would die this turn\b[^.]*\binstead\b/i.test(e))return {k:'saveNext',pay:/\bpay\b/i.test(e)};
