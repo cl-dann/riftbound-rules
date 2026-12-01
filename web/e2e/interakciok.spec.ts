@@ -6,8 +6,8 @@ for (const w of [1300, 390]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto('/#kartya/the-ball');
     const box = page.locator('[role="dialog"] details.inter');
-    await box.locator('summary').click();
-    await expect(box).toContainText('"Deal 2 to enemy units here" utasítás Ignored');
+    await box.locator('summary').first().click();
+    await expect(box.locator('table.mt-t').first()).toContainText('Kill (a forrásra)');
     const sc = box.locator('.inter-sc li', { hasText: 'Deal 2 to enemy units here' }).first();
     await expect(sc.locator('a[data-ref="359.3.e.12"]')).toBeVisible();
     await sc.getByRole('link', { name: 'Kipróbálom a Chainben' }).click();

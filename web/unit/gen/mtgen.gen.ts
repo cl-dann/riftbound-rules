@@ -31,7 +31,10 @@ function tgOf(eff: string): string[] | null {
     if (p.split) { if (split) continue; split = true; }
     const k = p.type === 'unit' ? (p.rel === 'friendly' ? (p.base ? 'ub' : 'uf') : 'ue') : p.type === 'gear' ? (p.rel === 'friendly' ? 'gf' : 'ge') : p.type === 'perm' ? 'ue' : p.type === 'battlefield' ? 'bf' : p.type === 'spell' || p.type === 'ability' ? 'sp' : null;
     if (!k) return null;
-    const i = used[k] || 0; used[k] = i + 1; out.push(CANDS[k][Math.min(i, CANDS[k].length - 1)]);
+    /* "with N [S] or less" (N < 3): a Recruit (1 Might) a célpont */
+    const low = p.maxM != null ? +p.maxM < 3 : /\b[0-2] \[S\] or less\b/i.test(eff);
+    const L = low && (k === 'ue' || k === 'uf') ? [k === 'ue' ? 'b7' : 'b6'] : CANDS[k];
+    const i = used[k] || 0; used[k] = i + 1; out.push(L[Math.min(i, L.length - 1)]);
   }
   return out;
 }
@@ -60,11 +63,11 @@ function summ(it: any, ctxRef: string, why: string): { r: string; w: string; f: 
    must: a sor akkor is megjelenik, ha a lap hatása ugyanúgy fut (return, kill, banish a forrásra és a célpontra; a felhasználó kérése). */
 type Eff = { e: string; on: 'src' | 'tg' | 'spell'; must?: boolean; step: (v: string, t: 0 | 1 | 2) => Step | null; ref: string; zone?: boolean };
 const card = (n: string, pl: 'A' | 'B', tg: string[], o: any = {}) => ({ k: 'card', n, pl, from: 'hand', tg, ext: {}, ...o });
-const CTRL: Record<string, 'A' | 'B'> = { b0: 'A', b1: 'B', b2: 'A', b3: 'B', b4: 'A', b5: 'B', b6: 'A', b7: 'B', b8: 'A' };
+const CTRL: Record<string, 'A' | 'B'> = { s0: 'A', b0: 'A', b1: 'B', b2: 'A', b3: 'B', b4: 'A', b5: 'B', b6: 'A', b7: 'B', b8: 'A' };
 const opp = (p: 'A' | 'B') => (p === 'A' ? 'B' : 'A');
 /** egy másik friendly unit a Deathgrip második célpontjához */
 const mate = (v: string) => (CTRL[v] === 'A' ? ['b0', 'b6', 'b4'] : ['b5', 'b7', 'b1']).find((x) => x !== v)!;
-const AT_BF = new Set(['b0', 'b1', 'b5', 'b6', 'b7', 'b8']);
+const AT_BF = new Set(['b0', 'b1', 'b5', 'b6', 'b7', 'b8', 's0']);
 /* Időzítés (t): 0 = a chainre kerülés előtt, 2 = a resolve után. Ilyenkor nincs chain (Neutral Open), csak a soron lévő játékos
    (te, A) játszhat ki lapot (310.1.a), ezért a te lapod hat. 1 = a chainen: Reaction lappal bárki válaszolhat (309.1.a). */
 function unitEffs(rel: string, on: 'src' | 'tg'): Eff[] {
@@ -87,7 +90,7 @@ function unitEffs(rel: string, on: 'src' | 'tg'): Eff[] {
 const gearEffs = (rel: string, on: 'src' | 'tg'): Eff[] => [{ e: 'Kill (' + rel + ')', on, must: true, zone: true, ref: '359.3.f.2', step: (v, t) => (t === 1 ? null : card("An Offer You Can't Refuse", 'A', [v])) }];
 /** ki és mivel: a cella részletes magyarázatához */
 const whoWhat = (e: Step) => (e.pl === 'A' ? 'Te' : 'Az ellenfél') + ' a ' + e.n + ' lappal' + (e.mode === 1 ? ' (-2 Might mód)' : '');
-const NOCH_W: Record<string, string> = { Stun: 'a chainen stun csak facedownból jöhet (Back Off), és csak az ottani unitra', Kill: 'Reaction sebességű, geart eltávolító lap vagy ability nincs a kártyakészletben', 'Might csökkentés': 'a saját unitodra -Might hatású saját lap nincs, és a chainen kívül az ellenfél nem játszhat ki lapot (310.1.a)', Move: 'a chainre kerülés előtt elmozdított forrás vagy célpont más helyzet, nem ugyanaz a hatás' };
+const NOCH_W: Record<string, string> = { Stun: 'a chainen stun csak facedownból jöhet (Back Off), és csak az ottani unitra', Kill: 'Reaction sebességű, geart eltávolító lap vagy ability nincs a kártyakészletben; a chainen csak egy másik lap triggere teheti meg (lásd a forgatókönyveket)', 'Might csökkentés': 'a saját unitodra -Might hatású saját lap nincs, és a chainen kívül az ellenfél nem játszhat ki lapot (310.1.a)', Move: 'a chainre kerülés előtt elmozdított forrás vagy célpont más helyzet, nem ugyanaz a hatás' };
 const prevent: Eff = { e: 'Prevent', on: 'spell', step: (_v, t) => (t === 2 ? null : card('Unyielding Spirit', t === 1 ? 'B' : 'A', [])), ref: '438' };
 const NOCH = (w: string, f = '309.1.a, 813.1.c.1'): Cell => ({ r: 'nem fordulhat elő', w, f });
 /** A lap a választott geart unittá teszi (178.1.a.1): a gear egy korábbi választásból már unit gear (a pre lépések), így unitként
@@ -101,11 +104,14 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
   const tg = tgOf(eff); if (tg === null) return null;
   const S = mkS(tg);
   const base = run(spec(lg, x, [...pre, S])); if (illegal(base) || unsure(base)) return null;
-  const bIt = base.items.filter((i: any) => i.name.startsWith(CUR)).pop(); if (!bIt) return null;
+  /* a lap saját eleme: az első (reflexív trigger és újrakijátszás később jön); a pre lépéseknél az utolsó */
+  const pick = (a: any[]) => (pre.length ? a[a.length - 1] : a[0]);
+  const bIt = pick(base.items.filter((i: any) => i.name.startsWith(CUR))); if (!bIt) return null;
   const rowsL: any[] = [];
   const effs: { E: Eff; v: string }[] = [];
-  const isGear = !isUnit && kind !== 'legend' && kind !== 'spell' && kind !== 'play';
+  const isGear = !isUnit && kind !== 'legend' && kind !== 'spell' && kind !== 'play' && xid !== 'F0';
   if (isUnit && kind !== 'spell') unitEffs('a forrásra', 'src').forEach((E) => effs.push({ E, v: xid }));
+  if (!isUnit && kind === 'play' && xid === 's0') gearEffs('a forrásra', 'src').forEach((E) => effs.push({ E, v: xid }));
   if (isGear) gearEffs('a forrásra', 'src').forEach((E) => effs.push({ E, v: xid }));
   tg.forEach((v, i) => {
     const rel = tg.length > 1 ? (ROLE[i] || 'a(z) ' + (i + 1) + '. célpontra') : 'a célpontra';
@@ -115,7 +121,7 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
   });
   if (/\b(deal|damage)\b/i.test(eff) && S.n !== 'Unyielding Spirit') effs.push({ E: prevent, v: 'b8' });
   const rows: any[] = []; const exp: any[] = [];
-  const name = (r: any) => r.items.filter((i: any) => i.name === bIt.name).pop();
+  const name = (r: any) => pick(r.items.filter((i: any) => i.name === bIt.name));
   const lefutW = (on: string) => (on === 'src' ? 'nem hivatkozik a forrásra, ezért lefut' : on === 'tg' ? 'a célpont a resolve-kor is legális' : 'a hatás nem érinti');
   const det = (e: Step, c: any) => ({ ...c, l: whoWhat(e) + '. ' + (c.l || '') });
   for (const { E, v } of effs) {
@@ -124,7 +130,7 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
     if (!e0 && !e1 && !e2) continue;
     if ([e0, e1, e2].some((y) => y && y.n === CUR)) continue; // önmagára válaszoló azonos nevű lap: a két elem nem különíthető el
     let c0: Cell = null; let c1: Cell = null; let c2: Cell = null; let r0: any = null; let r1: any = null;
-    const srcOff = E.on === 'src' && (kind === 'play' || kind === 'spell');
+    const srcOff = E.on === 'src' && kind === 'spell';
     if (srcOff) continue;
     if (death && E.on === 'src' && !E.zone) continue;
     if (death && E.on === 'src') {
@@ -149,7 +155,8 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
       }
     }
     /* mielőtt a chainre kerül */
-    if (e0 && !E.e.startsWith('Move')) {
+    /* play trigger: a lap a kezedben van, a forrásra a kijátszás előtt nem hathat effekt */
+    if (e0 && !E.e.startsWith('Move') && !(kind === 'play' && E.on === 'src')) {
       const s0 = spec(lg, x, [...pre, e0, { k: 'res' }, S]); r0 = run(s0);
       const rp = run(spec(lg, x, [...pre, e0, { k: 'res' }])); /* az effekt után, a lap hatása előtt */
       const offB = (id: string) => !!rp && !!rp.objs && !!rp.objs[id] && rp.objs[id].zone !== 'board';
@@ -174,8 +181,10 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
         const s2 = spec(lg, x, [...pre, S, { k: 'res' }, e2]); const r2 = run(s2);
         if (r2 && !illegal(r2) && !unsure(r2)) {
           /* a lap hatása nyomot hagyott-e az objektumon (Might módosítás, buff, stun, keyword, unit gear, csatolás; a célponton a ready állapot is) */
-          const o = base.objs[v]; const touched = !!o && !!((o.mods || []).length || o.bu || o.st || (o.kws || []).length || o.ug || o.on || (v !== xid && o.ex));
-          c2 = det(e2, E.zone && touched ? { r: 'megszűnik', w: 'ami a lap hatásából rajta volt, elvész: a zónát váltó lap új objektum', f: '124', s: s2 }
+          const o = base.objs[v]; const touched = !!o && !!((o.mods || []).length || o.bu || o.st || (o.kws || []).length || o.ug || o.on || (v !== xid && o.ex) || Object.values(base.objs).some((g: any) => g.on === v && g.zone === 'board'));
+          const eq = Object.keys(base.objs).find((k) => base.objs[k].on === v && base.objs[k].zone === 'board');
+          if (E.zone && eq && r2.objs[eq] && r2.objs[eq].zone === 'board' && !r2.objs[eq].on) { c2 = det(e2, { r: 'leválik', w: 'a felszerelés leválik és a boardon marad, a Might bónusza megszűnik', f: '143.5.b, 435.1.h.2', s: s2 }); }
+          else c2 = det(e2, E.zone && touched ? { r: 'megszűnik', w: 'ami a lap hatásából rajta volt, elvész: a zónát váltó lap új objektum', f: '124', s: s2 }
             : { r: 'megmarad', w: 'ami már végrehajtódott, az nem változik', f: '340.1', s: s2 });
         } else if (base.objs[v] && base.objs[v].zone !== 'board') c2 = { r: 'nem fordulhat elő', w: 'a lap hatására már nincs a boardon', f: '340.1' };
       }
@@ -226,16 +235,27 @@ const snap = (r: any) => r.rows.map((x: any) => String(x[1])).join(' ').match(/\
 function staticRows(lg: string, x: any[], isUnit: boolean, xid: string) {
   const r0 = run(spec(lg, [], [PROBE])); const sp1 = spec(lg, x, [PROBE]); const r1 = run(sp1);
   if (!r0 || !r1 || illegal(r0) || illegal(r1) || unsure(r1) || snap(r0) === snap(r1)) return null;
-  const during = { r: 'érvényes', w: 'a lap a boardon van, a hatása módosítja az eredményt', f: '365.1', l: 'Falling Star próba a két enemy unitra. Nélküle: ' + snap(r0) + '. Vele: ' + snap(r1) + '.', s: sp1 };
-  const rows: any[] = [];
+  const det = 'Falling Star próba a két enemy unitra. A lap nélkül: ' + snap(r0) + '. A lappal: ' + snap(r1) + '.';
+  const rows: any[] = [{ e: 'Nincs effekt (a lap a boardon)', c: [{ r: 'érvényes', w: 'a lap hatása módosítja az eredményt', f: '365.1', l: det, s: sp1 }, null] }];
   if (isUnit) {
-    const sp2 = spec(lg, x, [PROBE, card('Star-Crossed', 'B', ['b5', xid])]); const r2 = run(sp2);
-    if (r2 && !illegal(r2) && !unsure(r2)) {
-      const gone = snap(r2) === snap(r0);
-      rows.push({ e: 'return (kézbe)', c: [during, { r: gone ? 'megszűnik' : 'megmarad', w: gone ? 'a lap elhagyta a boardot, a hatása a resolve-kor már nem érvényes' : 'a hatás a resolve-kor is érvényes', f: '365.1', s: sp2 }, null] });
+    /* "A hatás közben": az effekt a próba chainjén történik; "A hatás megszűnése": a próba resolve-ja után, a lap már nem hat */
+    const E: [string, Step, Step | null][] = [['Return (a forrásra)', card('Star-Crossed', 'B', ['b5', xid]), card('Retreat', 'A', [xid])],
+      ['Kill (a forrásra)', card('Deathgrip', 'A', [xid, 'b0']), card('Deathgrip', 'A', [xid, 'b0'])],
+      ['Banish (a forrásra)', card('Thrill of the Hunt', 'A', [xid]), card('Thrill of the Hunt', 'A', [xid])],
+      ['Stun (a forrásra)', card('Back Off', 'A', [xid], { from: 'facedown', loc: 'bf0' }), null],
+      ['Might csökkentés (a forrásra)', card('Mesmerize', 'B', [xid], { mode: 1 }), null]];
+    for (const [e, during, after] of E) {
+      const sp2 = spec(lg, x, [PROBE, during]); const r2 = run(sp2);
+      if (!r2 || illegal(r2) || unsure(r2)) continue;
+      const gone = snap(r2) === snap(r0); const same = snap(r2) === snap(r1);
+      const c0 = { r: gone ? 'megszűnik' : same ? 'érvényes marad' : 'módosul', w: gone ? 'a lap a próba resolve-ja előtt elhagyta a boardot, a hatása már nem érvényes' : same ? 'a hatás a resolve-kor is érvényes' : 'a hatás a resolve-kor más eredményt ad', f: '365.1', l: whoWhat(during) + '. ' + det + ' Az effekttel: ' + snap(r2) + '.', s: sp2 };
+      let c1: Cell = null;
+      if (after) { const sp3 = spec(lg, x, [PROBE, { k: 'res' }, after]); const r3 = run(sp3);
+        if (r3 && !illegal(r3) && !unsure(r3)) c1 = { r: snap(r3) === snap(r1) ? 'megmarad' : 'módosul', w: 'a már kiosztott damage nem változik; a következő hatásra a lap már nem hat', f: '340.1, 124', l: whoWhat(after) + '.', s: sp3 }; }
+      rows.push({ e, c: [c0, c1] });
     }
   }
-  return rows.length ? { rows, exp: rows.map((r) => ({ e: r.e, s1: 'SNAP' })) } : null;
+  return { rows, exp: rows.map((r) => ({ e: r.e, s1: 'NA' })) };
 }
 
 /* ---------- kötegek ---------- */
@@ -249,14 +269,15 @@ function batch1(): Set<string> {
 
 it('táblázat', () => {
   const B = process.env.BATCH || '1';
-  const sel = CARDS.filter((c: Card) => c.txt && (B === '1' ? batch1().has(c.n) : false));
+  const b1 = batch1(); const inB = (c: Card) => B === '1' ? b1.has(c.n) : b1.has(c.n) ? false : B === '2' ? c.t === 'Unit' : B === '3' ? c.t === 'Gear' : c.t === 'Spell' || c.t === 'Battlefield';
+  const sel = CARDS.filter((c: Card) => c.txt && inB(c));
   const out: Record<string, any> = {}; const EXP: Record<string, any> = {}; const stat = { cards: 0, rows: 0, cells: 0, f2: 0 };
   sel.forEach((c: Card) => {
-    BF = ''; CUR = c.n;
+    BF = c.t === 'Battlefield' ? c.n : ''; CUR = c.n;
     const lg = c.t === 'Legend' ? c.n : GEN_LG_A;
     const isUnit = c.t === 'Unit'; const isLegend = c.t === 'Legend';
     const xBd = isLegend || c.t === 'Battlefield' ? [] : [{ n: c.n, pl: 'A', loc: isUnit || /\[Deploy\]/.test(c.txt) ? 'bf0' : 'base' }];
-    const srcId = isLegend ? 'LA' : XID;
+    const srcId = isLegend ? 'LA' : c.t === 'Battlefield' ? 'F0' : XID;
     const blocks: any[] = []; const exps: any[] = [];
     if (c.t === 'Spell') {
       const eff = (c.txt || '').split('\n').map(stripRem).filter(Boolean).join(' ');
@@ -267,20 +288,20 @@ it('táblázat', () => {
       if (rows.length) { blocks.push({ ab: 'Spell', rows }); exps.push([...(a ? a.exp : []), ...b.exp]); }
     } else {
       (triggersOf(c) as any[]).forEach((t, ti) => {
-        const isPlay = /^when you play (?:or move )?(?:me|this)\b/i.test(t.why || '') && !isLegend;
+        const isPlay = /^when you play (?:or move )?(?:me|this)\b(?! or at\b)/i.test(t.why || '') && !isLegend; // "When you play me or at the start of ...": a boardon is triggerel
         const eff = t.eff + ' ' + (t.opts || []).join(' ');
         const a = rowsFor(lg, isPlay ? [] : xBd, (tg) => (isPlay ? card(c.n, 'A', tg, { loc: xBd[0]?.loc || 'base', ...(t.modal ? { mode: 0 } : {}) }) : { k: 'tg', src: srcId, ti, pl: 'A', tg, ...(t.modal ? { mode: 0 } : {}) }),
-          t.modal ? t.eff + ' ' + t.opts[0] : eff, isPlay ? 'play' : isLegend ? 'legend' : 'trig', isUnit, isPlay ? 's0' : XID, UG[c.n] || [], /^(?:Deathknell|When I die)\b/i.test(t.why || ''));
+          t.modal ? t.eff + ' ' + t.opts[0] : eff, isPlay ? 'play' : isLegend ? 'legend' : 'trig', isUnit, isPlay ? 's0' : srcId === 'F0' ? 'F0' : XID, UG[c.n] || [], /^(?:Deathknell|When I die)\b/i.test(t.why || ''));
         if (a && a.rows.length) { blocks.push({ ab: 'Trigger: "' + clean(t.why || t.label) + '"', rows: a.rows }); exps.push(a.exp); }
       });
       (abilitiesOf(c) as any[]).forEach((ab, ai) => {
         if (ab.add) return;
-        const a = rowsFor(lg, xBd, (tg) => ({ k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg }), ab.eff, isLegend ? 'legend' : 'ab', isUnit, XID);
+        const a = rowsFor(lg, xBd, (tg) => ({ k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg }), ab.eff, isLegend ? 'legend' : 'ab', isUnit, srcId === 'F0' ? 'F0' : XID);
         if (a && a.rows.length) { blocks.push({ ab: 'Ability: "' + clean(ab.label || ab.cost) + '"', rows: a.rows }); exps.push(a.exp); }
       });
     }
     if (isLegend && blocks.length + (triggersOf(c) as any[]).length + (abilitiesOf(c) as any[]).length) { const L = legendRows(lg); if (L) { blocks.unshift({ ab: 'Legend', rows: L.rows }); exps.unshift(L.exp); } }
-    if (c.t !== 'Spell' && !isLegend) { const st = staticRows(lg, xBd, isUnit, XID); if (st) { blocks.push({ ab: 'Folyamatos hatás', k: 'stat', rows: st.rows }); exps.push(st.exp); } }
+    if (c.t !== 'Spell' && !isLegend && c.t !== 'Battlefield') { const st = staticRows(lg, xBd, isUnit, XID); if (st) { blocks.push({ ab: 'Folyamatos hatás', k: 'stat', rows: st.rows }); exps.push(st.exp); } }
     stat.cards++;
     blocks.forEach((b) => b.rows.forEach((r: any) => { stat.rows++; r.c.forEach((x: any) => { if (x) stat.cells++; }); }));
     out[c.n] = blocks; EXP[c.n] = exps;
