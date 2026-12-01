@@ -66,6 +66,8 @@ export function installBuild(X: EngineCtx) {
       if(ch.items>=2)X.rows+=X.line('355.7','A feltétel ("Use only if you\'ve chosen enemy units and/or gear twice this turn with spells or unit abilities") teljesül: ebben a körben '+ch.items+' spell vagy unit ability választott enemy unitot vagy geart.',0);
       else if(ch.objs>=2){X.rows+=X.line('355.7','<span class="cbuns">nyitott kérdés</span> A feltétel ("chosen ... twice"): egyetlen spell vagy ability választott '+ch.objs+' enemy célpontot. A Core Rules nem dönti el, hogy ez egy vagy két választásnak számít; az elemzés aktiválhatónak veszi (két választás).'+ALT2('két választás: az ability aktiválható, húzol 1-et.','egy választás: az ability nem aktiválható, a lépés nem szabályos.'),2);}
       else illegal='a feltétel ("Use only if you\'ve chosen enemy units and/or gear twice this turn with spells or unit abilities") nem teljesül: ebben a körben eddig '+ch.items+' spell vagy unit ability választott enemy unitot vagy geart';}
+    // "Use this ability only while I'm at a battlefield" (Caitlyn, Ultrasoft Poro, Xerath), "Use my abilities only while I'm at a battlefield" (Renata Glasc): a forrás helye az aktiváláskor
+    if(!illegal&&s.k==='ab'&&s.src&&X.O[s.src!]&&X.O[s.src!].loc==='base'&&/use (?:this ability|my abilities) only while I'm at a battlefield/i.test(X.O[s.src!].card!.txt||''))illegal='a forrás a base-ben áll, az ability csak battlefielden használható ("only while I\'m at a battlefield")';
     // additional cost: kill
     const ck=s.k==='card'&&s.cost&&s.cost.kill;
     if(!illegal&&ck&&(!ck.opt||s.addc)){P.costV=s.costTg||'';if(!P.costV)illegal='az additional cost kill célpontja nincs megadva';else{const ob=X.O[P.costV];

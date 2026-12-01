@@ -267,6 +267,7 @@ function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death:
     for (const o of single ? [src] : objs.filter((q) => q.src || TG_EFF[q.kind]?.includes(ei))) {
       const cells = [0, 1, 2].map((t) => { if (death && o.src && t !== 0 && ei !== 10 && ei !== 11 && ei !== 13) return XR.dead;
         if ((ei === 7 && (o.kind === 'unit' || o.kind === 'gear')) || (ei === 14 && o.kind === 'unit')) return U(why); // az állapot (ready, buff) nem ismert
+        if (ei === 10 && t === 1) return U(why); // hogy a lap az ellenfél unitját vagy gearjét választja-e, a célpontok nélkül nem dönthető el
         const P = plan(ei, o, t, ctx); return 'e' in P ? U(why) : (P as Cell).k === 'n' || (P as Cell).k === 'x' ? P as Cell : U(why); });
       rows.push([ei, ei === 10 ? (kind === 'spell' ? 'a spellre' : kind === 'ab' ? 'az abilityre' : 'a triggerre') : ei === 11 ? 'a lap damage-ére' : o.o, cells]);
     }
@@ -289,8 +290,9 @@ function cellFor(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   if (c.death && o.src && t !== 0 && ei !== 10 && ei !== 11 && ei !== 13) return XR.dead;
   const P0 = plan(ei, o, t, c);
   if (!('e' in P0)) return P0 as Cell;
-  const r1 = cellRun(ei, o, t, c, B, base, bIt, pick, init, P0);
-  return r1.k === 'u' && P0.alt ? cellRun(ei, o, t, c, B, base, bIt, pick, init, P0.alt) : r1;
+  const strip = (x: Cell) => { const { ex: _e, ...rest } = x as any; return rest as Cell; };
+  const r1 = strip(cellRun(ei, o, t, c, B, base, bIt, pick, init, P0));
+  return r1.k === 'u' && P0.alt ? strip(cellRun(ei, o, t, c, B, base, bIt, pick, init, P0.alt)) : r1;
 }
 function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt: any, pick: (a: any[]) => any, init: R, P: Plan): Cell {
   const name = (r: R) => pick(r.items.filter((i: any) => i.name === bIt.name));
@@ -306,18 +308,20 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   if (P.e.some((y: Step) => y.n === CUR)) return U('a próba lap azonos a vizsgált lappal, a két elem nem különíthető el');
   const sp = mtSpec(B, P.e, t, P.d); const r = run(sp); const W = who(P);
   const names = P.e.map((y: Step) => y.n);
-  const cellBase = { e: P.e, ...(P.d ? { d: P.d } : {}) };
+  const cellBase: any = { e: P.e, ...(P.d ? { d: P.d } : {}), ex: new Set<string>([o.id, ...P.e.flatMap((y: Step) => [...(y.tg || []), y.costTg].filter(Boolean))]) };
   if (!r) return U('az elemző hibával állt meg');
   if (t === 2 && base.objs[o.id] && base.objs[o.id].zone !== 'board') return XR.gone;
   const ill = illRows(r);
   const effIll = ill.find((x: any) => { const h = String(x[1]).split('?')[0]; return !h.includes(CUR) && names.some((n: string) => h.includes(n)); });
   if (effIll) return U('a próba lap (' + names.join(', ') + ') itt nem használható: ' + clean(String(effIll[1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, '')).slice(0, 120));
   if (unsure(r)) return U('az elemző ebben a helyzetben feltételezéssel számol');
-  if (t === 2) return after(ei, o, r, base, init, W, cellBase);
+  if (t === 2) { const { ex: _x, ...cb2 } = cellBase; return after(ei, o, r, base, init, W, cb2); }
+  if (ei === 11 && !ill.length && r.rows.some((y: any) => /megelőz/i.test(String(y[1])))) { const { ex: _x, ...cb2 } = cellBase;
+    return H('megelőzve', t === 1 ? 'a damage-et az Unyielding Spirit megelőzi, a többi utasítás lefut' : 'az Unyielding Spirit az egész körre megelőzi a spell és ability damage-et', '438, 438.1', { ...cb2, l: W + '.', v: sig(name(r)) }); }
   if (t === 0) {
     const rp = run(mtSpec({ ...B, S: RES }, P.e, 0, P.d));
     const offB = (id: string) => !!rp && !!rp.objs && !!rp.objs[id] && rp.objs[id].zone !== 'board';
-    if (o.src && c.kind !== 'legend' && offB(o.id)) {
+    if (o.src && o.id[0] === 'b' && offB(o.id)) { // a b8 a pálya lapja; az s<n> azonosító a lépés sorszáma, nem a forrás
       if (ei === 4) return H('új objektum', 'a visszajátszott lap új objektum; ' + (c.kind === 'ab' ? 'az abilityje újra aktiválható, ha a költsége fizethető' : 'a triggere csak új kiváltó esemény után triggerel'), '124, 359.3.e.4', { ...cellBase, l: W + '.', v: 'GONE' });
       return H(c.kind === 'ab' ? 'nem aktiválható' : 'nem triggerel', 'a forrás már nincs a boardon', c.kind === 'ab' ? '380' : '384.2', { ...cellBase, l: W + '.', v: 'GONE' });
     }
@@ -338,13 +342,28 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
 const who = (P: Plan) => P.who || P.e.map(whoWhat).join(', utána ');
 
 /** a lap eleme az effekttel és az alapesetben: ugyanaz az utasítás-állapot és ugyanaz a resolve sor = nem hat */
-function cmp(r: R, it: any, base: R, bIt: any, nw: string, nf: string, W: string, cb: any, ei = -1, extra = 0): Cell {
+/** a pálya lapjainak állapota (zóna, damage, stun, buff, irányító, hely, ready) az alapesethez képest, az effekt saját lapjai nélkül */
+const SKEYS = ['zone', 'dmg', 'st', 'bu', 'ctrl', 'loc', 'ex'];
+function stateDiff(base: R, r: R, excl: Set<string>): string[] {
+  const out: string[] = [];
+  for (const id of Object.keys(base.objs)) {
+    if (!/^(?:b\d|L[AB])$/.test(id) || excl.has(id)) continue;
+    const a = base.objs[id]; const b = r.objs[id]; if (!b) continue;
+    for (const k of SKEYS) if (JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null)) out.push(a.name + ': ' + k);
+    if ((a.mods || []).length !== (b.mods || []).length) out.push(a.name + ': Might');
+  }
+  return out;
+}
+function cmp(r: R, it: any, base: R, bIt: any, nw: string, nf: string, W: string, cb0: any, ei = -1, extra = 0): Cell {
+  const { ex: excl, ...cb } = cb0 || {};
   const L = W + (W.endsWith('.') ? ' ' : '. ');
   const sg = sig(it);
   if (it.res === 'countered') return { ...summ(it), ...cb, l: L + 'A lap eleme counterelve.', v: 'C' };
   if (sg !== sig(bIt)) return { ...summ(it), ...cb, l: L + long(it), v: sg };
   const a = resText(base, bIt); const b = resText(r, it);
   if (a !== b) return H('lefut, más eredménnyel', 'ugyanazok az utasítások hajtódnak végre, de más eredménnyel', '359.3.f.2, 359.3.e.13', { ...cb, l: L + 'Alapeset: ' + clean(a).slice(0, 220) + ' Most: ' + clean(b).slice(0, 220), v: sg + '|D' });
+  const dif = excl ? stateDiff(base, r, excl) : [];
+  if (dif.length && ei !== 12) return H('lefut, más eredménnyel', 'ugyanazok az utasítások hajtódnak végre, de a pálya állapota más', '359.3.f.2, 359.3.e.13', { ...cb, l: L + 'Eltérés az alapesethez képest: ' + dif.slice(0, 6).join(', ') + '.', v: sg + '|D' });
   if (ei === 12 && extra > 0) return H('a másolat is', 'a Reflection token a lap szövegét is megkapja, így a hatás a másolattal is létrejön', '446.1', { ...cb, l: L, v: sg + '|D' });
   if (ei === 12) return N('a másolat külön objektum a saját abilityjével; ezt az elemet nem érinti', '446.1, 124', { ...cb, l: L, v: sg });
   return N(nw, nf, { ...cb, l: L, v: sg });
@@ -383,16 +402,20 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
   const unparsed = !kw && /\b(when|whenever|would|instead|at the (?:start|end)|the first time)\b|:/i.test(line);
   /* replacement (would, instead; nincs "when"), nem a saját lapjára: passive ability (368.1), a lap jelenlétéhez kötött (365.1) */
   const repl = unparsed && /\b(would|instead)\b/i.test(line) && !/\b(when|whenever|at the (?:start|end)|the first time)\b|:/i.test(line) && !/\b(I|me|my|this)\b/.test(line.replace(/\bkill this instead\b/i, ''));
-  const rule = kw ? KW_RULE[kw] || '801' : '365.1';
+  /* költség, belépés vagy kijátszás módja: a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
+  const playLine = !kw && /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line);
+  const rule = kw ? KW_RULE[kw] || '801' : playLine ? '366.2.a' : '365.1';
   const rows: [number, string, Cell[]][] = [];
   const kwN = kw ? '[' + kw + ']' : 'a folyamatos hatás';
   for (let ei = 0; ei < MT_EFF.length; ei++) {
     let cell: Cell;
-    if (ei === 10) cell = kw && /Triggered/.test(KW_TRIG[kw] || '') ? XR.ctrAb : repl ? X('a replacement effect passive ability, nem kerül a chainre, így nem counterelhető', '368.1, 426.3') : unparsed ? U('az elemző ezt a sort nem bontja triggerre vagy replacementre') : XR.ctrStat;
+    if (ei === 10) cell = kw && /Triggered/.test(KW_TRIG[kw] || '') ? XR.ctrAb : repl ? X('a replacement effect passive ability, nem kerül a chainre, így nem counterelhető', '368.1, 426.3') : unparsed && !playLine ? U('az elemző ezt a sort nem bontja triggerre vagy replacementre') : XR.ctrStat;
     else if (ei === 13) cell = kind === 'legend' || kind === 'bf' ? XR.lgHide : /\[Hidden\]/.test(c.txt || '') ? (kw === 'Hidden' ? N('a [Hidden] a kijátszás előtti elrejtést engedi; a boardon lévő lapra nincs hatása', '811.1.b, 811.2') : HID_BOARD) : XR.noHidden;
     else if (kind === 'legend' && ![7, 11].includes(ei)) cell = ei === 8 ? XR.lgCtl : XR.legend;
     else if (kind === 'bf' && ![8, 11].includes(ei)) cell = ei === 7 ? XR.exrNo : XR.bf;
     else if (isG && [1, 4, 5, 6, 9, 12, 14].includes(ei)) cell = gearX(ei);
+    else if (playLine && ei === 8 && /\b(?:you|your|control)\b/i.test(lc)) cell = H('az új irányítónak dolgozik', 'a hatás az irányítóhoz kötött, ezután az új irányítónak dolgozik', kind === 'bf' ? '190.6.a' : '740.1.a, 192');
+    else if (playLine) cell = ei === 11 ? PRV_NO : isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei) : N('a hatás a kijátszáskor számít, abban a zónában, ahonnan a lap kijátszható; a boardon lévő lapot érő hatás nem változtat rajta', /enters? ready/i.test(line) ? '369.3' : '366.2.a');
     else if (repl && kind !== 'legend' && kind !== 'bf' && (ZONE.has(ei) || ei === 12)) cell = ei === 4 ? H('újraindul', 'a lap új objektumként tér vissza: a replacement újra érvényes', '124, 365.1') : ei === 12 ? (isU ? H('a másolaton is', 'a Reflection token a lap szövegét is megkapja (Mirror Image), így a replacement a másolaton is érvényes', '446.1') : XR.copyUnit) : H('megszűnik', 'a replacement csak addig érvényes, amíg a lap a boardon van', '365.1, 368.1');
     else if (unparsed) cell = U('az elemző ezt a sort (feltételes trigger vagy replacement) próbahelyzetben nem futtatja');
     else if (kind === 'legend') cell = ei === 7 ? (/ready|exhaust/i.test(lc) ? U('a hatás a ready vagy exhausted állapotra hivatkozik') : N('a hatás nem függ attól, hogy a legend ready vagy exhausted', '415.2, 416.2')) : ei === 11 ? (/damage|\bdeal\b/i.test(lc) ? U('a hatás damage-re hivatkozik') : PRV_NO) : ei === 8 ? XR.lgCtl : XR.legend;
@@ -445,7 +468,7 @@ function staticLines(c: Card): [string, string | null][] {
   const out: [string, string | null][] = [];
   (c.txt || '').split('\n').map(stripRem).map((l: string) => l.trim()).filter(Boolean).forEach((l: string) => {
     if (trs.some((t) => t.why && l.toLowerCase().includes(String(t.why).toLowerCase().replace(/^\[|\]$/g, '')))) return;
-    if (abs.some((a) => (a.label && a.label !== 'Equip' && l.includes(String(a.label).slice(0, 24))) || (a.label === 'Equip' && /^\[Equip\]/.test(l)))) return;
+    if (abs.some((a) => (a.label && a.label !== 'Equip' && l.includes(String(a.label).slice(0, 24))) || (a.label === 'Equip' && /^\[Equip\]/.test(l)) || (a.eff && String(a.eff).length > 8 && l.includes(String(a.eff).replace(/"$/, '').slice(0, 24))))) return;
     const kws = [...l.matchAll(/\[([A-Z][A-Za-z' -]+?)(?: \d+)?\]/g)].map((m) => m[1]);
     const onlyKw = /^(?:\[[^\]]+\]\s*)+$/.test(l);
     if (onlyKw && kws.length) { kws.filter((k) => !['Reaction', 'Action', 'A', 'C', 'T', 'E', 'S'].includes(k)).forEach((k) => out.push([l.match(new RegExp('\\[' + k + '(?: \\d+)?\\]'))![0], k])); return; }
@@ -482,7 +505,7 @@ function cardBlocks(c: Card): Raw[] {
       const isPlay = /^when you play (?:or move )?(?:me|this)\b(?! or at\b)/i.test(t.why || '') && !isLegend;
       const eff = t.modal ? t.eff + ' ' + t.opts[0] : t.eff + ' ' + (t.opts || []).join(' ');
       const pre = UG[c.n] || [];
-      const a = blockFor(lg, isPlay ? [] : xBd, (tg) => (isPlay ? card(c.n, 'A', tg, { loc, ...(t.modal ? { mode: 0 } : {}) }) : { k: 'tg', src: srcId, ti, pl: 'A', tg, ...(t.modal ? { mode: 0 } : {}) }),
+      const a = blockFor(lg, isPlay ? [] : xBd, (tg) => (isPlay ? card(c.n, 'A', tg, { loc, ...(t.modal ? { mode: 0 } : {}), ...(/^you may pay [^.]*as an additional cost/im.test(stripRem(c.txt || '')) || /^as you play (?:me|this), you may pay/im.test(c.txt || '') ? { addc: true } : {}) }) : { k: 'tg', src: srcId, ti, pl: 'A', tg, ...(t.modal ? { mode: 0 } : {}) }),
         eff, isPlay ? 'play' : isLegend ? 'legend' : 'trig', isPlay ? srcObj('s' + pre.length, kind0, loc === 'base') : srcObj(srcId, kind0, loc === 'base'), pre, /^(?:Deathknell|When I die)\b/i.test(t.why || ''));
       if (a) blocks.push({ ...a, ab: 'Trigger: "' + clean(t.why || t.label) + '"' });
     });
