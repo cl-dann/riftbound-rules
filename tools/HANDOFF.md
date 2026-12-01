@@ -78,6 +78,25 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   szól); célpontos "lefut" 359.3.e.5, 359.3.e.6; a return előtti "nem triggerel" halál-triggernél csak 808.1.d. 50 véletlen cella
   szúrópróbája (/tmp/mt/audit.js, mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
   mintán is 0/50. 2248 cella változott a 7608-ból.
+- KÖVETKEZŐ LÉPÉS, irányváltás (a felhasználó, 2026-12-01; még NINCS elkezdve, a main b7e6504 tiszta):
+  "Az összes kártyán az összes reakciót szeretném látni; ha az van rá írva, nem hat, akkor nem hat."
+  1. Megszűnik a "csak az eltérő sorok" szabály és az összesítő mondat. Minden lapon minden abilityhez (folyamatos hatás és
+     kulcsszó is) teljes táblázat, rögzített sorrendben: return, recall, kill, banish (végleges), banish és visszajátszás, stun,
+     move, exhaust és ready, kontrollváltás, Might csökkentés, counter, prevent, copy, Hidden és facedown, buff és buff elvétele;
+     forrásra és célpontra külön sor, ahol mindkettő lehet.
+  2. Minden cellában eredmény: "nem hat: <ok> (<szabály>)" vagy "nem fordulhat elő: <ok>"; ezek is a generátor elvárt
+     kimenetébe (mtexpect) és a tesztbe kerülnek, ellenőrzés nélküli alapszöveg nem lehet.
+  3. Amit az elemző nem számol: "nem számolt: <miért>" (folyamatos hatás, battlefield, copy, Hidden, amíg nincs modell), nem "nem hat".
+  4. Felület: rögzített első oszlop, mobilon vízszintes görgetés, "Csak ami hat rá" kapcsoló alapból kikapcsolva; a cellák
+     színkódja ("hat", "nem hat", "nem fordulhat elő", "nem számolt") a dataviz skill szerint validálva, a szöveg is hordozza a jelentést.
+  5. Chunk-méret mérése, nagy chunk bontása (most gzip: mt_1 26, mt_2 51, mt_3 12, mt_4 33 KB; a teljes táblázattal nő), a kezdő
+     letöltés nem nőhet.
+  6. Mintavétel kötegenként 30 lap, a "nem hat" cellák helyességére is.
+  Javaslat a megvalósításhoz: az `Eff` lista bővül (recall: Highlander, Yi vagy Tactical Retreat + halál; exhaust: [T] ability
+  ismétlés; ready: Hunker Down; buff: One-Two Punch, Stand United; buff elvétele: Call to Glory költség; kontrollváltás unitra:
+  Hostile Takeover facedownból; copy: Mirror Image; Hidden: facedown kijátszás), a `rowsFor` szűrője (`must`, `own0`, `own1`)
+  helyett mindig sor, a nem alkalmazható effekt "nem hat" cellája a lap típusából vagy egy futtatott, elutasított próbából
+  (például a Star-Crossed a legendre). A végleges banishhoz előbb a parser: a "unit ... or a gear" egy célpont (Burn Away).
 - Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
   hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
   sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.
