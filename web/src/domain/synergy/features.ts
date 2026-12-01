@@ -150,9 +150,9 @@ function fid(X: Ctx, f: Feat): number { let i = X.idx.get(f.k); if (i == null) {
 const add = (out: Hit[], h: Hit) => { const o = out.find((x) => x[0] === h[0]); if (!o) out.push(h); else if (h[2] > o[2] || (o[3] & SELF && !(h[3] & SELF))) { o[1] = h[1]; o[2] = h[2]; o[3] = h[3]; } };
 
 const tagFeat = (X: Ctx, t: string): Feat => X.champTags.has(t)
-  ? { k: 'cname:' + t, g: 'name', w: 3, give: t + ' unit (Champion tag: ' + t + ')', need: 'név szerint a(z) ' + t + ' unitokra hivatkozik', refs: '133.8.b' }
+  ? { k: 'cname:' + t, g: 'name', w: 3, give: t + ' unit (Champion tag: ' + t + ')', need: 'név szerint ' + (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(t) ? 'az ' : 'a ') + t + ' unitokra hivatkozik', refs: '133.8.b' }
   : { k: 'tag:' + t, g: 'tag', w: 3, give: t + ' tagű lap', need: (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(t) ? 'az ' : 'a ') + t + ' tagű lapokra épít', refs: '133.8.a' };
-const tokFeat = (n: string, rule: string): Feat => ({ k: 'tok:' + n, g: 'tok', w: 3, give: n + ' tokent hoz létre', need: 'a(z) ' + n + ' tokenekre épít', refs: '440, ' + rule });
+const tokFeat = (n: string, rule: string): Feat => ({ k: 'tok:' + n, g: 'tok', w: 3, give: n + ' tokent hoz létre', need: (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(n) ? 'az ' : 'a ') + n + ' tokenekre épít', refs: '440, ' + rule });
 
 /** Egy lap give és need találatai (a token- és költségjellemzők nélkül, azokat a buildGraph egészíti ki). */
 function cardFeatures(c: Card, X: Ctx, cards: Card[]): { give: Hit[]; need: Hit[] } {
@@ -233,7 +233,9 @@ function costNeeds(c: Card, X: Ctx, cards: Card[], G: Hit[][], ci: number, need:
     const HU: Record<string, string> = { Spell: 'spell', Unit: 'unit', Gear: 'gear' };
     const prov = cards.map((x, i) => [x, i] as const).filter(([x]) => types.includes(x.t) && deckCard(x) && x !== c && costCheck(cc, x) === '');
     const w = prov.length <= 120 ? 2 : 1;
-    const f = fid(X, { k: 'cost:' + types.join('/') + ':' + cc.t, g: 'mech', w, give: types.map((t) => HU[t]).join(' vagy ') + ', a költsége megfelel: ' + cc.t, need: types.map((t) => HU[t]).join(' vagy ') + ' kijátszására épít, ha ' + cc.t, refs: '206, 131.2.a' });
+    const OPH: Record<string, string> = { '<=': 'legfeljebb', '>=': 'legalább', '<': 'kevesebb, mint' };
+    const ccHu = [cc.e && OPH[cc.e[0]] + ' ' + cc.e[1] + ' Energy', cc.p && OPH[cc.p[0]] + ' ' + cc.p[1] + ' Power'].filter(Boolean).join(' és ') + ' költségű';
+    const f = fid(X, { k: 'cost:' + types.join('/') + ':' + cc.t, g: 'mech', w, give: types.map((t) => HU[t]).join(' vagy ') + ', ' + ccHu, need: ccHu + ' ' + types.map((t) => HU[t]).join(' vagy ') + ' kijátszására épít', refs: '206, 131.2.a' });
     add(need, [f, qref(li, si), w, 0]);
     prov.forEach(([x, i]) => { if (i !== ci) add(G[i], [f, 'Energy ' + (x.e ?? 0) + (x.p ? ', Power ' + x.p : ''), w, 0]); });
   }));

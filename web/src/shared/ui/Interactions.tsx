@@ -13,6 +13,9 @@ type Sc = { id: string; q: string; a: string; refs: string; flag: number; cs: ((
 /** A generált forgatókönyvek (src/domain/chain/scenarios/sc_*.json) egy eleme. */
 type GenSc = { id: string; c: string; q: string; a: string; r: string; f: number; cs?: GenSpec; why?: string };
 type Data = { blocks: IBlock[]; mt: MtBlock[] | null; notes: [string, string, number?][]; sc: Sc[] };
+/** a Példa csak annál a lapnál jelenik meg, amelyet a kérdés, a válasz vagy a megjegyzés név szerint említ (a teljes névvel vagy a vessző előtti
+    résszel); a csak a pályán álló, a szövegben nem szereplő lap a kártya-ablakban érthetetlen lenne */
+const mentions = (t: string, n: string) => t.includes(n) || t.includes(n.split(',')[0]);
 const COLS = ['Mielőtt a chainre kerül', 'A chainen, resolve előtt', 'Resolve után'];
 /** folyamatos hatás: az effekt a hatás közben (a próba chainjén) és a hatás megszűnése után (a próba resolve-ja után) */
 const COLS_STAT = ['Hatás a folyamatos hatásra vagy a kulcsszóra'];
@@ -36,7 +39,7 @@ export function Interactions({ card, onLeave }: { card: Card; onLeave: () => voi
       if (!on) return;
       const gen = ([...g1.default, ...g2.default, ...g3.default] as GenSc[]).filter((x) => x.c === card.n)
         .map((x): Sc => ({ id: x.id, q: x.q, a: x.a, refs: x.r, flag: x.f, cs: x.cs ? () => G.genCs(x.cs!) : null, why: x.why }));
-      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => ((P.default as Record<string, string[]>)[x.id] || []).includes(card.n)), ...gen];
+      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => ((P.default as Record<string, string[]>)[x.id] || []).includes(card.n) && mentions(x.q + ' ' + x.a + ' ' + (x.note || ''), card.n)), ...gen];
       setD({ blocks: mt ? [] : I.interactions(card), mt, notes: S.NOTES[card.n] || [], sc });
       if (mt) setGc(() => G.genCs);
     });

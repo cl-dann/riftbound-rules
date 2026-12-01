@@ -46,7 +46,12 @@ const q = (s: string) => '"' + s.replace(/\s+/g, ' ').trim() + '"';
 const qe = (s: string) => { const t = s.replace(/\s+/g, ' ').trim(); return q(t) + (/[.!?]$/.test(t) ? '' : '.'); };
 /** Az utasítások sorban, egy lépés egy utasítás. */
 function instrSteps(e: string): HowStep[] {
-  return splitInstr(e).map((t) => { const a = ACT[actOf(t).k] || ACT.other; return { t: a[0] + ': ' + qe(t), r: a[1] }; });
+  return splitInstr(e).map((t) => {
+    const k = actOf(t).k;
+    /* "For each buff spent, channel 1 rune" (Albus Ferros): a művelet a channel, a buff csak a számláló */
+    const a = (k === 'buff' && /\bchannel\b/i.test(t) && !/\bbuff (?:a|an|me|it|all|each|another|up)\b/i.test(t) ? ACT.channel : ACT[k]) || ACT.other;
+    return { t: a[0] + ': ' + qe(t), r: a[1] };
+  });
 }
 function timing(line: string, what: string): HowStep {
   if (/\[Reaction\]/.test(line)) return { t: '[Reaction]: bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '813' };

@@ -307,7 +307,7 @@ function bfText(c: Card): Sc {
     ? ['1. A Gust később került a chainre, ezért előbb resolve-ol (340.1); a unit elhagyja a battlefieldet.', '2. A battlefield a board része marad, a trigger resolve-ol. A "here" a végrehajtáskor nézi, mi áll ott (359.3.f.2): a kézbe került unitra már nem hat.', '3. Ha a trigger épp ezt a unitot választotta, az arra szóló utasítás Ignored (359.3.e.6).']
     : ['1. A Gust előbb resolve-ol (340.1), a unit a kezedbe kerül.', '2. A trigger hatása játékosra szól (húzás, channel, pont, erőforrás), nem az ott álló unitra, ezért ettől még lefut (359.3.f.2).', '3. A Not So Fast sem counterelheti, mert a trigger nem választ ellenséges unitot vagy geart (426.1).'])
     : ['1. A folyamatos hatás mindig arra hat, ami éppen ott van: a kézbe került unitra már nem (359.3.f.2).', '2. Ha a unitot később újra kijátszod oda, a hatás ismét érvényes rá, mint új objektumra (359.3.e.4).'];
-  return { id: '', c: c.n, kind: 'szoveg', f: 1, q: qq, a: a.join('\n'), r: trig ? (units ? '340.1, 359.3.f.2, 359.3.e.6' : '340.1, 359.3.f.2, 426.1') : '359.3.f.2, 359.3.e.4', why: 'a Chain építő battlefield triggert nem tesz a chainre' };
+  return { id: '', c: c.n, kind: 'szoveg', f: 1, q: qq, a: a.join('\n'), r: trig ? (units ? '340.1, 359.3.f.2, 359.3.e.6' : '340.1, 359.3.f.2, 426.1') : '359.3.f.2, 359.3.e.4', why: trig ? 'a Chain építő battlefield triggert nem tesz a chainre' : 'a Chain építő a battlefield folyamatos hatását és replacementjét nem modellezi' };
 }
 
 /* ---------- egy lap forgatókönyvei ---------- */

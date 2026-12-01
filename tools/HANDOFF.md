@@ -128,25 +128,38 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Hol tart: 0000-0004 végigolvasva (Abandon, Abandoned Hall, Acceleration Gate, Acceptable Losses, Adaptatron); az első 40 export
-  /tmp/lapok alatt. Előbb a mintahibák javítása a generátorban (lent), utána újraexport és olvasás a 0000-tól.
-- Hibák mintánként (2026-12-01, a 337 egyedi cellaszöveg és az első 5 lap alapján):
-  1. Táblázat, homályos "hat" összegzés: "lefut, más eredménnyel" (611 cella), "részben Ignored", "részben lefut", "lefut, más
-     állapottal": nem mondja meg, mi lesz más; a részletben belső kulcsok ("Shipyard Skulker #2: zone", "loc", "dmg").
-     Javítás: `mtgen.gen.ts` `cmp`, `summ`, `stateDiff`: a cella kimondja az eltérést (melyik utasítás marad el, mi változik).
-  2. Táblázat, érthetetlen "nem számolt" okok: "az alaphelyzet nem szabályos (üres chain)", "feltételezéssel számol",
-     "a lap eleme az alaphelyzetben nem jön létre", "a próba lap azonos a vizsgált lappal": átfogalmazás laikusnak.
-  3. Counter spellek (Abandon, Defy, Hush, Not So Fast, Wind Wall, ...): az alaphelyzetben nincs spell a chainen, ezért a
-     counter és kontrollváltás cella "nem számolt". Javítás: előzetes spell a chainen.
-  4. Play trigger counter sora "nem számolt" akkor is, ha a trigger nem az ellenfél unitját választja (Not So Fast nem
-     counterelheti): helyesen "nem fordulhat elő".
-  5. Helyhez kötött trigger ("When I conquer/hold/attack/defend"): a forrás recallja vagy mozgatása előtte "nem hat", pedig a
-     forrás nem lesz ott (383.4.c.2): a cella ezeknél nem lehet "nem hat".
-  6. Működés lépésenként: "Counter a spell" célpontja "1 spell vagy ability" (helyesen: spell); Acceleration Gate "legfeljebb 3
-     unit" (helyesen: összesen legfeljebb 4 unit, gear vagy rune). Forrás: `howto.ts` `targetsHu`.
-  7. Forgatókönyv sablon (`scgen.gen.ts`, battlefield): "Ha a trigger egy unitot választott, és az a választott unit volt".
-  8. Egyedi: Adaptatron GYIK "Megölöm a geart akkor is, ha már van rajta buff?" ("rajta" a gearre is érthető).
-- Következő lap: 0000 Abandon (a javítások után újra az elejétől, a 0005-től új lap).
+- Hol tart: 0000-0024 végigolvasva (25 lap, Abandon ... Amateur Recital); export /tmp/lapok 0-39. Következő: 0025 Ambessa,
+  Matriarch of War. Javítások a mitortenik ágon (WIP, verify még nem futott).
+- Hibák mintánként és javításuk (2026-12-01):
+  1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
+     belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
+     kimondja, melyik utasítás marad el, mi jön helyette, melyik lap hol áll; "teljesen lefut" az eddigi "más állapottal" helyett.
+  2. Érthetetlen "nem számolt" okok: JAVÍTVA (próba-pálya nem használható, a feltételezés kimondott tagmondata, battlefield
+     trigger, Hostile Takeover, azonos próba lap). A táblázat fölött a próba-pálya egy mondatban (`MT_BOARD`), blokkonként a
+     próba célpontja (`MT_PROBE`, `mtTable.ts`, `Interactions.tsx`).
+  3. Counter spellek alaphelyzete: JAVÍTVA (te Rune Prison, az ellenfél Gust a chainen, erre választ; `SP_PRE`).
+  4. Play trigger counter sora: JAVÍTVA (ellenfél célpont nélkül "nem fordulhat elő"; a fallbackben is).
+  5. Helyhez kötött trigger (conquer, hold, attack, defend, combat győzelem) a forrás recallja vagy mozgatása után: JAVÍTVA
+     "nem triggerel" (383.4.c.2.a, 383.4.d, 383.4.e, 383.4.f, 468.3.a), státusz `LOC`.
+  6. Prevent sor "megelőzve" damage-et nem osztó lapnál ("dealt damage", "would die"): JAVÍTVA (csak "deal"/"deals").
+  7. Kiegészítő költség sor (Akshan "You may pay [C][C] as an additional cost") folyamatos hatásként, "megszűnik" cellákkal:
+     JAVÍTVA ("Kijátszási költség" blokk, a kijátszáskor számít).
+  8. Legend activated ability counter sora "a triggerre": JAVÍTVA ("az abilityre").
+  9. Működés lépésenként: "Counter a spell" = "1 spell" (nem "spell vagy ability"); Acceleration Gate "összesen legfeljebb 4 unit,
+     gear vagy rune"; Albus Ferros "Channel" (nem "Buff"): JAVÍTVA (`howto.ts`).
+  10. Forgatókönyvek: battlefield sablon "és az a választott unit volt" (10 lap), Abandon "a trashbe kerül" (helyesen a kézbe),
+     Akshan kérdése (a Weaponmaster effect, nem a play trigger), Altar of Blood indoka: JAVÍTVA (`scgen.gen.ts` és a JSON).
+     A Példák csak annál a lapnál látszanak, amelyet a szövegük említ (17 hozzárendelés esett ki, például reksai-sanctum az
+     Amateur Demolitionistnál; `Interactions.tsx` `mentions`).
+  11. Együtt működik: "A(z) Mech tagű" (névelő), kisbetűs mondatkezdés ("másik lapot empowerel"), angol költségfeltétel
+     ("ha with cost no more than [2]..."): JAVÍTVA (`features.ts`, `graph.ts`).
+  12. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
+     Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
+  13. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
+- Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
+  helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
+  Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
+- Következő lap: 0025 Ambessa, Matriarch of War.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

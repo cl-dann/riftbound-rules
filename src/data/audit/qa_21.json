@@ -87,6 +87,28 @@
     "A következő Ending Phase-edig, teljes áron. A timing szabályai maradnak: unit vagy Action nélküli spell csak saját körben, showdownon kívül.",
     "428.3,155,420.1.a"
    ]
+  ],
+  "Akali, Silent": [
+   [
+    "Mikor célozhatja az ellenfél?",
+    "Csak ha Akali combatban van, vagyis olyan battlefielden áll, ahol combat zajlik, és van attacker vagy defender jelölése.",
+    "757.1,740.2.c"
+   ],
+   [
+    "Véd az all units típusú effectek ellen?",
+    "Nem, a védelem csak a választás ellen szól. A kritérium alapján ható effectek combaton kívül is érintik.",
+    "355.5.a"
+   ],
+   [
+    "Kapok +2 Mightot, ha közvetlenül battlefieldre játszom ki?",
+    "Nem, mert ez kijátszás (Play), nem mozgás (Move), ezért a trigger nem fut le.",
+    "420.1"
+   ],
+   [
+    "Mi történik, ha combatban megcélozzák, és válaszul base-be mozgatom?",
+    "Már nincs combatban, illegális target lesz, és a spell nem hat rá.",
+    "359.3.e.5"
+   ]
   ]
  }
 }

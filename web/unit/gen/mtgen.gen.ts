@@ -447,7 +447,8 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
   /* replacement (would, instead; nincs "when"), nem a saját lapjára: passive ability (368.1), a lap jelenlétéhez kötött (365.1) */
   const repl = unparsed && /\b(would|instead)\b/i.test(line) && !/\b(when|whenever|at the (?:start|end)|the first time)\b|:/i.test(line) && !/\b(I|me|my|this)\b/.test(line.replace(/\bkill this instead\b/i, ''));
   /* költség, belépés vagy kijátszás módja: a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
-  const playLine = !kw && /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line);
+  const addc = !kw && /\bas an additional cost\b/i.test(line);
+  const playLine = !kw && (addc || /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line));
   const rule = kw ? KW_RULE[kw] || '801' : playLine ? '366.2.a' : '365.1';
   const rows: [number, string, Cell[]][] = [];
   const kwN = kw ? '[' + kw + ']' : 'a folyamatos hatás';
@@ -455,10 +456,11 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     let cell: Cell;
     if (ei === 10) cell = kw && /Triggered/.test(KW_TRIG[kw] || '') ? XR.ctrAb : repl ? X('a replacement effect passive ability, nem kerül a chainre, így nem counterelhető', '368.1, 426.3') : unparsed && !playLine ? U('az elemző ezt a sort nem bontja triggerre vagy replacementre') : XR.ctrStat;
     else if (ei === 13) cell = kind === 'legend' || kind === 'bf' ? XR.lgHide : /\[Hidden\]/.test(c.txt || '') ? (kw === 'Hidden' ? N('a [Hidden] a kijátszás előtti elrejtést engedi; a boardon lévő lapra nincs hatása', '811.1.b, 811.2') : HID_BOARD) : XR.noHidden;
+    else if (ei === 11 && !/\bdeals?\b/i.test(lc)) cell = PRV_NO; // damage-et nem oszt (a "would die", "dealt damage" nem kiosztás)
     else if (kind === 'legend' && ![7, 11].includes(ei)) cell = ei === 8 ? XR.lgCtl : XR.legend;
     else if (kind === 'bf' && ![8, 11].includes(ei)) cell = ei === 7 ? XR.exrNo : XR.bf;
     else if (isG && [1, 4, 5, 6, 9, 12, 14].includes(ei)) cell = gearX(ei);
-    else if (playLine && ei === 8 && /\b(?:you|your|control)\b/i.test(lc)) cell = H('az új irányítónak dolgozik', 'a hatás az irányítóhoz kötött, ezután az új irányítónak dolgozik', kind === 'bf' ? '190.6.a' : '740.1.a, 192');
+    else if (playLine && !addc && ei === 8 && /\b(?:you|your|control)\b/i.test(lc)) cell = H('az új irányítónak dolgozik', 'a hatás az irányítóhoz kötött, ezután az új irányítónak dolgozik', kind === 'bf' ? '190.6.a' : '740.1.a, 192');
     else if (playLine) cell = ei === 11 ? PRV_NO : isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei) : N('a hatás a kijátszáskor számít, abban a zónában, ahonnan a lap kijátszható; a boardon lévő lapot érő hatás nem változtat rajta', /enters? ready/i.test(line) ? '369.3' : '366.2.a');
     else if (repl && kind !== 'legend' && kind !== 'bf' && (ZONE.has(ei) || ei === 12)) cell = ei === 4 ? H('újraindul', 'a lap új objektumként tér vissza: a replacement újra érvényes', '124, 365.1') : ei === 12 ? (isU ? H('a másolaton is', 'a Reflection token a lap szövegét is megkapja (Mirror Image), így a replacement a másolaton is érvényes', '446.1') : XR.copyUnit) : H('megszűnik', 'a replacement csak addig érvényes, amíg a lap a boardon van', '365.1, 368.1');
     else if (unparsed) cell = U('az elemző ezt a sort (feltételes trigger vagy replacement) próbahelyzetben nem futtatja');
@@ -468,7 +470,7 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     else if (isG && [1, 4, 5, 6, 9, 12, 14].includes(ei)) cell = gearX(ei);
     else if (ZONE.has(ei) && ei !== 4) cell = H('megszűnik', kwN + ' csak a boardon érvényes; a lap elhagyja a boardot', kw ? rule + ', 365.1' : '365.1');
     else if (ei === 4) cell = H('újraindul', 'a lap új objektumként tér vissza: ' + kwN + ' újra érvényes, a korábbi állapot nélkül', '124, 365.1');
-    else if (ei === 1 || ei === 6) cell = !kw && /\bhere\b|\bthere\b|battlefield|\bbase\b|attack|defend|showdown|combat|move/i.test(lc) ? H('módosulhat', 'a hatás helyhez, combathoz vagy mozgáshoz kötött, a helyváltozás érinti', '365.1, 421.1')
+    else if (ei === 1 || ei === 6) cell = !kw && /\bhere\b|\bthere\b|battlefield|\bbase\b|attack|defend|showdown|combat|move/i.test(lc) ? H('módosulhat', 'a hatás feltétele a lap helyéhez vagy a combathoz kötött; recall vagy move után a feltételt az új helyen kell nézni, így a hatás megszűnhet vagy másra vonatkozik', '365.1, 421.1')
       : kw === 'Ganking' ? U('a [Ganking] mozgáshoz kötött; ezt az elemző nem futtatja') : N(kwN + ' a lap sajátja, recall és move után is érvényes', kw ? rule + ', 365.1' : '365.1');
     else if (ei === 5) cell = /stun/i.test(lc) ? U('a hatás a stunra hivatkozik') : N('a stun ' + (kw ? 'a kulcsszót' : 'a hatást') + ' nem veszi el; a stunned unit csak combat damage-et nem oszt', '424.1.b' + (kw ? ', ' + rule : ''));
     else if (ei === 7) cell = /ready|exhaust/i.test(lc) ? U('a hatás a ready vagy exhausted állapotra hivatkozik') : N('a hatás nem függ attól, hogy a lap ready vagy exhausted', '415.2, 416.2');
@@ -481,7 +483,7 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     else cell = U('nincs próba');
     rows.push([ei, ei === 10 ? (kw ? 'a kulcsszóra' : 'a folyamatos hatásra') : ei === 11 ? 'a lap damage-ére' : kind === 'legend' ? 'a legendre' : kind === 'bf' ? 'a battlefieldre' : 'a forrásra', [cell]]);
   }
-  return { ab: kw ? 'Kulcsszó: ' + line.replace(/\s+/g, ' ').trim() : 'Folyamatos hatás: "' + clean(line) + '"', k: 'stat', rows };
+  return { ab: kw ? 'Kulcsszó: ' + line.replace(/\s+/g, ' ').trim() : (addc ? 'Kijátszási költség: "' : playLine ? 'Kijátszáskor érvényes: "' : 'Folyamatos hatás: "') + clean(line) + '"', k: 'stat', rows };
 }
 const gearX = (ei: number) => ei === 1 ? XR.gearRecall : ei === 4 ? XR.unitOnly('a banish és visszajátszás (Thrill of the Hunt, Temporal Breach, Arcane Shift, Portal Rescue)', '428.1') : ei === 5 ? XR.stunUnit : ei === 6 ? XR.gearMove : ei === 9 ? XR.gearMight : ei === 12 ? XR.copyUnit : XR.buffUnit;
 const KW_TRIG: Record<string, string> = { Temporary: 'Triggered', Vision: 'Triggered', Hunt: 'Triggered', Disarm: 'Triggered', 'Quick-Draw': 'Triggered', Weaponmaster: 'Triggered', Deploy: 'Triggered' };
