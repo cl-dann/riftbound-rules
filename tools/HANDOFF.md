@@ -78,29 +78,38 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   szól); célpontos "lefut" 359.3.e.5, 359.3.e.6; a return előtti "nem triggerel" halál-triggernél csak 808.1.d. 50 véletlen cella
   szúrópróbája (/tmp/mt/audit.js, mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
   mintán is 0/50. 2248 cella változott a 7608-ból.
-- ÁLLAPOT (WIP a `mitortenik` ágon): az új generátor kész (`unit/gen/mtgen.gen.ts`, BATCH=1..4, utána PACK=1), a teljes táblázat
-  15 effekttel, cellafajta (h, n, x, u), 24 hash szerinti chunk (`domain/chain/mtTable.ts`: formátum, `mtSpec`, `mtDecode`,
-  `mtChunkOf`); engine: "exhaust a friendly unit" additional cost (`costTg`), Burn Away "a unit ... or a gear" egy célpont
-  (`orGear`). Hátra: felület (Interactions.tsx), teszt (mitortenik.test.ts), mintavétel, verify, merge.
-- KÖVETKEZŐ LÉPÉS, irányváltás (a felhasználó, 2026-12-01; elkezdve, lásd fent az ÁLLAPOT pontot):
-  "Az összes kártyán az összes reakciót szeretném látni; ha az van rá írva, nem hat, akkor nem hat."
-  1. Megszűnik a "csak az eltérő sorok" szabály és az összesítő mondat. Minden lapon minden abilityhez (folyamatos hatás és
-     kulcsszó is) teljes táblázat, rögzített sorrendben: return, recall, kill, banish (végleges), banish és visszajátszás, stun,
-     move, exhaust és ready, kontrollváltás, Might csökkentés, counter, prevent, copy, Hidden és facedown, buff és buff elvétele;
-     forrásra és célpontra külön sor, ahol mindkettő lehet.
-  2. Minden cellában eredmény: "nem hat: <ok> (<szabály>)" vagy "nem fordulhat elő: <ok>"; ezek is a generátor elvárt
-     kimenetébe (mtexpect) és a tesztbe kerülnek, ellenőrzés nélküli alapszöveg nem lehet.
-  3. Amit az elemző nem számol: "nem számolt: <miért>" (folyamatos hatás, battlefield, copy, Hidden, amíg nincs modell), nem "nem hat".
-  4. Felület: rögzített első oszlop, mobilon vízszintes görgetés, "Csak ami hat rá" kapcsoló alapból kikapcsolva; a cellák
-     színkódja ("hat", "nem hat", "nem fordulhat elő", "nem számolt") a dataviz skill szerint validálva, a szöveg is hordozza a jelentést.
-  5. Chunk-méret mérése, nagy chunk bontása (most gzip: mt_1 26, mt_2 51, mt_3 12, mt_4 33 KB; a teljes táblázattal nő), a kezdő
-     letöltés nem nőhet.
-  6. Mintavétel kötegenként 30 lap, a "nem hat" cellák helyességére is.
-  Javaslat a megvalósításhoz: az `Eff` lista bővül (recall: Highlander, Yi vagy Tactical Retreat + halál; exhaust: [T] ability
-  ismétlés; ready: Hunker Down; buff: One-Two Punch, Stand United; buff elvétele: Call to Glory költség; kontrollváltás unitra:
-  Hostile Takeover facedownból; copy: Mirror Image; Hidden: facedown kijátszás), a `rowsFor` szűrője (`must`, `own0`, `own1`)
-  helyett mindig sor, a nem alkalmazható effekt "nem hat" cellája a lap típusából vagy egy futtatott, elutasított próbából
-  (például a Star-Crossed a legendre). A végleges banishhoz előbb a parser: a "unit ... or a gear" egy célpont (Burn Away).
+- TELJES TÁBLÁZAT (kész, 2026-12-01; a felhasználó: "az összes kártyán az összes reakciót szeretném látni; ha az van rá írva, nem hat,
+  akkor nem hat"): minden lapon (1086) minden abilityhez (trigger, activated ability, spell, folyamatos hatás, kulcsszó; 1557 blokk) mind
+  a 15 effekt rögzített sorrendben (`MT_EFF`, `domain/chain/mtTable.ts`): Return, Recall, Kill, Banish (végleges), Banish és
+  visszajátszás, Stun, Move, Exhaust és ready (az aktuális állapot megfordítása), Kontrollváltás, Might csökkentés, Counter, Prevent,
+  Copy, Hidden és facedown, Buff és buff elvétele; forrásra és minden célpontra külön sor, ahol hathat (unit: 12 effekt, gear: return,
+  kill, banish, exhaust és ready). 28663 sor, 67359 cella: hat 9758, nem hat 20515, nem fordulhat elő 31446, nem számolt 5640.
+  - Generátor: `unit/gen/mtgen.gen.ts` (BATCH=1..4, utána PACK=1; a nyers kimenet `unit/gen/mtraw_*.json`, nem verziókezelt).
+    Próba lapok: Retreat, Star-Crossed, Gust, Deathgrip + Tactical Retreat (recall), Possession, Hidden Blade, Burn Away (Dockside
+    Lock-Up, ha a Might 3 fölött), Thrill of the Hunt, Temporal Breach, Back Off és Stand United és Hostile Takeover facedownból,
+    Rune Prison, Flash, Ride the Wind, Isolate, Life from Stone (exhaust költség), Hunker Down, Forbidden Technique, Frigid Touch,
+    Not So Fast, Wind Wall, Mystic Reversal, Unyielding Spirit, Mirror Image, Factory Recall, An Offer You Can't Refuse.
+    "Nem hat" csak ha az utasítás-állapot, a resolve sor (példányszám és a célpont saját Mightja nélkül) és a pálya állapota
+    (zóna, damage, stun, buff, irányító, hely, ready) is azonos az alapesettel; a forrására hivatkozó ("my", "me", "here") ability
+    forrás-távozásos cellája ilyenkor "nem számolt". Szabályból levezetett cellák: típus, zóna, időzítés (355.9.a.x, 310.1.a,
+    813.1.c.1), folyamatos hatás és kulcsszó (365.1, 366.2.a, 8xx); a "nem fordulhat elő" okokat a teszt a kártyakészleten
+    ellenőrzi (`XCHECK` a `unit/mitortenik.test.ts`-ben, új ok csak ellenőrzéssel).
+  - Engine: "As an additional cost to play this, exhaust a friendly unit" (Life from Stone, Ki Burst; `costTg`, legacy űrlapon
+    választó; megadás nélkül a régi viselkedés); "a unit ... or a gear" egy célpont (Burn Away, Fading Memories; `orGear`: a
+    Might és battlefield megkötés csak unitra); "Use this ability only while I'm at a battlefield" (Caitlyn, Ultrasoft Poro, Xerath,
+    Renata Glasc) a base-ben nem aktiválható.
+  - Felület: rögzített effekt oszlop, keskeny nézetben vízszintes görgetés, "Csak ami hat rá" kapcsoló (alapból ki), jelmagyarázat;
+    cellafajta színnel, jellel és szöveggel (dataviz validátor a sötét felületen #0b1622: hat #e76624, nem hat #00a888, nem számolt
+    #338ced szaggatott, nem fordulhat elő színtelen pontozott; minden pár CVD dE 12.8, normál 19.4, kontraszt 3:1 felett).
+  - Méret: 24 chunk név szerinti hash-sel (`mtChunkOf`), gzip 11 és 22 KB között laponként egy chunk (előtte 12 és 51 KB); az
+    Interakciók blokk és a betöltő (`shared/ui/mtLoad.ts`) lusta, a kezdő JS gzip 99,97 KB (a main 100,98 KB).
+  - Mintavétel (30 lap kötegenként, `/tmp/mt/sample.js`, egyenletes lépésköz; és 24 véletlen "nem hat" cella): hibák és javítás:
+    spell forrás azonosító ütközés (prevent "nem triggerel"), prevent megelőzés nem látszott (Tibbers), "only while at a
+    battlefield" nem ellenőrzött (Caitlyn), költségcsökkentő sor "megszűnik" (Master Yi), Ornn's Forge irányítás, Akshan
+    (ellenfél gear mozgatás és irányítás), Vi, Hotheaded ("my" a távozó forrásra), additional cost nélküli play triggerek
+    (Frostcoat Cub, Nami), a Burn Away "Might 3 fölött" esete. Mind javítva, utána a mintában hibás cella nem maradt.
+  - Maradt (nem számolt): battlefield conquer és hold triggerek alaphelyzete, a buff elköltése (Call to Glory), az ellenfél
+    unitjának buffja, a legend és gear ready vagy exhaust próbája, a play trigger counterje, Resonating Strike.
 - UTÁNA következő feladat (a felhasználó, 2026-12-01, a teljes táblázatos átállás után): lapról lapra átnézés és javítás.
   Exportáló script laponként szöveges fájlba (a kártya-ablak renderelt tartalma: Röviden, jegyzetek, Gyakori kérdések, Működés
   lépésenként, "Mi történik, ha..." táblázat, forgatókönyvek, Együtt működik, Melyik legenddel játszható); kötegenként kb. 40 lap

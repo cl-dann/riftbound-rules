@@ -337,6 +337,10 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   const it = name(r); if (!it) return U('a lap eleme nem azonosítható');
   if (ei === 8 && o.kind === 'spell') return H('átkerül', 'az ellenfél irányítja, és minden választást újra megtehet', '751, 753', { ...cellBase, l: W + '. ' + long(it), v: 'CTL:' + sig(it) });
   if (o.src === false && ZONE.has(ei) && it.instr.every((y: any) => y.st === 'executed') && r.objs[o.id] && r.objs[o.id].zone !== 'board') { UNTRACKED.push(CUR + ' / ' + MT_EFF[ei]); return U('az elemző ezt a választást nem követi célpontként'); }
+  /* a forrás elhagyja a boardot vagy helyet vált, és az ability a forrására hivatkozik ("my", "me", "I", "here"): ha az elemző ugyanazt adja,
+     az nem bizonyíték (a hivatkozás a 359.3.e.12 szerint elmaradhat), ezért nem számolt */
+  if (o.src && (ZONE.has(ei) || ei === 1 || ei === 6) && /\b(?:my|me|I|I'm|here|there)\b/.test(c.eff.replace(/\b(?:besides|other than|except|than) me\b/g, '')) && sig(it) === sig(bIt) && resText(r, it) === resText(base, bIt))
+    return U('az ability a forrására hivatkozik ("my", "me", "here"); hogy a hivatkozás a forrás távozása vagy helyváltása után elmarad-e, azt az elemző itt nem bontja');
   return cmp(r, it, base, bIt, o.src ? 'nem hivatkozik a forrásra, ezért ugyanígy lefut' : o.kind === 'spell' ? 'a hatás ugyanígy lefut' : 'a célpont a resolve-kor is legális, ugyanígy lefut', o.src ? '359.3.f.2' : '359.3.e.5, 359.3.e.6', W, cellBase, ei, 0);
 }
 const who = (P: Plan) => P.who || P.e.map(whoWhat).join(', utána ');
