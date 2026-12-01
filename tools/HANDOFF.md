@@ -128,8 +128,8 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0050 végigolvasva (51 lap, Abandon ... Ashe, Focused);
-  export /tmp/lapok 0-79 (a 51-79 még olvasatlan).
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0079 végigolvasva (80 lap, Abandon ... Battlefield Armorer);
+  ebben a munkamenetben 40 lap (0040-0079); export /tmp/lapok 0-79.
   Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
   Újragenerálás: `/tmp/rv/regen.sh` (a 4 köteg és a PACK, kb. 1,5 perc), `/tmp/rv/regensc.sh` (forgatókönyvek és part.json),
   utána `npm run build` (synergy.json) és az export. Elemző próba: `/tmp/rv/pr.sh '<spec tömb>'` (ROWS=1 OBJS=1; a
@@ -182,6 +182,24 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      választható ... másik legális célpontot kell választani", státusz `RT`, a teszt elfogadja).
   21. Együtt működik: Mel és Ambessa "When you empower something else" adóként szerepelt; a Hextech Formula "Empower another
      gear" unitnak is: JAVÍTVA (`features.ts`, külön `empowergear` jellemző).
+  22. [Hidden] csak említve ("play a card with [Hidden]", Ava Achiever) a lap saját keywordjének számított: JAVÍTVA (`ownHidden`).
+  23. [Action] activated ability (Azir, Ascendant): az effekt ": Choose ..." kettősponttal kezdődött, a címke szó közepén vágva
+     ("locatio", "Main D"): JAVÍTVA (`parser.ts` `abilitiesOf`: az [Action] jelölő is levágva, a címke szóhatáron "..."-tal;
+     golden frissítve, Baited Hook címke). A forgatókönyvben a "Use only once per turn." nem utasítás (`scgen.gen.ts`).
+  24. "[Empowered] Deathknell" (Baccai Witherclaw, Noxian Emissary): az elemző Empowered nélkül is triggerelte: JAVÍTVA
+     (`engine/triggers.ts`; a táblázat kill cellája "triggerel, ha Empowered").
+  25. Kétcélpontos spell forgatókönyve ugyanazzal a unittal kétszer (Back to Back: b6, b6): JAVÍTVA (`tgVariants`); a "partial"
+     utasítás ("csak a még legális célpontra", 359.3.e.8) nem "nem fut le".
+  26. Battlefield passive: "amíg a lap a boardon van" helyett "amíg a battlefield játékban van"; irányítótól független hatás
+     kontrollváltása "nem hat" (Aspirant's Climb).
+  27. "[Empower] [5]. This ability costs [3] less ..." (Baccai Sandspinner): a kulcsszó blokk hiányzott: JAVÍTVA (külön sor).
+  28. Kiegészítő költség COST_LINE-on kívül ("You may exhaust your legend as an additional cost", Bard, Mercurial) és "As you
+     play me ... I enter there" (Baron Nashor) "Folyamatos hatás"-ként: JAVÍTVA (`howto.ts`, `mtgen.gen.ts`); a saját kijátszásra
+     ható sor kontrollváltása nem "az új irányítónak dolgozik" (Battering Ram).
+  29. "részben Ignored" összegzés az alapesetben is kimaradó utasítást is felsorolta (Battle Preparations "If you showed off"):
+     JAVÍTVA (csak az alapesettől eltérő állapotú utasítás).
+  30. Együtt működik: költségfeltétel "kijátszására épít" a megnézett lapok közüli húzásnál (Fate Weaver: "kiválasztására") és a
+     "When you play me, ... kill a gear with cost" mondatnál (Pickpocket, nem kijátszás): JAVÍTVA.
 - Ellenőrzési pont minden lapnál (a felhasználó, 2026-12-01: "kerülhet-e chainre az adott lapnak a képessége vagy sem?"):
   minden ability-blokk fejlécében generált "Chainre kerül: igen/nem/részben" sor okkal és szabályszámmal (`mtgen.gen.ts` `CH`,
   `kwChain`: a kulcsszó fajtája a rules.json 8xx.1 mondatából; teszt: `unit/mitortenik.test.ts`, független orákulummal). Spell
@@ -199,7 +217,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
-- Következő lap: 0051 Aspirant's Climb.
+- Következő lap: 0080 Beast Below.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

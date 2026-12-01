@@ -51,7 +51,8 @@ function tgVariants(eff: string): string[][] {
   const base = keys.map((k) => { const i = used[k] || 0; used[k] = i + 1; return CANDS[k][Math.min(i, CANDS[k].length - 1)]; });
   const out = [base];
   keys.forEach((k, i) => CANDS[k].forEach((v) => { if (v !== base[i]) { const t = base.slice(); t[i] = v; out.push(t); } }));
-  return out.slice(0, 10);
+  /* ugyanaz a lap két célpontként nem választható ("two friendly units", Back to Back: b6, b6) */
+  return out.filter((t) => new Set(t).size === t.length).slice(0, 10);
 }
 const firstOk = (vars: string[][], f: (tg: string[]) => Sc | null): Sc | null => { for (const v of vars.length ? vars : [[]]) { const r = f(v); if (r) return r; } return null; };
 
@@ -61,7 +62,7 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
-  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t)).map((x: any) => {
+  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) && !/^Use only\b/i.test(x.t)).map((x: any) => {
     const t = q(x.t.length > 90 ? x.t.slice(0, 87) + '...' : x.t);
     const ref = x.ref || '';
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));

@@ -41,10 +41,10 @@ export function costOf(c:CardLike|null|undefined){const out:CostInfo={kill:null,
 export function abilitiesOf(c:CardLike|null|undefined){const out:Ability[]=[];if(!c)return out;
   (c.txt||'').split('\n').forEach((raw:string)=>{const l=stripRem(raw);
     if(/^\[Equip\]/.test(l)){out.push({label:'Equip',eff:'Attach this to a unit you control.',tm:'none',equip:true,cost:l.replace(/^\[Equip\]\s*/,'')});return;}
-    const k=l.indexOf(':');if(k<0)return;const cost=l.slice(0,k),eff=l.slice(k+1).replace(/^\s*\[Reaction\]\s*[,\u2014-]*\s*/,'').trim();
+    const k=l.indexOf(':');if(k<0)return;const cost=l.slice(0,k),eff=l.slice(k+1).replace(/^\s*\[(?:Reaction|Action)\]\s*[,\u2014-]*\s*/,'').trim();
     if(/^when|^at the|^if |^while /i.test(cost))return;
     const tm=/\[Reaction\]/.test(l)?'reaction':/\[Action\]/.test(l)?'action':'none';
-    out.push({label:cost.replace(/\[>\]/g,'').trim()+': '+eff.slice(0,60),eff,tm,add:/\[Add\]/.test(eff),cost});});
+    out.push({label:cost.replace(/\[>\]/g,'').trim()+': '+(eff.length>60?eff.slice(0,60).replace(/\s+\S*$/,'')+'...':eff),eff,tm,add:/\[Add\]/.test(eff),cost});});
   /* Empower: activated ability keyword (827.1, 827.1.b), a lista végén, hogy a korábbi indexek ne változzanak */
   (c.txt||'').split('\n').forEach((raw:string)=>{const m=/^\[Empower\]\s*((?:\[[^\]]+\])+)/.exec(raw.trim());if(m)out.push({label:'Empower '+m[1]+': Empower me',eff:'Empower me.',tm:'none',add:false,cost:m[1],empower:true});});
   return out;}

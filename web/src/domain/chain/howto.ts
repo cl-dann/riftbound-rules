@@ -71,8 +71,8 @@ const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((
 
 /** A lap működése lépésenként, blokkonként (kijátszás, keywordök, triggerek, activated abilityk, folyamatos hatások). */
 /** a saját kijátszására vagy belépésére ható sor (a "Mi történik" generátor playLine mintája) */
-const SELF_PLAY = /\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
-const PLAY_MOD = /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
+const SELF_PLAY = /\bas you play (?:me|this)\b|\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
+const PLAY_MOD = /\bas you play (?:me|this)\b|\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
 export function howItWorks(c: CardLike): HowBlock[] {
   const blocks: HowBlock[] = []; const tok = (c.st || []).includes('Token');
   const lines = (c.txt || '').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -104,10 +104,14 @@ export function howItWorks(c: CardLike): HowBlock[] {
       last = { title: 'Activated ability: ' + q(costTxt(ab.cost)), steps }; blocks.push(last); return;
     }
     const ke = /^\[(Equip|Empower)\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
+    const kc = /^\[(Empower|Equip)\]\s*((?:\[[^\]]+\]\s*)+)\.\s*(.+)$/.exec(l);
+    if (kc) { const g = glossShort(kc[1]); kws.push({ t: '[' + kc[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(kc[2].trim()) + '; ' + qe(kc[3]), r: g ? g[1] : '' }); return; }
     if (ke) { const g = glossShort(ke[1]); kws.push({ t: '[' + ke[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(ke[2]), r: g ? g[1] : '' }); return; }
     if (c.t === 'Spell') { spellEff.push(l.replace(KW_HEAD, '').trim()); return; }
     /* a saját kijátszására vagy belépésére ható sor ("I cost less", "I enter ready", "play me"): a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
-    if (SELF_PLAY.test(l) && PLAY_MOD.test(l) && ['Unit', 'Gear'].includes(c.t)) { const er = /enters? ready/i.test(l); playMods.push({ t: (er ? 'Belépéskor érvényes: ' : 'Kijátszáskor érvényes: ') + qe(l), r: er ? '369.3' : '366.2.a' }); if (er) enterReady.push(l); return; }
+    /* a COST_LINE-on kívüli kiegészítő költség ("You may exhaust your legend as an additional cost to play me", Bard, Mercurial) */
+    if (/\bas an additional cost\b/i.test(l) && c.t !== 'Spell') { extraCost.push({ t: 'További költség, a kijátszáskor fizeted: ' + q(l) + '.', r: '204.2' }); return; }
+    if (SELF_PLAY.test(l) && PLAY_MOD.test(l) && ['Unit', 'Gear'].includes(c.t)) { const er = /enters? ready/i.test(l); playMods.push({ t: (er ? 'Belépéskor érvényes: ' : 'Kijátszáskor érvényes: ') + qe(l), r: er || /\bI enter\b/i.test(l) ? '369.3' : '366.2.a' }); if (er) enterReady.push(l); return; }
     statics.push({ t: (c.t === 'Battlefield' ? 'Amíg a battlefield játékban van, érvényes: ' : c.t === 'Legend' ? 'Amíg a legend a Legend Zone-ban van, érvényes: ' : 'Amíg a lap a boardon van, érvényes: ') + qe(l), r: c.t === 'Legend' || c.t === 'Battlefield' ? '363' : '363, 365.1' });
   });
   /* kijátszás: a spell, a unit és a gear (token nélkül) */

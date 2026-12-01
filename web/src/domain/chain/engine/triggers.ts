@@ -38,6 +38,9 @@ export function installTriggers(X: EngineCtx) {
     /* a csatolt Equipment Effect Textje a unit Rules Textjéhez fűződik (435.1.c, 136.2.c), így a belőle jövő Deathknell is triggerel */
     const gEff=Object.values(X.O).filter((g)=>g.on===id&&g.zone==='board'&&g.card&&g.card.eff).map((g)=>g.card!.eff).join('\n');
     triggersOf(ob.card,gEff||undefined).forEach((tr)=>{
+      /* "[Empowered][>][>>][Deathknell]" (Baccai Witherclaw, Noxian Emissary): csak Empowered állapotban halva (utolsó ismert állapot) */
+      const empOnly=tr.dk&&(t+'\n'+gEff).split('\n').some((l)=>/^\[Empowered\]/.test(l.trim())&&/\[Deathknell\]/.test(l)&&l.includes(String(tr.eff).slice(0,20)));
+      if(dk&&empOnly&&!ob.emp){X.rr+=X.line('828, 808.1.d',esc(ob.name)+' Deathknellje csak Empowered állapotban halva triggerel; nem volt Empowered, ezért nem triggerel.',0);return;}
       if(dk&&(tr.dk||/^when I die\b(?! in combat)/i.test(tr.why)))lst.push([tr,'808.1.d.2, 429.1.a.1.b']);
       else if(/^when (?:I|this) leaves? the board\b|^when I leave the board\b/i.test(tr.why))lst.push([tr,'383.2.c.3']);});
     /* "Your [Deathknell] effects trigger an additional time" (Karthus, Eternal): a controller boardon lévő ilyen lapjai egy-egy további triggert adnak (808.2) */
