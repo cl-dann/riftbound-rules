@@ -74,5 +74,9 @@ Nincs.
   Identity-jén belül, tiltott lap nélkül; a "nincs kapcsolat" jelzés tájékoztatás, nem hiba.
 - 2026-11-30: "Működés lépésenként" minden lapnál, a Chain elemzőből generálva (nem kézi szöveg), lusta chunk; a flag 2
   jegyzetek egységes szerkezetben, a Core Rules által eldöntött esetek flag 1-re javítva.
+- 2026-12-01: Interakciók a kártya-ablakban: gépi esetek abilityként (csak a lapra érvényes, a Chain elemző felbontásából),
+  kézi forgatókönyvek kipróbálható chainnel. Kézi forgatókönyv eddig: a The Ball két esete (Ravenbloom Prefect), plusz a Példák
+  27 kérdése a benne szereplő lapoknál; az Orianna lapoknál kézi megjegyzések. A többi S és A legend kulcslapjaira laponként
+  1-3 új forgatókönyv még nem készült.
 - Nem kell (ne javasold újra): kártyakvíz, napi feladvány, húzási valószínűség, mintakéz, szabályzat verziódiff,
   könyvjelzők, Chainből szituáció.

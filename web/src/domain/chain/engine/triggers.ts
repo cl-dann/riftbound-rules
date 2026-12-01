@@ -105,6 +105,8 @@ export function installTriggers(X: EngineCtx) {
         const pl0=phrasesTxt(eff);if(pl0.length&&!/^\s*(?:you may|if)\b/i.test(eff)){pi.list=pl0;const tt=X.autoTg(pi);if(tt)pi.why+=' Célpont (403.4.b): '+tt.replace(/\.$/,'')+'.';}
         /* "... plays a unit ..., [Stun] it": az "it" a kijátszott permanent (a trigger feltételéből, 359.3.f.3 mintájára) */
         const tid=s.objId||(s.j!=null&&s.j>=0?'s'+s.j:'');if(!pi.list.length&&tid&&X.O[tid]&&X.O[tid].zone==='board'&&/^(?:\[[A-Za-z]+\] |[a-z]+ )?(?:it|that unit)\b/i.test(eff))pi.pre=[tid];
+        /* "you may banish me to banish it" (Ravenbloom Prefect): a forrás és a kijátszott gear is banishelődik (428) */
+        else if(!pi.list.length&&tid&&X.O[tid]&&X.O[tid].zone==='board'&&/\bbanish me to banish it\b/i.test(eff))pi.pre=[tid,id];
         res.push(pi);});});
     return res;};
   X.abTrigs=(s)=>{const res:ChainItem[]=[];const cost=String(s.ab!.cost||'');const e=(cost.match(/\[(\d+)\]/g)||[]).reduce((a:number,x:string)=>a+ +x.slice(1,-1),0);const p=(cost.match(/\[[ACRGBOPY]\]/g)||[]).length;
