@@ -82,7 +82,10 @@ const RULES: RuleDef[] = [
     giveIf: (c: Card) => (c.t === 'Unit' && !isTok(c) && c.m != null && c.m >= 5 ? 'nyomtatott Might ' + c.m : null), giveW: 1,
     needP: [P(/\b(?:I was|while I'm) \[Mighty\]/i, { self: true }), P(/\[Mighty\]/)] },
   { k: 'empower', g: 'mech', w: 2, refs: '442, 828', give: 'másik lapot empowerel', need: 'az [Empowered] állapotra épít',
-    giveP: [P(/\bempower (?:a|another|something|it|up to|that)\b/i)], needP: [P(/\[Empowered\]/, { self: true })] },
+    giveP: [P(/(?<!when you )\bempower (?:a|another(?! gear)|something|it|up to|that)\b/i)], needP: [P(/\[Empowered\]/, { self: true })] },
+  /* "Empower another gear" (Hextech Formula) csak gearnek ad; a "When you empower something else" (Mel, Ambessa) figyel, nem ad */
+  { k: 'empowergear', g: 'mech', w: 2, refs: '442, 828', give: 'másik geart empowerel', need: 'gear, az [Empowered] állapotra épít',
+    giveP: [P(/\bempower another gear\b/i)], needIf: (c: Card) => (c.t === 'Gear' && /\[Empowered\]/.test(c.txt || '') ? '[Empowered]' : null) },
   { k: 'legion', g: 'mech', w: 1, refs: '812.1.b.1', give: '0 Energy költségű lap, könnyen kijátszható előtte', need: '[Legion]: egy másik lap kijátszása kell előtte',
     giveIf: (c: Card) => (deckCard(c) && c.e === 0 ? 'Energy 0' : null), needP: [P(/\[Legion\]/)] },
   { k: 'dmgspell', g: 'mech', w: 2, refs: '712', give: 'damage-et osztó spell', need: 'a spellek damage-ét növeli (Bonus Damage)',
@@ -226,7 +229,7 @@ const RULES0: Record<string, Feat> = Object.fromEntries(RULES.map((r) => [r.k, {
     trash"): a feltételnek a nyomtatott költségükkel megfelelő lapok adják (costCheck, 206). Változós feltétel (pont, Might) kimarad. */
 function costNeeds(c: Card, X: Ctx, cards: Card[], G: Hit[][], ci: number, need: Hit[]) {
   sentencesOf(c.txt).forEach((line, li) => line.forEach((s, si) => {
-    if (!/\b(?:when(?:ever)? you play|you may play|play (?:a|an|up to \w+)\b[^.]*\bfrom (?:your|the) (?:trash|hand|main deck)|from among them)\b/i.test(s) || /\benemy\b|\bopponent/i.test(s)) return;
+    if (!/\b(?:when(?:ever)? you play(?! (?:me|this)\b)|you may play|play (?:a|an|up to \w+)\b[^.]*\bfrom (?:your|the) (?:trash|hand|main deck)|from among them)\b/i.test(s) || /\benemy\b|\bopponent/i.test(s)) return;
     const cc = costCondOf(s); if (!cc || [cc.e, cc.p].some((x) => x && typeof x[1] !== 'number')) return;
     const types = [/\bspells?\b/i.test(s) && 'Spell', /\bunits?\b/i.test(s) && 'Unit', /\bgear\b/i.test(s) && 'Gear'].filter(Boolean) as string[];
     if (!types.length) return;
@@ -235,7 +238,9 @@ function costNeeds(c: Card, X: Ctx, cards: Card[], G: Hit[][], ci: number, need:
     const w = prov.length <= 120 ? 2 : 1;
     const OPH: Record<string, string> = { '<=': 'legfeljebb', '>=': 'legalább', '<': 'kevesebb, mint' };
     const ccHu = [cc.e && OPH[cc.e[0]] + ' ' + cc.e[1] + ' Energy', cc.p && OPH[cc.p[0]] + ' ' + cc.p[1] + ' Power'].filter(Boolean).join(' és ') + ' költségű';
-    const f = fid(X, { k: 'cost:' + types.join('/') + ':' + cc.t, g: 'mech', w, give: types.map((t) => HU[t]).join(' vagy ') + ', ' + ccHu, need: ccHu + ' ' + types.map((t) => HU[t]).join(' vagy ') + ' kijátszására épít', refs: '206, 131.2.a' });
+    /* "from among them ... draw it" (Fate Weaver) nem kijátszás, hanem a megnézett lapok közüli választás */
+    const vb = /\bplay\b/i.test(s) ? 'kijátszására' : 'kiválasztására';
+    const f = fid(X, { k: 'cost:' + types.join('/') + ':' + cc.t + (vb === 'kijátszására' ? '' : ':sel'), g: 'mech', w, give: types.map((t) => HU[t]).join(' vagy ') + ', ' + ccHu, need: ccHu + ' ' + types.map((t) => HU[t]).join(' vagy ') + ' ' + vb + ' épít', refs: '206, 131.2.a' });
     add(need, [f, qref(li, si), w, 0]);
     prov.forEach(([x, i]) => { if (i !== ci) add(G[i], [f, 'Energy ' + (x.e ?? 0) + (x.p ? ', Power ' + x.p : ''), w, 0]); });
   }));

@@ -23,7 +23,7 @@ export function instrSources(c:CardLike|null|undefined){const out:InstrSource[]=
 export const effOf=(c:CardLike)=>stripRem(((c.txt||'').split('\n').map(stripRem).filter((l:string)=>l&&!KW_ONLY.test(l)&&!COST_LINE.test(l)).map((l:string)=>l.replace(KW_HEAD,'').trim()).join(' '))+' '+(c.eff&&c.t==='Spell'?c.eff:''));
 
 /** "Choose one" módok: a fejléc sora és a "- " kezdetű opciók (Rocket Barrage, 820.2.a). mode: a választott opció indexe. */
-export function modalSplit(lines:string[],mode?:number){const hi=lines.findIndex(l=>/\bchoose one\b(?! of\b)|^do one of the following\b/i.test(l)&&!/based on/i.test(l));const opts:string[]=[];
+export function modalSplit(lines:string[],mode?:number){const hi=lines.findIndex(l=>/\bchoose one\b(?! of\b| and\b)|^do one of the following\b/i.test(l)&&!/based on/i.test(l));const opts:string[]=[];
   if(hi>=0){let k=hi+1;while(k<lines.length&&/^[-\u2014\u2013]\s+/.test(lines[k])){opts.push(lines[k].replace(/^[-\u2014\u2013]\s*/,''));k++;}}
   if(!opts.length)return {lines,opts};const md=Math.max(0,Math.min(mode||0,opts.length-1));
   const head=lines[hi].replace(/(?:then,?\s*)?(?:you may )?choose one\b.*$/i,'').trim();
@@ -41,10 +41,12 @@ export function costOf(c:CardLike|null|undefined){const out:CostInfo={kill:null,
 export function abilitiesOf(c:CardLike|null|undefined){const out:Ability[]=[];if(!c)return out;
   (c.txt||'').split('\n').forEach((raw:string)=>{const l=stripRem(raw);
     if(/^\[Equip\]/.test(l)){out.push({label:'Equip',eff:'Attach this to a unit you control.',tm:'none',equip:true,cost:l.replace(/^\[Equip\]\s*/,'')});return;}
-    const k=l.indexOf(':');if(k<0)return;const cost=l.slice(0,k),eff=l.slice(k+1).replace(/^\s*\[Reaction\]\s*[,\u2014-]*\s*/,'').trim();
+    const k=l.indexOf(':');if(k<0)return;const cost=l.slice(0,k),eff=l.slice(k+1).replace(/^\s*\[(?:Reaction|Action)\]\s*[,\u2014-]*\s*/,'').trim();
     if(/^when|^at the|^if |^while /i.test(cost))return;
+    /* "Then do this:", "If this kills it, do this:" (Bone Skewer, Arise!): reflexív trigger kettőspontja, nem activated ability költsége; spellnek nincs activated abilityje */
+    if(c.t==='Spell'||/\bdo this$/i.test(cost.trim())||(/\.\s/.test(cost)&&!/^\[/.test(cost.trim())))return;
     const tm=/\[Reaction\]/.test(l)?'reaction':/\[Action\]/.test(l)?'action':'none';
-    out.push({label:cost.replace(/\[>\]/g,'').trim()+': '+eff.slice(0,60),eff,tm,add:/\[Add\]/.test(eff),cost});});
+    out.push({label:cost.replace(/\[>\]/g,'').trim()+': '+(eff.length>60?eff.slice(0,60).replace(/\s+\S*$/,'')+'...':eff),eff,tm,add:/\[Add\]/.test(eff),cost});});
   /* Empower: activated ability keyword (827.1, 827.1.b), a lista végén, hogy a korábbi indexek ne változzanak */
   (c.txt||'').split('\n').forEach((raw:string)=>{const m=/^\[Empower\]\s*((?:\[[^\]]+\])+)/.exec(raw.trim());if(m)out.push({label:'Empower '+m[1]+': Empower me',eff:'Empower me.',tm:'none',add:false,cost:m[1],empower:true});});
   return out;}
@@ -54,7 +56,7 @@ export function triggersOf(c:CardLike|null|undefined,extraEff?:string){const out
   const lines=(c.txt||'').split('\n').concat(extraEff?[extraEff]:[]).map(stripRem);
   lines.forEach((l:string,li:number)=>{let m;if(/^[-\u2014\u2013]\s+/.test(l)&&out.length){const last=out[out.length-1];if(last.modal)last.opts!.push(l.replace(/^[-\u2014\u2013]\s*/,''));return;}
     if((m=DK_LINE.exec(l))){const e=l.slice(m[0].length);if(e)out.push({label:'['+m[1]+'] '+e.slice(0,50),eff:e,why:m[1],dk:/Deathknell/i.test(m[1])});return;}
-    if((m=TRIG_LINE.exec(l))){const why=l.slice(0,m[0].length).replace(/,\s*$/,'');const ef=l.slice(m[0].length);out.push({label:why+': '+ef.slice(0,50),eff:ef,why,modal:/\bchoose one\b(?! of\b)/i.test(ef)&&!/based on/i.test(ef),opts:[]});}void li;});
+    if((m=TRIG_LINE.exec(l))){const why=l.slice(0,m[0].length).replace(/,\s*$/,'');const ef=l.slice(m[0].length);out.push({label:why+': '+ef.slice(0,50),eff:ef,why,modal:/\bchoose one\b(?! of\b| and\b)/i.test(ef)&&!/based on/i.test(ef),opts:[]});}void li;});
   return out;}
 
 const NUMW:Record<string,number>={one:1,two:2,three:3,four:4,five:5,six:6};

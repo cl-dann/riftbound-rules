@@ -112,7 +112,7 @@ describe('Mi történik, ha... táblázat', () => {
       const ill = res.rows.some((x: any) => /Nem szabályos|nem szabályos/.test(x[1]));
       const st = v.slice(2);
       if (st === 'ILL') { if (!ill) bad.push(n + ' / ' + r.e + ' / ' + t + ': szabályos lett'); return; }
-      if (['GONE', 'KEEP', 'REV', 'DET', 'P', 'T', 'NT', 'LOC', '-'].includes(st)) { if (ill && st !== 'GONE' && st !== 'P') bad.push(n + ' / ' + r.e + ' / ' + t + ': nem szabályos'); return; }
+      if (['GONE', 'KEEP', 'REV', 'DET', 'P', 'T', 'NT', 'LOC', 'RT', '-'].includes(st)) { if (ill && st !== 'GONE' && st !== 'P') bad.push(n + ' / ' + r.e + ' / ' + t + ': nem szabályos'); return; }
       const items = res.items.filter((x: any) => x.name === e.nm); const it = e.pk ? items[items.length - 1] : items[0];
       const want = st.replace(/^CTL:/, '').replace(/\|D$/, '');
       if (ill || sig(it) !== want) bad.push(n + ' / ' + r.e + ' / ' + t + ': ' + sig(it) + ' != ' + want);

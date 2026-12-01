@@ -51,7 +51,8 @@ function tgVariants(eff: string): string[][] {
   const base = keys.map((k) => { const i = used[k] || 0; used[k] = i + 1; return CANDS[k][Math.min(i, CANDS[k].length - 1)]; });
   const out = [base];
   keys.forEach((k, i) => CANDS[k].forEach((v) => { if (v !== base[i]) { const t = base.slice(); t[i] = v; out.push(t); } }));
-  return out.slice(0, 10);
+  /* ugyanaz a lap két célpontként nem választható ("two friendly units", Back to Back: b6, b6) */
+  return out.filter((t) => new Set(t).size === t.length).slice(0, 10);
 }
 const firstOk = (vars: string[][], f: (tg: string[]) => Sc | null): Sc | null => { for (const v of vars.length ? vars : [[]]) { const r = f(v); if (r) return r; } return null; };
 
@@ -61,7 +62,7 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
-  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t)).map((x: any) => {
+  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) && !/^Use only\b/i.test(x.t)).map((x: any) => {
     const t = q(x.t.length > 90 ? x.t.slice(0, 87) + '...' : x.t);
     const ref = x.ref || '';
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));
@@ -297,10 +298,12 @@ const TEXT: Record<string, { q: string; a: string; r: string; f: number; why: st
     a: '1. A "banished with me" kapcsolat Jhinhez mint objektumhoz kötődik (108.6).\n2. Ha Jhin elhagyja a boardot, az új objektum már nem ismeri a korábban vele banishelt lapokat, ezért egy később kijátszott Jhin nem számolja őket (359.3.e.12).\n3. A banishelt spellek a Banishmentben maradnak.' },
 };
 const PLAYER_ONLY = /\b(draw|channel|score|ready your legend|Gold gear token|\[Add\]|discard)\b/i;
-function bfText(c: Card): Sc {
+function bfText(c: Card): Sc | null {
   const line = (c.txt || '').split('\n').map(stripRem).filter(Boolean)[0] || '';
   const trig = /^(When|At the start)\b/i.test(line);
   const units = /\b(unit|units)\b/i.test(line) && !PLAYER_ONLY.test(line);
+  /* activated ability ("[A][A]: Draw 1", Black Market) vagy unitra nem ható folyamatos hatás (Aspirant's Climb): a unit kézbe vétele nem érinti, nincs forgatókönyv */
+  if (!trig && (!units || /^[^.]*\]:/.test(line))) return null;
   const qq = trig ? Art(c.n) + ' triggere (' + q(line.split(',')[0]) + ') a chainen van. Az ellenfél válaszként a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?'
     : 'A ' + q(line) + ' hatás érvényes ' + art(c.n) + ' battlefielden. Az ellenfél a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?';
   const a = trig ? (units
@@ -363,7 +366,7 @@ function forCard(c: Card, lgA: string): { sc: Sc[]; text: Sc[] } {
   if (!sc.length && !COVERED.has(c.n)) {
     const t = TEXT[c.n];
     if (t) text.push({ id: '', c: c.n, kind: 'szoveg', ...t });
-    else if (c.t === 'Battlefield') text.push(bfText(c));
+    else if (c.t === 'Battlefield') { const b = bfText(c); if (b) text.push(b); }
     else MISSING.push(c.n);
   }
   return { sc, text };

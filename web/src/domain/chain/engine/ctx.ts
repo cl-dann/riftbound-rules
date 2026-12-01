@@ -50,7 +50,7 @@ export type ChainItem = {
   /** Weaponmaster trigger [C] Equip költséggel (nyitott kérdés, 821.1.c.3) */
   wm?: boolean;
   kind: string; label: string; name?: string; pl: string; eff: string; list: TargetParam[]; tg: string[]; src?: string | null;
-  s?: EStep; perm?: boolean | null; from?: string | null; loc?: string | null; objId?: string | null; dest?: string; ov?: ChainStep['ov'];
+  s?: EStep; perm?: boolean | null; from?: string | null; loc?: string | null; objId?: string | null; banSelf?: boolean; dest?: string; ov?: ChainStep['ov'];
   pays?: unknown; may?: boolean; isTg?: boolean; isTr?: boolean; evPlay?: number; ev0?: number; soM?: number | null; soName?: string;
   notedLoc?: string | null; why?: string; sent?: boolean; lk?: { loc?: string }; trigBy?: CardLike; trigId?: string; fxCard?: CardLike; selfObj?: string; dk?: boolean;
   zpGen?: Record<string, number>; rdBefore?: number; dropT?: Set<number>; prot758?: string[]; pre?: string[]; lkMight?: number | null;
