@@ -1,0 +1,338 @@
+{
+ "fixes": {
+  "Ashe, Focused": {
+   "short": "Kijátszáskor egy ellenfél felfedi a kezét. Te kiválasztasz belőle egy lapot, és banisholod. A lap akkor kerül vissza a kezébe, amikor az az ellenfél holdol egy battlefieldet. Ez akkor is így van, ha Ashe már nincs a boardon. Ha az ellenfél soha nem holdol, a lap kint marad."
+  },
+  "Azir, Emperor of the Sands": {
+   "short": "Legend. 1 Energyért és a legend exhaustjáért kapsz egy 2 Mightú Sand Soldier tokent a base-edbe. Ehhez ebben a körben már ki kell játszanod egy Equipmentet. Csak a saját Main Phase-edben, showdownon kívül használható. Az általad kijátszott Sand Soldierek Weaponmastert kapnak: belépéskor egy Equipmentet csatolhatsz rájuk, az Equip költség 1 bármilyen Powerrel olcsóbb. Ha az Equip költség csak Energy, nincs kedvezmény. Hogy a [C] Power része csökken-e, nyitott kérdés."
+  },
+  "Azir, Sovereign": {
+   "short": "Amikor Azir támad, bármennyi token unitodat ide mozgathatod. Jöhetnek a base-ből vagy másik battlefieldről, exhausted állapotban is. Erről a támadáskor döntesz. Kijátszáskor fizethetsz plusz 1 Energyt és 1 Order Powert (Accelerate): ekkor ready lép be."
+  },
+  "Baited Hook": {
+   "short": "Költség: 1 Energy, 1 Order Power és a gear exhaustja. Megölsz egy saját unitot. Utána megnézed a Main Deck 5 felső lapját. Ezek közül banisholhatsz egy unitot, amelynek Mightja legfeljebb 1-gyel nagyobb a megölt unitnál, és ingyen kijátszod. A többi lap a deck aljára kerül. Csak a saját Main Phase-edben, showdownon kívül használható."
+  },
+  "Deathgrip": {
+   "short": "Reakcióként megölsz egy saját unitot. Egy másik saját unitod a kör végéig annyi Mightot kap, amennyi a megölt unit Mightja volt. Utána húzol 1 lapot. Két különböző saját unit kell hozzá. Ha a halált egy replacement helyettesíti (például Zhonya's Hourglass), a Might bónusz elmarad, a húzás megmarad."
+  },
+  "Decree of Insight": {
+   "short": "Reakcióként egy ellenséges Body unit -5 Mightot kap a kör végéig. A célpont Deflect felárát nem kell kifizetned. Önmagában nem öl. Ha viszont a uniton már annyi damage van, mint az új Mightja, meghal. Tokenre nem használható, mert a tokennek nincs domainje."
+  },
+  "Decree of Strength": {
+   "short": "Egy ellenfeled megmutatja a kezét. Kiválasztasz belőle egy Mind lapot. Az a lap a deckje aljára kerül, nem a trashbe. Ha nincs ilyen lap, nem történik semmi, de láttad a kezét. Csak a saját körödben, showdownon kívül játszható ki."
+  },
+  "Decree of Unity": {
+   "short": "Megöl egy ellenséges Chaos unitot vagy geart. Tokent (például Goldot) nem választhatsz, mert a tokennek nincs domainje. Csak a saját körödben, showdownon kívül játszható ki."
+  },
+  "Evelynn, In Control": {
+   "short": "4 Mightú champion. Disarm: amikor támad, egy ott álló ellenséges unit -1 Mightot kap a kör végéig. Ha a köröd elején holdolod a battlefieldjét, és ott van egy facedown lapod, a hold pontja mellé még 1 pontot kapsz."
+  },
+  "Ezreal, Dashing": {
+   "short": "Amikor támad vagy védekezik, a Mightjával egyenlő damage-et ad egy ott álló ellenséges unitnak. Combat damage-et nem oszt. 1 Mind Powerért a base-be mozoghat (Action). Ezt a saját körödben vagy showdown alatt teheted. Spellre vagy a chainen lévő saját triggerére válaszul nem, ezért csak a damage lefutása után léphet ki."
+  },
+  "Forgefire Cape": {
+   "short": "Equipment, +3 Might. Equip: 1 bármilyen Power, saját unitra, a saját Main Phase-edben, showdownon kívül. Amikor a felszerelt unit támad vagy védekezik, 2 damage-et ad minden ott álló ellenséges unitnak. Ez combatonként egyszer történik, a combat damage előtt. Unique, Ornn Signature lap."
+  },
+  "Frozen Fortress": {
+   "short": "Battlefield. Minden játékos körének elején, a pontozás előtt minden itt álló unit 1 damage-et kap, a tieid is. Az 1 Mightú unitok meghalnak. Ha így minden unitod elfogy innen, a köröd elején nem holdolod ezt a battlefieldet. Később a körben még conquerelheted."
+  },
+  "Hard Bargain": {
+   "short": "Reakcióként counterel egy spellt, hacsak az irányítója nem fizet 2 Energyt. Unit és gear kijátszását nem állítja meg. Repeat 2: plusz 2 Energyért kétszer fut le. Ilyenkor két spellt célozhatsz, vagy ugyanazt kétszer; ez utóbbinál az ellenfélnek kétszer kell fizetnie."
+  },
+  "Hidden Blade": {
+   "short": "Megöl egy battlefielden álló unitot, és annak irányítója húz 2 lapot. Kézből a saját körödben vagy showdown alatt játszható ki (Action). Ha a unit a resolve előtt a base-be kerül, se ölés, se húzás nincs. Ha valami megmenti a haláltól, a húzás akkor is jár. Hidden: a saját körödben, showdownon kívül 1 bármilyen Powerért elrejtheted egy saját battlefielden. A következő körtől Reactionként, ingyen kijátszhatod, de csak az ott álló unitra."
+  },
+  "Inferna": {
+   "short": "Ambush: olyan battlefieldre, ahol van unitod, bárki körében kijátszható, combat közben is. Támadóként +2 Mightot kap (Assault 2). Támadásba beszállva rögtön 3 Mighttal számít, exhausted állapotban is. Védekezésbe beszállva csak 1 Mightja van."
+  },
+  "Irelia, Graceful": {
+   "short": "Azok a spelljeid, amelyek őt választják, 1 Energyvel vagy 1 Powerrel olcsóbbak. Te választod, melyikkel. Az \"összes unit\" típusú spellekre és az abilitykre nem jár. A költség 0 alá nem mehet."
+  },
+  "Irresistible Faefolk": {
+   "short": "Amikor egy battlefieldre mozog, oda húzhatsz egy ellenséges unitot a base-éből vagy egy másik battlefieldről. Ha kijátszással kerül oda, nem működik, csak mozgással. Ha idegen battlefieldre lépett, te támadsz. Ha a saját battlefieldedre húzod az ellenséget, ő támad."
+  },
+  "Kai'Sa, Daughter of the Void": {
+   "short": "Legend. Exhaustolva 1 bármilyen domainű Powert ad. Ez csak spell kijátszására költhető. Bárki körében, fizetés közben is használható, és nem lehet rá reagálni. Unitra, gearre és abilityre nem költhető. Ha nem költöd el, a Rune Pool ürülésekor elvész."
+  },
+  "Kai'Sa, Evolutionary": {
+   "short": "Ganking: battlefieldről battlefieldre is mozoghat. Amikor részt vesz egy conquerben, kijátszhatsz a trashedből egy spellt. A spell nyomtatott Energy költsége kisebb kell legyen, mint a pontjaid száma. Az Energyt nem fizeted, a Powert igen. A most szerzett conquer pont már beleszámít. A spell utána a deck aljára kerül."
+  },
+  "Kai'Sa, Survivor": {
+   "short": "Amikor részt vesz egy conquerben, húzol 1 lapot. Akkor is húzol, ha a pontszerzést egy hatás megakadályozza. Kijátszáskor fizethetsz plusz 1 Energyt és 1 Fury Powert (Accelerate): ekkor ready lép be, és még abban a körben mozoghat."
+  },
+  "Kennen, Heart of the Tempest": {
+   "short": "Legend. Amikor nem a kezedből játszol ki lapot (facedownból, a trashből vagy a Champion Zone-ból), a legend Empowered lesz. Ha már az, az újabb empower nem ad semmit. A disempowerért és a legend exhaustjáért egy unit Assault 2-t kap a kör végéig. Amíg támad, +2 Mightja van. Ez a saját körödben vagy showdown alatt aktiválható."
+  },
+  "Kennen, Keeper of Balance": {
+   "short": "Kijátszáskor és támadáskor 2 Energyért stunolhat egy unitot. A stunolt unit ebben a körben nem oszt combat damage-et. Amíg vele egy helyen stunolt ellenséges unit áll, +2 Mightot kap. Hidden: a saját körödben, showdownon kívül 1 bármilyen Powerért elrejtheted egy saját battlefielden. A következő körtől Reactionként, költség nélkül oda kijátszhatod."
+  },
+  "Kha'Zix, Evolving Hunter": {
+   "short": "Hunt: conquerkor és holdkor 1 XP-t kapsz, ha ő ott áll. Amikor támad, elkölthetsz 3 XP-t. Ekkor a Mightjával egyenlő damage-et ad egy ott álló enemy unitnak, a combat damage előtt. Az így megölt unit már nem sebez a combatban."
+  },
+  "Kha'Zix, Mutating Horror": {
+   "short": "Ambush: olyan battlefieldre, ahol van unitod, bárki körében kijátszható, combat közben is. Ha támadáskor vagy védekezéskor egyetlen ellenséges unit áll vele szemben, +2 Mightot kap a kör végéig. Ilyenkor 2 XP-t is kapsz. A feltételt akkor nézi, amikor belép a combatba."
+  },
+  "Kha'Zix, Voidreaver": {
+   "short": "Legend. Minden megnyert combat után 1 XP-t kapsz. 1 XP-ért és a legend exhaustjáért buffolhatsz egy unitot. 2 XP-ért és a legend exhaustjáért egy exhausted saját unitot hazaküldhetsz egy battlefieldről. Mindkettő exhaustolja a legendet, ezért körönként általában csak az egyik megy. Mindkettő a saját körödben, showdownon kívül használható."
+  },
+  "Last Caress": {
+   "short": "A következő unit, amit ebben a körben kijátszol, bármelyik battlefieldre mehet, akár ellenségesre is. Amikor kijátszod, buffot kap. Ez a facedownból kijátszott unitra is érvényes. Bármikor, válaszként is kijátszható."
+  },
+  "Master Yi, Meditative": {
+   "short": "Amíg legalább 8 rune-od van a boardon, +4 Mightot kap. Ready és exhausted rune is számít. Ha recycle miatt 8 alá esel, a bónusz azonnal elvész. Ha ekkor elég damage van rajta, meghal."
+  },
+  "Master Yi, Tempered": {
+   "short": "Hunt 2: conquerkor és holdkor 2 XP-t kapsz, ha ő ott áll. Amíg legalább 6 XP-d van, Deflectet és Gankinget kap. Deflect: az ellenfél rá célzó spellje vagy abilityje 1 bármilyen Powerrel drágább. Ganking: battlefieldről battlefieldre léphet. Ha 6 XP alá esel, mindkettő azonnal elvész."
+  },
+  "Master Yi, Unstoppable": {
+   "short": "Alapára 12 Energy és 3 Calm Power. XP-vel olcsóbb: 3 XP-től 10 Energy és 2 Power, 6 XP-től 8 Energy és 1 Power, 11 XP-től 6 Energy, Power nélkül. Mindig csak a legmagasabb elért szint számít. 16 XP-től enemy spell vagy ability nem választhatja ki. A mindenkit érintő hatások és a combat damage ekkor is elérik."
+  },
+  "Moonfall": {
+   "short": "A saját körödben vagy showdown alatt játszható ki (Action). Kiválasztasz egy battlefieldet, ahol van unitod. Oda mozgathatsz legfeljebb egy enemy unitot. Utána minden ott álló enemy unit -2 Mightot kap a kör végéig. A -2-höz nem kell célpont. A mozgatott unit viszont célpont, ezért ha Deflectje van, a felárat ki kell fizetned."
+  },
+  "Nasus, Ascended": {
+   "short": "Deflect 2: az ellenfél rá célzó spellje vagy abilityje 2 bármilyen Powerrel drágább. Empower: a saját Main Phase-edben, showdownon kívül 8 Energyért Empowered lesz, ha még nem az. Amíg Empowered, minden conquerkor, amelyben részt vesz, 1 extra pontot kapsz. Ez akár a győztes pont is lehet."
+  },
+  "Nasus, Guardian of Knowledge": {
+   "short": "Körönként egyszer, amikor egy enemy unit meghal ott, ahol Nasus áll, kapsz egy exhausted rune-t. Ha Nasus ugyanattól a damage-től hal meg, nem triggerel. Az exhausted rune Energyt csak akkor ad, ha valami readyzi. Powerért azonnal recycle-ölhető."
+  },
+  "Noxus Hopeful": {
+   "short": "2 Energyvel olcsóbb, ha ebben a körben már kijátszottál egy másik lapot. A counterelt lap is számít. Egy lap elrejtése (Hide) nem számít kijátszásnak."
+  },
+  "Ornn, Blacksmith": {
+   "short": "Kijátszáskor és holdkor (ha ő ott áll) megnézed a deck 4 felső lapját. Egy geart felfedve a kezedbe vehetsz. A többi a deck aljára kerül. Ha nem veszel el geart, mind a négy lap alulra kerül."
+  },
+  "Punch First": {
+   "short": "Egy unit +5 Mightot kap a kör végéig, bármelyik játékosé lehet. A saját körödben és bármely showdown alatt kijátszható (Action), combatban is. A bónusz beleszámít a combat damage-be. Chainen lévő spellre válaszul nem játszható ki. Amikor a bónusz lejár, a sebzett unit nem hal meg, mert a damage előbb gyógyul."
+  },
+  "Rabadon's Deathcrown": {
+   "short": "Csatolva +3 Mightot ad. Amíg rajta van, a unit irányítójának minden spellje és abilityje 3 Bonus Damage-et ad minden damage-hez. Ez csak akkor jár, ha a damage ténylegesen sebez. Equip: 1 bármilyen Powerért egy saját unitodra csatolható, a saját Main Phase-edben, showdownon kívül. Unique: a deckben csak 1 lehet belőle."
+  },
+  "Rek'Sai, Breacher": {
+   "short": "Minden friendly unitod, amit nem kézből játszol ki (a trashből, a deckből, a Banishmentből vagy facedownból), Accelerate-et kap. Accelerate: kijátszáskor plusz 1 Energy és a unit domainjének 1 Powere ellenében ready lép be. Rek'Sainak magának is van Accelerate-je (plusz 1 Energy és 1 Fury Power). Assault: támadóként +1 Mightot kap."
+  },
+  "Rek'Sai, Void Burrower": {
+   "short": "Legend. Amikor conquerelsz, exhaustolhatod a legendet. Ekkor felfeded a Main Decked 2 felső lapját. Az egyiket banisholhatod, és a teljes költségéért kijátszod. Ha nem játszod ki, a banisholt lap a Banishmentben marad. A meg nem választott lap a deck aljára kerül."
+  },
+  "Rengar, Pouncing": {
+   "short": "Bármikor kijátszható, az ellenfél körében is (Reaction). Arra a battlefieldre is mehet, ahol éppen te támadsz. Támadóként +2 Mightot kap (Assault 2), így egy folyó combatba beugorva rögtön 5 Mighttal számít. Exhausted érkezik, de a combat damage-be ettől még beleszámít."
+  },
+  "Rengar, Pridestalker": {
+   "short": "Fury és Body legend. Amikor kijátszol egy unitot, egy unit +1 Mightot kap a kör végéig. Ez kötelező, és akár enemy unit is lehet. Egy 4 Mightú unitot ezzel Mighty-vé tehetsz. Counterelt unitra nem jár."
+  },
+  "Rengar, Trophy Hunter": {
+   "short": "Ambush: Reactionként, az ellenfél körében is kijátszható egy battlefieldre, ahol van unitod. Olyan battlefieldre is jöhet, ahol enemy unit áll, akkor is, ha neked ott nincs unitod. Ha ott még nem folyik combat, combat indul, amint a folyamatban lévő spellek és abilityk lefutottak. Ebben a combatban te vagy az attacker."
+  },
+  "Scuttle Crab": {
+   "short": "0 Mightú unit, kijátszáskor húzol 1 lapot. Ettől még conquerelhet és holdolhat. Amikor meghal, egy ellenfél megmutatja a kezét. A kör végéig megnézheted a facedown lapjait, és kapsz 1 XP-t. Már 1 damage megöli."
+  },
+  "Sett, Brawler": {
+   "short": "Kijátszáskor és conquerkor (ha ő részt vesz) kap egy +1 Mightú buffot, ha még nincs. A buffját elköltve a kör végéig +4 Mightot kap, ez nettó +3. Csak a saját Main Phase-edben, showdownon kívül aktiválható. Ha combatban akarod használni, a combatot indító mozgás előtt kell megtenned."
+  },
+  "Sett, The Boss": {
+   "short": "Body és Order legend. Ha egy buffolt unitod meghalna, helyette fizethetsz 1 bármilyen Powert, exhaustolhatod a legendet, és elköltheted a unit buffját. Ekkor a unit meggyógyul, exhausted lesz, és a base-be kerül (recall, ez nem mozgás). Mivel nem hal meg, a Deathknellje nem fut le. Amikor conquerelsz, a legend ready lesz."
+  },
+  "Siphon Power, Viktor": {
+   "short": "Viktor Signature lapja, bármikor kijátszható. Egy battlefielden a saját unitjaid +1, az ellenségesek -1 Mightot kapnak a kör végéig. Az ellenséges unitoknak legalább 1 Mightja marad. Csak azokra hat, akik a resolve-kor ott állnak."
+  },
+  "Sprite Burst": {
+   "short": "Két ready, 3 Mightú Sprite tokent ad, akár két külön helyre. Mivel ready-k, még ebben a körben mozoghatnak, és ez showdownhoz vagy combathoz vezethet. A következő Beginning Phase-ed elején, a pontozás előtt meghalnak (Temporary). Csak a saját körödben, showdownon kívül játszható ki."
+  },
+  "Switcheroo": {
+   "short": "Egy battlefielden álló két unit Mightját felcseréli a kör végéig, bármelyik játékosét. Kézből a saját körödben vagy showdownban megy (Action). Hidden: a saját körödben, showdownon kívül 1 bármilyen Powerért elrejtheted egy általad irányított battlefielden. A következő körtől Reactionként ingyen kijátszhatod, ekkor mindkét unitnak onnan kell lennie. Ha egy unit Mightja a rajta lévő damage-ig csökken, meghal."
+  },
+  "Thrill of the Hunt": {
+   "short": "Egy saját unitot banisholsz, és ingyen visszajátszod bármelyik battlefieldre, akár az ellenfélére is. Ebből combat lehet. A unit új objektumnak számít: a damage és a buff eltűnik. A rá célzó enemy spellek célt tévesztenek. Bármikor, válaszként is kijátszható."
+  },
+  "Tideturner": {
+   "short": "Kijátszáskor helyet cserélhet egy másik helyen álló saját unitoddal. Mindkettő mozgásnak számít. Hidden: 1 bármilyen Powerért elrejtheted, és a következő körtől válaszként ingyen kijátszhatod. Így egy spell célpontját is elmozdíthatod. Ez csak akkor menti meg, ha a célzási feltétel a csere után már nem teljesül. Például a facedownból kijátszott spell csak a saját battlefieldjén álló unitot érheti.",
+   "notes": [
+    [
+     "383.3.a",
+     0,
+     "A \"you may\" az effect elején áll: a trigger finalizálásakor döntesz, hogy végrehajtod-e. Ha nem, lekerül a chainről, mintha nem is triggerelt volna."
+    ],
+    [
+     "811.1.d.3",
+     1,
+     "Mivel a target csak \"at another location\" lehet, és ez kizárja az adott battlefieldről való választást, facedown-ból kijátszva is szabadon választható, nem csak az adott battlefieldről."
+    ],
+    [
+     "359.3.e.5",
+     0,
+     "A szabályzat példája: egy facedownból kijátszott enemy spell (Hidden Blade) a társadat célozza. A Tideturner egy másik battlefieldről, facedownból kijátszva helyet cserél vele. A társ így már nincs a megfelelő battlefielden, ezért a spell rá vonatkozó instructionjei ignorálódnak."
+    ],
+    [
+     "359.3.e.5,355.9.b",
+     1,
+     "A sima \"unit at a battlefield\" targetet a csere nem teszi illegálissá: facedown-ból kijátszva a társ a Tideturner battlefieldjére kerül, tehát továbbra is battlefielden áll."
+    ],
+    [
+     "421.1",
+     1,
+     "A csere mindkét unitnál Move, ezért a \"when I move\" triggerek (például Traveling Merchant) lefutnak."
+    ],
+    [
+     "452",
+     0,
+     "Ha a csere olyan battlefieldre visz unitot, amit nem te kontrollálsz, az Contested lesz, ebből showdown vagy combat lehet."
+    ],
+    [
+     "355.9.b",
+     0,
+     "Az errata óta a target csak általad kontrollált, másik locationön lévő unit lehet."
+    ]
+   ]
+  },
+  "Unyielding Spirit": {
+   "short": "A kör végéig megelőz minden spellből és abilityből származó damage-et, minden unitnál, az ellenségeseknél is. A combat damage-et nem állítja meg. Reaction, ezért bármikor kijátszható, akár egy sebző spellre válaszul, mielőtt az resolve-ol."
+  },
+  "Vex, Apathetic": {
+   "short": "Amíg Vex battlefielden áll, minden unit, amit egy ellenfél kijátszik, stunt kap. Abban a körben nem oszt combat damage-et, és az ellenfél nem mozgathatja. Tokenre is vonatkozik. Mivel nem célpont, a Deflect nem véd ellene. Vex Deflect: az őt választó ellenséges spell vagy ability 1 bármilyen Powerrel drágább."
+  },
+  "Vex, Cheerless": {
+   "short": "Amíg Vex combatban van, a friendly spellek 1 Energyvel és 1 bármilyen Powerrel olcsóbbak, de legalább 1 Energy marad. 2v2-ben ez a csapattársad spelljeire is vonatkozik. Az enemy spellek ugyanennyivel drágábbak. Unitokra, gearekre és abilitykre nem hat."
+  },
+  "Vex, Gloomist": {
+   "short": "Legend. Amikor te vagy egy csapattársad holdol, exhaustolva húzhatsz egy lapot. Magától csak a saját Awaken Phase-edben lesz újra ready. Ezért 2v2-ben más readyző hatás nélkül körfordulónként csak egyszer húzhatsz vele: a saját holdodra vagy a társadéra."
+  },
+  "Vi, Peacekeeper": {
+   "short": "Ambush: válaszként, bárki körében kijátszható egy olyan battlefieldre, ahol van unitod. Amikor támad, stunol egy ott álló enemy unitot. A stunolt unit nem oszt combat damage-et. Base-be kijátszva nincs ez az időzítési előnye."
+  },
+  "Viktor, Herald of the Arcane": {
+   "short": "Legend. 1 Energyért és a legend exhaustjáért kijátszol egy 1 Mightú Recruit tokent. A token a base-edbe vagy egy általad irányított battlefieldre kerül, exhausted. Csak a saját Main Phase-edben, showdownon kívül használható. Mivel exhaustol, jellemzően körönként egyszer."
+  },
+  "Viktor, Innovator": {
+   "short": "Valahányszor az ellenfél körében kijátszol egy lapot, kapsz egy 1 Mightú Recruit tokent a base-edbe. Ehhez Reaction lapok (Ambush unit is), showdown alatt Action lapok, facedownból kijátszott Hidden lapok vagy lapot kijátszó triggerek kellenek. Ha a lapodat counterelik, nincs token."
+  },
+  "Flash": {
+   "short": "Reakcióként legfeljebb 2 saját unitodat a base-be mozgatja. Jó mentés az olyan ellenséges spellek ellen, amelyek battlefielden álló unitot céloznak. A base-ben lévő unit ugyanis már nem érvényes célpont. A bárhol álló unitot célzó spell ellen nem véd. Ha valami tiltja a mozgást, a lap kijátszható, de a mozgás elmarad."
+  },
+  "Hwei, Brooding Painter": {
+   "short": "Minden mozgásakor húzol egy lapot, majd eldobsz egyet. Az eldobott lap típusa szerint kapsz bónuszt. Spell esetén még egy húzás jár. Gear esetén legfeljebb 2 rune-t readyzhetsz. Unit esetén Hwei +3 Mightot kap a kör végéig. A most húzott lapot is eldobhatod. Recallnál nem működik, mert az nem mozgás."
+  },
+  "Nami, Headstrong": {
+   "short": "Kijátszáskor fizethetsz plusz 1 Calm Powert. Ha megteszed, stunolsz egy enemy unitot, ami ebben a körben nem oszt combat damage-et. Holdkor (ha Nami ott áll) a következő unitod, amit abban a körben kijátszol, ready lesz és buffot kap. Ez akkor is jár, ha Nami közben elhagyja a boardot."
+  },
+  "Teemo, Swift Scout": {
+   "short": "Legend két képességgel. Az elrejtésért 1 Power helyett 1 Energyt is fizethetsz. 1 Energyért és a legend exhaustjáért a kezedbe veheted egy saját Teemo unitodat a boardról vagy a Champion Zone-ból. Ez a saját Main Phase-edben, showdownon kívül megy. A buff és a damage elvész, az Equipment a boardon marad."
+  },
+  "Heimerdinger, Academy Instructor": {
+   "notes": [
+    [
+     "369.1,371.2",
+     0,
+     "Replacement effect \"may\"-jel: minden alkalommal te döntesz, lecseréled-e a kijátszandó unit tokent 3 Mightú Mechre."
+    ],
+    [
+     "364.3.a",
+     0,
+     "Csak akkor él, ha Heimerdinger battlefielden áll. Base-ben nem cserél."
+    ],
+    [
+     "187.4",
+     0,
+     "A Mech domain nélküli, 3 Mightú unit token Mech taggel."
+    ],
+    [
+     "370.2",
+     0,
+     "Egy eseményre a replacement effect csak egyszer alkalmazható."
+    ],
+    [
+     "375,373",
+     1,
+     "A Mech megörökli az eredeti kijátszás módosításait. Ha a token exhausted vagy ready lépne be, a Mech is úgy érkezik. Az eredeti tokenre hivatkozó linked instruction (például \"Then do this: Give it [Temporary]\") a Mechre hat. Több egyidejű token külön esemény, mindegyiknél külön döntesz."
+    ],
+    [
+     "370.1.a.1",
+     1,
+     "Az eredeti token nem jön létre, a rá figyelő effectek a Mechet látják. A gear tokenekre (Gold) nem hat."
+    ],
+    [
+     "375,187.4",
+     2,
+     "Nyitott kérdés: a token leírásába írt kulcsszó (\"with [Deflect]\") a kijátszás módosítása, vagyis a Mech is megkapja? 1. értelmezés: igen, a módosítás a kijátszásra szól (375). Eredmény: a Mech a kulcsszóval jön. 2. értelmezés: nem, a kulcsszó az eredeti token része. Eredmény: a Mech a 187.4 szerinti alap Mech. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  },
+  "Hextech Ray": {
+   "notes": [
+    [
+     "355.10,355.9.b",
+     0,
+     "A unit target, és battlefielden kell lennie. Base-ben lévő unit nem választható, saját unit igen."
+    ],
+    [
+     "359.3.e.9",
+     0,
+     "Ha a unit a resolve előtt base-be kerül, a spell mistargetel: nem oszt damage-et, de kijátszottnak számít."
+    ],
+    [
+     "418.1.e.1",
+     0,
+     "A szabályzat név szerint ezt a lapot hozza példának. Ha a uniton 3 damage prevent van, a Hextech Ray 0 damage-et oszt. A 0 damage nem érvényes damage, ezért a \"when I take damage\" trigger sem fut le."
+    ],
+    [
+     "715.4.a",
+     0,
+     "Szintén név szerinti példa: Void Gate battlefielden a Bonus Damage-dzsel 4 a teljes damage. A prevent a teljes összegből von le, 3 prevent mellett 1 damage megy át."
+    ],
+    [
+     "143.2.b,323.4",
+     0,
+     "A unit akkor hal meg, ha a rajta lévő damage eléri a Mightját. Ez a következő cleanupban történik, nem a resolve pillanatában."
+    ],
+    [
+     "806.1.c.1,358.4",
+     0,
+     "[Action]: a saját körödben és showdown alatt bárki körében kijátszható. Closed State-ben, egy másik spellre válaszul nem."
+    ]
+   ]
+  },
+  "Legion Rearguard": {
+   "notes": [
+    [
+     "356.1.b.3",
+     0,
+     "A szabályzat név szerint ezt a lapot hozza példának. Ha \"ignoring its cost\" módon játszod ki, a 2 Energy alapköltség nulla. Ha viszont Accelerate-et kérsz, az [1] és a Fury Power rákerül a Total Costra, és ki kell fizetni."
+    ],
+    [
+     "805.1.b,805.1.b.1",
+     0,
+     "[Accelerate]: kijátszáskor [1] és egy Fury Power additional costért ready lép be. A Power csak a unit saját domainjéből fizethető."
+    ],
+    [
+     "805.6,805.6.a",
+     0,
+     "Az Accelerate replacement effect: a unit eleve ready érkezik. A \"becomes ready\" triggereket nem váltja ki."
+    ]
+   ]
+  },
+  "Royal Entourage": {
+   "notes": [
+    [
+     "355.10.a,355.9.a.4",
+     0,
+     "A legend target, mert a Legend Zone Public zóna. Bárki legendje választható, a sajátod is."
+    ],
+    [
+     "355.18",
+     1,
+     "A ready és az exhaust között nem felsorolt módokként választasz, ezért ez a döntés a resolve-kor történik."
+    ],
+    [
+     "415.1.c,416.1.c",
+     0,
+     "Már exhausted legend exhaustolása és már ready legend ready-zése nem csinál semmit."
+    ],
+    [
+     "315.1.b",
+     1,
+     "Az exhaustolt enemy legend addig nem tudja használni az exhaust költségű abilityjét, amíg újra ready nem lesz. Ez jellemzően az irányítója következő Awaken Phase-e. Egyes legendek (például Sett, The Boss vagy Sivir, Battle Mistress) saját triggerrel is readyzhetik magukat. A saját legendedet readyzve még egyszer aktiválhatod."
+    ]
+   ]
+  }
+ },
+ "note": "2026-12-01: Röviden (short) kézi átírás: egy mondat egy gondolat, a meta legendek, kulcslapjaik és a versenydeckek gyakori lapjai, plusz a 35 szónál hosszabb mondatok. A tartalom nem változott."
+}

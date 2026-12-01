@@ -21,6 +21,8 @@ const CardSchema = z.strictObject({
   tp: z.array(z.tuple([z.number().int(), str])),
   ex: z.array(str), sh: str, nt: z.array(NoteSchema), qa: z.array(QaSchema),
   eff: str.optional(), effsrc: str.optional(),
+  /** kézzel írt "Működés lépésenként": [lépés, szabályszámok] */
+  ws: z.array(z.tuple([str, str])).optional(),
 });
 /** [szabályszám, szöveg, példák] */
 export const RuleSchema = z.tuple([str, str, z.array(str)]);
@@ -40,8 +42,8 @@ export const MetaSchema = z.strictObject({
 });
 
 /** A cards.json (index, a részletek helyén null) és a cards-detail.json (részletek) sémája, azonos sorrendben. */
-export const CardIndexSchema = CardSchema.extend({ nt: z.null(), qa: z.null(), sh: z.null(), pr: z.null() });
-export const CardDetailSchema = CardSchema.pick({ nt: true, qa: true, sh: true, pr: true });
+export const CardIndexSchema = CardSchema.extend({ nt: z.null(), qa: z.null(), sh: z.null(), pr: z.null(), ws: z.null().optional() });
+export const CardDetailSchema = CardSchema.pick({ nt: true, qa: true, sh: true, pr: true, ws: true });
 type CardData = z.infer<typeof CardSchema>;
 /** A kártya az init() után: keresési mezőkkel és a mai napon érvénybe lépett ban jelzésével. A részletek (nt, qa, sh, pr)
     a loadDetails() után vannak kitöltve (domain/data/load.ts). */

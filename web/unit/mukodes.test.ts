@@ -36,4 +36,14 @@ describe('Működés lépésenként', () => {
     expect(howItWorks(findCard("Kai'Sa, Daughter of the Void")!)[0].steps[2]).toEqual({ t: 'Erőforrást ad: nem kerül a chainre, azonnal lefut, nem lehet rá reagálni.', r: '430.2' });
     expect(steps('Rocket Barrage').join(' ')).toContain('Választható mód: "Deal 4 to a unit in a base." | Választható mód: "Kill a gear."');
   });
+  it('kézzel írt lépéssor (ws): a meta lapoknál megvan, a szabályszámok léteznek, egy lépés egy mondat, kötőjel nélkül', () => {
+    const ws = CARDS.filter((c) => c.ws && c.ws.length);
+    expect(ws.length).toBeGreaterThanOrEqual(146);
+    ["Rek'Sai, Void Burrower", "Kai'Sa, Daughter of the Void", 'Azir, Emperor of the Sands', 'Void Rush', 'Kennen, Keeper of Balance'].forEach((n) => expect(findCard(n)!.ws!.length, n).toBeGreaterThan(2));
+    ws.forEach((c) => c.ws!.forEach(([t, r]) => {
+      r.split(/,\s*/).filter(Boolean).forEach((x) => expect(ids.has(x), c.n + ': ' + x).toBe(true));
+      expect((t.match(/[.!?](\s|$)/g) || []).length, c.n + ': ' + t).toBe(1);
+      expect(DASH.test(t), c.n).toBe(false);
+    }));
+  });
 });

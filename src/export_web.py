@@ -6,7 +6,7 @@ def w(name,obj):
     p=os.path.join(out,name);json.dump(obj,open(p,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'));print(name,os.path.getsize(p))
 # A kártyák két részben: a kereséshez és a rácshoz kellő index (cards.json), és a részletek (jegyzetek, Gyakori kérdések,
 # Röviden, nyomatok), amelyeket a frontend lustán, az első kártyalap vagy nézet előtt tölt be (cards-detail.json, azonos sorrendben).
-DETAIL=('nt','qa','sh','pr')
+DETAIL=('nt','qa','sh','pr','ws')
 # Az indexben a részletek helyén null áll: így a kártyaobjektum mezősorrendje a betöltés előtt és után is ugyanaz.
 w('cards.json',[{k:(None if k in DETAIL else v) for k,v in c.items()} for c in D['cards']])
 w('cards-detail.json',[{k:c[k] for k in DETAIL if k in c} for c in D['cards']])

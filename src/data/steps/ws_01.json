@@ -1,0 +1,1978 @@
+{
+ "Alpha Strike": [
+  [
+   "Action: a saját körödben vagy showdownban.",
+   "806"
+  ],
+  [
+   "Választasz egy friendly unitot; a Mightjával egyenlő damage-et oszt szét battlefielden álló enemy unitok között.",
+   "355.14, 418"
+  ],
+  [
+   "Minden így megölt unitért 1 XP-t kapsz.",
+   "387, 728"
+  ]
+ ],
+ "Arcane Shift": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor egy friendly unitot banisholsz, és a tulajdonosa költség nélkül újra kijátssza; új objektumként jön, a play triggere újra lefut.",
+   "428, 420.3, 359.3.e.4"
+  ],
+  [
+   "Utána 3 damage-et adsz egy battlefielden álló enemy unitnak.",
+   "418"
+  ],
+  [
+   "Végül maga a spell banisholódik, nem a trashbe kerül.",
+   "428"
+  ]
+ ],
+ "Arise!": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor minden Equipmentedért egy 2 Mightú Sand Soldier unit tokent kapsz a base-edbe.",
+   "440, 187.3"
+  ],
+  [
+   "Az Azir legend Weaponmastere miatt minden Sand Soldier belépéskor Equipmentet kaphat.",
+   "821.1.c"
+  ],
+  [
+   "Utána legfeljebb két Sand Soldier ready lesz (reflexív trigger, az ellenfél előtte reagálhat).",
+   "387, 416"
+  ]
+ ],
+ "Ashe, Focused": [
+  [
+   "Kijátszáskor triggerel: választasz egy ellenfelet, aki felfedi a kezét.",
+   "383.1, 425"
+  ],
+  [
+   "A felfedett lapok közül egyet banisholsz.",
+   "428"
+  ],
+  [
+   "Amikor az az ellenfél holdol, a lap visszakerül a kezébe.",
+   "471.2"
+  ]
+ ],
+ "Azir, Ascendant": [
+  [
+   "Action ability, körönként egyszer, [C] a költsége; exhausted Azirral is használható.",
+   "377, 806"
+  ],
+  [
+   "Választasz egy saját unitot: Azir az ő helyére, ő Azir eredeti helyére kerül; mindkettő mozgásnak számít.",
+   "434, 421"
+  ],
+  [
+   "Ha a választott unit equipped, egy Equipmentjét áttehetsz Azirra.",
+   "435"
+  ]
+ ],
+ "Azir, Emperor of the Sands": [
+  [
+   "Activated ability: [1] és a legend exhaustja a költség; csak akkor használható, ha ebben a körben már kijátszottál Equipmentet.",
+   "377"
+  ],
+  [
+   "Időzítés: a saját körödben, üres chainnél, showdownon kívül aktiválható.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor egy 2 Mightú Sand Soldier unit token jön létre a base-edben, exhausted.",
+   "440, 187.3, 143.4"
+  ],
+  [
+   "Az általad kijátszott Sand Soldierek Weaponmastert kapnak: belépéskor egy Equipmentedet [A]-val olcsóbban rájuk csatolhatod.",
+   "821.1.c"
+  ],
+  [
+   "Hogy a [C] Equip költség is csökken-e, nyitott kérdés; lásd a Szabályi részleteket.",
+   "821.1.c.3"
+  ]
+ ],
+ "Azir, Sovereign": [
+  [
+   "Kijátszáskor Accelerate-tel ready léphet be.",
+   "805"
+  ],
+  [
+   "Amikor támad, triggerel; a \"you may\" döntés a chainre tételkor születik.",
+   "383.3.a"
+  ],
+  [
+   "Resolve-kor bármennyi token unitodat erre a battlefieldre mozgathatod, a base-ből vagy másik battlefieldről, exhausted állapotban is.",
+   "421"
+  ],
+  [
+   "A beérkező tokenek attackerként részt vesznek a combatban.",
+   "421"
+  ]
+ ],
+ "Baited Hook": [
+  [
+   "Activated ability: [1][C] és a gear exhaustja a költség; resolve-kor megölsz egy friendly unitot.",
+   "377, 429"
+  ],
+  [
+   "Megnézed a deck 5 felső lapját.",
+   "128.4"
+  ],
+  [
+   "Banisholhatsz közülük egy unitot, amelynek Mightja legfeljebb 1-gyel több a megölt unitnál, és költség nélkül kijátszod.",
+   "428, 420.3, 359.3.e.13"
+  ],
+  [
+   "A többi a deck aljára kerül; 2026-11-23 óta tiltott.",
+   "417, 103.3.e"
+  ]
+ ],
+ "Bellows Breath": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Kijátszáskor legfeljebb három unitot választasz ugyanazon a helyen.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor mindegyik 1 damage-et kap.",
+   "418"
+  ],
+  [
+   "Repeat [1][C]: ha kifizeted, a hatás még egyszer lefut, új célpontokkal.",
+   "820"
+  ]
+ ],
+ "Blood Rush": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor a célpont Assault 2-t kap a kör végéig: támadóként +2 Might.",
+   "807"
+  ],
+  [
+   "Repeat [1]: ha kifizeted, még egyszer lefut.",
+   "820"
+  ]
+ ],
+ "Brittle Steel": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor megölsz egy geart.",
+   "429"
+  ],
+  [
+   "Flow [4][C]: később a trashből is kijátszhatod, utána banisholódik.",
+   "829.1.b"
+  ]
+ ],
+ "Carrion Dredger": [
+  [
+   "Deathknell: amikor meghal, triggerel.",
+   "808"
+  ],
+  [
+   "Resolve-kor egy 1 Mightú Bird tokent kapsz a base-edbe, Deflecttel.",
+   "440, 187.7"
+  ]
+ ],
+ "Cleave": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor a célpont Assault 3-at kap a kör végéig: támadóként +3 Might.",
+   "807"
+  ]
+ ],
+ "Deathgrip": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor megölsz egy friendly unitot.",
+   "429"
+  ],
+  [
+   "Ha megölted, egy másik friendly unit a kör végéig annyi Mightot kap, amennyi a megölt unit Mightja volt.",
+   "359.3.e.13"
+  ],
+  [
+   "Végül húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Decree of Focus": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Olyan friendly unitot választhatsz, amely Fury enemy unittal harcol, vagy amelyet Fury enemy spell választ.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor +4 Mightot kap a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Decree of Insight": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "A költség fizetésekor a Deflect felárát nem kell megfizetni.",
+   "809"
+  ],
+  [
+   "Resolve-kor egy Body enemy unit -5 Mightot kap a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Decree of Strength": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Választasz egy ellenfelet, aki felfedi a kezét.",
+   "425"
+  ],
+  [
+   "Kiválasztasz egy Mind lapot, és az ellenfél a deckje aljára teszi (recycle).",
+   "417"
+  ]
+ ],
+ "Decree of Unity": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor megölsz egy Chaos enemy unitot vagy geart.",
+   "429"
+  ]
+ ],
+ "Defiant Dance": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor két különböző unitot választasz.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor az első +2, a második -2 Mightot kap a kör végéig.",
+   "143.2"
+  ],
+  [
+   "Ha az egyik célpont illegális lesz, a másikra vonatkozó rész attól még lefut.",
+   "359.3.e.6"
+  ]
+ ],
+ "Defy": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor kiválasztasz egy spellt a chainen, amelynek nyomtatott költsége legfeljebb [4] és legfeljebb [A].",
+   "355.8, 206"
+  ],
+  [
+   "Resolve-kor a spell counterelődik: nem hajtódik végre, és a trashbe kerül.",
+   "426"
+  ]
+ ],
+ "Diana, Lunari": [
+  [
+   "Amikor az ő battlefieldjén showdown kezdődik, triggerel; az [1] fizetése a chainre tételkor.",
+   "383.3.b"
+  ],
+  [
+   "Resolve-kor Predict, majd felfeded a felső lapot; ha spell, felhúzod.",
+   "437, 425, 414"
+  ]
+ ],
+ "Diana, No Longer Human": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol unitod van.",
+   "822.1.b"
+  ],
+  [
+   "Minden kijátszott spelled után +2 Mightot kap a kör végéig; counterelt spell nem számít.",
+   "420.4.a, 426.1.b"
+  ]
+ ],
+ "Diana, Scorn of the Moon": [
+  [
+   "Exhaustolod a legendet: 1 Energyt kapsz, bárki körében.",
+   "430"
+  ],
+  [
+   "Ez az Energy csak showdown alatt költhető el.",
+   "430"
+  ]
+ ],
+ "Discipline": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor a célpont +2 Mightot kap a kör végéig.",
+   "143.2"
+  ],
+  [
+   "Utána húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Draven, Audacious": [
+  [
+   "Deflect: az ellenfélnek plusz [A] kiválasztani.",
+   "809"
+  ],
+  [
+   "Körönként az első megnyert combatjáért 1 pontot szerzel.",
+   "468.3.a, 469"
+  ],
+  [
+   "Ha combatban meghal, egy választott ellenfél kap 1 pontot.",
+   "469"
+  ]
+ ],
+ "Draven, Glorious Executioner": [
+  [
+   "Amikor megnyersz egy combatot, húzol 1 lapot.",
+   "468.3.a, 414"
+  ],
+  [
+   "Csak az nyer, akinek a combat után egyedül maradt unitja; üres battlefield elfoglalása nem combat.",
+   "468.3.a"
+  ]
+ ],
+ "Draven, Showboat": [
+  [
+   "Mightja 3 plusz a pontjaid száma, pontszerzéskor azonnal nő.",
+   "363"
+  ],
+  [
+   "Ha a pontjaid csökkennek, a Mightja is, és a rajta lévő damage megölheti.",
+   "323.4"
+  ]
+ ],
+ "Draven, Vanquisher": [
+  [
+   "Ha megnyer egy combatot, egy exhausted Gold tokent kapsz.",
+   "440, 187.5"
+  ],
+  [
+   "Támadáskor vagy védekezéskor [C]-ért +2 Mightot kap; a fizetés a chainre tételkor.",
+   "383.3.b"
+  ],
+  [
+   "2026-11-23 óta tiltott.",
+   "103.3.e"
+  ]
+ ],
+ "Evelynn, Agony's Embrace": [
+  [
+   "Körönként egyszer, amikor egy lapot facedownból kijátszol, triggerel (a lap resolve-ja után).",
+   "386.1, 420.4.a"
+  ],
+  [
+   "Resolve-kor húzol 1 lapot.",
+   "414"
+  ],
+  [
+   "Ha nem a te köröd van, utána eldobsz 1 lapot.",
+   "423"
+  ]
+ ],
+ "Evelynn, Consuming": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol unitod van.",
+   "822.1.b"
+  ],
+  [
+   "Minden facedownból kijátszott lapod után ready lesz, és +1 Mightot kap a kör végéig.",
+   "416, 143.2"
+  ]
+ ],
+ "Evelynn, Entrancing": [
+  [
+   "Hidden: a saját körödben, showdownon kívül [A]-ért elrejtheted egy általad irányított battlefielden.",
+   "811.1.b"
+  ],
+  [
+   "Backline: combatban utolsóként kap lethal damage-et.",
+   "826"
+  ],
+  [
+   "Ha a saját körödben facedownból játszod ki, egy másik helyen álló enemy unitot a battlefieldjére mozgathatsz.",
+   "421"
+  ]
+ ],
+ "Evelynn, In Control": [
+  [
+   "Disarm: támadáskor egy ott álló enemy unit -1 Mightot kap.",
+   "831"
+  ],
+  [
+   "Holdkor, ha ott van egy facedown lapod, 1 plusz pontot szerzel.",
+   "471.2, 469"
+  ]
+ ],
+ "Ezreal, Dashing": [
+  [
+   "Támadáskor vagy védekezéskor a Mightjával egyenlő damage-et ad egy ott álló enemy unitnak.",
+   "418"
+  ],
+  [
+   "Combat damage-et nem oszt.",
+   "467"
+  ],
+  [
+   "[C]-ért Actionként a base-be mozoghat.",
+   "806, 421"
+  ]
+ ],
+ "Ezreal, Prodigal Explorer": [
+  [
+   "Exhaustolod a legendet: húzol 1 lapot, bárki körében.",
+   "414, 813"
+  ],
+  [
+   "Csak akkor aktiválható, ha ebben a körben már kétszer választottál enemy unitot vagy geart spellel vagy unit abilityvel.",
+   "355.10"
+  ],
+  [
+   "A célpont nélküli, mindenkire ható lapok nem számítanak; a kétcélpontos spell nyitott kérdés.",
+   "355.10"
+  ]
+ ],
+ "Ezreal, Prodigy": [
+  [
+   "Kijátszáskor eldobsz 1 lapot, majd húzol 2-t.",
+   "423, 414"
+  ],
+  [
+   "Amíg a boardon van, a választható plusz költségeid [1]-gyel vagy [A]-val olcsóbbak.",
+   "204.2, 356"
+  ]
+ ],
+ "Falling Star": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Kijátszáskor két célpontot választasz, a kettő lehet ugyanaz a unit.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor mindkét célpont 3 damage-et kap, sorban.",
+   "418"
+  ],
+  [
+   "Ha az egyik célpont illegális lesz, csak a hozzá tartozó damage marad el.",
+   "359.3.e.6"
+  ]
+ ],
+ "Ferrous Forerunner": [
+  [
+   "Deathknell: amikor meghal, triggerel.",
+   "808"
+  ],
+  [
+   "Resolve-kor két 3 Mightú Mech token jön létre a base-edben.",
+   "440, 187.4"
+  ]
+ ],
+ "First Mate": [
+  [
+   "Kijátszáskor triggerel: a célpontot a chainre tételkor választod.",
+   "383.1, 355.8"
+  ],
+  [
+   "Resolve-kor egy másik unit ready lesz.",
+   "416"
+  ]
+ ],
+ "Fizz, Trickster": [
+  [
+   "Kijátszáskor triggerel; a döntés a resolve-kor.",
+   "383.1"
+  ],
+  [
+   "Kijátszhatsz a trashedből egy legfeljebb [3] Energy költségű spellt, az Energy kifizetése nélkül.",
+   "420.3, 206"
+  ],
+  [
+   "A spell utána a deck aljára kerül (recycle).",
+   "417"
+  ]
+ ],
+ "Forbidding Waste": [
+  [
+   "Amíg egy unit egyedül védekezik ezen a battlefielden, -2 Mightot kap.",
+   "363"
+  ]
+ ],
+ "Forgefire Cape": [
+  [
+   "Unique: a deckben csak 1 lehet belőle.",
+   "825.3.a"
+  ],
+  [
+   "Equip [A]: a saját Main Phase-edben, showdownon kívül egy saját unitodra csatolod.",
+   "818"
+  ],
+  [
+   "A felszerelt unit +3 Mightot kap.",
+   "150"
+  ],
+  [
+   "Az Effect Text a felszerelt unité: támadáskor vagy védekezéskor 2 damage-et ad minden ott álló enemy unitnak.",
+   "136, 418"
+  ]
+ ],
+ "Frozen Fortress": [
+  [
+   "Minden játékos Beginning Phase-ének elején triggerel.",
+   "315.2"
+  ],
+  [
+   "Resolve-kor minden itt álló unit 1 damage-et kap.",
+   "418"
+  ]
+ ],
+ "Gust": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor egy battlefielden álló, legfeljebb 3 Mightú unitot választasz.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor a unit a tulajdonosa kezébe kerül.",
+   "124"
+  ]
+ ],
+ "Hard Bargain": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor a választott spell counterelődik, hacsak az irányítója nem fizet [2]-t.",
+   "426"
+  ],
+  [
+   "Repeat [2]: ha kifizeted, még egyszer lefut.",
+   "820"
+  ]
+ ],
+ "Hidden Blade": [
+  [
+   "Hidden: [A]-ért elrejtheted, később facedownból Reactionként költség nélkül kijátszhatod.",
+   "811"
+  ],
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor megölsz egy battlefielden álló unitot.",
+   "429"
+  ],
+  [
+   "Az irányítója húz 2 lapot.",
+   "414"
+  ]
+ ],
+ "Highlander, Yi": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor választasz egy friendly unitot.",
+   "355.8"
+  ],
+  [
+   "Ha ebben a körben meghalna, helyette meggyógyul, exhausted lesz, és a base-be kerül (recall).",
+   "367, 419, 456"
+  ],
+  [
+   "Mivel nem hal meg, a Deathknell és a halálra figyelő hatások nem futnak le.",
+   "808"
+  ]
+ ],
+ "Honest Broker": [
+  [
+   "Deathknell: amikor meghal, triggerel.",
+   "808"
+  ],
+  [
+   "Resolve-kor egy exhausted Gold tokent kapsz.",
+   "440, 187.5"
+  ]
+ ],
+ "Icathian Rain, Kai'Sa": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Kijátszáskor hat célpontot választasz, mindegyik egy-egy \"Deal 2\" utasításhoz tartozik; ugyanaz a unit többször is lehet.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor a hat utasítás sorban fut le, mindegyik 2 damage-et ad a saját célpontjának.",
+   "418"
+  ],
+  [
+   "Ha egy célpont közben illegális lesz, csak a hozzá tartozó utasítás marad el (Ignored).",
+   "359.3.e.6"
+  ],
+  [
+   "A lethal damage-et kapott unitok a resolve utáni cleanupban halnak meg.",
+   "323.4"
+  ]
+ ],
+ "Imperial Decree": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor létrejön egy hatás a kör végéig.",
+   "390"
+  ],
+  [
+   "Ebben a körben minden unit, amely damage-et kap, meghal.",
+   "429"
+  ]
+ ],
+ "Inferna": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol unitod van.",
+   "822.1.b"
+  ],
+  [
+   "Assault 2: támadóként +2 Might.",
+   "807"
+  ]
+ ],
+ "Irelia, Blade Dancer": [
+  [
+   "Amikor egy spelled vagy abilityd friendly unitot választ, triggerel, még a spell hatása előtt.",
+   "383.4.b"
+  ],
+  [
+   "A chainre tételkor döntesz; a költség a legend exhaustja és [A].",
+   "383.3.a, 383.3.b"
+  ],
+  [
+   "Resolve-kor a választott unit ready lesz.",
+   "416"
+  ],
+  [
+   "Conquerkor [1]-ért a legendet readyzheted, így egy körben többször is használható.",
+   "471.1, 416"
+  ]
+ ],
+ "Irelia, Fervent": [
+  [
+   "Deflect: az ellenfélnek plusz [A] kiválasztani.",
+   "809"
+  ],
+  [
+   "Amikor kiválasztod vagy readyzed, triggerel, és a kör végéig +1 Mightot kap.",
+   "383.4.b, 143.2"
+  ],
+  [
+   "Már ready unit readyzése nem esemény, nem ad bónuszt.",
+   "416"
+  ]
+ ],
+ "Irelia, Graceful": [
+  [
+   "Azok a spelljeid, amelyek őt választják, [1]-gyel vagy [A]-val olcsóbbak; te választod, melyikkel.",
+   "356"
+  ],
+  [
+   "A célpont nélküli (\"all units\") spellekre nem jár.",
+   "355.10"
+  ]
+ ],
+ "Irresistible Faefolk": [
+  [
+   "Amikor battlefieldre mozog, triggerel; a döntés a chainre tételkor.",
+   "383.1, 383.3.a"
+  ],
+  [
+   "Resolve-kor egy enemy unitot ugyanarra a battlefieldre mozgathatsz.",
+   "421"
+  ]
+ ],
+ "Kai'Sa, Daughter of the Void": [
+  [
+   "Exhaustolod a legendet: kapsz 1 bármilyen domainű Powert ([A]).",
+   "430"
+  ],
+  [
+   "Ez Reaction ability: bárki körében, fizetés közben is aktiválható, és nem lehet rá reagálni, mert erőforrást ad.",
+   "430.2, 430.3"
+  ],
+  [
+   "A Power csak spell kijátszására költhető; unitra, gearre vagy abilityre nem.",
+   "430"
+  ],
+  [
+   "Ha nem költöd el, elvész, amikor a Rune Pool kiürül: a Main Phase elején és minden kör végén.",
+   "167"
+  ]
+ ],
+ "Kai'Sa, Evolutionary": [
+  [
+   "Ganking: battlefieldről battlefieldre is mozoghat.",
+   "810"
+  ],
+  [
+   "Amikor Kai'Sa részt vesz egy conquerben, triggerel.",
+   "471.1, 383.1"
+  ],
+  [
+   "Resolve-kor kijátszhatsz a trashedből egy spellt, amelynek nyomtatott Energy költsége kisebb, mint a pontjaid száma; az Energyt nem fizeted, a Powert igen.",
+   "420.3, 206"
+  ],
+  [
+   "A most szerzett conquer pont már beleszámít, mert a pont előbb jár, mint a trigger resolve-ja.",
+   "473.1"
+  ],
+  [
+   "A spell resolve-ja után nem a trashbe, hanem a deck aljára kerül (recycle).",
+   "417"
+  ]
+ ],
+ "Kai'Sa, Rebel": [
+  [
+   "Disarm: amikor támad, egy ott álló enemy unit -1 Mightot kap a kör végéig.",
+   "831"
+  ],
+  [
+   "Amíg Kai'Sa showdownban van, minden spelled Reaction lesz: bármikor kijátszhatod, válaszként is.",
+   "813, 343.1"
+  ],
+  [
+   "Hogy pontosan mikor van \"in a showdown\", nyitott kérdés; lásd a Szabályi részleteket.",
+   "343.1"
+  ]
+ ],
+ "Kai'Sa, Survivor": [
+  [
+   "Kijátszáskor fizethetsz plusz [1] és egy Fury Power költséget (Accelerate), ekkor ready lép be.",
+   "805"
+  ],
+  [
+   "Amikor részt vesz egy conquerben, triggerel, és resolve-kor húzol 1 lapot.",
+   "471.1, 414"
+  ]
+ ],
+ "Kennen, Heart of the Tempest": [
+  [
+   "Amikor nem a kezedből játszol ki lapot (facedownból, a trashből, a Champion Zone-ból vagy hatásból), a legend triggerel, és Empowered lesz.",
+   "383.1, 442, 420.1.a"
+  ],
+  [
+   "Ha már Empowered, az újabb empower nem ad semmit.",
+   "442.1.c"
+  ],
+  [
+   "Action ability: disempower és exhaust a költség; egy unit Assault 2-t kap a kör végéig.",
+   "443, 807"
+  ],
+  [
+   "Az Assault 2 csak támadóként ad +2 Mightot.",
+   "807"
+  ],
+  [
+   "Az ability a saját körödben vagy showdownban aktiválható.",
+   "806"
+  ]
+ ],
+ "Kennen, Keeper of Balance": [
+  [
+   "Hidden: a saját körödben, showdownon kívül 1 bármilyen Powerért elrejtheted egy általad irányított battlefielden.",
+   "811.1.b"
+  ],
+  [
+   "Egy későbbi körben facedownból, Reactionként, költség nélkül kijátszhatod ugyanoda.",
+   "811, 422"
+  ],
+  [
+   "Kijátszáskor és támadáskor triggerel; a chainre tételkor döntesz, hogy fizetsz-e [2]-t, és ekkor választod a stun célpontját.",
+   "383.3.a, 383.3.b, 355.8"
+  ],
+  [
+   "Resolve-kor a célpont stunolt lesz: ebben a körben nem oszt combat damage-et.",
+   "424"
+  ],
+  [
+   "Amíg vele egy helyen stunolt enemy unit áll, Kennen +2 Mightot kap.",
+   "363"
+  ]
+ ],
+ "Kennen, Storm of Shuriken": [
+  [
+   "Kijátszáskor triggerel: a Main Decked 2 felső lapja a trashbe kerül (Burn 2).",
+   "441"
+  ],
+  [
+   "Amikor részt vesz egy conquerben, triggerel: választasz egy spellt a trashedben.",
+   "471.1, 355.9.a"
+  ],
+  [
+   "Ez a spell ebben a körben Flow-t kap a saját költségével: a trashből kijátszhatod, utána banisholódik.",
+   "829.1.b"
+  ],
+  [
+   "Ha nincs spell a trashedben, a trigger nem csinál semmit.",
+   "055"
+  ]
+ ],
+ "Kha'Zix, Evolving Hunter": [
+  [
+   "Hunt: conquerkor és holdkor 1 XP-t kapsz.",
+   "823"
+  ],
+  [
+   "Támadáskor 3 XP-ért a Mightjával egyenlő damage-et ad egy ott álló enemy unitnak, a combat damage előtt.",
+   "418"
+  ]
+ ],
+ "Kha'Zix, Mutating Horror": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol unitod van.",
+   "822.1.b"
+  ],
+  [
+   "Támadáskor vagy védekezéskor, ha egyetlen enemy unit áll vele szemben, +2 Mightot és 2 XP-t kapsz.",
+   "143.2, 728"
+  ]
+ ],
+ "Kha'Zix, Voidreaver": [
+  [
+   "Amikor megnyersz egy combatot, 1 XP-t kapsz.",
+   "468.3.a, 728"
+  ],
+  [
+   "1 XP és a legend exhaustja: buffolsz egy unitot.",
+   "427"
+  ],
+  [
+   "2 XP és a legend exhaustja: egy exhausted friendly unitot egy battlefieldről a base-be mozgatsz.",
+   "421"
+  ]
+ ],
+ "Last Caress": [
+  [
+   "Reaction: bármikor kijátszható.",
+   "813"
+  ],
+  [
+   "A következő unit, amit ebben a körben kijátszol (facedownból is), bármelyik battlefieldre jöhet.",
+   "355.2.a"
+  ],
+  [
+   "Amikor kijátszod, buffot kap.",
+   "427"
+  ]
+ ],
+ "LeBlanc, Deceiver": [
+  [
+   "Amikor conquerelsz vagy holdolsz, triggerel; a döntés és a költség (1 lap eldobása, a legend exhaustja) a chainre tételkor.",
+   "383.3.a, 383.3.b"
+  ],
+  [
+   "Resolve-kor egy ready Reflection token jön létre azon a battlefielden.",
+   "440, 187.6"
+  ],
+  [
+   "Utána a token egy ott álló másik unit másolata lesz: a nyomtatott jellemzőit kapja, a buffját és damage-ét nem.",
+   "446.1, 479.1.c"
+  ],
+  [
+   "A token Temporary: a következő köröd elején, pontozás előtt meghal.",
+   "816"
+  ]
+ ],
+ "LeBlanc, Everywhere at Once": [
+  [
+   "Backline: combatban utolsóként kap lethal damage-et.",
+   "826"
+  ],
+  [
+   "Az ő battlefieldjén a saját Temporary hatásaid nem triggerelnek, ezért a Temporary lapok ott nem halnak meg.",
+   "816"
+  ]
+ ],
+ "LeBlanc, Fragmented": [
+  [
+   "Assault: támadóként +1 Might.",
+   "807"
+  ],
+  [
+   "Deathknell: amikor meghal, húzol 1 lapot; a saját Beginning Phase-edben 2-t.",
+   "808"
+  ]
+ ],
+ "Lightning Rush": [
+  [
+   "A kézből csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor megnézed a deck 3 felső lapját, és egyet felhúzhatsz.",
+   "414"
+  ],
+  [
+   "A többi a trashbe kerül.",
+   "108.2.b"
+  ],
+  [
+   "Flow: később a trashből is kijátszhatod [2][A]-ért; utána banisholódik.",
+   "829.1.b"
+  ],
+  [
+   "A trashből kijátszás nem kézből történik, ezért Kennen, Heart of the Tempest empowerelődik tőle.",
+   "420.1.a"
+  ]
+ ],
+ "Master Yi, Honed": [
+  [
+   "Ganking: battlefieldről battlefieldre is mozoghat.",
+   "810"
+  ],
+  [
+   "Mindig ready lép be.",
+   "143.4.a"
+  ]
+ ],
+ "Master Yi, Meditative": [
+  [
+   "Amíg legalább 8 rune-od van, +4 Mightot kap.",
+   "363"
+  ],
+  [
+   "Ha a rune-ok száma 8 alá esik, a bónusz megszűnik.",
+   "363"
+  ]
+ ],
+ "Master Yi, Tempered": [
+  [
+   "Hunt 2: conquerkor és holdkor 2 XP-t kapsz.",
+   "823.1.b"
+  ],
+  [
+   "Level 6-tól Deflect és Ganking.",
+   "824, 809, 810"
+  ]
+ ],
+ "Master Yi, Unstoppable": [
+  [
+   "Az XP-d szerint olcsóbb: Level 3-tól [2][C], Level 6-tól [4][C][C], Level 11-től [6][C][C][C] kedvezmény.",
+   "824, 356"
+  ],
+  [
+   "Level 16-tól enemy spell és ability nem választhatja ki.",
+   "756"
+  ],
+  [
+   "A kedvezményt a kijátszáskor, az akkori XP alapján számolod.",
+   "356"
+  ]
+ ],
+ "Master Yi, Wuju Bladesman (Starter)": [
+  [
+   "Amíg egy friendly unit egyedül védekezik, +2 Mightot kap.",
+   "363"
+  ],
+  [
+   "A 2v2 formátumban ez a legend tiltott.",
+   "103.3.e"
+  ]
+ ],
+ "Master Yi, Wuju Master": [
+  [
+   "A hatások az XP-dtől függnek: Level 6-tól a unitjaid +1 Mightot kapnak.",
+   "824, 728"
+  ],
+  [
+   "Level 11-től a unitjaid ready lépnek be.",
+   "824, 143.4.a"
+  ],
+  [
+   "Ha az XP-d a küszöb alá esik (például elköltöd), a hatás megszűnik.",
+   "824.1.c"
+  ]
+ ],
+ "Minefield": [
+  [
+   "Amikor itt conquerelsz, triggerel.",
+   "471.1"
+  ],
+  [
+   "Resolve-kor a deck 2 felső lapja a trashbe kerül.",
+   "108.2.b"
+  ]
+ ],
+ "Mirror Image": [
+  [
+   "Kijátszáskor választasz egy unitot.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor egy ready Reflection token jön létre a base-edben.",
+   "440, 187.6"
+  ],
+  [
+   "A token a választott unit másolata lesz, és Temporary-t kap.",
+   "446.1, 816"
+  ],
+  [
+   "Ha a célpont közben illegális lett, a másolás és a Temporary elmarad.",
+   "359.3.e.14.a"
+  ]
+ ],
+ "Moonfall": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Kijátszáskor választasz egy battlefieldet, ahol unitod van.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor legfeljebb egy enemy unitot oda mozgathatsz.",
+   "421"
+  ],
+  [
+   "Utána az ott álló enemy unitok -2 Mightot kapnak a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Nasus, Ascended": [
+  [
+   "Deflect 2: az ellenfélnek plusz [A][A] kiválasztani.",
+   "809"
+  ],
+  [
+   "Empower [8]: activated abilityként 8 Energyért Empowered lesz.",
+   "827.1"
+  ],
+  [
+   "Amíg Empowered, conquerkor triggerel: 1 plusz pontot szerzel.",
+   "828, 471.1"
+  ]
+ ],
+ "Nasus, Curator of the Sands": [
+  [
+   "Amikor legalább 7 nyomtatott Energy költségű unitot, geart vagy activated abilityt játszol ki, triggerel.",
+   "383.1, 206"
+  ],
+  [
+   "A chainre tételkor döntesz, és költségként exhaustolod a legendet.",
+   "383.3.a, 383.3.b"
+  ],
+  [
+   "Resolve-kor legfeljebb 2 rune-odat readyzed.",
+   "416"
+  ]
+ ],
+ "Nasus, Guardian of Knowledge": [
+  [
+   "Körönként egyszer, amikor az ő battlefieldjén enemy unit meghal, triggerel.",
+   "386.1"
+  ],
+  [
+   "Resolve-kor channelsz 1 rune-t exhausted állapotban.",
+   "431"
+  ]
+ ],
+ "Not So Fast": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Olyan enemy spellt vagy abilityt választasz, amely friendly unitot vagy geart választ.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor counterelődik.",
+   "426"
+  ]
+ ],
+ "Noxian Emissary": [
+  [
+   "Empower [1][C]: activated abilityként Empowered lesz.",
+   "827.1"
+  ],
+  [
+   "Amíg Empowered, Deathknellt kap.",
+   "828"
+  ],
+  [
+   "Ha így hal meg, két 1 Mightú Recruit token jön létre a base-edben.",
+   "808, 440, 187.1"
+  ]
+ ],
+ "Noxus Hopeful": [
+  [
+   "Legion: ha ebben a körben már kijátszottál másik lapot, 2 Energyvel olcsóbb.",
+   "812.1.b.1"
+  ],
+  [
+   "A korábbi lapnak finalizálódnia kellett; a counterelt lap is számít.",
+   "812.1.c, 420.4.b"
+  ]
+ ],
+ "Ornn, Blacksmith": [
+  [
+   "Kijátszáskor és holdkor triggerel.",
+   "383.1, 471.2"
+  ],
+  [
+   "Resolve-kor megnézed a deck 4 felső lapját.",
+   "128.4"
+  ],
+  [
+   "Egy geart felfedhetsz közülük, és felhúzod.",
+   "425, 414"
+  ],
+  [
+   "A többi a deck aljára kerül (recycle).",
+   "417"
+  ]
+ ],
+ "Ornn, Fire Below the Mountain": [
+  [
+   "Exhaustolod a legendet: kapsz 1 bármilyen domainű Powert.",
+   "430"
+  ],
+  [
+   "Reaction ability, bárki körében, fizetés közben is; nem lehet rá reagálni.",
+   "430.2, 430.3"
+  ],
+  [
+   "A Power csak gear kijátszására vagy gear ability használatára költhető.",
+   "430"
+  ]
+ ],
+ "Ornn, Forge God": [
+  [
+   "Deflect 2: az ellenfélnek plusz [A][A]-t kell fizetnie, hogy kiválassza.",
+   "809"
+  ],
+  [
+   "Weaponmaster: kijátszáskor egy Equipmentedet [A]-val olcsóbban rácsatolhatod.",
+   "821.1.c"
+  ],
+  [
+   "Minden friendly gearért +1 Mightot kap, a tokenekért (Gold) is.",
+   "363, 185.2.d"
+  ]
+ ],
+ "Pickpocket": [
+  [
+   "Kijátszáskor triggerel; a gear célpontot a chainre tételkor választod.",
+   "383.3.a, 355.8"
+  ],
+  [
+   "Resolve-kor megölheted a legfeljebb [1] nyomtatott Energy költségű geart.",
+   "429, 206"
+  ],
+  [
+   "Ha megölted, egy exhausted Gold tokent kapsz.",
+   "440, 187.5"
+  ]
+ ],
+ "Pit Rookie": [
+  [
+   "Kijátszáskor triggerel: választasz egy másik friendly unitot.",
+   "383.1, 355.8"
+  ],
+  [
+   "Resolve-kor buffot kap.",
+   "427"
+  ]
+ ],
+ "Punch First": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor a célpont +5 Mightot kap a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Rabadon's Deathcrown": [
+  [
+   "Unique: a deckben csak 1 lehet belőle.",
+   "825.3.a"
+  ],
+  [
+   "Equip [A]: a saját Main Phase-edben, showdownon kívül egy saját unitodra csatolod.",
+   "818"
+  ],
+  [
+   "A felszerelt unit +3 Mightot és az Effect Text hatását kapja.",
+   "136, 150"
+  ]
+ ],
+ "Rampage": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Kijátszáskor fizethetsz további [C]-t, és választasz egy friendly és egy enemy unitot.",
+   "204.2, 355.8"
+  ],
+  [
+   "Ha fizettél, a friendly unit +2 Mightot kap a kör végéig.",
+   "143.2"
+  ],
+  [
+   "Utána a két unit a Mightjával egyenlő damage-et ad egymásnak.",
+   "418.6.b.3"
+  ]
+ ],
+ "Ravenbloom Prefect": [
+  [
+   "Amikor egy ellenfél geart játszik ki, triggerel; a döntés a chainre tételkor.",
+   "383.3.a"
+  ],
+  [
+   "Resolve-kor a Prefectet banisholod, és vele a geart is.",
+   "428"
+  ]
+ ],
+ "Ravenbloom Student": [
+  [
+   "Minden kijátszott spelled után triggerel; counterelt spell nem számít.",
+   "420.4.a, 426.1.b"
+  ],
+  [
+   "Resolve-kor +1 Mightot kap a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Rebuke": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor egy battlefielden álló unit a tulajdonosa kezébe kerül.",
+   "124"
+  ]
+ ],
+ "Rek'Sai, Breacher": [
+  [
+   "Kijátszáskor fizethetsz plusz [1] és egy Fury Power költséget (Accelerate): ekkor ready lép be, és még ebben a körben támadhat.",
+   "805"
+  ],
+  [
+   "Támadáskor +1 Mightot kap (Assault).",
+   "807"
+  ],
+  [
+   "Amíg a boardon van, minden friendly unit, amit nem kézből játszol ki (például Void Rush vagy a legend hatására a deckből, facedownból vagy a trashből), szintén Accelerate-et kap.",
+   "805, 420.1.a"
+  ],
+  [
+   "Így a deckből kijátszott unit is ready léphet be, ha kifizeted az Accelerate költségét.",
+   "805.1"
+  ]
+ ],
+ "Rek'Sai, Swarm Queen": [
+  [
+   "Amikor Rek'Sai támad, triggerel; a chainre tételkor döntesz, hogy felfeded-e a deck 2 felső lapját.",
+   "383.1, 383.3.a"
+  ],
+  [
+   "Resolve-kor az egyiket banisholhatod, és kijátszod a teljes költségéért.",
+   "428, 420.3"
+  ],
+  [
+   "Ha a kijátszott lap unit, Rek'Sai battlefieldjére is teheted, így azonnal részt vehet a combatban.",
+   "420.3.b.2"
+  ],
+  [
+   "A meg nem választott lapok a deck aljára kerülnek.",
+   "417.4"
+  ]
+ ],
+ "Rek'Sai, Void Burrower": [
+  [
+   "Amikor conquerelsz (egy ebben a körben még nem score-olt battlefield irányítását megszerzed), a legend triggerel.",
+   "471.1, 383.1"
+  ],
+  [
+   "A trigger chainre tételekor döntesz, hogy élsz-e vele; ha igen, költségként exhaustolod a legendet, ezért exhausted legenddel nem használható.",
+   "383.3.a, 383.3.b"
+  ],
+  [
+   "Resolve-kor felfeded a Main Decked 2 felső lapját; ha kevesebb van, annyit, amennyi van.",
+   "425, 432.1.c"
+  ],
+  [
+   "Az egyiket banisholhatod, és azonnal kijátszod a teljes költségéért; unitot a base-edbe vagy egy általad irányított battlefieldre.",
+   "428, 420.3, 355.2.a"
+  ],
+  [
+   "Ha nem tudod vagy nem akarod kifizetni, a banisholt lap a Banishmentben marad.",
+   "420.3.c"
+  ],
+  [
+   "A meg nem választott lap (vagy mindkettő) a deck aljára kerül (recycle).",
+   "417.4"
+  ]
+ ],
+ "Rengar, Pouncing": [
+  [
+   "Reaction: bármikor kijátszható.",
+   "813"
+  ],
+  [
+   "Arra a battlefieldre is kijátszható, ahol éppen támadsz, ezért azonnal attacker lehet.",
+   "355.2.a"
+  ],
+  [
+   "Assault 2: támadóként +2 Mightot kap.",
+   "807"
+  ]
+ ],
+ "Rengar, Pridestalker": [
+  [
+   "Amikor kijátszol egy unitot, triggerel (a unit resolve-ja után).",
+   "420.4.a"
+  ],
+  [
+   "Resolve-kor egy unit +1 Mightot kap a kör végéig; a célpontot a chainre tételkor választod.",
+   "355.8, 143.2"
+  ]
+ ],
+ "Rengar, Trophy Hunter": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol enemy unit áll, akkor is, ha neked nincs ott unitod.",
+   "822.1.b"
+  ],
+  [
+   "Combat közben kijátszva azonnal részt vesz a harcban.",
+   "822.3"
+  ]
+ ],
+ "Rengar, Unseen": [
+  [
+   "Accelerate: plusz költségért ready lép be.",
+   "805"
+  ],
+  [
+   "Assault 2: támadóként +2 Might.",
+   "807"
+  ],
+  [
+   "Deflect: az ellenfélnek plusz [A] kiválasztani.",
+   "809"
+  ],
+  [
+   "Ganking: battlefieldről battlefieldre is mozoghat.",
+   "810"
+  ]
+ ],
+ "Repulse": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Választasz egy battlefielden álló friendly unitot és egy enemy spellt vagy abilityt, amely csak őt választja a friendly unitjaid közül.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor az a spell vagy ability counterelődik.",
+   "426"
+  ]
+ ],
+ "Ride the Wind": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor egy friendly unit mozog, majd ready lesz.",
+   "421, 416"
+  ]
+ ],
+ "Rockfall Path": [
+  [
+   "Erre a battlefieldre nem lehet unitot kijátszani; mozgatni lehet ide.",
+   "363"
+  ]
+ ],
+ "Sabotage": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Választasz egy ellenfelet, aki felfedi a kezét.",
+   "425"
+  ],
+  [
+   "Egy nem unit lapot kiválasztasz, és az a deckje aljára kerül (recycle).",
+   "417"
+  ]
+ ],
+ "Salvage": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor legfeljebb egy geart megölhetsz.",
+   "429"
+  ],
+  [
+   "Utána húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Scuttle Crab": [
+  [
+   "Kijátszáskor húzol 1 lapot.",
+   "414"
+  ],
+  [
+   "Deathknell: amikor meghal, egy választott ellenfél felfedi a kezét.",
+   "808, 425"
+  ],
+  [
+   "Ebben a körben megnézheted a facedown lapjait, és 1 XP-t kapsz.",
+   "128.4, 728"
+  ]
+ ],
+ "Seat of Power": [
+  [
+   "Amikor itt conquerelsz, triggerel.",
+   "471.1"
+  ],
+  [
+   "Resolve-kor minden más, általad vagy szövetségeseid által irányított battlefieldért húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Sett, Brawler": [
+  [
+   "Kijátszáskor és conquerkor buffot kap.",
+   "427"
+  ],
+  [
+   "Activated ability: a buffját elköltve +4 Mightot kap a kör végéig.",
+   "702.2.b, 143.2"
+  ]
+ ],
+ "Sett, Kingpin": [
+  [
+   "Tank: combatban őt kell először sebezni.",
+   "815"
+  ],
+  [
+   "A battlefieldjén minden buffolt friendly unitért +1 Mightot kap.",
+   "363"
+  ]
+ ],
+ "Sett, The Boss": [
+  [
+   "Replacement: ha egy buffolt friendly unitod meghalna, fizethetsz [A]-t, exhaustolod a legendet, és elkölthetted a buffját.",
+   "367, 369.1"
+  ],
+  [
+   "Ekkor a unit nem hal meg: meggyógyul, exhausted lesz, és a base-be kerül.",
+   "419, 456"
+  ],
+  [
+   "Conquerkor a legend ready lesz, így újra használható.",
+   "471.1, 416"
+  ]
+ ],
+ "Shadow": [
+  [
+   "Ha battlefieldre játszod ki, ready lép be.",
+   "143.4.a"
+  ],
+  [
+   "Action: [1][A] és exhaust a költség; stunol egy itt támadó enemy unitot.",
+   "806, 424"
+  ]
+ ],
+ "Shadow Order Disciple": [
+  [
+   "Amikor mozog, triggerel; a Burn 1 költség a chainre tételkor.",
+   "383.3.b, 441"
+  ],
+  [
+   "Resolve-kor +1 Mightot kap a kör végéig.",
+   "143.2"
+  ]
+ ],
+ "Showstopper, Sett": [
+  [
+   "Kijátszáskor választasz egy friendly unitot a base-edben.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor buffot kap, majd egy battlefieldre mozog.",
+   "427, 421"
+  ]
+ ],
+ "Shurelya's Requiem": [
+  [
+   "Unique; Equip [A].",
+   "825.3.a, 818"
+  ],
+  [
+   "Kijátszáskor readyzed a unitjaidat.",
+   "416"
+  ]
+ ],
+ "Siphon Power, Viktor": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor választasz egy battlefieldet.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor az ott álló friendly unitok +1, az enemy unitok -1 Mightot kapnak a kör végéig; az enemy Might 1 alá nem mehet.",
+   "143.2"
+  ],
+  [
+   "A hatás csak a resolve-kor ott álló unitokra vonatkozik.",
+   "355.5.a"
+  ]
+ ],
+ "Siphoning Strike": [
+  [
+   "Kijátszáskor választasz egy battlefielden álló unitot.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor 4 damage-et kap, vagy 7-et, ha legalább 7 rune-od van.",
+   "418"
+  ],
+  [
+   "Ha ebben a körben meghal, channelsz 1 rune-t exhausted.",
+   "390, 431"
+  ]
+ ],
+ "Spinning Axe": [
+  [
+   "Quick-Draw: Reaction időzítéssel játszható ki és csatolható.",
+   "819.1.b, 819.1.c"
+  ],
+  [
+   "Equip [A]: saját unitra csatolod.",
+   "818"
+  ],
+  [
+   "Temporary: a következő köröd elején meghal.",
+   "816"
+  ]
+ ],
+ "Sprite Burst": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor két ready, 3 Mightú Sprite token jön létre a base-edben.",
+   "440, 187.2"
+  ],
+  [
+   "A tokenek Temporary-k: a következő köröd elején, pontozás előtt meghalnak.",
+   "816"
+  ]
+ ],
+ "Star Spring": [
+  [
+   "Körönként az első alkalommal, amikor egy játékos nem token unitot játszik ki ide, triggerel.",
+   "386.1"
+  ],
+  [
+   "Az a játékos egy másik itt álló unitját a base-be mozgathatja.",
+   "421"
+  ]
+ ],
+ "Star-Crossed": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Kijátszáskor választasz egy friendly és egy enemy unitot.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor mindkettő a tulajdonosa kezébe kerül.",
+   "124"
+  ]
+ ],
+ "Stupefy": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor a célpont -1 Mightot kap a kör végéig, de 1 alá nem mehet.",
+   "143.2"
+  ],
+  [
+   "Utána húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Switcheroo": [
+  [
+   "Hidden: [A]-ért elrejtheted, később facedownból Reactionként kijátszhatod.",
+   "811"
+  ],
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor két ugyanazon a battlefielden álló unit Mightja felcserélődik a kör végéig.",
+   "434"
+  ]
+ ],
+ "Targon's Peak": [
+  [
+   "Amikor itt conquerelsz, triggerel.",
+   "471.1"
+  ],
+  [
+   "A kör végén legfeljebb 2 rune-odat readyzed.",
+   "390, 416"
+  ]
+ ],
+ "Thermo Beam": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor minden gear meghal, a sajátjaid és a tokenek is.",
+   "429"
+  ]
+ ],
+ "Thousand-Tailed Watcher": [
+  [
+   "Accelerate: plusz költségért ready lép be.",
+   "805"
+  ],
+  [
+   "Kijátszáskor triggerel: minden enemy unit -3 Mightot kap a kör végéig, de 1 alá nem mehet.",
+   "143.2"
+  ],
+  [
+   "A hatás a resolve-kor a boardon lévő enemy unitokra vonatkozik.",
+   "355.5.a"
+  ]
+ ],
+ "Thrill of the Hunt": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor egy friendly unitodat banisholod, és a tulajdonosa azonnal bármelyik battlefieldre kijátssza, költség nélkül.",
+   "428, 420.3"
+  ],
+  [
+   "A visszatérő unit új objektum: damage, buff és kapott hatás nélkül jön, a play triggere újra lefut.",
+   "124, 359.3.e.4"
+  ]
+ ],
+ "Tideturner": [
+  [
+   "Hidden: [A]-ért elrejtheted.",
+   "811"
+  ],
+  [
+   "Kijátszáskor választhatsz egy másik helyen álló saját unitot.",
+   "383.3.a"
+  ],
+  [
+   "Resolve-kor helyet cserélnek.",
+   "434"
+  ]
+ ],
+ "Time Warp": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor ez után a kör után még egy kört kapsz.",
+   "734"
+  ],
+  [
+   "A spell banisholódik, nem a trashbe kerül.",
+   "428"
+  ]
+ ],
+ "Traveling Merchant": [
+  [
+   "Amikor mozog, triggerel.",
+   "383.1"
+  ],
+  [
+   "Resolve-kor eldobsz 1 lapot, majd húzol 1-et.",
+   "423, 414"
+  ]
+ ],
+ "Turn to Dust": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor egy gear Temporary-t kap: a következő Beginning Phase elején meghal.",
+   "816"
+  ]
+ ],
+ "Unchecked Power": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor minden friendly unitod exhausted lesz.",
+   "415"
+  ],
+  [
+   "Utána minden battlefielden álló unit 12 damage-et kap; a base-ben lévők nem.",
+   "418"
+  ]
+ ],
+ "Unyielding Spirit": [
+  [
+   "Reaction: bármikor, válaszként is kijátszható.",
+   "813"
+  ],
+  [
+   "Resolve-kor ebben a körben minden spell és ability damage elmarad (prevent).",
+   "438"
+  ],
+  [
+   "A unit által megnevezett forrású damage (\"it deals damage\") nem spell damage, azt nem előzi meg.",
+   "418.6.b.3"
+  ]
+ ],
+ "Up from the Deep": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor két 1 Mightú Tentacle token jön létre.",
+   "440, 187.10"
+  ],
+  [
+   "Flow [3]: később a trashből is kijátszhatod, utána banisholódik.",
+   "829.1.b"
+  ]
+ ],
+ "Vex, Apathetic": [
+  [
+   "Deflect: az ellenfélnek plusz [A]-t kell fizetnie, hogy spellel vagy abilityvel kiválassza.",
+   "809"
+  ],
+  [
+   "Amikor egy ellenfél unitot játszik ki, miközben Vex battlefielden áll, triggerel.",
+   "383.1"
+  ],
+  [
+   "Resolve-kor a kijátszott unit stunolt lesz, és ebben a körben nem mozgathatják.",
+   "424"
+  ]
+ ],
+ "Vex, Cheerless": [
+  [
+   "Amíg Vex combatban van, a friendly spellek [1][A]-val olcsóbbak, legalább [1] marad.",
+   "356"
+  ],
+  [
+   "Ugyanekkor az enemy spellek [1][A]-val drágábbak.",
+   "356"
+  ]
+ ],
+ "Vex, Gloomist": [
+  [
+   "Amikor te vagy egy szövetségesed holdol (a kör elején megtartja a battlefieldet), triggerel.",
+   "471.2, 383.1"
+  ],
+  [
+   "A chainre tételkor döntesz, és költségként exhaustolod a legendet.",
+   "383.3.a, 383.3.b"
+  ],
+  [
+   "Resolve-kor húzol 1 lapot.",
+   "414"
+  ]
+ ],
+ "Vex, Mocking": [
+  [
+   "Shield: védekezéskor plusz Mightot kap.",
+   "814"
+  ],
+  [
+   "Tank: combatban őt kell először sebezni.",
+   "815"
+  ],
+  [
+   "Amikor egy battlefielden enemy unitot stunolsz, triggerel; a mozgásról a chainre tételkor döntesz.",
+   "383.1, 383.3.a"
+  ],
+  [
+   "Resolve-kor Vex arra a battlefieldre mozog.",
+   "421"
+  ]
+ ],
+ "Vi, Peacekeeper": [
+  [
+   "Ambush: Reactionként olyan battlefieldre is jöhet, ahol unitod van.",
+   "822.1.b"
+  ],
+  [
+   "Amikor támad, triggerel: egy ott álló enemy unitot stunolsz.",
+   "383.1, 424"
+  ]
+ ],
+ "Viktor, Herald of the Arcane": [
+  [
+   "Activated ability: [1] és a legend exhaustja a költség.",
+   "377"
+  ],
+  [
+   "Időzítés: a saját körödben, üres chainnél, showdownon kívül aktiválható.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor egy 1 Mightú Recruit unit token jön létre a base-edben, exhausted.",
+   "440, 187.1, 143.4"
+  ]
+ ],
+ "Viktor, Innovator": [
+  [
+   "Amikor az ellenfél körében kijátszol egy lapot (Reaction spellt, facedown lapot), triggerel.",
+   "383.1, 813"
+  ],
+  [
+   "A trigger akkor jön, amikor a kijátszott lap resolve-olt; counterelt lapra nem.",
+   "420.4.a, 426.1.b"
+  ],
+  [
+   "Resolve-kor egy 1 Mightú Recruit unit token jön létre a base-edben.",
+   "440, 187.1"
+  ]
+ ],
+ "Viktor, Leader": [
+  [
+   "Amikor egy másik, nem Recruit friendly unitod meghal, triggerel.",
+   "383.1"
+  ],
+  [
+   "Ha Viktor ugyanakkor hal meg, nem triggerel.",
+   "383.2.c.2"
+  ],
+  [
+   "Resolve-kor egy 1 Mightú Recruit unit token jön létre a base-edben.",
+   "440, 187.1"
+  ]
+ ],
+ "Void Assault": [
+  [
+   "Kijátszáskor választasz egy friendly és egy enemy unitot.",
+   "355.8"
+  ],
+  [
+   "Resolve-kor előbb a friendly, utána az enemy unit mozog.",
+   "421"
+  ]
+ ],
+ "Void Rush": [
+  [
+   "Csak a saját körödben, üres chainnél, showdownon kívül játszható ki.",
+   "310.1.a"
+  ],
+  [
+   "Resolve-kor felfeded a deck 2 felső lapját.",
+   "425"
+  ],
+  [
+   "Az egyiket banisholhatod, és kijátszod 2 Energyvel olcsóbban; a költség 0 alá nem mehet.",
+   "428, 420.3, 356.6"
+  ],
+  [
+   "Amelyiket nem banisholtad, felhúzod; ha egyiket sem, mindkettőt.",
+   "414"
+  ],
+  [
+   "Rek'Sai, Breacher mellett a deckből így kijátszott unit Accelerate-et kap.",
+   "805"
+  ]
+ ],
+ "Zaun Warrens": [
+  [
+   "Amikor itt conquerelsz, triggerel.",
+   "471.1"
+  ],
+  [
+   "Resolve-kor eldobsz 1 lapot, majd húzol 1-et.",
+   "423, 414"
+  ]
+ ]
+}

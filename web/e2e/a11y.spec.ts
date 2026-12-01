@@ -48,7 +48,6 @@ for (const w of [1300, 390]) {
     await page.locator('#deckin').fill('Legend:\n1 Azir, Emperor of the Sands\n\nMainDeck:\n3 Arise!\n3 Peak Guardian\n');
     await expect(page.locator('.drecs li').first()).toBeVisible();
     await expect(page.locator('.chip.nosyn').first()).toBeVisible();
-    // Csak az új blokk: a deck sorainak summary-jában lévő vezérlők (nested-interactive) a korábbi felépítés részei.
-    await check(page, 'drecs-' + w, '.drecs');
+    await check(page, 'drecs-' + w);
   });
 }

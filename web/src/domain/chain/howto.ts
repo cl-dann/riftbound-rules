@@ -10,7 +10,7 @@ import type { CardLike, TargetParam } from './types';
 type HowStep = { t: string; r: string };
 export type HowBlock = { title: string; steps: HowStep[] };
 
-/** A művelet magyar neve és szabályszáma (actOf k). Ismeretlen műveletnél csak az idézet áll. */
+/** A művelet magyar neve és szabályszáma (actOf k); az ismeretlen művelet neve "Hatás". */
 const ACT: Record<string, [string, string]> = {
   draw: ['Húzás', '414'], might: ['Might módosítás', '143.2'], deck: ['A deck lapjai', '437'], token: ['Token létrehozása', '440'],
   choose: ['Választás', '355.10'], dmg: ['Damage', '418'], dmgM: ['Damage a Might alapján', '418'], dmgKw: ['Damage a keyword értékével', '418'],
@@ -24,7 +24,7 @@ const ACT: Record<string, [string, string]> = {
   attach: ['Attach', '435'], detach: ['Detach', '436'], showoff: ['Show Off', '832'], enterReady: ['Ready belépés', '143.4.a'], nextReady: ['Ready belépés', '143.4.a'],
   nextAccel: ['Accelerate', '805'], prevent: ['Prevent', '438'], dbldmg: ['Damage duplázása', '433'], win: ['Győzelem', '193'], heal: ['Heal', '419'],
   extraturn: ['Extra kör', '734'], untgt: ['Célozhatatlanság', '756'], control: ['Kontrollváltás', ''], ctrlUntil: ['Kontrollváltás', ''],
-  mightEq: ['Might módosítás', '143.2'], swapMight: ['Might csere', '434'], spendBuffReady: ['Buff elköltése', '427'], dmgMarked: ['Damage', '418'],
+  mightEq: ['Might módosítás', '143.2'], other: ['Hatás', ''], perm: ['Engedély', ''], todeck: ['A deckbe kerül', ''], swapMight: ['Might csere', '434'], spendBuffReady: ['Buff elköltése', '427'], dmgMarked: ['Damage', '418'],
 };
 const REL: Record<string, string> = { friendly: 'saját ', enemy: 'enemy ', any: '' };
 const TYP: Record<string, string> = { unit: 'unit', gear: 'gear', spell: 'spell vagy ability', battlefield: 'battlefield', perm: 'permanent' };
@@ -41,7 +41,7 @@ const q = (s: string) => '"' + s.replace(/\s+/g, ' ').trim() + '"';
 const qe = (s: string) => { const t = s.replace(/\s+/g, ' ').trim(); return q(t) + (/[.!?]$/.test(t) ? '' : '.'); };
 /** Az utasítások sorban, egy lépés egy utasítás. */
 function instrSteps(e: string): HowStep[] {
-  return splitInstr(e).map((t) => { const a = ACT[actOf(t).k]; return { t: (a ? a[0] + ': ' : '') + qe(t), r: a ? a[1] : '' }; });
+  return splitInstr(e).map((t) => { const a = ACT[actOf(t).k] || ACT.other; return { t: a[0] + ': ' + qe(t), r: a[1] }; });
 }
 function timing(line: string, what: string): HowStep {
   if (/\[Reaction\]/.test(line)) return { t: '[Reaction]: bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '813' };
