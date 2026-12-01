@@ -66,7 +66,10 @@ def test_cards(runs):
     det = load('cards-detail.json')
     assert len(det) == len(cards)
     for c, d in zip(cards, det):
-        assert sorted(d) == sorted(DETAIL_KEYS), (c['n'], sorted(d))
+        # a "ws" (kézzel írt Működés lépésenként) csak a kézzel feldolgozott lapoknál van
+        assert sorted(k for k in d if k != 'ws') == sorted(DETAIL_KEYS), (c['n'], sorted(d))
+        assert ('ws' in d) == ('ws' in c), c['n']
+        assert all(isinstance(x, list) and len(x) == 2 and x[0] for x in d.get('ws', [])), c['n']
 
 
 def test_other_outputs(runs):

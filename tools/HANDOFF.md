@@ -23,9 +23,12 @@ Nincs.
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
 - Gyakori kérdések: a második ellenőrző kör még nem futott.
-- Szövegezés: a 105 megmaradt flag 2 jegyzet egységes alakban (kérdés, két értelmezés eredménnyel, a szabály betűje,
-  teendő); a short, a többi jegyzet és a Gyakori kérdések teljes átírása lapról lapra nem történt meg, a "Működés
-  lépésenként" blokk minden lapnál gépi, a Chain elemző felbontásából.
+- Szövegezés: kézzel átírva 146 lap "Működés lépésenként" lépéssora (meta legendek, Champion és Signature lapjaik,
+  a versenydeckek gyakori lapjai) és 59 lap Röviden szövege, valamint a 35 szónál hosszabb mondatok. Nem került sorra:
+  a többi kb. 270 túl sok vesszős jegyzet és Gyakori kérdés, valamint a többi összetett lap (több instruction, trigger,
+  replacement, választás, Legion, Level, Equip, copy) kézi átírása; ezeknél a gépi lépéssor látszik.
+- A deck "Interakciós térkép" (`render/html/deck.ts`) a régi szövegmintákat használja: a szinergia gráf lusta chunk,
+  a térkép szinkron HTML (deck golden), ezért az átállás nem egyszerű; nem módosult.
 - Azir, Emperor of the Sands: az alap (sfd-197-221) és az Overnumbered (sfd-247-221) nyomat szövege eltér ("Your Sand
   Soldiers have [Weaponmaster]" és "Sand Soldiers you play have [Weaponmaster]"), errata cikk nem említi. Az oldal a
   hosszabb, újabb szöveget használja; hivatalos forrás nélkül nincs errata jelölés.

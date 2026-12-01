@@ -67,12 +67,12 @@ function deckHTML(P: Prices | null, iso: Set<Card>): string {
     s.rows.forEach((r, ri) => {
       const c = r.card;
       const nth = s.rows.slice(0, ri).filter((x) => x.card && x.card === c).length;
-      if (!c) { h += '<details class="drow unk"><summary><span class="q">' + r.qty + '</span><span class="nm">' + esc(r.name) + '</span><span class="ty">ismeretlen</span><span class="rs"></span></summary></details>'; return; }
+      if (!c) { h += '<div class="drow unk"><details class="drow-d"><summary><span class="q">' + r.qty + '</span><span class="nm">' + esc(r.name) + '</span><span class="ty">ismeretlen</span><span class="rs"></span></summary></details></div>'; return; }
       const rs = c.tp.map((p) => '<span title="' + esc(TOPICS[p[0]].title) + '">' + TOPICS[p[0]].refs[0] + '</span>').join('');
-      h += '<details class="drow" data-s="' + si + '" data-r="' + ri + '"><summary><span class="q">' + r.qty + '</span><span class="nm">' + domDots(c) + ' ' + esc(c.n)
+      h += '<div class="drow"><span class="ctl">' + prSelect(c, r, s.name, nth, P) + (() => { const p = rowPrice(P, r); return p ? '<span class="pr" title="7 napos átlag, darabár ' + eur(p.a7 ?? p.a1) + '">' + eur(r.qty * (p.a7 ?? p.a1 ?? 0)) + '</span>' : ''; })()
+        + '<button class="qb" data-inc="-1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal kevesebb">\u2212</button><button class="qb" data-inc="1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal több">+</button></span><details class="drow-d" data-s="' + si + '" data-r="' + ri + '"><summary><span class="q">' + r.qty + '</span><span class="nm">' + domDots(c) + ' ' + esc(c.n)
         + (c.err != null ? ' <span class="chip err mini">errata</span>' : '') + (iso.has(c) ? ' <span class="chip mini nosyn" title="Ennek a lapnak a szövege alapján nincs kapcsolata a deck többi lapjával (Együtt működik). Tájékoztatás, nem hiba.">nincs kapcsolat</span>' : '') + (c.ban === 2 ? ' <span class="chip ban mini">2v2 ban</span>' : c.ban ? ' <span class="chip ban mini">ban</span>' : c.banf ? ' <span class="chip ban mini">ban ' + c.banf.slice(5) + '</span>' : '')
-        + '</span><span class="ty">' + esc(typeLine(c)) + '</span><span class="rs">' + rs + '</span><span class="ctl">' + prSelect(c, r, s.name, nth, P) + (() => { const p = rowPrice(P, r); return p ? '<span class="pr" title="7 napos átlag, darabár ' + eur(p.a7 ?? p.a1) + '">' + eur(r.qty * (p.a7 ?? p.a1 ?? 0)) + '</span>' : ''; })()
-        + '<button class="qb" data-inc="-1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal kevesebb">\u2212</button><button class="qb" data-inc="1" data-sec="' + esc(s.name) + '" data-card="' + esc(c.n) + '" aria-label="Egy példánnyal több">+</button></span></summary><div class="body"></div></details>';
+        + '</span><span class="ty">' + esc(typeLine(c)) + '</span><span class="rs">' + rs + '</span></summary><div class="body"></div></details></div>';
     });
   });
   return h + '</div>';
@@ -148,7 +148,7 @@ export function DeckView() {
     const el = outRef.current!;
     const on = (e: Event) => {
       const d = e.target as HTMLDetailsElement;
-      if (!d.classList?.contains('drow') || !d.open) return;
+      if (!d.classList?.contains('drow-d') || !d.open) return;
       const b = d.querySelector('.body') as HTMLElement; if (!b || b.dataset.done) return;
       const c = DECK[+d.dataset.s!].rows[+d.dataset.r!].card;
       b.innerHTML = cardHeadHTML(c!, 'h3') + cardRulesHTML(c!); b.dataset.done = '1';

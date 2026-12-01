@@ -193,6 +193,9 @@ NP=json.load(open('data/audit/notes_patch.json',encoding='utf-8'))
 RF={}
 QA={}
 for f in sorted(glob.glob('data/audit/qa_*.json')): QA.update(json.load(open(f,encoding='utf-8')).get('qa') or {})
+# Kézzel írt "Működés lépésenként" (data/steps/ws_*.json): [lépés, szabályszámok]; a többi lapnál a felület gépi lépéseket mutat
+WS={}
+for f in sorted(glob.glob('data/steps/ws_*.json')): WS.update(json.load(open(f,encoding='utf-8')))
 for f in sorted(glob.glob('data/audit/r*_out.json'),key=lambda f:[int(x) for x in re.findall(r'\d+',f)]):
     for k,v in (json.load(open(f,encoding='utf-8')).get('fixes') or {}).items(): RF.setdefault(k,{}).update({x:y for x,y in v.items() if x in ('short','notes')})
 SA={}
@@ -257,6 +260,7 @@ for c in cards:
         for x in c.get('nt',[]):
             if o in x[2] and nw not in x[2]: x[2]=x[2].replace(o,nw)
     if c['n'] in QA and QA[c['n']]: c['qa']=[[q,a,str(r)] for q,a,r in QA[c['n']]]
+    if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
     for k in ('_fn','_name'): del c[k]
 for t in T: del t['_t']
 cards.sort(key=lambda c:c['n'].lower())

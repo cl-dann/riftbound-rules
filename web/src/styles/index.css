@@ -1317,11 +1317,11 @@ details.tp[open] > summary { border-radius: var(--r-md) var(--r-md) 0 0; }
 @media (max-width: 700px) {
   .cb2-blk > summary { padding: 10px var(--sp-4); }
   .cb2-blk > :not(summary) { margin-left: var(--sp-4); margin-right: var(--sp-4); }
-  details.tp > summary, .drow > summary, details summary { min-height: 44px; }
+  details.tp > summary, .drow-d > summary, details summary { min-height: 44px; }
 }
 .drow { border-radius: var(--r-md); background: var(--panel2); border-color: var(--line); overflow: hidden; }
-.drow > summary { min-height: 40px; align-items: center; }
-.drow > summary:hover { background: var(--s3); }
+.drow-d > summary { min-height: 40px; align-items: center; }
+.drow-d > summary:hover { background: var(--s3); }
 .qb { width: 28px; height: 28px; border-radius: var(--r-sm); display: inline-grid; place-items: center; }
 @media (max-width: 700px) { .qb { width: 40px; height: 40px; } }
 details > summary { cursor: pointer; }
@@ -1512,12 +1512,12 @@ select { padding-right: 30px !important; }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::marker { content: ""; }
-details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary { display: flex; align-items: center; gap: 8px; min-height: 32px; border-radius: var(--r-sm); }
-details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 3px 0 2px;
+details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary { display: flex; align-items: center; gap: 8px; min-height: 32px; border-radius: var(--r-sm); }
+details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary::before { content: ""; flex: none; width: 6px; height: 6px; margin: 0 3px 0 2px;
   border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); transition: transform var(--t-med) var(--ease); }
-details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m)[open] > summary::before { transform: rotate(45deg); }
-details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary:hover { color: var(--ink); }
-@media (max-width: 700px) { details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary { min-height: 44px; } }
+details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m)[open] > summary::before { transform: rotate(45deg); }
+details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary:hover { color: var(--ink); }
+@media (max-width: 700px) { details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summary { min-height: 44px; } }
 
 /* Csatolt gear és módosító címkék a unit alatt: egysoros chip, hosszú névnél ellipszis (teljes név: title) */
 .pm-mods { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 4px; width: 100%; max-width: 92px; }
@@ -1602,7 +1602,7 @@ details:not(.tp):not(.drow):not(.cb2-blk):not(.cbset):not(.learn-side-m) > summa
 .pch-leg { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink); } .pch-leg i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 6px; }
 .pch-tbl { margin-top: 6px; font-size: 12px; } .pch-tbl table { border-collapse: collapse; } .pch-tbl th, .pch-tbl td { padding: 2px 8px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--f-mono); } .pch-tbl th:first-child, .pch-tbl td:first-child { text-align: left; }
 .drow .prsel { width: 150px; min-height: 28px; padding: 2px 6px; font-size: 12px; margin-right: 6px; }
-@media (max-width: 620px) { .drow .ctl { grid-column: 2; justify-self: start; flex-wrap: wrap; } .drow .prsel { width: 100%; min-height: 36px; } }
+@media (max-width: 620px) { .drow .ctl { flex-wrap: wrap; } .drow .prsel { width: auto; flex: 1 1 120px; min-width: 0; min-height: 36px; } }
 /* Chain: frame-enkénti számlálók (XP, pont, rune pool, paklik), az előző frame-hez képesti változás kiemelve */
 .pm2-pts .pm2-pv, .pm2-pts .pm2-xp { display: inline-flex; align-items: baseline; gap: 3px; border-radius: 4px; padding: 0 3px; }
 .pm2-pts .pm2-xp { margin-left: 8px; color: #c9b27a; font-size: 13px; }

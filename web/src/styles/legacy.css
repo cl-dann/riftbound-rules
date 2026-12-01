@@ -162,18 +162,20 @@ table.im td:first-child{font-weight:600;white-space:nowrap}
 .warns li{border:1px solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:6px 10px;font-size:13.5px}
 .warns li button{background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;padding:0 4px}
 .sec-title{font-family:var(--f-head);font-weight:600;font-size:18px;margin:16px 0 4px;display:flex;gap:8px;align-items:baseline}
-.drow{border:1px solid var(--line);border-radius:4px;margin:4px 0;background:var(--panel)}
-.drow>summary{cursor:pointer;list-style:none;padding:7px 12px;display:grid;grid-template-columns:2.2em minmax(140px,1.1fr) minmax(90px,.6fr) 1.6fr auto;gap:4px 10px;align-items:baseline}
-.drow>summary::-webkit-details-marker{display:none}
-.drow>summary:hover{background:var(--panel2)}
+.drow{border:1px solid var(--line);border-radius:4px;margin:4px 0;background:var(--panel);position:relative}
+.drow>.ctl{position:absolute;top:6px;right:12px;z-index:1}
+.drow-d>summary{cursor:pointer;list-style:none;padding:7px 270px 7px 12px;display:grid;grid-template-columns:2.2em minmax(140px,1.1fr) minmax(90px,.6fr) 1.6fr;gap:4px 10px;align-items:baseline}
+.drow-d>summary::-webkit-details-marker{display:none}
+.drow-d>summary:hover{background:var(--panel2)}
 .drow .q{font-family:var(--f-mono);color:var(--muted)}
 .drow .nm{font-weight:600}
 .drow .ty{font-size:12.5px;color:var(--muted)}
 .drow .rs{display:flex;flex-wrap:wrap;gap:4px;font-size:11.5px}
 .drow .rs span{font-family:var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--panel2);white-space:nowrap}
 .drow .body{padding:10px 14px 14px;border-top:1px solid var(--line)}
-.drow.unk>summary{color:var(--warn)}
-@media (max-width:620px){.drow>summary{grid-template-columns:2.2em 1fr}.drow .ty,.drow .rs{grid-column:2}}
+.drow.unk summary{color:var(--warn)}
+.drow-d{min-width:0}
+@media (max-width:620px){div.drow>.ctl{position:static;display:flex;padding:6px 12px 0 48px}.drow-d>summary{padding-right:12px}.drow-d>summary{grid-template-columns:2.2em 1fr}.drow .ty,.drow .rs{grid-column:2}}
 .guide{max-width:78ch}
 .guide p{margin:0 0 10px;font-size:15px;line-height:1.6}
 .olv{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
