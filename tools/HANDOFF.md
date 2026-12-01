@@ -22,26 +22,49 @@ Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és pus
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
 - Ág: `mitortenik`. Feladat: "Mi történik, ha..." táblázat minden szöveges lapra (1086), abilitynként, effekttípus x időpont
-  (mielőtt a chainre kerül, a chainen, resolve után), csak az alapfutástól eltérő sorok; kiváltja a gépi Interakciók blokkot.
-  Kötegek: 1. legendek és meta lapok, 2. unitok, 3. gearek és equipment, 4. spellek és battlefieldek; mindegyik külön merge.
-- Kész: generátor `web/unit/gen/mtgen.gen.ts` (`BATCH=1 npx vitest run --config unit/gen/vitest.config.ts unit/gen/mtgen.gen.ts`),
-  kimenet `web/src/domain/chain/mitortenik/mt_1.json`, elvárt állapot `web/unit/gen/mtexpect_1.json`, teszt `unit/mitortenik.test.ts`,
-  felület `Interactions.tsx` (táblázat, ha a lap benne van; különben a régi gépi blokk). 1. köteg: 185 lap, 89 lapon van sor.
-  Effektek valós lapokkal: return (Star-Crossed), move (Flash), kill (Deathgrip), Might csökkentés (Mesmerize), célpont kézbe
-  (Retreat, Gust), célpont Might (Mesmerize), prevent (Unyielding Spirit), counter (csak ha eltér), legendre: nem hat.
-  "Mielőtt": a forrás zónája alapján (384.2, 365.1); "Resolve után": zónaváltásnál a forrásra adott hatás megszűnik (359.3.e.4).
-- Hiányzik (következő lépések): folyamatos hatások (legend passzív, statikus, while), kulcsszavak, Equip és csatolt bónusz,
-  battlefield conquer és hold, stun, recall, exhaust és ready, copy, Hidden, buff sorok; banish (Thrill of the Hunt) kivéve,
-  mert az elemző az újrakijátszott új objektumra is végrehajtja a "me" utasítást (hiba, javítandó); flag 2 cellák (most 0).
-- Nyitott döntés: a statikus hatások "a hatás közben" és "a hatás megszűnése" oszlopát az elemző nem számolja (nincs rá modell).
-- 1. köteg állapota (2026-12-01): 185 lap, 141 sor, 369 cella, 0 nyitott kérdés; 89 lapon van eltérő sor, a többinél csak az
-  összesítő mondat. Kézi mintavétel 30 lapon: javítás előtt 21/30 hibátlan (célpont-sor "nem triggerel" helyett "nem
-  választható"; mozgatás "mielőtt" cella értelmetlen; az előre kijátszott Unyielding Spirit nem "megelőzve"); javítás után a
-  ugyanazon 30 lapon 30/30, 4 cella üresen hagyva (a kézbe került célpontot a trigger-lépés nem utasítja el). Kezdő JS gzip 109 KB
-  (előtte 108), a táblázat lusta chunk (mt_1: gzip 9 KB).
-- Következő lépés: 2. köteg (unitok): a folyamatos hatás sor (staticRows, Falling Star próba) az 1. kötegben 0 találatot adott,
-  mert a próba csak a damage-et és a Mightot nézi; unitokhoz bővíteni kell (saját unit Mightja a sorokban nem szerepel).
-- Tesztek: teljes verify zöld (unit és golden 750, e2e 78).
+  (mielőtt a chainre kerül, a chainen, resolve után), kiváltja a gépi Interakciók blokkot. Kötegek: 1. legendek és meta lapok
+  (a mainen, 421f3d2), 2. unitok, 3. gearek és equipment, 4. spellek és battlefieldek; mindegyik külön merge.
+- Kész ezen az ágon (WIP, még nincs a mainen):
+  - Forgatókönyv-hozzárendelés (felhasználói hibajelzés, Orianna): `unit/resztvevok.ts` (`participants`): egy lap részt vesz,
+    ha a triggere, abilityje vagy spellje az elemzés eleme, ha az elemzés kimondja, hogy (nem) triggerel vagy (nem) aktiválható,
+    ha célpont vagy "each player" választás, vagy ha szöveg nélküli unitra (Shipyard Skulker) cserélve, illetve a legendet
+    elhagyva az eredmény eltér. Példák: `src/domain/chain/scenarios/part.json` (generátor `unit/gen/part.gen.ts`), a kártya-ablak
+    ebből szűr (régen a helyzet összes lapneve). Teszt: `unit/resztvevok.test.ts`, `unit/interakciok.test.ts`. Áthelyezés:
+    a két The Ball forgatókönyv lekerült az Orianna, Lady of Clockwork és az Orianna, Exquisite lapról (3 hozzárendelés), a
+    Példák közül 24 példánál 38 lap-hozzárendelés kiesett; a generált forgatókönyvek mind a saját lapjukon maradnak (0).
+    Új forgatókönyv: `orianna-unit-gear` (a legend triggere a The Ballt unit gearré teszi, az ellenfél Star-Crossed-dal kézbe
+    küldi). Az Exquisite és a Mechanical Marvel képességét (combat damage, költségcsökkentés) az elemző nem futtatja: ott a kézi
+    megjegyzések maradnak.
+  - Engine: Thrill of the Hunt "to any battlefield" a battlefieldre játssza vissza (eddig a base-be; `anyBf`); Lee Sin, Ascetic
+    "any number of buffs" (427.1.b.2, `bun`); az "until ..." tagmondat nem célpont (`phrasesTxt`; Orianna, Dazzling Aurora);
+    Orianna unit gear: a választott gear unit lesz, Might = Energy költség (178.1.a.1, `unitGear`, boardról távozáskor vissza).
+    Golden változatlan. A "Thrill után a me utasítás az új objektumon" hiba nem reprodukálható: az elemző Ignored-ot ad, a régi
+    generátor párosította rosszul a két azonos nevű elemet.
+  - Generátor (a felhasználó pontosítása, 2026-12-01): az effekt minden objektumra hat, amelytől a lap hatása függ (forrás,
+    célpont unit, választott gear; Orianna: a gear egy korábbi választásból már unit gear), a sor címe mondja meg, mire
+    ("Return (a választott gearre (unit gear))"). Időzítés szerinti valós lapok: előtte és utána csak te játszhatsz (310.1.a:
+    Retreat, Star-Crossed, Deathgrip, Hidden Blade, Thrill of the Hunt, Temporal Breach, Mesmerize, Rune Prison, An Offer You
+    Can't Refuse), a chainen Reaction (Gust, Retreat, Star-Crossed, Deathgrip, Thrill, Mesmerize, Flash) és facedown Back Off
+    (stun, 811.1.d.2). Kötelező sor: return, kill, banish a forrásra és a célpontra, spellnél counter és kontrollváltás; a többi
+    (move, Might, stun) csak, ha a lap hatását érinti (nem triggerel, nem választható, Ignored, Negated, megszűnik, vagy az
+    utasítások állapota eltér az alapfutástól). Halál-trigger (Deathknell, "When I die"): kill előtte "triggerel", return és
+    banish "nem triggerel" (808.1.d, 428.2.a), a chainen és utána "nem fordulhat elő" (808.1.d.2). Legendnél külön "Legend"
+    blokk. "Nem fordulhat elő" cella, ahol a kártyakészletben nincs ilyen lap (Reaction gear-eltávolítás, a teszt ellenőrzi).
+    "Nem számolt" cella, ahol az elemző a választást nem követi célpontként (Tideturner, 3 cella).
+  - 1. köteg újragenerálva: 185 lap, 499 sor, 1299 cella, 0 flag 2. Minta (ugyanaz a 30 lap, `node /tmp/mt/dump2.js ... sample`,
+    LCG mag 7): az új generátor első futása 23/30 hibátlan (Azir, Ascendant és Akali: az alapfutással azonos sorok; LeBlanc,
+    Evelynn, Seraphine, Lillia, Viktor: a legend sor hiányzott vagy rossz blokkban; Kennen, Keeper of Balance: a folyamatos
+    hatás sora hiányzik; Tideturner: nem számolt cella), javítás után 27/30 (marad: Kennen folyamatos sora, Tideturner,
+    Evelynn és Seraphine legend sora, mert a triggerüket a parser nem bontja).
+  - Engine: Angler Beast "all units with 2 [S] or less" szűrő (`allScope.maxM`).
+  - Kezdő JS gzip 99,8 KB (index), az mt_1 lusta chunk gzip 22 KB.
+- Következő lépés: verify, merge a mainre (1. köteg újra + forgatókönyv-javítás), utána 2. köteg (unitok, `BATCH=2`), a
+  folyamatos hatás sora (staticRows: "A hatás közben" és "A hatás megszűnése" oszlop, a felület a `k: 'stat'` blokknál ezt írja ki),
+  3. köteg Equipment blokkal (Equip, a felszerelt unit kill, return), 4. köteg spellek és battlefieldek.
+- Ismert, még javítandó: a folyamatos hatásokat az elemző csak néhány alakban számolja (Bonus Damage, "while there's a stunned
+  enemy unit here", Empowered, csatolt Equipment Might); a többi statikus lapnál nincs sor.
+- Kézi próba: `unit/gen/probe.gen.ts` (/tmp/mt/in.json -> /tmp/mt/out.txt).
+- Tesztek: unit és golden 755 zöld, e2e kiegészítve (Pickpocket lokátor, Orianna).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

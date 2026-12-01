@@ -3,7 +3,7 @@
    amit a generátor rögzített (unit/gen/mtexpect_*.json). */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'fs';
-import { RULES, findCard } from '../src/domain/data/store';
+import { CARDS, RULES, findCard } from '../src/domain/data/store';
 import { analyze } from '../src/render/html/chainReport';
 import { genCs } from '../src/domain/chain/genScenarios';
 import M1 from '../src/domain/chain/mitortenik/mt_1.json';
@@ -23,10 +23,18 @@ describe('Mi történik, ha... táblázat', () => {
         expect(DASH.test(c.r + c.w + (c.l || '')), n).toBe(false); }))); });
     expect(cells).toBeGreaterThan(300);
   });
+  it('a "nem fordulhat elő" cellák állítása a kártyakészletre igaz: Reaction sebességű stun és gear-eltávolítás nincs', () => {
+    /* Reaction: a lap [Reaction] keywordje vagy [Hidden] spell (facedownból reakcióként), illetve [Reaction] ability */
+    const fast = CARDS.flatMap((c) => { const t = (c.txt || '').replace(/\([^)]*\)/g, ''); const L = t.split('\n');
+      if (c.t === 'Spell' && /\[(Reaction|Hidden)\]/.test(t)) return L; return L.filter((l) => /\[Reaction\]\[>\]/.test(l)); });
+    /* stun a chainen csak facedownból (Hidden spell): a generátor a Back Offot használja */
+    expect(fast.filter((l) => /\bstun\b/i.test(l) && !/\[Hidden\]/.test(CARDS.find((c) => (c.txt || '').includes(l.trim()))?.txt || ''))).toEqual([]);
+    expect(fast.filter((l) => /\b(kill|return|banish)\b[^.]*\bgears?\b/i.test(l) && !/from your trash/i.test(l))).toEqual([]);
+  });
   it('a "chainen" oszlop helyzete az elemzőben a rögzített eredményt adja', () => {
     const bad: string[] = [];
     Object.entries(T).forEach(([n, bl]) => bl.forEach((b: any, i: number) => b.rows.forEach((r: any, k: number) => {
-      const c = r.c[1]; const e = EXP[n][i][k]; if (!c || !c.s) return;
+      const c = r.c[1]; const e = EXP[n][i][k]; if (!c || !c.s || e.s1 === 'NA') return;
       const res = analyze(JSON.parse(JSON.stringify(genCs(c.s)))) as any;
       const ill = res.rows.some((x: any) => /Nem szabályos|nem szabályos/.test(x[1]));
       if (e.s1 === 'ILL' ? !ill : ill || !res.items.some((it: any) => sig(it) === e.s1)) bad.push(n + ' / ' + r.e);

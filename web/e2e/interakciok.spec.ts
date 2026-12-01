@@ -21,7 +21,7 @@ for (const w of [1300, 390]) {
 test('generált forgatókönyv: Pickpocket, Star-Crossed válasz, Kipróbálom a Chainben', async ({ page }) => {
   await page.goto('/#kartya/pickpocket');
   const box = page.locator('[role="dialog"] details.inter');
-  await box.locator('summary').click();
+  await box.locator('summary').first().click();
   const sc = box.locator('.inter-sc li', { hasText: 'Star-Crossed' }).first();
   await expect(sc).toContainText('Mi fut le?');
   await sc.getByRole('link', { name: 'Kipróbálom a Chainben' }).click();
@@ -44,3 +44,15 @@ for (const w of [1300, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
   });
 }
+
+test('Orianna, Lady of Clockwork: saját forgatókönyv, a The Ball forgatókönyvei nem itt; a választott gear sorai a táblázatban', async ({ page }) => {
+  await page.goto('/#kartya/orianna-lady-of-clockwork');
+  const box = page.locator('[role="dialog"] details.inter');
+  await box.locator('summary').first().click();
+  await expect(box.locator('.inter-sc li')).toHaveCount(1);
+  await expect(box.locator('.inter-sc li')).toContainText('Star-Crossed');
+  await expect(box).not.toContainText('Ravenbloom Prefect');
+  const t = box.locator('table.mt-t', { hasText: 'Return (a választott gearre (unit gear))' });
+  await expect(t).toContainText('Ignored');
+  await expect(t).toContainText('megszűnik');
+});

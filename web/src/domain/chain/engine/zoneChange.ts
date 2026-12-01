@@ -10,7 +10,7 @@ export function installZoneChange(X: EngineCtx) {
     Object.values(X.O).forEach((g)=>{if(g.on===id&&g.zone==='board'){/* a csatolt gear a unittal együtt vált irányítót */}});
     X.REC!.push([ref,ob.name+': az irányítója '+(from==='A'?'te':'az ellenfél')+' helyett '+(to==='A'?'te':'az ellenfél')+' lesz'+(why?' ('+why+')':'')+'. A Playmaton átkerül a másik oldalra.']);X.ALL.push(X.REC![X.REC!.length-1]);return true;};
   X.leaveBoard=(id,zone)=>{const ob=X.O[id];const was=ob.zone==='board';if(was)X.LKX[id]={st:!!ob.st,bu:!!ob.bu};ob.lk={m:X.mightOf(id),ctrl:ob.ctrl,loc:ob.loc,kws:(ob.kws||[]).slice(),alone:ob.zone==='board'?!Object.values(X.O).some((o)=>o.id!==id&&o.zone==='board'&&o.type==='unit'&&o.ctrl===ob.ctrl&&o.loc===ob.loc):null};ob.zone=zone;
-    if(zone!=='board'){ob.dmg=0;ob.mods=[];ob.kws=[];ob.st=false;ob.bu=false;ob.shields=[];ob.save=null;ob.dbl=false;ob.dieTo=null;ob.baseSet=null;ob.untgt=false;if(ob.on){ob.on=null;}ob.ctrl=ob.own;ob.until=null;}
+    if(zone!=='board'){if(ob.ug){ob.type='gear';ob.m=ob.ug.m;delete ob.ug;}ob.dmg=0;ob.mods=[];ob.kws=[];ob.st=false;ob.bu=false;if(ob.bun)delete ob.bun;ob.shields=[];ob.save=null;ob.dbl=false;ob.dieTo=null;ob.baseSet=null;ob.untgt=false;if(ob.on){ob.on=null;}ob.ctrl=ob.own;ob.until=null;}
     X.EV.push({k:'zone',id,name:ob.name,to:zone});
     if(!was)return;
     Object.keys(X.O).forEach(k=>{const g=X.O[k];if(g.on===id&&g.zone==='board'){g.on=null;X.LASTON[k]=id;g.loc=ob.lk!.loc;X.DET.add(k);X.EV.push({k:'detach',id:k,name:g.name,from:id});

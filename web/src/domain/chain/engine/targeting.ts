@@ -24,7 +24,7 @@ export function installTargeting(X: EngineCtx) {
       if(!why.length&&p.rel==='enemy'&&ob.ctrl===it.pl)why.push(N+' nem enemy (a saját '+(ob.type==='ability'?'abilityd':'spelled')+').');
       if(!why.length&&p.chooseOnly)why.push(...X.chooseOnlyWhy(it,ob,phase));
       return why;}
-    if(ob.type!==p.type&&!(p.type==='perm'&&(ob.type==='unit'||ob.type==='gear')))why.push(N+' '+ob.type+', nem '+p.type+'.');
+    if(ob.type!==p.type&&!(p.type==='perm'&&(ob.type==='unit'||ob.type==='gear'))&&!(p.type==='gear'&&ob.ug))why.push(N+' '+ob.type+', nem '+p.type+'.');
     if(ob.zone!=='board'){why.push(phase==='res'?'már '+(ob.zone==='hand'?'kézben van':ob.zone==='trash'?'a trashben van':ob.zone==='banish'?'banishelve van':'nincs a boardon')+', zónát váltott (359.3.e.2)':N+' nincs a boardon.');return why;}
     if(p.equipOnly&&!(ob.card&&(ob.card.tg||[]).includes('Equipment')))why.push(N+' nem Equipment.');
     if(p.bf&&ob.loc==='base')why.push(phase==='res'?'már a base-ben áll, a lap pedig battlefielden álló célpontot kér':N+' base-ben áll, a lap battlefielden álló célpontot kér.');
