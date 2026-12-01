@@ -21,14 +21,15 @@ a nyitott pontokat és a korábbi döntéseket rögzíti.
 Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és push a munkaágra, és ennek a szakasznak a frissítése.
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
-- Ág: nincs nyitott munkaág. Az utolsó munka (`interakciok`) a mainen van: cc65cb1 (f6cea00 plusz a CI baseline e75dc3d).
-- Kész: Interakciók a kártya-ablakban (gépi esetek 805 lapon, 1831 eset; The Ball két forgatókönyve; Orianna megjegyzések).
-- Következő lépés (ha kérik): a többi S és A legend Champion, Signature és kulcslapjaira laponként 1-3 forgatókönyv
-  a `web/src/domain/chain/scenarios.ts`-be, valós ellenlappal; mindegyiket a `unit/interakciok.test.ts` futtatja.
-- Nyitott döntés: Orianna, Lady of Clockwork unit gearként a battlefielden, a hatás lejárta után (flag 2, a
-  `scenarios.ts` NOTES-ban); a Ball unitként mozgatását az elemző nem modellezi.
-- Tesztek (2026-12-01, cc65cb1): `npm run verify` zöld (unit és golden 746, e2e 75, visual 24 pixel-összevetés nélkül);
-  CI: e2e.yml update-snapshots az ágon zöld, deploy a mainen zöld.
+- Ág: `forgatokonyvek` (a main cc65cb1 utáni állapotából).
+- Feladat: minden lapra (805, amelyiknek van Interakciók esete) 1-3 forgatókönyv valós ellenlappal, futtatható Chain helyzettel,
+  unit teszttel; ahol az elemző nem futtatja, szöveges, és listázva. Kötegek: 1. S és A legendek, lapjaik, versenydeckek gyakori
+  lapjai; 2. B és C legendek és lapjaik; 3. a többi domainenként. Köteg végén helyi verify, 100-150 laponként merge a mainre.
+- Kész: semmi még (ág létrehozva).
+- Következő lépés: generátor (`web/tools-gen` helyett `web/unit/gen/`), archetípusok: spell counter, célpont eltávolítása, forrás
+  eltávolítása (play trigger, activated ability, trigger lépés).
+- Nyitott döntés: nincs.
+- Tesztek: még nem futott.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
