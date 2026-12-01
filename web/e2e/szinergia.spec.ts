@@ -8,7 +8,7 @@ test('kártya-ablak: Együtt működik csoportokban, okkal; a partnerre kattintv
   await expect(syn.locator('h3')).toContainText('Együtt működik');
   await expect(syn.locator('.syn-g h4').first()).toHaveText('Token');
   const arise = syn.locator('.syn-grid li', { hasText: 'Arise!' });
-  await expect(arise.locator('.syn-why')).toContainText('Sand Soldier tokent hoz létre; ez a lap a(z) Sand Soldier tokenekre épít.');
+  await expect(arise.locator('.syn-why')).toContainText('Sand Soldier tokent hoz létre; ez a lap a Sand Soldier tokenekre épít.');
   await expect(arise.locator('.syn-meta a[data-ref="187.3"]')).toBeVisible();
   await expect(syn.locator('.syn-grid li')).toHaveCount(12);
   const legal = Number((await syn.locator('h3 .n').textContent())!.match(/\d+/)![0]);
