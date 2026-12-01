@@ -602,5 +602,29 @@
    "Equip cost nélküli Equipment így nem csatolható.",
    "Equip cost nélküli Equipment pedig nem csatolható, mert nincs kifizethető Equip cost (821.1.c.4)."
   ]
+ ],
+ "Annie, Fiery": [
+  [
+   "azt a unit osztja, nem a spell. Erre a bónusz valószínűleg nem jár.",
+   "azt a unit osztja, nem a spell, és a spell vagy ability nem forrás mellette (418.6.b.3). Ezért erre a bónusz nem jár."
+  ]
+ ],
+ "Antagonistic Apparatus": [
+  [
+   "a \"here\" nem állapítható meg, a token valószínűleg nem jön létre.",
+   "a \"here\" nem állapítható meg: az erre épülő ellenőrzés null, az utasítás Ignored (359.3.e.12), a token nem jön létre."
+  ]
+ ],
+ "Battering Ram": [
+  [
+   "A tokenek nem kártyák, ezért a kijátszott tokenek valószínűleg nem csökkentik a Ram costját.",
+   "A tokenek nem kártyák (185), ezért a kijátszott tokenek nem csökkentik a Ram costját, mert a lap a kijátszott kártyákat számolja."
+  ]
+ ],
+ "Illaoi, Prophet of the Great Kraken": [
+  [
+   "A \"from Bilgewater\" a Core Rulesban nem definiált kifejezés, valószínűleg a token Bilgewater tagjére utal, játékszabályi hatása nincs.",
+   "A \"from Bilgewater\" kifejezést a Core Rules nem definiálja. A 187.10 szerint a Tentacle token Bilgewater tagű; ezen túl a kifejezéshez a Core Rules nem rendel szabályi hatást."
+  ]
  ]
 }

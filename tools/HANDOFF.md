@@ -128,8 +128,8 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Hol tart: 0000-0024 végigolvasva (25 lap, Abandon ... Amateur Recital); export /tmp/lapok 0-39. Következő: 0025 Ambessa,
-  Matriarch of War. Javítások a mitortenik ágon (WIP, verify még nem futott).
+- Hol tart: 0000-0039 végigolvasva (40 lap, Abandon ... Aphelios, Exalted); export /tmp/lapok 0-79 (a 40-79 még olvasatlan).
+  Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -153,13 +153,16 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      Amateur Demolitionistnál; `Interactions.tsx` `mentions`).
   11. Együtt működik: "A(z) Mech tagű" (névelő), kisbetűs mondatkezdés ("másik lapot empowerel"), angol költségfeltétel
      ("ha with cost no more than [2]..."): JAVÍTVA (`features.ts`, `graph.ts`).
-  12. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
+  12. Tipp a szövegben ("valószínűleg"): Antagonistic Apparatus (359.3.e.12: Ignored), Annie, Fiery (418.6.b.3), Battering Ram
+     (185), Illaoi, Prophet of the Great Kraken (187.10): JAVÍTVA szabályszámmal (`notes_patch.json`, `qa_21.json`); a teljes
+     kártyakészletben más "valószínűleg, talán, feltehetően" nincs.
+  13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
      Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
-  13. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
+  14. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
-- Következő lap: 0025 Ambessa, Matriarch of War.
+- Következő lap: 0040 Applied Researchers.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
