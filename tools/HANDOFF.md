@@ -128,7 +128,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Hol tart: 0000-0039 végigolvasva (40 lap, Abandon ... Aphelios, Exalted); export /tmp/lapok 0-79 (a 40-79 még olvasatlan).
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0039 végigolvasva (40 lap, Abandon ... Aphelios, Exalted); export /tmp/lapok 0-79 (a 40-79 még olvasatlan).
   Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
