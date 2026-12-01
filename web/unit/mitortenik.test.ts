@@ -1,0 +1,36 @@
+/* "Mi történik, ha..." táblázat (src/domain/chain/mitortenik/mt_*.json, generátor: unit/gen/mtgen.gen.ts): minden cella létező
+   szabályszámmal, kötőjel nélkül; a "chainen" oszlop helyzetét az elemző újra lefuttatja, és ugyanazt az utasítás-állapotot adja,
+   amit a generátor rögzített (unit/gen/mtexpect_*.json). */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'fs';
+import { RULES, findCard } from '../src/domain/data/store';
+import { analyze } from '../src/render/html/chainReport';
+import { genCs } from '../src/domain/chain/genScenarios';
+import M1 from '../src/domain/chain/mitortenik/mt_1.json';
+
+const ids = new Set(RULES.map((r) => r[0]));
+const DASH = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']');
+const sig = (it: any) => (it.res === 'countered' ? 'C' : it.instr.map((x: any) => x.st).join(','));
+const T: Record<string, any[]> = { ...(M1 as any) };
+const EXP: Record<string, any[][]> = JSON.parse(readFileSync('unit/gen/mtexpect_1.json', 'utf8'));
+
+describe('Mi történik, ha... táblázat', () => {
+  it('valós lap, létező szabályszám, kötőjel nélküli szöveg', () => {
+    let cells = 0;
+    Object.entries(T).forEach(([n, bl]) => { expect(findCard(n), n).toBeTruthy();
+      bl.forEach((b: any) => b.rows.forEach((r: any) => r.c.forEach((c: any) => { if (!c) return; cells++;
+        c.f.split(/,\s*/).filter(Boolean).forEach((x: string) => expect(ids.has(x), n + ': ' + x).toBe(true));
+        expect(DASH.test(c.r + c.w + (c.l || '')), n).toBe(false); }))); });
+    expect(cells).toBeGreaterThan(300);
+  });
+  it('a "chainen" oszlop helyzete az elemzőben a rögzített eredményt adja', () => {
+    const bad: string[] = [];
+    Object.entries(T).forEach(([n, bl]) => bl.forEach((b: any, i: number) => b.rows.forEach((r: any, k: number) => {
+      const c = r.c[1]; const e = EXP[n][i][k]; if (!c || !c.s) return;
+      const res = analyze(JSON.parse(JSON.stringify(genCs(c.s)))) as any;
+      const ill = res.rows.some((x: any) => /Nem szabályos|nem szabályos/.test(x[1]));
+      if (e.s1 === 'ILL' ? !ill : ill || !res.items.some((it: any) => sig(it) === e.s1)) bad.push(n + ' / ' + r.e);
+    })));
+    expect(bad).toEqual([]);
+  });
+});

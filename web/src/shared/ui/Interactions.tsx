@@ -10,30 +10,46 @@ const refLinks = (r: string) => r.split(/,\s*/).filter(Boolean).map((x) => <a ke
 type Sc = { id: string; q: string; a: string; refs: string; flag: number; cs: (() => ChainState) | null; why?: string };
 /** A generált forgatókönyvek (src/domain/chain/scenarios/sc_*.json) egy eleme. */
 type GenSc = { id: string; c: string; q: string; a: string; r: string; f: number; cs?: GenSpec; why?: string };
-type Data = { blocks: IBlock[]; notes: [string, string, number?][]; sc: Sc[] };
+/** "Mi történik, ha..." táblázat (src/domain/chain/mitortenik/mt_*.json, generátor: unit/gen/mtgen.gen.ts). */
+type MtCell = { r: string; w: string; f: string; l?: string; s?: GenSpec } | null;
+type MtBlock = { ab: string; rows: { e: string; c: MtCell[] }[] };
+type Data = { blocks: IBlock[]; mt: MtBlock[] | null; notes: [string, string, number?][]; sc: Sc[] };
+const COLS = ['Mielőtt a chainre kerül', 'A chainen, resolve előtt', 'Resolve után'];
 const namesOf = (cs: ChainState) => [cs.lg.A, cs.lg.B, ...cs.bd.map((b) => b.n), ...cs.steps.map((s) => s.n)].filter(Boolean) as string[];
 
 /** "Interakciók": a lap abilityjeinek viselkedése más hatásokkal (gépi esetek a Chain elemzőből), a kézi megjegyzések és a
     forgatókönyvek, amelyekben a lap szerepel, "Kipróbálom a Chainben" gombbal (#c= link). Lustán töltődik. */
 export function Interactions({ card, onLeave }: { card: Card; onLeave: () => void }) {
   const [d, setD] = useState<Data | null>(null);
+  const [gc, setGc] = useState<((g: GenSpec) => ChainState) | null>(null);
   useEffect(() => {
     let on = true; setD(null);
     Promise.all([import('../../domain/chain/interact'), import('../../domain/chain/scenarios'), import('../../domain/chain/hardExamples'),
-      import('../../domain/chain/genScenarios'), import('../../domain/chain/scenarios/sc_1.json'), import('../../domain/chain/scenarios/sc_2.json'), import('../../domain/chain/scenarios/sc_3.json')]).then(([I, S, H, G, g1, g2, g3]) => {
+      import('../../domain/chain/genScenarios'), import('../../domain/chain/scenarios/sc_1.json'), import('../../domain/chain/scenarios/sc_2.json'), import('../../domain/chain/scenarios/sc_3.json'),
+      import('../../domain/chain/mitortenik/mt_1.json'), import('../../domain/chain/mitortenik/mt_2.json'), import('../../domain/chain/mitortenik/mt_3.json'), import('../../domain/chain/mitortenik/mt_4.json')]).then(([I, S, H, G, g1, g2, g3, m1, m2, m3, m4]) => {
       if (!on) return;
       const gen = ([...g1.default, ...g2.default, ...g3.default] as GenSc[]).filter((x) => x.c === card.n)
         .map((x): Sc => ({ id: x.id, q: x.q, a: x.a, refs: x.r, flag: x.f, cs: x.cs ? () => G.genCs(x.cs!) : null, why: x.why }));
       const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => namesOf(x.cs()).includes(card.n)), ...gen];
-      setD({ blocks: I.interactions(card), notes: S.NOTES[card.n] || [], sc });
+      const mts = [m1, m2, m3, m4].map((m) => m.default as Record<string, MtBlock[]>);
+      const mt = mts.find((m) => card.n in m)?.[card.n] ?? null;
+      setD({ blocks: mt ? [] : I.interactions(card), mt, notes: S.NOTES[card.n] || [], sc });
+      if (mt) setGc(() => G.genCs);
     });
     return () => { on = false; };
   }, [card]);
-  if (!d || (!d.blocks.length && !d.notes.length && !d.sc.length)) return null;
+  if (!d || (!d.blocks.length && !d.mt && !d.notes.length && !d.sc.length)) return null;
   return (
     <details className="tp how inter">
       <summary><span className="tt">Interakciók</span><span className="why">mi történik, ha a lapra vagy a hatására más hatás reagál; forgatókönyvek kipróbálható chainnel</span></summary>
       {!!d.notes.length && <div className="how-b"><h4>Kézzel ellenőrzött esetek</h4><ul>{d.notes.map(([t, r, f], i) => <li key={i} className={f === 2 ? 'f2' : undefined}>{t}<span className="how-r"> {refLinks(r)}</span></li>)}</ul></div>}
+      {d.mt && <div className="how-b mt">
+        {d.mt.map((b, i) => (
+          <div key={i}><h4>{b.ab}</h4><div className="mt-wrap"><table className="mt-t"><thead><tr><th scope="col">Mi történik, ha...</th>{COLS.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>{b.rows.map((r, k) => <tr key={k}><th scope="row">{r.e}</th>{r.c.map((c, j) => <td key={j}>{c ? <details><summary><b>{c.r}</b> <span className="mt-w">{c.w}</span></summary>
+              <p className="how-r">{refLinks(c.f)}</p>{c.l && <p className="mt-l">{c.l}</p>}
+              {c.s && gc && <a className="btn sec sm" href={'#c=' + b64e(JSON.stringify(gc(c.s)))} onClick={onLeave}>Kipróbálom a Chainben</a>}</details> : <span className="mt-na">nincs ilyen időpont</span>}</td>)}</tr>)}</tbody></table></div></div>))}
+        <p className="mt-sum">A többi effekt erre a lapra nem hat másként.</p></div>}
       {d.blocks.map((b, i) => (
         <div key={i} className="how-b"><h4>{b.title}</h4><ul>{b.cases.map((c, k) => <li key={k} className={c.flag === 2 ? 'f2' : undefined}>{c.t}<span className="how-r"> {refLinks(c.r)}</span></li>)}</ul></div>
       ))}
