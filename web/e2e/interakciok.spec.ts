@@ -28,3 +28,19 @@ test('generált forgatókönyv: Pickpocket, Star-Crossed válasz, Kipróbálom a
   await expect(page.locator('[role="dialog"]')).toHaveCount(0);
   await expect(page.locator('.view.on')).toContainText('Star-Crossed');
 });
+
+for (const w of [1300, 390]) {
+  test(`Mi történik, ha... táblázat: Ravenbloom Student (${w} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('/#kartya/ravenbloom-student');
+    const box = page.locator('[role="dialog"] details.inter');
+    await box.locator('summary').first().click();
+    const t = box.locator('table.mt-t').first();
+    await expect(t).toContainText('A chainen, resolve előtt');
+    await expect(t).toContainText('nem triggerel');
+    await expect(box).toContainText('A többi effekt erre a lapra nem hat másként.');
+    await t.locator('td details summary').first().click();
+    await expect(t.locator('td details[open] a[data-ref]').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
+  });
+}

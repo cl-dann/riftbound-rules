@@ -34,7 +34,14 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   battlefield conquer és hold, stun, recall, exhaust és ready, copy, Hidden, buff sorok; banish (Thrill of the Hunt) kivéve,
   mert az elemző az újrakijátszott új objektumra is végrehajtja a "me" utasítást (hiba, javítandó); flag 2 cellák (most 0).
 - Nyitott döntés: a statikus hatások "a hatás közben" és "a hatás megszűnése" oszlopát az elemző nem számolja (nincs rá modell).
-- Tesztek: `unit/mitortenik.test.ts` zöld.
+- 1. köteg állapota (2026-12-01): 185 lap, 141 sor, 369 cella, 0 nyitott kérdés; 89 lapon van eltérő sor, a többinél csak az
+  összesítő mondat. Kézi mintavétel 30 lapon: javítás előtt 21/30 hibátlan (célpont-sor "nem triggerel" helyett "nem
+  választható"; mozgatás "mielőtt" cella értelmetlen; az előre kijátszott Unyielding Spirit nem "megelőzve"); javítás után a
+  ugyanazon 30 lapon 30/30, 4 cella üresen hagyva (a kézbe került célpontot a trigger-lépés nem utasítja el). Kezdő JS gzip 109 KB
+  (előtte 108), a táblázat lusta chunk (mt_1: gzip 9 KB).
+- Következő lépés: 2. köteg (unitok): a folyamatos hatás sor (staticRows, Falling Star próba) az 1. kötegben 0 találatot adott,
+  mert a próba csak a damage-et és a Mightot nézi; unitokhoz bővíteni kell (saját unit Mightja a sorokban nem szerepel).
+- Tesztek: teljes verify zöld (unit és golden 750, e2e 78).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

@@ -83,8 +83,8 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
     /* a legend nem unit: a unitra szóló return, kill és move nem választhatja */
     const s1 = spec(lg, x, [S, card('Star-Crossed', 'B', ['b1', 'LA'])]); const r1 = run(s1);
     if (r1 && illegal(r1)) {
-      const cl = (t: string) => ({ r: 'nem hat', w: t, f: '355.9.b, 355.9.a.4', s: s1 });
-      rowsL.push({ e: 'return, kill, move (a legendre)', c: [cl('a legend nem unit, ezek a hatások nem választhatják'), cl('a forrás a Legend Zone-ban marad, a "me" a végrehajtáskor is elérhető'), cl('a legend hatásai megmaradnak')] });
+      const cl = (t: string, f: string) => ({ r: 'nem hat', w: t, f, s: s1 });
+      rowsL.push({ e: 'return, kill, move (a legendre)', c: [cl('a legend nem unit, a unitot választó hatás nem választhatja', '355.9.a.4, 355.9.b'), cl('a forrás a Legend Zone-ban marad, a rá vonatkozó adat a végrehajtáskor is elérhető', '355.9.b, 359.3.f.2'), cl('a legendet ezek a hatások később sem választhatják', '355.9.a.4, 355.9.b')] });
     }
   }
   const usedT = new Set(tg); const own = ['b1', 'b7', 'b5'].find((v) => !usedT.has(v))!;
@@ -100,12 +100,16 @@ function rowsFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string,
     else if (E.on === 'spell') continue;
     /* mielőtt a chainre kerül */
     let c0: Cell = null; let r0: any = null; let s0: any = null;
-    if (kind !== 'play' && kind !== 'spell') {
+    if (kind !== 'play' && kind !== 'spell' && E.e !== 'move (base-be)') {
       s0 = spec(lg, x, [e, S]); r0 = run(s0);
       if (r0 && !unsure(r0)) {
         const gone = illegal(r0) || (kind !== 'legend' && r0.objs && r0.objs[xid] && r0.objs[xid].zone !== 'board');
-        c0 = gone ? { r: kind === 'ab' ? 'nem aktiválható' : 'nem triggerel', w: 'a forrás már nincs a boardon, a feltételét nem lehet vizsgálni', f: kind === 'ab' ? '365.1' : '384.2', s: s0 }
+        const prev0 = E.on === 'spell' && r0.rows.some((y: any) => /megelőz/i.test(y[1]));
+        c0 = E.on === 'tg' && (illegal(r0) || (E.e.startsWith('return') && r0.items.some((i: any) => i.name === e.n && i.instr.length && i.instr.every((y: any) => y.st === 'executed')))) ? { r: 'nem választható', w: 'a célpont már nincs a boardon, másikat kell választani', f: '355.8, 355.9.a', s: s0 }
+          : gone ? { r: kind === 'ab' || kind === 'legend' ? 'nem aktiválható' : 'nem triggerel', w: 'a forrás már nincs a boardon, a feltételét nem lehet vizsgálni', f: kind === 'ab' || kind === 'legend' ? '365.1' : '384.2', s: s0 }
+          : prev0 ? { r: 'megelőzve', w: 'az Unyielding Spirit az egész körre megelőzi a spell és ability damage-et', f: '438, 438.1', s: s0 }
           : { ...summ(name(r0), E.ref, E.why), s: s0 };
+        if (E.on === 'tg' && c0 && c0.r === 'lefut') c0 = null; // a kézbe került célpontot a trigger-lépés nem utasítja el: nem számolt cella
       }
     } else if (kind === 'spell' && E.on === 'tg') {
       c0 = { r: 'nem választható', w: 'a célpont már nincs a boardon, másikat kell választani', f: '355.8, 355.9.a' };
@@ -145,6 +149,26 @@ function spellRows(lg: string, c: Card, tg: string[]) {
     rows.push({ e, c: [null, { ...cell, s: s1 }, null] }); exp.push({ e, s1: sig(it) });
   }
   return { rows, exp };
+}
+
+/* ---------- folyamatos hatás és kulcsszó: próba-spell (Falling Star a két enemy unitra) a lap nélkül, a lappal, és úgy, hogy az ellenfél
+   a Star-Crossed lappal a próba resolve-ja előtt kézbe küldi a lapot; a unitok Mightja és damage-e a végállapotban dönt ---------- */
+const PROBE = card('Falling Star', 'A', ['b1', 'b7']);
+/** az eredmény ujjlenyomata: a kiosztott damage-ek és a Might értékek a sorokból */
+const snap = (r: any) => r.rows.map((x: any) => String(x[1])).join(' ').match(/\d+ damage-et kap|Might \d+|\+\d+ Bonus Damage/g)?.join(', ') || '';
+function staticRows(lg: string, x: any[], isUnit: boolean, xid: string) {
+  const r0 = run(spec(lg, [], [PROBE])); const sp1 = spec(lg, x, [PROBE]); const r1 = run(sp1);
+  if (!r0 || !r1 || illegal(r0) || illegal(r1) || unsure(r1) || snap(r0) === snap(r1)) return null;
+  const during = { r: 'érvényes', w: 'a lap a boardon van, a hatása módosítja az eredményt', f: '365.1', l: 'Falling Star próba a két enemy unitra. Nélküle: ' + snap(r0) + '. Vele: ' + snap(r1) + '.', s: sp1 };
+  const rows: any[] = [];
+  if (isUnit) {
+    const sp2 = spec(lg, x, [PROBE, card('Star-Crossed', 'B', ['b5', xid])]); const r2 = run(sp2);
+    if (r2 && !illegal(r2) && !unsure(r2)) {
+      const gone = snap(r2) === snap(r0);
+      rows.push({ e: 'return (kézbe)', c: [during, { r: gone ? 'megszűnik' : 'megmarad', w: gone ? 'a lap elhagyta a boardot, a hatása a resolve-kor már nem érvényes' : 'a hatás a resolve-kor is érvényes', f: '365.1', s: sp2 }, null] });
+    }
+  }
+  return rows.length ? { rows, exp: rows.map((r) => ({ e: r.e, s1: 'SNAP' })) } : null;
 }
 
 /* ---------- kötegek ---------- */
@@ -188,6 +212,7 @@ it('táblázat', () => {
         if (a && a.rows.length) { blocks.push({ ab: 'Ability: "' + clean(ab.label || ab.cost) + '"', rows: a.rows }); exps.push(a.exp); }
       });
     }
+    if (c.t !== 'Spell' && !isLegend) { const st = staticRows(lg, xBd, isUnit, XID); if (st) { blocks.push({ ab: 'Folyamatos hatás', k: 'stat', rows: st.rows }); exps.push(st.exp); } }
     stat.cards++;
     blocks.forEach((b) => b.rows.forEach((r: any) => { stat.rows++; r.c.forEach((x: any) => { if (x) stat.cells++; }); }));
     out[c.n] = blocks; EXP[c.n] = exps;
