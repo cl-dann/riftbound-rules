@@ -126,11 +126,27 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Módszer: kötegenként kb. 40 lap teljes végigolvasása (értelmes magyar mondat, a lapra illik, nincs ellentmondás, nincs csonka
   sablonmaradvány, a szabályszám alátámasztja); mintahiba a forrásnál (generátor, sablon) és az összes érintett lap ellenőrzése;
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
-- Hol tart: 0. lapnál (Abandon), átnézve 0 lap; az első 40 lap exportja kész volt /tmp/lapok alatt (újraindulás után újra kell).
-  Első benyomás (nem számít átnézésnek): Abandon és Abandoned Hall szövege értelmes; a táblázat spell sorainak "nem fordulhat elő"
-  oka ismétlődő, ez szándékos (teljes táblázat).
-- Hibák mintánként: még nincs.
-- Következő lap: 0000 Abandon.
+- Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
+  `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
+- Hol tart: 0000-0004 végigolvasva (Abandon, Abandoned Hall, Acceleration Gate, Acceptable Losses, Adaptatron); az első 40 export
+  /tmp/lapok alatt. Előbb a mintahibák javítása a generátorban (lent), utána újraexport és olvasás a 0000-tól.
+- Hibák mintánként (2026-12-01, a 337 egyedi cellaszöveg és az első 5 lap alapján):
+  1. Táblázat, homályos "hat" összegzés: "lefut, más eredménnyel" (611 cella), "részben Ignored", "részben lefut", "lefut, más
+     állapottal": nem mondja meg, mi lesz más; a részletben belső kulcsok ("Shipyard Skulker #2: zone", "loc", "dmg").
+     Javítás: `mtgen.gen.ts` `cmp`, `summ`, `stateDiff`: a cella kimondja az eltérést (melyik utasítás marad el, mi változik).
+  2. Táblázat, érthetetlen "nem számolt" okok: "az alaphelyzet nem szabályos (üres chain)", "feltételezéssel számol",
+     "a lap eleme az alaphelyzetben nem jön létre", "a próba lap azonos a vizsgált lappal": átfogalmazás laikusnak.
+  3. Counter spellek (Abandon, Defy, Hush, Not So Fast, Wind Wall, ...): az alaphelyzetben nincs spell a chainen, ezért a
+     counter és kontrollváltás cella "nem számolt". Javítás: előzetes spell a chainen.
+  4. Play trigger counter sora "nem számolt" akkor is, ha a trigger nem az ellenfél unitját választja (Not So Fast nem
+     counterelheti): helyesen "nem fordulhat elő".
+  5. Helyhez kötött trigger ("When I conquer/hold/attack/defend"): a forrás recallja vagy mozgatása előtte "nem hat", pedig a
+     forrás nem lesz ott (383.4.c.2): a cella ezeknél nem lehet "nem hat".
+  6. Működés lépésenként: "Counter a spell" célpontja "1 spell vagy ability" (helyesen: spell); Acceleration Gate "legfeljebb 3
+     unit" (helyesen: összesen legfeljebb 4 unit, gear vagy rune). Forrás: `howto.ts` `targetsHu`.
+  7. Forgatókönyv sablon (`scgen.gen.ts`, battlefield): "Ha a trigger egy unitot választott, és az a választott unit volt".
+  8. Egyedi: Adaptatron GYIK "Megölöm a geart akkor is, ha már van rajta buff?" ("rajta" a gearre is érthető).
+- Következő lap: 0000 Abandon (a javítások után újra az elejétől, a 0005-től új lap).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
