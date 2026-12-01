@@ -5,37 +5,33 @@ import type { ChainState } from '../../domain/chain/state';
 import type { GenSpec } from '../../domain/chain/genScenarios';
 import { refHash } from '../../domain/rules/refs';
 import { b64e } from '../../domain/text/b64';
+import type { MtBlock, MtKind } from '../../domain/chain/mtTable';
 
 const refLinks = (r: string) => r.split(/,\s*/).filter(Boolean).map((x) => <a key={x} href={refHash(x)} data-ref={x}>{x}</a>);
 type Sc = { id: string; q: string; a: string; refs: string; flag: number; cs: (() => ChainState) | null; why?: string };
 /** A generált forgatókönyvek (src/domain/chain/scenarios/sc_*.json) egy eleme. */
 type GenSc = { id: string; c: string; q: string; a: string; r: string; f: number; cs?: GenSpec; why?: string };
-/** "Mi történik, ha..." táblázat (src/domain/chain/mitortenik/mt_*.json, generátor: unit/gen/mtgen.gen.ts). */
-type MtCell = { r: string; w: string; f: string; l?: string; s?: GenSpec } | null;
-type MtBlock = { ab: string; k?: string; rows: { e: string; c: MtCell[] }[] };
 type Data = { blocks: IBlock[]; mt: MtBlock[] | null; notes: [string, string, number?][]; sc: Sc[] };
-/** A lap táblázata: előbb az 1. köteg (legendek, meta lapok), különben a típus szerinti köteg; csak egy-két chunk töltődik. */
-async function mtLoad(card: Card): Promise<MtBlock[] | null> {
-  const m1 = (await import('../../domain/chain/mitortenik/mt_1.json')).default as Record<string, MtBlock[]>;
-  if (card.n in m1) return m1[card.n];
-  const m = (card.t === 'Unit' ? await import('../../domain/chain/mitortenik/mt_2.json') : card.t === 'Gear' ? await import('../../domain/chain/mitortenik/mt_3.json')
-    : await import('../../domain/chain/mitortenik/mt_4.json')).default as Record<string, MtBlock[]>;
-  return m[card.n] ?? null;
-}
 const COLS = ['Mielőtt a chainre kerül', 'A chainen, resolve előtt', 'Resolve után'];
 /** folyamatos hatás: az effekt a hatás közben (a próba chainjén) és a hatás megszűnése után (a próba resolve-ja után) */
-const COLS_STAT = ['A hatás közben', 'A hatás megszűnése'];
+const COLS_STAT = ['Hatás a folyamatos hatásra vagy a kulcsszóra'];
+/** a cella fajtájának jele: a szín mellett jel és szöveg is hordozza a jelentést */
+const MT_KIND: Record<MtKind, string> = { h: 'hat', n: 'nem hat', x: 'nem fordulhat elő', u: 'nem számolt' };
+const KMARK: Record<MtKind, string> = { h: '!', n: '=', x: '×', u: '?' };
+const KDESC: Record<MtKind, string> = { h: 'a lap hatása másként fut, vagy a lap nem használható', n: 'a lap ugyanúgy lefut', x: 'a kártyakészletben vagy a szabályok szerint nincs ilyen helyzet', u: 'az elemző ezt nem számolja, az ok a cellában' };
+const Kb = ({ k }: { k: MtKind }) => <span className={'mt-k mt-k-' + k}><span aria-hidden="true">{KMARK[k]}</span> {MT_KIND[k]}</span>;
 
 /** "Interakciók": a lap abilityjeinek viselkedése más hatásokkal (gépi esetek a Chain elemzőből), a kézi megjegyzések és a
     forgatókönyvek, amelyekben a lap szerepel, "Kipróbálom a Chainben" gombbal (#c= link). Lustán töltődik. */
 export function Interactions({ card, onLeave }: { card: Card; onLeave: () => void }) {
   const [d, setD] = useState<Data | null>(null);
   const [gc, setGc] = useState<((g: GenSpec) => ChainState) | null>(null);
+  const [onlyH, setOnlyH] = useState(false);
   useEffect(() => {
     let on = true; setD(null);
     Promise.all([import('../../domain/chain/interact'), import('../../domain/chain/scenarios'), import('../../domain/chain/hardExamples'),
       import('../../domain/chain/genScenarios'), import('../../domain/chain/scenarios/sc_1.json'), import('../../domain/chain/scenarios/sc_2.json'), import('../../domain/chain/scenarios/sc_3.json'),
-      mtLoad(card), import('../../domain/chain/scenarios/part.json')]).then(([I, S, H, G, g1, g2, g3, mt, P]) => {
+      import('./mtLoad').then((m) => m.mtLoad(card.n)), import('../../domain/chain/scenarios/part.json')]).then(([I, S, H, G, g1, g2, g3, mt, P]) => {
       if (!on) return;
       const gen = ([...g1.default, ...g2.default, ...g3.default] as GenSc[]).filter((x) => x.c === card.n)
         .map((x): Sc => ({ id: x.id, q: x.q, a: x.a, refs: x.r, flag: x.f, cs: x.cs ? () => G.genCs(x.cs!) : null, why: x.why }));
@@ -51,12 +47,14 @@ export function Interactions({ card, onLeave }: { card: Card; onLeave: () => voi
       <summary><span className="tt">Interakciók</span><span className="why">mi történik, ha a lapra vagy a hatására más hatás reagál; forgatókönyvek kipróbálható chainnel</span></summary>
       {!!d.notes.length && <div className="how-b"><h4>Kézzel ellenőrzött esetek</h4><ul>{d.notes.map(([t, r, f], i) => <li key={i} className={f === 2 ? 'f2' : undefined}>{t}<span className="how-r"> {refLinks(r)}</span></li>)}</ul></div>}
       {d.mt && <div className="how-b mt">
-        {d.mt.map((b, i) => (
-          <div key={i}><h4>{b.ab}</h4><div className="mt-wrap"><table className="mt-t"><thead><tr><th scope="col">Mi történik, ha...</th>{(b.k === 'stat' ? COLS_STAT : COLS).map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-            <tbody>{b.rows.map((r, k) => <tr key={k}><th scope="row">{r.e}</th>{r.c.map((c, j) => <td key={j}>{c ? <details><summary><b>{c.r}</b> <span className="mt-w">{c.w}</span></summary>
-              <p className="how-r">{refLinks(c.f)}</p>{c.l && <p className="mt-l">{c.l}</p>}
-              {c.s && gc && <a className="btn sec sm" href={'#c=' + b64e(JSON.stringify(gc(c.s)))} onClick={onLeave}>Kipróbálom a Chainben</a>}</details> : <span className="mt-na">nincs ilyen időpont</span>}</td>)}</tr>)}</tbody></table></div></div>))}
-        <p className="mt-sum">A többi effekt erre a lapra nem hat másként.</p></div>}
+        <div className="mt-head"><p className="mt-legend">{(['h', 'n', 'x', 'u'] as MtKind[]).map((k) => <span key={k}><Kb k={k} />: {KDESC[k]}</span>)}</p>
+          <label className="chk"><input type="checkbox" checked={onlyH} onChange={(e) => setOnlyH(e.target.checked)} /> Csak ami hat rá</label></div>
+        {d.mt.map((b, i) => { const rows = onlyH ? b.rows.filter((r) => r.c.some((c) => c.k === 'h')) : b.rows; return (
+          <div key={i}><h4>{b.ab}</h4>{!rows.length ? <p className="mt-sum">Ennél az abilitynél nincs "hat" cella; a "nem számolt" cellák a teljes nézetben láthatók.</p> : <div className="mt-wrap" tabIndex={0} role="region" aria-label={'Mi történik, ha: ' + b.ab}><table className="mt-t"><thead><tr><th scope="col">Mi történik, ha...</th>{(b.k === 'stat' ? COLS_STAT : COLS).map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>{rows.map((r, k) => <tr key={k}><th scope="row">{r.e}</th>{r.c.map((c, j) => <td key={j} className={'mt-c mt-c-' + c.k}><details><summary><Kb k={c.k} />{c.k === 'h' && <b> {c.r}</b>} <span className="mt-w">{c.w}</span></summary>
+              {c.f && <p className="how-r">{refLinks(c.f)}</p>}{c.l && <p className="mt-l">{c.l}</p>}
+              {c.s && gc && <a className="btn sec sm" href={'#c=' + b64e(JSON.stringify(gc(c.s)))} onClick={onLeave}>Kipróbálom a Chainben</a>}</details></td>)}</tr>)}</tbody></table></div>}</div>); })}
+      </div>}
       {d.blocks.map((b, i) => (
         <div key={i} className="how-b"><h4>{b.title}</h4><ul>{b.cases.map((c, k) => <li key={k} className={c.flag === 2 ? 'f2' : undefined}>{c.t}<span className="how-r"> {refLinks(c.r)}</span></li>)}</ul></div>
       ))}

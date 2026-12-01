@@ -28,11 +28,13 @@ export function modalSplit(lines:string[],mode?:number){const hi=lines.findIndex
   if(!opts.length)return {lines,opts};const md=Math.max(0,Math.min(mode||0,opts.length-1));
   const head=lines[hi].replace(/(?:then,?\s*)?(?:you may )?choose one\b.*$/i,'').trim();
   return {lines:lines.slice(0,hi).concat(head?[head]:[],[opts[md]],lines.slice(hi+opts.length+1)),opts,mode:md,head:lines[hi]};}
-/** Additional cost: kötelező vagy választható kill (Sacrifice, Cruel Patron, Atakhan), illetve fizethető extra költség (Akshan). */
+/** Additional cost: kötelező vagy választható kill (Sacrifice, Cruel Patron, Atakhan), kötelező exhaust (Life from Stone, Ki Burst), illetve fizethető extra költség (Akshan). */
 export function costOf(c:CardLike|null|undefined){const out:CostInfo={kill:null,opt:false,txt:''};if(!c)return out;
   (c.txt||'').split('\n').map(stripRem).forEach((l:string)=>{let m;
     if((m=/^as an additional cost to play (?:this|me), kill (?:a|another) friendly (\[Mighty\] )?unit/i.exec(l))){out.kill={opt:false,mighty:!!m[1]};out.txt=l;}
     else if(/^you may kill a friendly unit as an additional cost/i.test(l)){out.kill={opt:true,mighty:false};out.txt=l;}
+    /* kötelező exhaust additional cost (Life from Stone, Ki Burst): a költség célpontja a lépés costTg mezője (415.4) */
+    else if(/^as an additional cost to play (?:this|me), exhaust a friendly unit\.?$/i.test(l)){out.exh=true;out.txt=l;}
     else if(/you may pay [^.]*as an additional cost|as you play (?:this|me), you may pay|^as an additional cost to play (?:this|me), you may\b/i.test(l)){out.opt=true;out.txt=l;}});
   return out;}
 
@@ -75,7 +77,8 @@ export function phrasesTxt(e0:string){
   const sm=/\bsplit among (?:any number of |up to \w+ )?(friendly |enemy )?(units?)((?: at (?:a single )?battlefields?| here| at a battlefield)?)/i.exec(e);
   const smA=sm?sm.index:-1,smB=sm?sm.index+sm[0].length:-1;
   const splitP=sm?{type:'unit',rel:(sm[1]||'any').trim().toLowerCase()||'any',max:null,bf:/battlefield/i.test(sm[3]),same:/single battlefield/i.test(sm[3]),here:/here/i.test(sm[3]),opt:true,split:true}:null;
-  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
+  let orSkip=-1; // "a unit ... or a gear" (Burn Away): egy célpont, unit vagy gear; a második említés nem külön célpont
+  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
     const before=e.slice(Math.max(0,m.index-14),m.index);const tail=e.slice(m.index+m[0].length,m.index+m[0].length+90);const adj=(m[3]||'').toLowerCase();
     if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
     if(/\[Show Off\]\s*$|showed off\s*$|\bchooses\s*$/i.test(before))continue;
@@ -90,7 +93,9 @@ export function phrasesTxt(e0:string){
     const q=m[1].toLowerCase();const totM=/^[^.]*?\bwith total Might (\d+) or less\b/i.exec(tail);const n=m[2]?numOf(m[2]):q==='any number of'?(totM?6:3):(q==='two'?2:q==='three'?3:1);
     const rel=/friendly/.test(adj)||/^\s*(?:you control|of yours)\b/i.test(tail)?'friendly':/enemy/.test(adj)||/^\s*(?:an opponent controls|your opponent controls)\b/i.test(tail)?'enemy':'any';
     const sent=tail.split('.')[0].split(/\b(?:and|or)\s+(?:a|an|another|up to)\b/i)[0];
-    const p:TargetParam={type:ty==='ability'?'spell':ty,rel,max:mm&&ty==='unit'?+mm[1]:null,
+    const orM=(ty==='unit'||ty==='gear')&&!/\bsplit\b/i.test(tail)?/^([^.]*?\s)or (a|an) (gear|unit)\b/i.exec(tail):null;
+    const orT=orM&&(orM[3].toLowerCase()==='gear')!==(ty==='gear')&&!/\b(?:and|or|then)\s+(?:a|an|another)\b|,/i.test(orM[1])?(orSkip=m.index+m[0].length+orM[1].length+3,true):false;
+    const p:TargetParam={type:orT?'perm':ty==='ability'?'spell':ty,...(orT?{orGear:true}:{}),rel,max:mm&&ty==='unit'?+mm[1]:null,
       bf:ty!=='spell'&&/^\s*(?:you control\s+)?at (?:a|the same|that) battlefield/i.test(sent)||/^\s*from a battlefield\b/i.test(sent),
       same:/\bat the same (?:battlefield|location)\b/i.test(sent)||!!totM,totalMax:totM?+totM[1]:null,opt:!!m[2]||q==='any number of',
       here:/^\s*(?:you control\s+|an opponent controls\s+)?(?:here|there)\b/i.test(sent),free:/\bat (?:another|a different) location\b/i.test(sent),

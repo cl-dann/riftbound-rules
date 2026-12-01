@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { cardHeadHTML, cardRulesHTML } from '../../render/html/card';
 import { CARDS } from '../../domain/data/store';
 import { cardSlug } from '../../domain/data/cards';
@@ -10,9 +10,11 @@ import { Printings } from './Printings';
 import { LegendFit } from './LegendFit';
 import { Synergy } from './Synergy';
 import { HowItWorks } from './HowItWorks';
-import { Interactions } from './Interactions';
 import { on } from '../lib/events';
 import { loadDetails } from '../../domain/data/load';
+
+/** Az Interakciók blokk lusta (a táblázat és a forgatókönyvek amúgy is lustán töltődnek), így a kezdő letöltésben nincs. */
+const Interactions = lazy(() => import('./Interactions').then((m) => ({ default: m.Interactions })));
 
 /** Kártyalap felugró ablakban. Bármelyik nézet megnyithatja: window 'rb:open-card' esemény, detail = kártyanév. */
 export function CardModal() {
@@ -66,7 +68,7 @@ export function CardModal() {
               <span className="note" role="status">{copied}</span></p>
             <Printings card={card} />
             <LegendFit card={card} onPick={(c) => { setCard(c); document.querySelector('.rb-modal')?.scrollTo(0, 0); }} />
-            <Interactions card={card} onLeave={() => setCard(null)} />
+            <Suspense fallback={null}><Interactions card={card} onLeave={() => setCard(null)} /></Suspense>
             <Synergy card={card} onPick={(c) => { setCard(c); document.querySelector('.rb-modal')?.scrollTo(0, 0); }} />
             <Html html={'<h3 class="rb-sep">Erre a kártyára érvényes szabályok</h3>' + cardRulesHTML(card)} />
           </>)}

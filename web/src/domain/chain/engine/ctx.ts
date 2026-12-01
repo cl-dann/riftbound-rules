@@ -126,7 +126,7 @@ export type ResolveRun = {
     a költségként megölt unit (costV), a kötelező trigger-választások (pick) és a play effect legalitási hibája (trigBad). */
 export type PlayRun = {
   s: EStep; ix: number; c: CardLike; tm: string; perm: boolean | null | undefined; empty: boolean; Verb: string; what: string; it: ChainItem;
-  costV: string | null; pick: [string, string, number][]; trigBad: string | null;
+  costV: string | null; costX?: string; pick: [string, string, number][]; trigBad: string | null;
 };
 /** A zónás utasítás jelzői (resolvePlain számolja, resolveZone használja). */
 type ZoneStep = { zr0: ZoneRef | null; zEach: ZoneRef | null; zpick: string[] | null; amongIt: unknown; zTopUse: unknown; restM: unknown; eachOn: unknown };

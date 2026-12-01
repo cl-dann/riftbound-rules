@@ -38,7 +38,15 @@ for (const w of [1300, 390]) {
     const t = box.locator('table.mt-t').first();
     await expect(t).toContainText('A chainen, resolve előtt');
     await expect(t).toContainText('nem triggerel');
-    await expect(box).toContainText('A többi effekt erre a lapra nem hat másként.');
+    /* teljes táblázat: mind a 15 effekt, minden cellában eredmény; a "Csak ami hat rá" kapcsoló alapból ki, bekapcsolva kevesebb sor */
+    await expect(t).toContainText('Buff és buff elvétele');
+    await expect(t.locator('td.mt-c-x').first()).toContainText('nem fordulhat elő');
+    const all = await t.locator('tbody tr').count();
+    const sw = box.getByLabel('Csak ami hat rá');
+    await expect(sw).not.toBeChecked();
+    await sw.check();
+    await expect.poll(() => t.locator('tbody tr').count()).toBeLessThan(all);
+    await sw.uncheck();
     await t.locator('td details summary').first().click();
     await expect(t.locator('td details[open] a[data-ref]').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
@@ -52,7 +60,7 @@ test('Orianna, Lady of Clockwork: saját forgatókönyv, a The Ball forgatókön
   await expect(box.locator('.inter-sc li')).toHaveCount(1);
   await expect(box.locator('.inter-sc li')).toContainText('Star-Crossed');
   await expect(box).not.toContainText('Ravenbloom Prefect');
-  const t = box.locator('table.mt-t', { hasText: 'Return (a választott gearre (unit gear))' });
+  const t = box.locator('table.mt-t', { hasText: 'Return (kézbe) (a célpont gearre (unit gear))' });
   await expect(t).toContainText('Ignored');
   await expect(t).toContainText('megszűnik');
 });

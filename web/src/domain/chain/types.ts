@@ -12,6 +12,8 @@ export type TargetParam = {
   pre?: boolean;
   type: string; rel: string; max?: number | null; bf?: boolean; same?: boolean; totalMax?: number | null; opt?: boolean;
   here?: boolean; free?: boolean; base?: boolean; eq?: boolean; mighty?: boolean; another?: boolean;
+  /** "a unit ... or a gear": a unitra vonatkozó megkötés (Might, battlefield) gearre nem érvényes */
+  orGear?: boolean;
   equipOnly?: boolean; attacking?: boolean; stunned?: boolean; any?: boolean; orAb?: boolean; chooseOnly?: boolean;
   cost?: CostCond | null; split?: boolean;
   /** csak a régi felismerésben (withLegacyPhrases): feltétel-tagmondatbeli kifejezés, az új felismerés kihagyja */
@@ -55,7 +57,7 @@ export type Ability = { label: string; eff: string; tm: string; cost: string; ad
 /** Triggered ability (triggersOf). */
 export type Trigger = { label: string; eff: string; why: string; modal?: boolean; opts?: string[]; dk?: boolean };
 /** Additional cost (costOf). */
-export type CostInfo = { kill: { opt: boolean; mighty: boolean } | null; opt: boolean; txt: string };
+export type CostInfo = { kill: { opt: boolean; mighty: boolean } | null; opt: boolean; txt: string; exh?: boolean };
 /** Egy lépés értelmezése (stepInfo). */
 export type StepInfo = {
   c: CardLike; eff: string; list: TargetParam[]; trig?: boolean; may?: boolean; cost?: CostInfo; cond?: string | null; modes?: string[];
