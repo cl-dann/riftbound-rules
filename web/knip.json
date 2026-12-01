@@ -3,7 +3,9 @@
   "entry": [
     "unit/**/*.test.ts",
     "unit/**/*.bench.ts",
-    "e2e/**/*.spec.ts"
+    "e2e/**/*.spec.ts",
+    "unit/gen/*.gen.ts",
+    "unit/gen/vitest.config.ts"
   ],
   "project": [
     "src/**/*.{ts,tsx}",

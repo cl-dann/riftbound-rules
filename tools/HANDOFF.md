@@ -21,14 +21,26 @@ a nyitott pontokat és a korábbi döntéseket rögzíti.
 Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és push a munkaágra, és ennek a szakasznak a frissítése.
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
-- Ág: nincs nyitott munkaág. Az utolsó munka (`interakciok`) a mainen van: cc65cb1 (f6cea00 plusz a CI baseline e75dc3d).
-- Kész: Interakciók a kártya-ablakban (gépi esetek 805 lapon, 1831 eset; The Ball két forgatókönyve; Orianna megjegyzések).
-- Következő lépés (ha kérik): a többi S és A legend Champion, Signature és kulcslapjaira laponként 1-3 forgatókönyv
-  a `web/src/domain/chain/scenarios.ts`-be, valós ellenlappal; mindegyiket a `unit/interakciok.test.ts` futtatja.
-- Nyitott döntés: Orianna, Lady of Clockwork unit gearként a battlefielden, a hatás lejárta után (flag 2, a
-  `scenarios.ts` NOTES-ban); a Ball unitként mozgatását az elemző nem modellezi.
-- Tesztek (2026-12-01, cc65cb1): `npm run verify` zöld (unit és golden 746, e2e 75, visual 24 pixel-összevetés nélkül);
-  CI: e2e.yml update-snapshots az ágon zöld, deploy a mainen zöld.
+- Ág: `forgatokonyvek` (a main cc65cb1 utáni állapotából).
+- Feladat: minden lapra (805, amelyiknek van Interakciók esete) 1-3 forgatókönyv valós ellenlappal, futtatható Chain helyzettel,
+  unit teszttel; ahol az elemző nem futtatja, szöveges, és listázva. Kötegek: 1. S és A legendek, lapjaik, versenydeckek gyakori
+  lapjai; 2. B és C legendek és lapjaik; 3. a többi domainenként. Köteg végén helyi verify, 100-150 laponként merge a mainre.
+- Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 [DOMS=Fury,Calm] npx vitest run --config
+  unit/gen/vitest.config.ts unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json` (tömör helyzet,
+  `domain/chain/genScenarios.ts` `genCs`), elvárt eredmény `web/unit/gen/expect_1..3.json`, teszt `unit/forgatokonyvek.test.ts`.
+  Archetípusok: counter (Not So Fast, Defy, Hush, Wind Wall), célpont eltávolítása (Retreat, Gust), forrás eltávolítása
+  (Star-Crossed), halál és Deathknell (Vengeance), Deflect, kill (Vengeance, An Offer You Can't Refuse), válasz spellre (Gust,
+  Vengeance ellen), erőforrást adó ability (Falling Star, Retreat), legend saját hatása. Nincs forgatókönyv, ahol az elemző nem
+  szabályos lépést, hiányzó adatot, "nem követi" vagy feltételezés sort ad, vagy egy "if" feltételt nem értékel ki.
+  Teljes állapot (mindhárom köteg): 998 futtatható forgatókönyv 763 lapon, 38 szöveges (28 battlefield, 10 kézzel írt).
+  Engine: a "move me" utasítás Ignored, ha a forrás már nincs a boardon (359.3.e.6, 359.3.f.2).
+- Mintavétel (20 lap kötegenként): 1. köteg 15/20 jó, a hibák (esemény-objektumos trigger kézi lépésből, Star-Crossed a célpontot
+  is elvitte, "move me" a kézből) javítva; 2. köteg 17/20 (Akali "can't be chosen", Ivern ellenőrizetlen feltétel: kiszűrve,
+  Akali szöveges); 3. köteg 18/20 (Level trigger, költség-sor a listában: javítva).
+- Merge-terv: 1. köteg (115 lap), 2. köteg (130), 3. köteg három részben: Fury+Calm, Mind+Body, Chaos+Order+domain nélküli.
+- Következő lépés: 1. köteg verify, merge (a sc_2 és sc_3 most üres), utána `BATCH=2` újragenerálás, verify, merge, és így tovább.
+- Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
+- Tesztek: `unit/forgatokonyvek.test.ts` zöld (1. köteg).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
