@@ -21,25 +21,20 @@ a nyitott pontokat és a korábbi döntéseket rögzíti.
 Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és push a munkaágra, és ennek a szakasznak a frissítése.
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
-- Ág: `forgatokonyvek`, minden köteg a mainen (utolsó: 3. köteg, Chaos, Order és domain nélküli lapok).
-- Feladat kész: minden Interakciók esettel bíró lapra forgatókönyv (805 lapból 801 generált, 4 a kézi forgatókönyvekkel és a Példákkal
-  lefedett); 998 futtatható 763 lapon (534 lapon 1, 223 lapon 2, 6 lapon 3), 38 szöveges. Lusta chunkok gzip: 12, 15,5 és 44,7 KB.
-- Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 [DOMS=Fury,Calm] npx vitest run --config
-  unit/gen/vitest.config.ts unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json` (tömör helyzet,
-  `domain/chain/genScenarios.ts` `genCs`), elvárt eredmény `web/unit/gen/expect_1..3.json`, teszt `unit/forgatokonyvek.test.ts`.
-  Archetípusok: counter (Not So Fast, Defy, Hush, Wind Wall), célpont eltávolítása (Retreat, Gust), forrás eltávolítása
-  (Star-Crossed), halál és Deathknell (Vengeance), Deflect, kill (Vengeance, An Offer You Can't Refuse), válasz spellre (Gust,
-  Vengeance ellen), erőforrást adó ability (Falling Star, Retreat), legend saját hatása. Nincs forgatókönyv, ahol az elemző nem
-  szabályos lépést, hiányzó adatot, "nem követi" vagy feltételezés sort ad, vagy egy "if" feltételt nem értékel ki.
-  Teljes állapot (mindhárom köteg): 998 futtatható forgatókönyv 763 lapon, 38 szöveges (28 battlefield, 10 kézzel írt).
-  Engine: a "move me" utasítás Ignored, ha a forrás már nincs a boardon (359.3.e.6, 359.3.f.2).
-- Mintavétel (20 lap kötegenként): 1. köteg 15/20 jó, a hibák (esemény-objektumos trigger kézi lépésből, Star-Crossed a célpontot
-  is elvitte, "move me" a kézből) javítva; 2. köteg 17/20 (Akali "can't be chosen", Ivern ellenőrizetlen feltétel: kiszűrve,
-  Akali szöveges); 3. köteg 18/20 (Level trigger, költség-sor a listában: javítva).
-- Merge-terv: 1. köteg (115 lap), 2. köteg (130), 3. köteg három részben: Fury+Calm, Mind+Body, Chaos+Order+domain nélküli.
-- Következő lépés (ha kérik): battlefield trigger a Chain építőben, akkor a 28 battlefield forgatókönyve is futtatható lehet.
-- Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
-- Tesztek: teljes `npm run verify` zöld minden merge előtt (unit és golden 748, e2e 76, visual 24 összevetés nélkül).
+- Ág: `mitortenik`. Feladat: "Mi történik, ha..." táblázat minden szöveges lapra (1086), abilitynként, effekttípus x időpont
+  (mielőtt a chainre kerül, a chainen, resolve után), csak az alapfutástól eltérő sorok; kiváltja a gépi Interakciók blokkot.
+  Kötegek: 1. legendek és meta lapok, 2. unitok, 3. gearek és equipment, 4. spellek és battlefieldek; mindegyik külön merge.
+- Kész: generátor `web/unit/gen/mtgen.gen.ts` (`BATCH=1 npx vitest run --config unit/gen/vitest.config.ts unit/gen/mtgen.gen.ts`),
+  kimenet `web/src/domain/chain/mitortenik/mt_1.json`, elvárt állapot `web/unit/gen/mtexpect_1.json`, teszt `unit/mitortenik.test.ts`,
+  felület `Interactions.tsx` (táblázat, ha a lap benne van; különben a régi gépi blokk). 1. köteg: 185 lap, 89 lapon van sor.
+  Effektek valós lapokkal: return (Star-Crossed), move (Flash), kill (Deathgrip), Might csökkentés (Mesmerize), célpont kézbe
+  (Retreat, Gust), célpont Might (Mesmerize), prevent (Unyielding Spirit), counter (csak ha eltér), legendre: nem hat.
+  "Mielőtt": a forrás zónája alapján (384.2, 365.1); "Resolve után": zónaváltásnál a forrásra adott hatás megszűnik (359.3.e.4).
+- Hiányzik (következő lépések): folyamatos hatások (legend passzív, statikus, while), kulcsszavak, Equip és csatolt bónusz,
+  battlefield conquer és hold, stun, recall, exhaust és ready, copy, Hidden, buff sorok; banish (Thrill of the Hunt) kivéve,
+  mert az elemző az újrakijátszott új objektumra is végrehajtja a "me" utasítást (hiba, javítandó); flag 2 cellák (most 0).
+- Nyitott döntés: a statikus hatások "a hatás közben" és "a hatás megszűnése" oszlopát az elemző nem számolja (nincs rá modell).
+- Tesztek: `unit/mitortenik.test.ts` zöld.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
