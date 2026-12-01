@@ -70,6 +70,10 @@ export function installBuild(X: EngineCtx) {
     const ck=s.k==='card'&&s.cost&&s.cost.kill;
     if(!illegal&&ck&&(!ck.opt||s.addc)){P.costV=s.costTg||'';if(!P.costV)illegal='az additional cost kill célpontja nincs megadva';else{const ob=X.O[P.costV];
       if(!ob||ob.zone!=='board'||ob.type!=='unit')illegal='a költségként megölendő unit nincs a boardon';else if(ob.ctrl!==s.pl)illegal='költségként csak friendly unit ölhető meg';else if(ck.mighty&&(X.mightOf(P.costV)==null||X.mightOf(P.costV)!<5))illegal=esc(ob.name)+' nem Mighty (5 vagy több Might kell, 708)';}}
+    // additional cost: exhaust (415.4: csak ready friendly unit exhaustolható költségként)
+    const ce=s.k==='card'&&s.cost&&s.cost.exh;
+    if(!illegal&&ce&&s.costTg){P.costX=s.costTg;const ob=X.O[P.costX];if(!ob)illegal='az additional cost exhaust célpontja nincs a pályán';
+      else if(ob.zone!=='board'||ob.type!=='unit'||ob.ctrl!==s.pl)illegal='költségként csak a boardon lévő friendly unit exhaustolható';else if(ob.ex)illegal=esc(ob.name)+' már exhausted, a költség nem fizethető ki (415.4)';}
     // célpontok (355.8). A kijátszott permanent már a boardon van, mire a play effectje célpontot választ (337.2), így önmagát is választhatja (355.9.c).
     if(perm&&!illegal&&X.O['s'+s.j].zone==='pending')X.O['s'+s.j].zone='board';
     // trigger (play effect, chainre tett trigger): ha van legális választás, kötelező azt választani (403.4.b); ha nincs, lekerül (403.4)
@@ -108,6 +112,7 @@ export function installBuild(X: EngineCtx) {
     if(s.rep&&s.repModes)X.rows+=X.line('820.1.d.1, 820.2'+(s.modes&&s.modes.length?', 820.2.a':''),'[Repeat] költség kifizetve '+(s.rep>1?s.rep+' alkalommal ('+s.repN+' külön költségből)':'')+': a hatás a resolve-kor '+(s.rep>1?s.rep+' további alkalommal':'még egyszer')+' végrehajtódik'+(s.modes&&s.modes.length?', a további végrehajtások módja: '+s.repModes.slice(1).map((m:number)=>esc(s.modes![Math.max(0,Math.min(m,s.modes!.length-1))].replace(/\.$/,''))).join('; ')+' (más mód és más célpont is választható)':'')+'. A célpontok sorrendje a végrehajtás sorrendje.',0);
     if(s.k==='ab'&&s.src&&X.O[s.src!]&&/\[T\]|\[E\]/.test(s.ab!.cost||'')){X.O[s.src!].ex=true;X.rows+=X.line('415','Költség: '+esc(X.O[s.src!].name)+' exhausted lesz.',0);}
     if(s.k==='ab'&&s.src&&X.O[s.src!]&&/disempower me/i.test(s.ab!.cost||'')){X.O[s.src!].emp=false;X.rows+=X.line('443','Költség: '+esc(X.O[s.src!].name)+' disempowered lesz.',0);}
+    if(P.costX){X.O[P.costX].ex=true;X.EV.push({k:'exhaust',id:P.costX,name:X.O[P.costX].name});X.rows+=X.line('356.2.a, 415.4','Költség: '+esc(X.O[P.costX].name)+' exhausted lesz.',0);}
     if(P.costV){const parts:string[]=[];const refs:string[]=[];const r=X.killObj(P.costV,'additional cost',parts,refs);X.EV.push({k:'cost',id:P.costV});X.rows+=X.line('356.2.a, 357.2'+(r==='neg'?', 357.2.a':''),'Költség: '+parts.join(' ')+(r==='neg'?' A halált replacement helyettesítette, a költség ettől még ki van fizetve (357.2.a).':''),0);X.story.push('Költségként '+(r==='neg'?'meg kellene halnia '+art(X.O[P.costV].name)+' lapnak, de a halált replacement helyettesíti; a költség így is ki van fizetve.':'meghal '+art(X.O[P.costV].name)+'.'));}
     if(s.k==='tg'&&s.killSelf){if(s.src&&X.onB(s.src)){const parts:string[]=[];const refs:string[]=[];const r=X.killObj(s.src,'a trigger költsége',parts,refs);X.rows+=X.line('204.1.c, 383.3.b'+(r==='neg'?', 357.2.a':''),'A trigger költsége ("kill me") a finalizáláskor: '+parts.join(' '),0);X.story.push(Art(c.n)+' a trigger költségeként meghal, mielőtt a hatás a chainre kerül.');}
       else{X.rows+=X.line('204.1.c','A "kill me" költség nem fizethető ki (a forrás nincs a boardon), ezért a trigger nem kerül a chainre.',0);s.illegal='költség';return;}}

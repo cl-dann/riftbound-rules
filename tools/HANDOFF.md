@@ -78,7 +78,11 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   szól); célpontos "lefut" 359.3.e.5, 359.3.e.6; a return előtti "nem triggerel" halál-triggernél csak 808.1.d. 50 véletlen cella
   szúrópróbája (/tmp/mt/audit.js, mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
   mintán is 0/50. 2248 cella változott a 7608-ból.
-- KÖVETKEZŐ LÉPÉS, irányváltás (a felhasználó, 2026-12-01; még NINCS elkezdve, a main b7e6504 tiszta):
+- ÁLLAPOT (WIP a `mitortenik` ágon): az új generátor kész (`unit/gen/mtgen.gen.ts`, BATCH=1..4, utána PACK=1), a teljes táblázat
+  15 effekttel, cellafajta (h, n, x, u), 24 hash szerinti chunk (`domain/chain/mtTable.ts`: formátum, `mtSpec`, `mtDecode`,
+  `mtChunkOf`); engine: "exhaust a friendly unit" additional cost (`costTg`), Burn Away "a unit ... or a gear" egy célpont
+  (`orGear`). Hátra: felület (Interactions.tsx), teszt (mitortenik.test.ts), mintavétel, verify, merge.
+- KÖVETKEZŐ LÉPÉS, irányváltás (a felhasználó, 2026-12-01; elkezdve, lásd fent az ÁLLAPOT pontot):
   "Az összes kártyán az összes reakciót szeretném látni; ha az van rá írva, nem hat, akkor nem hat."
   1. Megszűnik a "csak az eltérő sorok" szabály és az összesítő mondat. Minden lapon minden abilityhez (folyamatos hatás és
      kulcsszó is) teljes táblázat, rögzített sorrendben: return, recall, kill, banish (végleges), banish és visszajátszás, stun,

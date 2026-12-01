@@ -1,0 +1,47 @@
+/* "Mi történik, ha..." táblázat: a lusta chunkok (mitortenik/mt_<n>.json) formátuma, a sorok rögzített rendje és a cellák
+   "Kipróbálom a Chainben" helyzetének összerakása. A generátor (unit/gen/mtgen.gen.ts) és a kártya-ablak ugyanezt használja. */
+import type { ChainStep } from './state';
+import type { GenSpec } from './genScenarios';
+
+/** A sorok rögzített rendje (a felhasználó kérése, 2026-12-01). Minden ability blokkban mind a 15 effekt szerepel. */
+export const MT_EFF = ['Return (kézbe)', 'Recall', 'Kill', 'Banish (végleges)', 'Banish és visszajátszás', 'Stun', 'Move', 'Exhaust és ready',
+  'Kontrollváltás', 'Might csökkentés', 'Counter', 'Prevent', 'Copy', 'Hidden és facedown', 'Buff és buff elvétele'] as const;
+
+/** A cella fajtája: h = hat, n = nem hat, x = nem fordulhat elő, u = nem számolt. */
+export type MtKind = 'h' | 'n' | 'x' | 'u';
+export const MT_KIND: Record<MtKind, string> = { h: 'hat', n: 'nem hat', x: 'nem fordulhat elő', u: 'nem számolt' };
+
+/** Egy blokk alaphelyzete: a legend, a battlefield, az A facedown lapja, a pálya további lapjai, az előzetes lépések és a vizsgált lépés. */
+export type MtBase = { l: string; f?: string; d?: string; x?: GenSpec['x']; pre: ChainStep[]; S: ChainStep };
+/** Kódolt cella: i = a szótár indexe ([fajta, eredmény, ok, szabályszámok]), l = részletek, e = az effekt lépései (a helyzet az
+    alaphelyzetből és az időpontból áll össze), d = facedown lap az 1. battlefielden, s = teljes, eltérő helyzet. */
+export type MtCellRaw = { i: number; l?: string; e?: ChainStep[]; d?: string; s?: GenSpec };
+export type MtRowRaw = [number, string, MtCellRaw[]];
+export type MtBlockRaw = { ab: string; k?: 'stat'; b?: MtBase; rows: MtRowRaw[] };
+export type MtChunk = { D: [MtKind, string, string, string][]; C: Record<string, MtBlockRaw[]> };
+
+export type MtCell = { k: MtKind; r: string; w: string; f: string; l?: string; s?: GenSpec };
+export type MtBlock = { ab: string; k?: 'stat'; rows: { e: string; c: MtCell[] }[] };
+
+const RES: ChainStep = { k: 'res' } as ChainStep;
+/** Az időpont szerinti helyzet: 0 = az effekt a chainre kerülés előtt (utána resolve-ol), 1 = a chainen, a resolve előtt, 2 = a resolve után. */
+export function mtSpec(b: MtBase, e: ChainStep[], t: number, d?: string): GenSpec {
+  const s = t === 0 ? [...b.pre, ...e, ...e.map(() => RES), b.S] : t === 1 ? [...b.pre, b.S, ...e] : [...b.pre, b.S, RES, ...e];
+  const dd = d || b.d;
+  return { l: b.l, ...(b.f ? { f: b.f } : {}), ...(dd ? { d: dd } : {}), ...(b.x && b.x.length ? { x: b.x } : {}), s: JSON.parse(JSON.stringify(s)) };
+}
+
+/** A chunk egy lapjának blokkjai olvasható alakban. */
+export function mtDecode(ch: MtChunk, name: string): MtBlock[] | null {
+  const bl = ch.C[name]; if (!bl) return null;
+  return bl.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), rows: b.rows.map(([e, o, cs]) => ({ e: MT_EFF[e] + (o ? ' (' + o + ')' : ''),
+    c: cs.map((c, t) => { const [k, r, w, f] = ch.D[c.i]; return { k, r, w, f, ...(c.l ? { l: c.l } : {}),
+      ...(c.s ? { s: c.s } : c.e && b.b ? { s: mtSpec(b.b, c.e, t, c.d) } : {}) }; }) })) }));
+}
+
+/** A lap chunkja: a név egyszerű hash-e (a kezdő letöltésben nincs névlista). */
+export const MT_CHUNKS = 24;
+export function mtChunkOf(name: string): number {
+  let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return h % MT_CHUNKS;
+}
