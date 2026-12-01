@@ -74,6 +74,7 @@ function summ(it: any, bIt: any = null): Cell {
     const was = bIt ? bIt.instr.filter((x: any) => x.st !== 'executed') : [];
     return H('teljesen lefut', was.length ? 'most minden utasítás végrehajtódik, az alapesetben elmaradt: ' + was.map(qi).join(', ') : 'most minden utasítás végrehajtódik, az alapesetben nem', refs || '359.3.e.6');
   }
+  if (!st.includes('executed')) return H('nem fut le', 'egyik utasítás sem hajtódik végre: ' + not.map((x: any) => qi(x) + ' (' + (ST_W[x.st] || x.st) + ')').join(', '), refs || '359.3.e.6');
   return H('részben lefut', 'nem hajtódik végre: ' + not.map((x: any) => qi(x) + ' (' + (ST_W[x.st] || x.st) + ')').join(', '), refs || '359.3.e.6');
 }
 
@@ -226,6 +227,16 @@ const ZONE = new Set([0, 2, 3, 4]);
 /* ---------- egy ability blokk ---------- */
 type Raw = { ab: string; k?: 'stat'; ch?: string; nc?: 1; b?: MtBase; rows: [number, string, Cell[]][]; nm?: string; pk?: number; bs?: string };
 const UNTRACKED: string[] = [];
+/** a "nem számolt" ok tagmondata olvashatóan (Lapátnézés, Apprentice Smith): a feltétel egyszer, csonka idézet és zárójel nélkül */
+function niceWhy(s0: string): string {
+  const m = s0.match(/a feltétel \("([^"]+)"\) nem teljesül/);
+  if (m) return 'a feltétel: "' + m[1] + '", alapból nem teljesültnek véve';
+  let s = s0.replace(/"[^"]{40,}"\s*/g, '').replace(/(?:a hatás )?lefut, ezt az elemzés nem követi(?: részletesen)?\.?$/, 'a hatást az elemző nem követi részletesen').replace(/^ezt az elemzés nem követi\.?$/, 'a hatást az elemző nem követi');
+  if ((s.match(/"/g) || []).length % 2) s = s.slice(0, s.indexOf('"')).replace(/[:\s]+$/, '') + ': a választás nincs megadva';
+  let open = -1; let d = 0; for (let i = 0; i < s.length; i++) { if (s[i] === '(') { if (!d) open = i; d++; } else if (s[i] === ')') { if (d) d--; else { s = s.slice(0, i) + s.slice(i + 1); i--; } } }
+  if (d) s = s.slice(0, open);
+  return s.replace(/[\s.,:]+$/, '').slice(0, 140);
+}
 function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string, kind: Ctx['kind'], src: Obj, pre: Step[] = [], death = false): Raw {
   const tg0 = tgOf(eff); const tg = tg0 || [];
   const S = mkS(tg); TGIDS = tg;
@@ -237,7 +248,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   const illWhy = base && illegal(base) ? clean(String(illRows(base)[0]?.[1] || '').replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, '')).slice(0, 100) : '';
   const unsRow = base && !illegal(base) && unsure(base) ? clean(String((base.rows.find((x: any) => /nincs megadva|nem követi|nem követett|feltételez/.test(x[1])) || [])[1] || '').replace(/<[^>]+>/g, '')) : '';
   /* a feltételezést kimondó tagmondat (például "Te választása: nincs megadva") */
-  const unsWhy = (unsRow.split(/(?<=\.)\s+|;\s*/).find((x) => /nincs megadva|nem követi|nem követett|feltételez/.test(x)) || '').replace(/^"[^"]*":\s*/, '').slice(0, 110);
+  const unsWhy = niceWhy((unsRow.split(/(?<=[^0-9]\.)\s+|;\s*/).find((x) => /nincs megadva|nem követi|nem követett|feltételez/.test(x)) || '').replace(/^"[^"]*":\s*/, ''));
   if (!bIt) return fallback(eff, kind, src, tg, death, tg0 === null ? 'az elemző a lap célpontjait nem bontja próbahelyzetre, így a próbák nem futnak'
     : !base ? 'az elemző hibával állt meg' : illegal(base) ? (illWhy ? 'a próba-pályán a lap nem használható szabályosan (' + illWhy + '), így a próbák nem futnak'
       : src.kind === 'bf' ? 'a Chain építő a battlefield triggerét a próba-pályán nem teszi a chainre, így a próbák nem futnak' : 'a lap eleme a próba-pályán nem kerül a chainre, így a próbák nem futnak')
@@ -343,6 +354,10 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
     if (lt && l0 && l1 && l0 !== l1) return /base/.test(String(l1)) ? H('nem triggerel', 'a forrás a hatás után a base-ben áll, nem a battlefielden, így ' + lt[1] + ' vele nem történik meg', lt[2], { ...cellBase, l: W + '.', v: 'LOC' })
       : H('máshol triggerel', 'a forrás a hatás után egy másik battlefielden áll: ' + lt[1] + ' ott történhet meg vele, ezen a battlefielden nem', lt[2], { ...cellBase, l: W + '.', v: 'LOC' });
     if (!o.src && offB(o.id)) return H('nem választható', 'a célpont már nincs a boardon, másikat kell választani', '355.8, 355.9.a.1', { ...cellBase, l: W + '.', v: 'GONE' });
+    /* a célpont a boardon maradt, de a hatás után nem legális (például base-be került): az elemző a 403.4.b szerint másikat választ, ami
+       nem a lap eredménye (Armored Tusker, Possession után a saját unitot sebezte) */
+    const reT = !o.src ? (r.rows as any[]).map((y) => clean(String(y[1]).replace(/<[^>]+>/g, ''))).find((y) => /nem legális: .*403\.4\.b/.test(y) && y.includes(String((init && init.objs[o.id] && init.objs[o.id].name) || '#'))) : '';
+    if (reT) return H('nem választható', 'a célpont a hatás után nem legális (' + reT.replace(/^.*?nem legális: /, '').replace(/; de van legális választás.*$/, '').replace(/ #\d+/g, '').replace(/\. /g, '; ') + '); másik legális célpontot kell választani', '403.4.b, 355.8', { ...cellBase, l: W + '.', v: 'RT' });
     if (ill.length) { const why = clean(String(ill[0][1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, '')).slice(0, 140);
       return H(c.kind === 'ab' || c.kind === 'legend' && B.S.k === 'ab' ? 'nem aktiválható' : c.kind === 'spell' ? 'nem játszható ki így' : 'nem triggerel', why, '358, 355.8', { ...cellBase, l: W + '.', v: 'ILL' }); }
     const it = name(r);
@@ -448,13 +463,16 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
   const repl = unparsed && /\b(would|instead)\b/i.test(line) && !/\b(when|whenever|at the (?:start|end)|the first time)\b|:/i.test(line) && !/\b(I|me|my|this)\b/.test(line.replace(/\bkill this instead\b/i, ''));
   /* költség, belépés vagy kijátszás módja: a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
   const addc = !kw && /\bas an additional cost\b/i.test(line);
-  const playLine = !kw && (addc || /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line));
+  /* csak a saját kijátszására ható sor ("I cost", "I enter ready", "play me"); a más lapokra ható költség- vagy belépés-módosítás
+     ("Your spells cost less", "Other units enter ready", "This ability costs less") a boardon érvényes folyamatos hatás (365.1) */
+  const playLine = !kw && (addc || (/\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)
+    && /\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)));
   const rule = kw ? KW_RULE[kw] || '801' : playLine ? '366.2.a' : '365.1';
   const rows: [number, string, Cell[]][] = [];
   const kwN = kw ? '[' + kw + ']' : 'a folyamatos hatás';
   for (let ei = 0; ei < MT_EFF.length; ei++) {
     let cell: Cell;
-    if (ei === 10) cell = kw && /Triggered/.test(KW_TRIG[kw] || '') ? XR.ctrAb : repl ? X('a replacement effect passive ability, nem kerül a chainre, így nem counterelhető', '368.1, 426.3') : unparsed && !playLine ? U('az elemző ezt a sort nem bontja triggerre vagy replacementre') : XR.ctrStat;
+    if (ei === 10) cell = kw && (/Triggered/.test(KW_TRIG[kw] || '') || /^(?:igen|részben)/.test(kwChain(kw))) ? XR.ctrAb : repl ? X('a replacement effect passive ability, nem kerül a chainre, így nem counterelhető', '368.1, 426.3') : unparsed && !playLine ? U('az elemző ezt a sort nem bontja triggerre vagy replacementre') : XR.ctrStat;
     else if (ei === 13) cell = kind === 'legend' || kind === 'bf' ? XR.lgHide : /\[Hidden\]/.test(c.txt || '') ? (kw === 'Hidden' ? N('a [Hidden] a kijátszás előtti elrejtést engedi; a boardon lévő lapra nincs hatása', '811.1.b, 811.2') : HID_BOARD) : XR.noHidden;
     else if (ei === 11 && !/\bdeals?\b/i.test(lc)) cell = PRV_NO; // damage-et nem oszt (a "would die", "dealt damage" nem kiosztás)
     else if (kind === 'legend' && ![7, 11].includes(ei)) cell = ei === 8 ? XR.lgCtl : XR.legend;

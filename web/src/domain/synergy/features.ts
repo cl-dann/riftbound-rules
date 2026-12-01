@@ -82,7 +82,10 @@ const RULES: RuleDef[] = [
     giveIf: (c: Card) => (c.t === 'Unit' && !isTok(c) && c.m != null && c.m >= 5 ? 'nyomtatott Might ' + c.m : null), giveW: 1,
     needP: [P(/\b(?:I was|while I'm) \[Mighty\]/i, { self: true }), P(/\[Mighty\]/)] },
   { k: 'empower', g: 'mech', w: 2, refs: '442, 828', give: 'másik lapot empowerel', need: 'az [Empowered] állapotra épít',
-    giveP: [P(/\bempower (?:a|another|something|it|up to|that)\b/i)], needP: [P(/\[Empowered\]/, { self: true })] },
+    giveP: [P(/(?<!when you )\bempower (?:a|another(?! gear)|something|it|up to|that)\b/i)], needP: [P(/\[Empowered\]/, { self: true })] },
+  /* "Empower another gear" (Hextech Formula) csak gearnek ad; a "When you empower something else" (Mel, Ambessa) figyel, nem ad */
+  { k: 'empowergear', g: 'mech', w: 2, refs: '442, 828', give: 'másik geart empowerel', need: 'gear, az [Empowered] állapotra épít',
+    giveP: [P(/\bempower another gear\b/i)], needIf: (c: Card) => (c.t === 'Gear' && /\[Empowered\]/.test(c.txt || '') ? '[Empowered]' : null) },
   { k: 'legion', g: 'mech', w: 1, refs: '812.1.b.1', give: '0 Energy költségű lap, könnyen kijátszható előtte', need: '[Legion]: egy másik lap kijátszása kell előtte',
     giveIf: (c: Card) => (deckCard(c) && c.e === 0 ? 'Energy 0' : null), needP: [P(/\[Legion\]/)] },
   { k: 'dmgspell', g: 'mech', w: 2, refs: '712', give: 'damage-et osztó spell', need: 'a spellek damage-ét növeli (Bonus Damage)',

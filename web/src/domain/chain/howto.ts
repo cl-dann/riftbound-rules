@@ -70,11 +70,14 @@ function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig'
 const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((x) => x.kw.toLowerCase() === kw.toLowerCase()); return g ? [g.short.split(/(?<=\.)\s/)[0], g.rule] as const : null; };
 
 /** A lap működése lépésenként, blokkonként (kijátszás, keywordök, triggerek, activated abilityk, folyamatos hatások). */
+/** a saját kijátszására vagy belépésére ható sor (a "Mi történik" generátor playLine mintája) */
+const SELF_PLAY = /\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
+const PLAY_MOD = /\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
 export function howItWorks(c: CardLike): HowBlock[] {
   const blocks: HowBlock[] = []; const tok = (c.st || []).includes('Token');
   const lines = (c.txt || '').split('\n').map((l) => l.trim()).filter(Boolean);
   const abs = abilitiesOf(c);
-  const kws: HowStep[] = []; const extraCost: HowStep[] = []; const statics: HowStep[] = []; const spellEff: string[] = []; const spellOpts: HowStep[] = []; const optRaw: string[] = [];
+  const kws: HowStep[] = []; const extraCost: HowStep[] = []; const statics: HowStep[] = []; const playMods: HowStep[] = []; const enterReady: string[] = []; const spellEff: string[] = []; const spellOpts: HowStep[] = []; const optRaw: string[] = [];
   let last: HowBlock | null = null;
   lines.forEach((raw) => {
     const l = stripRem(raw); if (!l) return;
@@ -103,6 +106,8 @@ export function howItWorks(c: CardLike): HowBlock[] {
     const ke = /^\[(Equip|Empower)\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
     if (ke) { const g = glossShort(ke[1]); kws.push({ t: '[' + ke[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(ke[2]), r: g ? g[1] : '' }); return; }
     if (c.t === 'Spell') { spellEff.push(l.replace(KW_HEAD, '').trim()); return; }
+    /* a saját kijátszására vagy belépésére ható sor ("I cost less", "I enter ready", "play me"): a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
+    if (SELF_PLAY.test(l) && PLAY_MOD.test(l) && ['Unit', 'Gear'].includes(c.t)) { const er = /enters? ready/i.test(l); playMods.push({ t: (er ? 'Belépéskor érvényes: ' : 'Kijátszáskor érvényes: ') + qe(l), r: er ? '369.3' : '366.2.a' }); if (er) enterReady.push(l); return; }
     statics.push({ t: (c.t === 'Battlefield' ? 'Amíg a battlefield játékban van, érvényes: ' : c.t === 'Legend' ? 'Amíg a legend a Legend Zone-ban van, érvényes: ' : 'Amíg a lap a boardon van, érvényes: ') + qe(l), r: c.t === 'Legend' || c.t === 'Battlefield' ? '363' : '363, 365.1' });
   });
   /* kijátszás: a spell, a unit és a gear (token nélkül) */
@@ -115,14 +120,16 @@ export function howItWorks(c: CardLike): HowBlock[] {
       const eff = spellEff.join(' ');
       if (eff) steps.push(...body(eff, 'A spell a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '340.1', 'play', eff + ' ' + optRaw.join(' ')).filter((x) => !(spellOpts.length && x.t.startsWith(ACT.modal[0]))));
       if (spellOpts.length) steps.push({ t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; resolve-kor csak az fut le.', r: '355.3' }, ...spellOpts);
-      steps.push({ t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
+      steps.push(/\bBanish this\b/i.test(c.txt || '') ? { t: 'Resolve után a spell nem a trashbe, hanem a Banishmentbe kerül ("Banish this").', r: '428.1' } : { t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
     } else if (c.t === 'Unit') steps.push({ t: 'A unit a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
-      { t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
+      enterReady.length ? { t: (/^I enter ready\.?$/i.test(enterReady[0].trim()) ? 'Resolve-kor a unit ready lép be a base-edbe vagy egy általad kontrollált battlefieldre (a lap szövege: ' + qe(enterReady[0]) + ').' : 'Resolve-kor a unit a base-edbe vagy egy általad kontrollált battlefieldre lép be: alapból exhausted, de ready, ha a lap szövege szerint teljesül: ' + qe(enterReady[0])), r: '143.4, 369.3, 355.2.a' }
+        : { t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
     else steps.push({ t: 'A gear a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
       { t: 'Resolve-kor a gear a boardra kerül, és ott marad, amíg el nem távolítják.', r: '147' });
     blocks.unshift({ title: 'Kijátszás', steps });
   } else if (extraCost.length) blocks.unshift({ title: 'Költség', steps: extraCost });
   if (kws.length) blocks.splice(blocks[0] && blocks[0].title === 'Kijátszás' ? 1 : 0, 0, { title: 'Keywordök', steps: kws });
+  if (playMods.length) blocks.push({ title: 'Kijátszáskor és belépéskor', steps: playMods });
   if (statics.length) blocks.push({ title: 'Folyamatos hatás', steps: statics });
   return blocks;
 }

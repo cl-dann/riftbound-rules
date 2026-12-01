@@ -128,8 +128,13 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
 - Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
   `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0039 végigolvasva (40 lap, Abandon ... Aphelios, Exalted); export /tmp/lapok 0-79 (a 40-79 még olvasatlan).
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0050 végigolvasva (51 lap, Abandon ... Ashe, Focused);
+  export /tmp/lapok 0-79 (a 51-79 még olvasatlan).
   Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
+  Újragenerálás: `/tmp/rv/regen.sh` (a 4 köteg és a PACK, kb. 1,5 perc), `/tmp/rv/regensc.sh` (forgatókönyvek és part.json),
+  utána `npm run build` (synergy.json) és az export. Elemző próba: `/tmp/rv/pr.sh '<spec tömb>'` (ROWS=1 OBJS=1; a
+  `web/unit/gen/zz_probe.gen.ts` segédfájl, `.git/info/exclude`-ban). Ha a /tmp elveszett: a rd.sh a compact.mjs-t hívja
+  (azonos cellák egyszer), a regen.sh a mtgen.gen.ts fejlécében leírt BATCH=1..4 és PACK=1 futás.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -159,6 +164,24 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
      Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
   14. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
+  15. (0040-tól) Más lapokra ható költség- vagy belépés-módosítás ("Your spells cost less", "Other units enter ready", "This
+     ability costs less") "Kijátszáskor érvényes" blokkban, "a boardon lévő lapot érő hatás nem változtat rajta" cellákkal (hibás:
+     a forrás távozásával megszűnik): JAVÍTVA, csak a saját kijátszásra ható sor ("I cost", "I enter ready", "play me") az
+     (`mtgen.gen.ts` `playLine`); a Működés lépésenként külön "Kijátszáskor és belépéskor" blokk, és "I enter ready" esetén a
+     kijátszás lépése nem mondja, hogy exhausted lép be (`howto.ts`; Arena Kingpin).
+  16. Activated ability kulcsszó (Empower) Counter sora "a passive ability nem kerül a chainre": JAVÍTVA (a kulcsszó fajtája
+     a `kwChain`-ből).
+  17. Spell "Banish this" (Arcane Shift, Time Warp és a többi): az elemző Ignored-nak vette (forrásra hivatkozás); JAVÍTVA
+     (`engine/instr.ts`, `resolve.ts`: a spell a Banishmentbe kerül, 428.1), golden frissítve (Time Warp, szándékos), a
+     Működés lépésenként is ("nem a trashbe, hanem a Banishmentbe").
+  18. "Nem számolt" ok csonka, kettőzött zárójellel ("a feltétel ("it's a gear") nem teljesül (feltételezés: nem teljesül"):
+     JAVÍTVA (`niceWhy`).
+  19. Összegzés "részben lefut", amikor egyik utasítás sem fut (Arena Bar, buffolt célpont): JAVÍTVA ("nem fut le").
+  20. Előtte oszlop: a célpont a hatás után a boardon marad, de nem legális (Possession után a base-ben), az elemző a 403.4.b
+     szerint másikat választ, és a cella ezt "hat"-ként írta le ("a saját Shipyard Skulker a trashben van"): JAVÍTVA ("nem
+     választható ... másik legális célpontot kell választani", státusz `RT`, a teszt elfogadja).
+  21. Együtt működik: Mel és Ambessa "When you empower something else" adóként szerepelt; a Hextech Formula "Empower another
+     gear" unitnak is: JAVÍTVA (`features.ts`, külön `empowergear` jellemző).
 - Ellenőrzési pont minden lapnál (a felhasználó, 2026-12-01: "kerülhet-e chainre az adott lapnak a képessége vagy sem?"):
   minden ability-blokk fejlécében generált "Chainre kerül: igen/nem/részben" sor okkal és szabályszámmal (`mtgen.gen.ts` `CH`,
   `kwChain`: a kulcsszó fajtája a rules.json 8xx.1 mondatából; teszt: `unit/mitortenik.test.ts`, független orákulummal). Spell
@@ -176,7 +199,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
-- Következő lap: 0040 Applied Researchers.
+- Következő lap: 0051 Aspirant's Climb.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
