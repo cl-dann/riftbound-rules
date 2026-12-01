@@ -58,13 +58,21 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     Evelynn és Seraphine legend sora, mert a triggerüket a parser nem bontja).
   - Engine: Angler Beast "all units with 2 [S] or less" szűrő (`allScope.maxM`).
   - Kezdő JS gzip 99,8 KB (index), az mt_1 lusta chunk gzip 22 KB.
-- Következő lépés: verify, merge a mainre (1. köteg újra + forgatókönyv-javítás), utána 2. köteg (unitok, `BATCH=2`), a
-  folyamatos hatás sora (staticRows: "A hatás közben" és "A hatás megszűnése" oszlop, a felület a `k: 'stat'` blokknál ezt írja ki),
-  3. köteg Equipment blokkal (Equip, a felszerelt unit kill, return), 4. köteg spellek és battlefieldek.
-- Ismert, még javítandó: a folyamatos hatásokat az elemző csak néhány alakban számolja (Bonus Damage, "while there's a stunned
-  enemy unit here", Empowered, csatolt Equipment Might); a többi statikus lapnál nincs sor.
-- Kézi próba: `unit/gen/probe.gen.ts` (/tmp/mt/in.json -> /tmp/mt/out.txt).
-- Tesztek: unit és golden 755 zöld, e2e kiegészítve (Pickpocket lokátor, Orianna).
+- Mind a négy köteg kész (2026-12-01): 1086 lap, 3038 sor, 7608 cella, 0 flag 2, 36 "nem számolt" cella (az elemző a
+  választást nem követi célpontként: Tideturner, Mournful Spirit, Curtain Call és társai), 352 lapon csak az összesítő mondat.
+  `BATCH=1..4`; a felület a lap kötegét tölti (`mtLoad`: előbb mt_1, különben típus szerint), gzip: mt_1 26, mt_2 51, mt_3 12,
+  mt_4 33 KB; a kezdő letöltés nem változott. Folyamatos hatás blokk két oszloppal ("A hatás közben", "A hatás megszűnése"),
+  csak ahol az elemző a hatást számolja (Falling Star próba). Equipment: a felszerelt unit kill, return, banish után "leválik".
+  Minta (30 lap kötegenként, `/tmp/mt/dump2.js ... sample`, egyenletes lépésköz): 2. köteg 27/30 (Megatusk "your units here"
+  nem lett Ignored, Sprite Queen "When you play me or at the start..." play triggernek számított, Imposing Challenger üres cella),
+  javítás után 29/30; 3. köteg 28/30 (The Ball és Concert Poster play triggerénél hiányzott a forrás sora), javítás után 30/30
+  (a The Ball "here" módja csak a forgatókönyvben); 4. köteg 26/30 (Blood Money "2 [S] or less" célpont, Lilting Lullaby counter
+  sora, Amateur Recital hold trigger, Trifarian War Camp folyamatos hatás), javítás után 27/30.
+- Engine ebben a körben még: "your units here" hatókör (`allScope`), "here" hivatkozás keyword adásnál (`kw`) Ignored, ha a forrás
+  elhagyta a boardot.
+- Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
+  hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
+  sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 

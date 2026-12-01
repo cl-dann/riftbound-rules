@@ -54,7 +54,7 @@ for (const w of [1300, 390]) {
 
 test('axe: Interakciók a kártya-ablakban', async ({ page }) => {
   await page.goto('/#kartya/the-ball');
-  await page.locator('[role="dialog"] details.inter summary').click();
+  await page.locator('[role="dialog"] details.inter summary').first().click();
   await expect(page.locator('[role="dialog"] .inter-sc li').first()).toBeVisible();
   await check(page, 'inter', '[role="dialog"] details.inter');
 });
