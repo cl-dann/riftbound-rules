@@ -61,7 +61,7 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
-  return item.instr.map((x: any) => {
+  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t)).map((x: any) => {
     const t = q(x.t.length > 90 ? x.t.slice(0, 87) + '...' : x.t);
     const ref = x.ref || '';
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));
@@ -323,7 +323,7 @@ function forCard(c: Card, lgA: string): { sc: Sc[]; text: Sc[] } {
     const xid = XID; const srcId = isLegend ? 'LA' : c.t === 'Battlefield' ? 'F0' : xid;
     const trs = triggersOf(c) as any[];
     trs.forEach((t, ti) => {
-      if (sc.length >= 3 || t.dk || /^when I die\b/i.test(t.why || '')) return;
+      if (sc.length >= 3 || t.dk || /^when I die\b/i.test(t.why || '') || /\[Level/i.test((t.why || '') + (t.label || ''))) return; // a Level feltételt a kézi trigger-lépés nem ellenőrzi
       /* az eseményben szereplő másik objektumra (it, that) utaló trigger: a kiváltó objektum kézi trigger-lépésnél nem ismert */
       if (!/^when you play (?:or move )?(?:me|this)\b/i.test(t.why || '') && /\b(?:a|an|another|one or more|enemy|friendly)\b[^,]*\b(?:units?|cards?|spells?|gear|abilit(?:y|ies))\b/i.test(t.why || '') && /\b(?:it|its|them|they|that (?:unit|card|spell|gear))\b/i.test(t.eff)) return;
       const eff = t.eff + ' ' + (t.opts || []).join(' ');
@@ -384,7 +384,9 @@ function batches() {
 it('generálás', () => {
   const B = process.env.BATCH || '1';
   const { withCases, b1, b2, lgFor } = batches();
-  const sel = withCases.filter((c: Card) => (B === '1' ? b1.has(c.n) : B === '2' ? b2.has(c.n) : !b1.has(c.n) && !b2.has(c.n)));
+  /* a 3. köteg részenként kerül a mainre: DOMS a már bevont domainek (első domain szerint; "-" a domain nélküli lapok) */
+  const doms = (process.env.DOMS || 'Fury,Calm,Mind,Body,Chaos,Order,-').split(',');
+  const sel = withCases.filter((c: Card) => (B === '1' ? b1.has(c.n) : B === '2' ? b2.has(c.n) : !b1.has(c.n) && !b2.has(c.n) && doms.includes((c.d && c.d[0]) || '-')));
   const out: Sc[] = []; const stat = { cards: sel.length, withSc: 0, sc: 0, text: 0 };
   const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   sel.forEach((c: Card) => {

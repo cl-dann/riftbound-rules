@@ -19,7 +19,7 @@ const DASH = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']');
 describe('generált forgatókönyvek', () => {
   it('egyedi azonosító, valós lap, létező szabályszám, kötőjel nélkül, a szöveges forgatókönyvnek indoka van', () => {
     expect(new Set(ALL.map((s) => s.id)).size).toBe(ALL.length);
-    expect(ALL.filter((s) => s.cs).length).toBeGreaterThan(1000);
+    expect(ALL.filter((s) => s.cs).length).toBeGreaterThan(100);
     ALL.forEach((s) => {
       expect(vsCard(s.c), s.c).toBeTruthy();
       s.r.split(/,\s*/).filter(Boolean).forEach((r) => expect(ids.has(r), s.id + ': ' + r).toBe(true));

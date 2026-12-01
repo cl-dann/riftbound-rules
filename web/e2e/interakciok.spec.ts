@@ -17,3 +17,14 @@ for (const w of [1300, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(w);
   });
 }
+
+test('generált forgatókönyv: Pickpocket, Star-Crossed válasz, Kipróbálom a Chainben', async ({ page }) => {
+  await page.goto('/#kartya/pickpocket');
+  const box = page.locator('[role="dialog"] details.inter');
+  await box.locator('summary').click();
+  const sc = box.locator('.inter-sc li', { hasText: 'Star-Crossed' }).first();
+  await expect(sc).toContainText('Mi fut le?');
+  await sc.getByRole('link', { name: 'Kipróbálom a Chainben' }).click();
+  await expect(page.locator('[role="dialog"]')).toHaveCount(0);
+  await expect(page.locator('.view.on')).toContainText('Star-Crossed');
+});

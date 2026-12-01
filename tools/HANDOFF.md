@@ -25,17 +25,22 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Feladat: minden lapra (805, amelyiknek van Interakciók esete) 1-3 forgatókönyv valós ellenlappal, futtatható Chain helyzettel,
   unit teszttel; ahol az elemző nem futtatja, szöveges, és listázva. Kötegek: 1. S és A legendek, lapjaik, versenydeckek gyakori
   lapjai; 2. B és C legendek és lapjaik; 3. a többi domainenként. Köteg végén helyi verify, 100-150 laponként merge a mainre.
-- Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 npx vitest run --config unit/gen/vitest.config.ts
-  unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json`; archetípusok: counter (Not So Fast, Defy, Hush,
-  Wind Wall), célpont eltávolítása (Retreat, Gust), forrás eltávolítása (Star-Crossed), halál és Deathknell (Vengeance), Deflect,
-  kill (Vengeance, An Offer You Can't Refuse), válasz spellre (Gust, Vengeance ellen), legend és battlefield saját hatása.
-  Állapot: 1017 futtatható forgatókönyv 761 lapon; szövegesre vár 28 battlefield (a builder nem tesz battlefield triggert a
-  chainre), 4 legend (Darius, Mordekaiser, Renekton, Vi), 5 spell (Crescent Strike, Heedless Resurrection, Rocket Barrage,
-  Sacrifice, Strike Down). `Interactions.tsx` már betölti a JSON-okat.
-- Következő lépés: a JSON tömörítése (a közös alap-pálya nélkül, `genCs`), unit teszt (`unit/forgatokonyvek.test.ts`), a szöveges
-  forgatókönyvek, kötegenként 20 lap kézi mintavétele, verify, merge.
+- Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 [DOMS=Fury,Calm] npx vitest run --config
+  unit/gen/vitest.config.ts unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json` (tömör helyzet,
+  `domain/chain/genScenarios.ts` `genCs`), elvárt eredmény `web/unit/gen/expect_1..3.json`, teszt `unit/forgatokonyvek.test.ts`.
+  Archetípusok: counter (Not So Fast, Defy, Hush, Wind Wall), célpont eltávolítása (Retreat, Gust), forrás eltávolítása
+  (Star-Crossed), halál és Deathknell (Vengeance), Deflect, kill (Vengeance, An Offer You Can't Refuse), válasz spellre (Gust,
+  Vengeance ellen), erőforrást adó ability (Falling Star, Retreat), legend saját hatása. Nincs forgatókönyv, ahol az elemző nem
+  szabályos lépést, hiányzó adatot, "nem követi" vagy feltételezés sort ad, vagy egy "if" feltételt nem értékel ki.
+  Teljes állapot (mindhárom köteg): 998 futtatható forgatókönyv 763 lapon, 38 szöveges (28 battlefield, 10 kézzel írt).
+  Engine: a "move me" utasítás Ignored, ha a forrás már nincs a boardon (359.3.e.6, 359.3.f.2).
+- Mintavétel (20 lap kötegenként): 1. köteg 15/20 jó, a hibák (esemény-objektumos trigger kézi lépésből, Star-Crossed a célpontot
+  is elvitte, "move me" a kézből) javítva; 2. köteg 17/20 (Akali "can't be chosen", Ivern ellenőrizetlen feltétel: kiszűrve,
+  Akali szöveges); 3. köteg 18/20 (Level trigger, költség-sor a listában: javítva).
+- Merge-terv: 1. köteg (115 lap), 2. köteg (130), 3. köteg három részben: Fury+Calm, Mind+Body, Chaos+Order+domain nélküli.
+- Következő lépés: 1. köteg verify, merge (a sc_2 és sc_3 most üres), utána `BATCH=2` újragenerálás, verify, merge, és így tovább.
 - Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
-- Tesztek: még nem futott (csak a generátor).
+- Tesztek: `unit/forgatokonyvek.test.ts` zöld (1. köteg).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
