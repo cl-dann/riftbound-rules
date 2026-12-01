@@ -97,6 +97,13 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   Hostile Takeover facedownból; copy: Mirror Image; Hidden: facedown kijátszás), a `rowsFor` szűrője (`must`, `own0`, `own1`)
   helyett mindig sor, a nem alkalmazható effekt "nem hat" cellája a lap típusából vagy egy futtatott, elutasított próbából
   (például a Star-Crossed a legendre). A végleges banishhoz előbb a parser: a "unit ... or a gear" egy célpont (Burn Away).
+- UTÁNA következő feladat (a felhasználó, 2026-12-01, a teljes táblázatos átállás után): lapról lapra átnézés és javítás.
+  Exportáló script laponként szöveges fájlba (a kártya-ablak renderelt tartalma: Röviden, jegyzetek, Gyakori kérdések, Működés
+  lépésenként, "Mi történik, ha..." táblázat, forgatókönyvek, Együtt működik, Melyik legenddel játszható); kötegenként kb. 40 lap
+  végigolvasása (értelmes magyar mondat, illik a lapra, nincs ellentmondás, csonka vagy sablonmaradvány, a szabályszám
+  alátámasztja az állítást); mintahiba a forrásnál, egyedi hiba az override rétegben, forrással vagy szabályszámmal; kb. 150-200
+  laponként zöld verify után merge. Nyilvántartás: "Lapátnézés" szakasz (hol tart a cards.json sorrendjében, átnézett lapok,
+  hibák mintánként, következő lap). Állapot: még nincs elkezdve (0 lap).
 - Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
   hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
   sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.
