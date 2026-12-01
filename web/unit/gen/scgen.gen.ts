@@ -116,7 +116,9 @@ function onSpell(c: Card, lgA: string, tg: string[]): Sc | null {
     const cs = { ...mk(lgA, BASE_BD(), steps), t: 'B' }; const r = run(cs);
     if (bad(r) || r.items[0]?.name !== c.n) continue;
     const refs = new Set<string>(['340.1']);
-    const lines = r.items.map((it: any, i: number) => [(i + 1) + '. ' + Art(it.name) + ': ' + (RES[it.res] || it.res) + '.', ...instrLines(it, refs).map((l: string) => '   ' + l)]).flat();
+    /* "Return it to its owner's hand instead of putting it in their trash" (Abandon): a counterelt spell a kézbe megy (a lap szövege, 426.1.a) */
+    const toHand = /owner's hand instead of putting it in their trash/i.test(c.txt || '');
+    const lines = r.items.map((it: any, i: number) => [(i + 1) + '. ' + Art(it.name) + ': ' + (it.res === 'countered' && toHand && it.name !== c.n ? 'counterelve, semmit nem csinál, és ' + art(c.n) + c.n + ' szövege szerint a trash helyett a gazdája kezébe kerül (426.1.a)' : RES[it.res] || it.res) + '.', ...instrLines(it, refs).map((l: string) => '   ' + l)]).flat();
     if (r.items.some((i: any) => i.res === 'countered')) ['426.1.a', '426.1.a.1'].forEach((x) => refs.add(x));
     const f2 = flag2(r);
     return {
@@ -255,7 +257,7 @@ function addAb(c: Card, lgA: string, ai: number, srcId: string, xBd: any[]): Sc 
   return {
     id: '', c: c.n, kind: 'add', f: 0, cs, x: { items: r.items.map((i: any) => i.name), st: { 'Falling Star': fs.instr.map((x: any) => x.st) }, has: ['Erőforrást ad'] },
     q: 'Az ellenfél Falling Starral lő két unitodra (Shipyard Skulker és Recruit). Aktiválod ' + art(c.n) + ' erőforrást adó abilityjét, és a kapott erőforrással Retreattel kézbe veszed a Recruitot. Reagálhat az ellenfél az abilityre?',
-    a: ['1. Az erőforrást adó ability nem kerül a chainre: azonnal resolve-ol, ezért rá nem lehet reagálni (430.2).', '2. A Retreat később került a chainre, ezért előbb resolve-ol (340.1): a Recruit a kezedbe kerül.', '3. A Falling Star resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l), '4. A kapott erőforrás csak arra költhető, amire a lap szövege engedi.'].join('\n'),
+    a: ['1. Az erőforrást adó ability a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért rá nem lehet reagálni (430.2, 337.2).', '2. A Retreat később került a chainre, ezért előbb resolve-ol (340.1): a Recruit a kezedbe kerül.', '3. A Falling Star resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l), '4. A kapott erőforrás csak arra költhető, amire a lap szövege engedi.'].join('\n'),
     r: sumRefs(refs),
   };
 }
@@ -302,10 +304,10 @@ function bfText(c: Card): Sc {
   const qq = trig ? Art(c.n) + ' triggere (' + q(line.split(',')[0]) + ') a chainen van. Az ellenfél válaszként a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?'
     : 'A ' + q(line) + ' hatás érvényes ' + art(c.n) + ' battlefielden. Az ellenfél a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?';
   const a = trig ? (units
-    ? ['1. A Gust később került a chainre, ezért előbb resolve-ol (340.1); a unit elhagyja a battlefieldet.', '2. A battlefield a board része marad, a trigger resolve-ol. A "here" a végrehajtáskor nézi, mi áll ott (359.3.f.2): a kézbe került unitra már nem hat.', '3. Ha a trigger egy unitot választott, és az a választott unit volt, az arra szóló utasítás Ignored (359.3.e.6).']
+    ? ['1. A Gust később került a chainre, ezért előbb resolve-ol (340.1); a unit elhagyja a battlefieldet.', '2. A battlefield a board része marad, a trigger resolve-ol. A "here" a végrehajtáskor nézi, mi áll ott (359.3.f.2): a kézbe került unitra már nem hat.', '3. Ha a trigger épp ezt a unitot választotta, az arra szóló utasítás Ignored (359.3.e.6).']
     : ['1. A Gust előbb resolve-ol (340.1), a unit a kezedbe kerül.', '2. A trigger hatása játékosra szól (húzás, channel, pont, erőforrás), nem az ott álló unitra, ezért ettől még lefut (359.3.f.2).', '3. A Not So Fast sem counterelheti, mert a trigger nem választ ellenséges unitot vagy geart (426.1).'])
     : ['1. A folyamatos hatás mindig arra hat, ami éppen ott van: a kézbe került unitra már nem (359.3.f.2).', '2. Ha a unitot később újra kijátszod oda, a hatás ismét érvényes rá, mint új objektumra (359.3.e.4).'];
-  return { id: '', c: c.n, kind: 'szoveg', f: 1, q: qq, a: a.join('\n'), r: trig ? (units ? '340.1, 359.3.f.2, 359.3.e.6' : '340.1, 359.3.f.2, 426.1') : '359.3.f.2, 359.3.e.4', why: 'a Chain építő battlefield triggert nem tesz a chainre' };
+  return { id: '', c: c.n, kind: 'szoveg', f: 1, q: qq, a: a.join('\n'), r: trig ? (units ? '340.1, 359.3.f.2, 359.3.e.6' : '340.1, 359.3.f.2, 426.1') : '359.3.f.2, 359.3.e.4', why: trig ? 'a Chain építő battlefield triggert nem tesz a chainre' : 'a Chain építő a battlefield folyamatos hatását és replacementjét nem modellezi' };
 }
 
 /* ---------- egy lap forgatókönyvei ---------- */

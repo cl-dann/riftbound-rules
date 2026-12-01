@@ -76,7 +76,7 @@ export class SynGraph {
   /** A kapcsolat egy mondatban, a megnyitott lap szemszögéből ("Gold tokent hoz létre; ez a lap a(z) Gold tokenekre épít."). */
   reason(l: Link): string {
     const f = this.feat(l.f);
-    return l.give ? f.give + '; ez a lap ' + f.need + '.' : cap(f.need) + '; ez a lap ' + f.give + '.';
+    return l.give ? cap(f.give) + '; ez a lap ' + f.need + '.' : cap(f.need) + '; ez a lap ' + f.give + '.';
   }
   /** Ugyanez a partner szemszögéből, a másik lap nevével ("Gold tokent hoz létre; Renata Glasc: a(z) Gold tokenekre épít."). */
   reasonWith(l: Link, other: string): string {

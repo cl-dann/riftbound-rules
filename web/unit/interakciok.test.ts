@@ -26,7 +26,7 @@ describe('gépi esetek', () => {
     expect(s).toContain('"Draw 1" ettől még lefut');
   });
   it('csak a lapra érvényes esetek: Add ability chain nélkül, spell counter, all/each nem célpontos', () => {
-    expect(all("Kai'Sa, Daughter of the Void")).toContain('nem kerül a chainre');
+    expect(all("Kai'Sa, Daughter of the Void")).toContain('azonnal resolve-ol');
     expect(all('Falling Star')).toContain('Counter esetén a költség nem jár vissza');
     expect(all('Tibbers, Annie')).toContain('nem célpontos');
     expect(all('Tibbers, Annie')).not.toContain('A célpontot');

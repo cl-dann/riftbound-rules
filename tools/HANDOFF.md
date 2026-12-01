@@ -110,16 +110,73 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     (Frostcoat Cub, Nami), a Burn Away "Might 3 fölött" esete. Mind javítva, utána a mintában hibás cella nem maradt.
   - Maradt (nem számolt): battlefield conquer és hold triggerek alaphelyzete, a buff elköltése (Call to Glory), az ellenfél
     unitjának buffja, a legend és gear ready vagy exhaust próbája, a play trigger counterje, Resonating Strike.
-- UTÁNA következő feladat (a felhasználó, 2026-12-01, a teljes táblázatos átállás után): lapról lapra átnézés és javítás.
-  Exportáló script laponként szöveges fájlba (a kártya-ablak renderelt tartalma: Röviden, jegyzetek, Gyakori kérdések, Működés
-  lépésenként, "Mi történik, ha..." táblázat, forgatókönyvek, Együtt működik, Melyik legenddel játszható); kötegenként kb. 40 lap
-  végigolvasása (értelmes magyar mondat, illik a lapra, nincs ellentmondás, csonka vagy sablonmaradvány, a szabályszám
-  alátámasztja az állítást); mintahiba a forrásnál, egyedi hiba az override rétegben, forrással vagy szabályszámmal; kb. 150-200
-  laponként zöld verify után merge. Nyilvántartás: "Lapátnézés" szakasz (hol tart a cards.json sorrendjében, átnézett lapok,
-  hibák mintánként, következő lap). Állapot: még nincs elkezdve (0 lap).
+- KÖVETKEZŐ FELADAT: lapról lapra átnézés és javítás (a felhasználó, 2026-12-01: "Nézzed át a lapoknál egyesével pontosan mi az amit
+  írtál és javítsd őket"). Állapot: a "Lapátnézés" szakaszban lent.
 - Maradt: battlefield conquer, hold és kontrollváltás sorai (a battlefield triggerei az alaphelyzetben nem futnak), a folyamatos
   hatások többsége (az elemző csak Bonus Damage, "stunned enemy here", Empowered és Equipment Might alakot számol), copy és Hidden
   sorok, a modális play trigger 2. módja (The Ball "here"), counter spell célpontú spellek (Lilting Lullaby) sora.
+
+## Lapátnézés
+
+- Eszköz: `scripts/export-cards.mjs` (a repó gyökeréből; előtte `cd web && npm run build && npx vite preview --port 4179`):
+  `node scripts/export-cards.mjs /tmp/lapok <első index> <db>`; laponként `NNNN_<slug>.txt`, a kártya-ablak szövege minden
+  lenyitható résszel (Röviden, Működés lépésenként, Melyik legenddel játszható, Interakciók: "Mi történik, ha..." táblázat soronként
+  "effekt | előtte | chainen | utána", forgatókönyvek; Együtt működik; Gyakori kérdések; Szabályi részletek). A nyomatok, árak, a
+  Core Rules szakaszok és a hasonló lapok kimaradnak. Sorrend: a `cards.json` sorrendje (0 = Abandon). Egy lap kb. 1,5 s.
+- Módszer: kötegenként kb. 40 lap teljes végigolvasása (értelmes magyar mondat, a lapra illik, nincs ellentmondás, nincs csonka
+  sablonmaradvány, a szabályszám alátámasztja); mintahiba a forrásnál (generátor, sablon) és az összes érintett lap ellenőrzése;
+  egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
+- Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
+  `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
+- Hol tart: 0000-0039 végigolvasva (40 lap, Abandon ... Aphelios, Exalted); export /tmp/lapok 0-79 (a 40-79 még olvasatlan).
+  Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
+- Hibák mintánként és javításuk (2026-12-01):
+  1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
+     belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
+     kimondja, melyik utasítás marad el, mi jön helyette, melyik lap hol áll; "teljesen lefut" az eddigi "más állapottal" helyett.
+  2. Érthetetlen "nem számolt" okok: JAVÍTVA (próba-pálya nem használható, a feltételezés kimondott tagmondata, battlefield
+     trigger, Hostile Takeover, azonos próba lap). A táblázat fölött a próba-pálya egy mondatban (`MT_BOARD`), blokkonként a
+     próba célpontja (`MT_PROBE`, `mtTable.ts`, `Interactions.tsx`).
+  3. Counter spellek alaphelyzete: JAVÍTVA (te Rune Prison, az ellenfél Gust a chainen, erre választ; `SP_PRE`).
+  4. Play trigger counter sora: JAVÍTVA (ellenfél célpont nélkül "nem fordulhat elő"; a fallbackben is).
+  5. Helyhez kötött trigger (conquer, hold, attack, defend, combat győzelem) a forrás recallja vagy mozgatása után: JAVÍTVA
+     "nem triggerel" (383.4.c.2.a, 383.4.d, 383.4.e, 383.4.f, 468.3.a), státusz `LOC`.
+  6. Prevent sor "megelőzve" damage-et nem osztó lapnál ("dealt damage", "would die"): JAVÍTVA (csak "deal"/"deals").
+  7. Kiegészítő költség sor (Akshan "You may pay [C][C] as an additional cost") folyamatos hatásként, "megszűnik" cellákkal:
+     JAVÍTVA ("Kijátszási költség" blokk, a kijátszáskor számít).
+  8. Legend activated ability counter sora "a triggerre": JAVÍTVA ("az abilityre").
+  9. Működés lépésenként: "Counter a spell" = "1 spell" (nem "spell vagy ability"); Acceleration Gate "összesen legfeljebb 4 unit,
+     gear vagy rune"; Albus Ferros "Channel" (nem "Buff"): JAVÍTVA (`howto.ts`).
+  10. Forgatókönyvek: battlefield sablon "és az a választott unit volt" (10 lap), Abandon "a trashbe kerül" (helyesen a kézbe),
+     Akshan kérdése (a Weaponmaster effect, nem a play trigger), Altar of Blood indoka: JAVÍTVA (`scgen.gen.ts` és a JSON).
+     A Példák csak annál a lapnál látszanak, amelyet a szövegük említ (17 hozzárendelés esett ki, például reksai-sanctum az
+     Amateur Demolitionistnál; `Interactions.tsx` `mentions`).
+  11. Együtt működik: "A(z) Mech tagű" (névelő), kisbetűs mondatkezdés ("másik lapot empowerel"), angol költségfeltétel
+     ("ha with cost no more than [2]..."): JAVÍTVA (`features.ts`, `graph.ts`).
+  12. Tipp a szövegben ("valószínűleg"): Antagonistic Apparatus (359.3.e.12: Ignored), Annie, Fiery (418.6.b.3), Battering Ram
+     (185), Illaoi, Prophet of the Great Kraken (187.10): JAVÍTVA szabályszámmal (`notes_patch.json`, `qa_21.json`); a teljes
+     kártyakészletben más "valószínűleg, talán, feltehetően" nincs.
+  13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
+     Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
+  14. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
+- Ellenőrzési pont minden lapnál (a felhasználó, 2026-12-01: "kerülhet-e chainre az adott lapnak a képessége vagy sem?"):
+  minden ability-blokk fejlécében generált "Chainre kerül: igen/nem/részben" sor okkal és szabályszámmal (`mtgen.gen.ts` `CH`,
+  `kwChain`: a kulcsszó fajtája a rules.json 8xx.1 mondatából; teszt: `unit/mitortenik.test.ts`, független orákulummal). Spell
+  (328.1, 329), trigger (383.3), activated ability (377): igen; unit és gear play trigger: a lap maga azonnal resolve-ol (337.2), a
+  play trigger külön kerül a chainre (383.4.a.2); erőforrást adó ability: igen, de azonnal resolve-ol (430.2, 337.2), "A chainen"
+  oszlop nélkül (`nc`); passive, replacement, kiegészítő költség, kijátszásra ható sor és passive kulcsszó: nem (328.1, 365.1,
+  366.1, 368.1); [Hidden]: az elrejtés nem nyit chaint (811.1.c.2); [Deploy]: részben (830.1). Eloszlás: Trigger 492, Spell 271,
+  Ability 167 + 22 erőforrást adó, Kulcsszó 185 nem, 77 igen, 14 részben, Folyamatos hatás 210, Kijátszáskor érvényes 72,
+  Kijátszási költség 29, Replacement 18. Működés lépésenként: unit és gear kijátszásnál új lépés (337.2).
+  Eltérés és hiba ebből a szempontból (javítva): az erőforrást adó ability "nem kerül a chainre" (a 430.2 és 337.2 szerint a
+  chainre kerül, de azonnal resolve-ol): 22 ability táblázata, a Működés lépésenként, az elemző riportja (`engine/build.ts`), a
+  régi gépi esetek (`interact.ts`), 21 forgatókönyv és a kaisa-add Példa; 29 kiegészítő költség sor és 18 replacement
+  "Folyamatos hatás" címmel, "megszűnik" cellákkal; 91 triggered vagy activated kulcsszó blokk egyoszlopos, "folyamatos hatás"
+  fejléccel. A GYIK és a jegyzetek "nem kerül chainre" mondatai (20) mind helyesek (intervening if, replacement).
+- Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
+  helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
+  Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
+- Következő lap: 0040 Applied Researchers.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
