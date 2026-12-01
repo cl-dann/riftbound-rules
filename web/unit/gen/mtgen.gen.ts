@@ -57,7 +57,10 @@ const sig = (it: any) => it ? (it.res === 'countered' ? 'C' : it.instr.map((x: a
 /** az elem resolve sora a riportból (a példányszám nélkül), az eredmény összevetéséhez */
 const resText = (r: R, it: any) => { const rs = r.rows.map((x: any) => String(x[1]).replace(/<[^>]+>/g, '').replace(/ #\d+/g, '')).filter((x: string) => x.startsWith(it.name.replace(/ #\d+/g, '') + ' resolve-ol'));
   /* magyarázó mondat (a forrás már nincs a boardon, de lefut) és az utasítás-állapotok (a sig-ben) nem eredmény */
-  return rs.join(' | ').replace(/\s*Utasítások:.*$/g, '').replace(/[^.|]*(?:forrása már nincs a boardon|ettől még)[^.|]*\.(?:\s*\([^)]*\))?/g, '').replace(/\s+/g, ' ').trim(); };
+  return rs.join(' | ').replace(/\s*Utasítások:.*$/g, '').replace(/[^.|]*(?:forrása már nincs a boardon|ettől még)[^(|]*\([\d.a-z, ]*\)\.?/g, '').replace(/[^.|]*(?:forrása már nincs a boardon|ettől még)[^.|]*\./g, '')
+    /* a célpont saját Mightja (amit az effekt módosított) nem a lap eredménye: a Might változás különbségként, a damage összesen */
+    .replace(/\(Might -?\d+, (összesen \d+ damage)\)/g, '($1)').replace(/Mightja (-?\d+) → (-?\d+)/g, (_m, a, b) => 'Mightja ' + (+b - +a >= 0 ? '+' : '') + (+b - +a))
+    .replace(/\s+/g, ' ').trim(); };
 function summ(it: any): Cell {
   if (it.res === 'countered') return H('counterelve', 'semmit nem csinál, a költség nem jár vissza', '426.1.a, 426.1.c');
   const st = it.instr.map((x: any) => x.st); const refs = [...new Set(it.instr.map((x: any) => x.ref).filter(Boolean).join(', ').split(/,\s*/).filter(Boolean))].join(', ');
@@ -84,11 +87,11 @@ const XR = {
   unitOnly: (what: string, f: string) => X(what + ' csak unitot választ, geart nem', f),
   fast: (what: string) => X(what + ' Reaction sebességű lap nincs a kártyakészletben, a chainen nem jöhet', '309.1.a, 813.1.c.1'),
   gearRecall: X('geart választó recall hatás nincs a kártyakészletben; a gear recallja csak a cleanupban történik', '323.6'),
-  gearMove: X('geart csak a Command: Attack mozgat, és csak [Deploy] geart', '421.1'),
+  gearMove: X('saját geart csak a Command: Attack mozgat, és csak [Deploy] geart (az ellenfél gearjét az Akshan, Mischievous)', '421.1'),
   oppExh: X('ellenfél unitját exhaustoló hatás nincs a kártyakészletben; az exhaust költség, csak saját unitra', '415.3.a'),
   gearExh: X('geart exhaustoló hatás nincs a kártyakészletben; a gear csak a saját [T] költségével exhaustolódik', '415.3.a, 415.5'),
   ownCtl: X('a chainen kívül csak te játszhatsz ki lapot, és saját unitod irányítását az ellenfélnek adó hatás nincs a kártyakészletben', '310.1.a'),
-  gearCtl: X('gear irányítását csak a Glowstone adja át, és csak önmagáét', '310.1.a'),
+  gearCtl: X('a chainen kívül csak te játszhatsz ki lapot, és saját gear irányítását az ellenfélnek adó hatás nincs (a Glowstone csak önmagáét adja át)', '310.1.a'),
   lgCtl: X('legend irányítását átvevő hatás nincs a kártyakészletben', '355.9.a.4'),
   spellCtl: X('spell irányítása csak a chainen vehető át (Mystic Reversal, Rebuttal)', '355.9.a.2'),
   gearMight: X('a gearnek nincs Mightja, a Might a unit jellemzője', '143.2'),
@@ -190,7 +193,7 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
       return own ? { e: [card('Hunker Down', 'A', [v])] } : t === 1 ? { e: [card('Hunker Down', 'B', [v])] } : { e: [card('Forbidden Technique', 'A', [v])] };
     }
     case 8: // kontrollváltás
-      if (isG) return CUR === 'Glowstone' ? U('a Glowstone saját irányításváltását az elemző ebben a próbában nem futtatja') : XR.gearCtl;
+      if (isG) return CUR === 'Glowstone' ? U('a Glowstone saját irányításváltását az elemző ebben a próbában nem futtatja') : t === 1 ? XR.fast('saját geart az ellenfélnek átadó') : XR.gearCtl;
       if (!own) return atBf ? { e: [card('Hostile Takeover', 'A', [v], { from: 'facedown', loc: 'bf0' })], d: 'Hostile Takeover' } : U('base-ben álló ellenfél unitot átvevő próba nincs');
       return t === 1 ? U('az alap-pályán a battlefieldet te irányítod, az ellenfélnek nincs ott facedown lapja (Hostile Takeover); ezt az elemző nem számolta') : XR.ownCtl;
     case 9: // Might csökkentés

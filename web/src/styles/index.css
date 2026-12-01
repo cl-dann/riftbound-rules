@@ -1616,9 +1616,29 @@ details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > sum
 .pm2-runeq { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #2a3442; color: #9aa6b6; font-family: var(--f-mono); font-weight: 700; border-radius: 3px; }
 .cbsteps .cbcost { margin-top: 1px; font-family: var(--f-mono); font-size: 12px; }
 .cberr { font-size: 12px; color: var(--muted, #888); font-weight: 400; }
-.mt-wrap { overflow-x: auto; }
-.mt-t { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+/* "Mi történik, ha..." táblázat: az effekt oszlop rögzített, keskeny nézetben vízszintes görgetés. Cellafajták (dataviz validátor,
+   sötét felület #0b1622, minden pár: CVD dE 12.8, normál dE 19.4, kontraszt 3:1 felett): hat narancs, nem hat aqua, nem számolt kék
+   szaggatott; nem fordulhat elő színtelen szürke pontozott. A jelentést a jel és a szöveg is hordozza. */
+.mt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mt-t { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; font-size: 0.9em; }
+.mt-t thead th:first-child, .mt-t tbody th { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 150px; max-width: 190px; }
+.mt-head { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; margin-bottom: var(--sp-2); }
+.mt-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.mt-k { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.mt-k > span[aria-hidden] { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font-size: 11px; line-height: 1; color: #0b1622; }
+.mt-k-h > span[aria-hidden] { background: #e76624; }
+.mt-k-n > span[aria-hidden] { background: #00a888; }
+.mt-k-u > span[aria-hidden] { background: #338ced; }
+.mt-k-x > span[aria-hidden] { background: transparent; color: var(--muted); border: 1px dotted var(--muted); }
+.mt-c { border-left-width: 4px !important; }
+.mt-c-h { border-left: 4px solid #e76624 !important; }
+.mt-c-n { border-left: 4px solid #00a888 !important; }
+.mt-c-u { border-left: 4px dashed #338ced !important; }
+.mt-c-x { border-left: 4px dotted var(--muted) !important; }
 .mt-t th, .mt-t td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
-.mt-t td summary { cursor: pointer; }
-.mt-w, .mt-na { color: var(--muted, inherit); }
+.mt-t td summary { cursor: pointer; flex-wrap: wrap !important; align-items: baseline !important; gap: 2px 6px !important; }
+.mt-t td summary .mt-w { flex-basis: 100%; }
+.mt-t { table-layout: fixed; }
+.mt-t thead th:first-child { width: 170px; }
+.mt-w { color: var(--muted, inherit); }
 .mt-l { white-space: pre-line; margin: 4px 0; }
