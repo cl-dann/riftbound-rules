@@ -40,16 +40,31 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     Orianna unit gear: a választott gear unit lesz, Might = Energy költség (178.1.a.1, `unitGear`, boardról távozáskor vissza).
     Golden változatlan. A "Thrill után a me utasítás az új objektumon" hiba nem reprodukálható: az elemző Ignored-ot ad, a régi
     generátor párosította rosszul a két azonos nevű elemet.
-- Következő lépés (a felhasználó pontosítása, 2026-12-01): a generátor ne csak a forrásra ható effekteket nézze, hanem minden
-  objektumot, amelytől a lap hatása függ (célpont vagy választott gear, csatolt unit, a battlefield, a létrehozott token, a "here"
-  hely); a sor címe mondja meg, mire hat ("Return (a választott gearre)"). Összevonás csak, ha az eredmény ugyanaz, mint egy
-  szöveg nélküli lapnál; ami a lap saját hatását érinti (Ignored, Negated, megszűnik, nem triggerel), mindig saját sor. Minimum:
-  return, kill, banish a forrásra és a célpontra; counter spellnél; stun és Might csökkentés unitnál, ha számít. Utána az 1. köteg
-  újragenerálása és a 30 lapos minta újramérése (hiányzó sor is hiba), majd 2. köteg.
-- Ismert, még javítandó: Angler Beast "units with 2 [S] or less" szűrő; 4 üres cella az 1. kötegben (a kézbe került célpontot a
-  trigger-lépés nem utasítja el).
+  - Generátor (a felhasználó pontosítása, 2026-12-01): az effekt minden objektumra hat, amelytől a lap hatása függ (forrás,
+    célpont unit, választott gear; Orianna: a gear egy korábbi választásból már unit gear), a sor címe mondja meg, mire
+    ("Return (a választott gearre (unit gear))"). Időzítés szerinti valós lapok: előtte és utána csak te játszhatsz (310.1.a:
+    Retreat, Star-Crossed, Deathgrip, Hidden Blade, Thrill of the Hunt, Temporal Breach, Mesmerize, Rune Prison, An Offer You
+    Can't Refuse), a chainen Reaction (Gust, Retreat, Star-Crossed, Deathgrip, Thrill, Mesmerize, Flash) és facedown Back Off
+    (stun, 811.1.d.2). Kötelező sor: return, kill, banish a forrásra és a célpontra, spellnél counter és kontrollváltás; a többi
+    (move, Might, stun) csak, ha a lap hatását érinti (nem triggerel, nem választható, Ignored, Negated, megszűnik, vagy az
+    utasítások állapota eltér az alapfutástól). Halál-trigger (Deathknell, "When I die"): kill előtte "triggerel", return és
+    banish "nem triggerel" (808.1.d, 428.2.a), a chainen és utána "nem fordulhat elő" (808.1.d.2). Legendnél külön "Legend"
+    blokk. "Nem fordulhat elő" cella, ahol a kártyakészletben nincs ilyen lap (Reaction gear-eltávolítás, a teszt ellenőrzi).
+    "Nem számolt" cella, ahol az elemző a választást nem követi célpontként (Tideturner, 3 cella).
+  - 1. köteg újragenerálva: 185 lap, 499 sor, 1299 cella, 0 flag 2. Minta (ugyanaz a 30 lap, `node /tmp/mt/dump2.js ... sample`,
+    LCG mag 7): az új generátor első futása 23/30 hibátlan (Azir, Ascendant és Akali: az alapfutással azonos sorok; LeBlanc,
+    Evelynn, Seraphine, Lillia, Viktor: a legend sor hiányzott vagy rossz blokkban; Kennen, Keeper of Balance: a folyamatos
+    hatás sora hiányzik; Tideturner: nem számolt cella), javítás után 27/30 (marad: Kennen folyamatos sora, Tideturner,
+    Evelynn és Seraphine legend sora, mert a triggerüket a parser nem bontja).
+  - Engine: Angler Beast "all units with 2 [S] or less" szűrő (`allScope.maxM`).
+  - Kezdő JS gzip 99,8 KB (index), az mt_1 lusta chunk gzip 22 KB.
+- Következő lépés: verify, merge a mainre (1. köteg újra + forgatókönyv-javítás), utána 2. köteg (unitok, `BATCH=2`), a
+  folyamatos hatás sora (staticRows: "A hatás közben" és "A hatás megszűnése" oszlop, a felület a `k: 'stat'` blokknál ezt írja ki),
+  3. köteg Equipment blokkal (Equip, a felszerelt unit kill, return), 4. köteg spellek és battlefieldek.
+- Ismert, még javítandó: a folyamatos hatásokat az elemző csak néhány alakban számolja (Bonus Damage, "while there's a stunned
+  enemy unit here", Empowered, csatolt Equipment Might); a többi statikus lapnál nincs sor.
 - Kézi próba: `unit/gen/probe.gen.ts` (/tmp/mt/in.json -> /tmp/mt/out.txt).
-- Tesztek: unit 688 és golden 66 zöld (a teljes verify még nem futott ezen az állapoton).
+- Tesztek: unit és golden 755 zöld, e2e kiegészítve (Pickpocket lokátor, Orianna).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
