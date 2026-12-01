@@ -1563,6 +1563,7 @@ details:not(.tp):not(.drow-d):not(.cb2-blk):not(.cbset):not(.learn-side-m) > sum
 .inter-sc { list-style: none; padding-left: 0 !important; }
 .inter-sc li { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; }
 .inter-sc p { margin: 0 0 6px; }
+.inter-sc .sc-a { white-space: pre-line; }
 /* Együtt működik (lapok közötti kapcsolatok) a kártya-ablakban és az ajánlott lapok a deck-építőben */
 .syn { margin: 18px 0 6px; }
 .syn h3 { display: flex; align-items: baseline; gap: 10px; } .syn h3 .n { font-size: var(--fs-sm); color: var(--muted); font-weight: 400; }

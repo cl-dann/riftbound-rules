@@ -25,11 +25,17 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Feladat: minden lapra (805, amelyiknek van Interakciók esete) 1-3 forgatókönyv valós ellenlappal, futtatható Chain helyzettel,
   unit teszttel; ahol az elemző nem futtatja, szöveges, és listázva. Kötegek: 1. S és A legendek, lapjaik, versenydeckek gyakori
   lapjai; 2. B és C legendek és lapjaik; 3. a többi domainenként. Köteg végén helyi verify, 100-150 laponként merge a mainre.
-- Kész: semmi még (ág létrehozva).
-- Következő lépés: generátor (`web/tools-gen` helyett `web/unit/gen/`), archetípusok: spell counter, célpont eltávolítása, forrás
-  eltávolítása (play trigger, activated ability, trigger lépés).
-- Nyitott döntés: nincs.
-- Tesztek: még nem futott.
+- Kész: generátor `web/unit/gen/scgen.gen.ts` (futtatás: `BATCH=1|2|3 npx vitest run --config unit/gen/vitest.config.ts
+  unit/gen/scgen.gen.ts`), kimenet `web/src/domain/chain/scenarios/sc_1..3.json`; archetípusok: counter (Not So Fast, Defy, Hush,
+  Wind Wall), célpont eltávolítása (Retreat, Gust), forrás eltávolítása (Star-Crossed), halál és Deathknell (Vengeance), Deflect,
+  kill (Vengeance, An Offer You Can't Refuse), válasz spellre (Gust, Vengeance ellen), legend és battlefield saját hatása.
+  Állapot: 1017 futtatható forgatókönyv 761 lapon; szövegesre vár 28 battlefield (a builder nem tesz battlefield triggert a
+  chainre), 4 legend (Darius, Mordekaiser, Renekton, Vi), 5 spell (Crescent Strike, Heedless Resurrection, Rocket Barrage,
+  Sacrifice, Strike Down). `Interactions.tsx` már betölti a JSON-okat.
+- Következő lépés: a JSON tömörítése (a közös alap-pálya nélkül, `genCs`), unit teszt (`unit/forgatokonyvek.test.ts`), a szöveges
+  forgatókönyvek, kötegenként 20 lap kézi mintavétele, verify, merge.
+- Nyitott döntés: B és C legend lista nincs a repóban; a 2. köteg = a nem S és A legendek és lapjaik.
+- Tesztek: még nem futott (csak a generátor).
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
