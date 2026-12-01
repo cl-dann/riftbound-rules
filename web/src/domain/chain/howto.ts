@@ -31,8 +31,13 @@ const TYP: Record<string, string> = { unit: 'unit', gear: 'gear', spell: 'spell 
 
 /** A célpontok rövid leírása ("1 enemy unit, legfeljebb 1 saját unit"), vagy null, ha nincs célpont. */
 function targetsHu(e: string): string | null {
+  /* "up to N units, gear, and/or runes" (Acceleration Gate): egy összesített felső korlát vegyes típusokra */
+  const mix = /\bup to (\d+) ((?:units?|gear|runes?)(?:, (?:units?|gear|runes?))*,? (?:and\/or|or) (?:units?|gear|runes?))\b/i.exec(e);
+  if (mix) return 'összesen legfeljebb ' + mix[1] + ' ' + mix[2].replace(/,? (?:and\/or|or) /, ' vagy ').replace(/\b(unit|rune)s\b/g, '$1');
   const L = phrasesTxt(e); if (!L.length) return null;
-  const key = (p: TargetParam) => (p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (TYP[p.type] || p.type);
+  /* "a spell": csak spell; "spell or ability": mindkettő; csak "ability": ability */
+  const spTyp = (p: TargetParam) => (p.orAb ? 'spell vagy ability' : /\babilit(?:y|ies)\b/i.test(e) && !/\bspells?\b/i.test(e) ? 'ability' : 'spell');
+  const key = (p: TargetParam) => (p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (p.type === 'spell' ? spTyp(p) : TYP[p.type] || p.type);
   const cnt = new Map<string, number>(); L.forEach((p) => cnt.set(key(p), (cnt.get(key(p)) || 0) + 1));
   return [...cnt].map(([k, n]) => (k.startsWith('legfeljebb ') ? 'legfeljebb ' + n + ' ' + k.slice(11) : n + ' ' + k)).join(', ');
 }

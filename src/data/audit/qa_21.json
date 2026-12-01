@@ -1,0 +1,92 @@
+{
+ "qa": {
+  "Adaptatron": [
+   [
+    "Mikor triggerel?",
+    "Csak ha ő maga ott van a battlefielden, amikor conquerelsz. Másik battlefielden lévő unitod conquerje nem váltja ki.",
+    "383.4.c.2.a"
+   ],
+   [
+    "Kinek a gearjét ölhetem meg?",
+    "Bárkiét. Ha nincs gear a boardon, a trigger nem fut le, buff sem jár.",
+    "355.10,355.8,403.4"
+   ],
+   [
+    "Mikor kapja meg a buffot?",
+    "Csak ha a kill tényleg megtörténik. Ha a gear illegális target lesz vagy a kill negálódik, nincs buff.",
+    "359.3.e.14.a,359.3.e.14.b"
+   ],
+   [
+    "Megölhetem a geart akkor is, ha az Adaptatronon már van buff?",
+    "Igen, a gear ettől még meghal, csak második buff nem jön.",
+    "427.1.b.1"
+   ]
+  ],
+  "Ahri, Nine-Tailed Fox": [
+   [
+    "Mikor triggerel?",
+    "Minden ellenséges unitra külön, amely egy általad kontrollált battlefieldet támad. Senki által nem kontrollált battlefielden nem fut le.",
+    "383.4.e,383.4.e.2.a,190.2.b"
+   ],
+   [
+    "Véd ellene a Deflect?",
+    "Nem, mert a hatás nem választ célpontot (az \"it\" maga a támadó unit), ezért a Deflect és a \"can't be chosen\" nem véd a -1 Mighttól.",
+    "355.10.c"
+   ],
+   [
+    "Meddig tart a -1 Might, és mi van az 1 Mightú unittal?",
+    "A kör végéig. 1 Mightú unitra a hatás -0 lesz.",
+    "317.2.c,479.4.b"
+   ],
+   [
+    "Milyen lapok kerülhetnek a deckbe?",
+    "Calm, Mind, Calm/Mind és domain nélküli lapok, más domainű nem.",
+    "103.2.b,103.2.b.4,103.2.b.5"
+   ]
+  ],
+  "Akali, Rogue Assassin": [
+   [
+    "Használhatom az ellenfél körében?",
+    "Showdown alatt aktiválható, de az \"if it's your turn\" feltétel miatt ott nem csinál semmit.",
+    "806.1.c.2,135.2.b.5.b"
+   ],
+   [
+    "Kell Empowered állapot a mozgatáshoz?",
+    "Nem, csak a ready részhez. A move az \"if it's your turn\" feltételtől függ.",
+    "135.2.b.5.b"
+   ],
+   [
+    "Elveszíti az Empowered állapotot a ready miatt?",
+    "Nem, a ready nem disempowerel, az állapot megmarad, és nem kell körönként újra fizetni.",
+    "443.2.a,442.1.a"
+   ],
+   [
+    "Mit célozhatok, és mi van, ha elmegy a resolve előtt?",
+    "Egy showdownban lévő friendly unitot. Ha elhagyja a showdown battlefieldjét, illegális target lesz.",
+    "355.9.b,359.3.e.2"
+   ]
+  ],
+  "Akali, Brash": [
+   [
+    "Mi számít mozgásnak?",
+    "A Standard Move és az effect általi mozgatás számít, a Recall nem.",
+    "383.1,421.1,458.1"
+   ],
+   [
+    "Hogyan mozoghat kétszer egy körben?",
+    "A Standard Move exhaustot kér, ezért ready effect vagy mozgató effect (spell, ability) kell hozzá.",
+    "144.2"
+   ],
+   [
+    "Meddig marad meg a kapott Energy és Power?",
+    "Ha nem költöd el, a kör végén, illetve a következő Main Phase elején elvész. Az [Add] azonnal lefut, nem lehet rá reagálni.",
+    "430.2,167"
+   ],
+   [
+    "Mikor játszhatom ki a banishelt lapot?",
+    "A következő Ending Phase-edig, teljes áron. A timing szabályai maradnak: unit vagy Action nélküli spell csak saját körben, showdownon kívül.",
+    "428.3,155,420.1.a"
+   ]
+  ]
+ }
+}

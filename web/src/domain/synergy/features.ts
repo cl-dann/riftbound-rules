@@ -151,7 +151,7 @@ const add = (out: Hit[], h: Hit) => { const o = out.find((x) => x[0] === h[0]); 
 
 const tagFeat = (X: Ctx, t: string): Feat => X.champTags.has(t)
   ? { k: 'cname:' + t, g: 'name', w: 3, give: t + ' unit (Champion tag: ' + t + ')', need: 'név szerint a(z) ' + t + ' unitokra hivatkozik', refs: '133.8.b' }
-  : { k: 'tag:' + t, g: 'tag', w: 3, give: t + ' tagű lap', need: 'a(z) ' + t + ' tagű lapokra épít', refs: '133.8.a' };
+  : { k: 'tag:' + t, g: 'tag', w: 3, give: t + ' tagű lap', need: (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(t) ? 'az ' : 'a ') + t + ' tagű lapokra épít', refs: '133.8.a' };
 const tokFeat = (n: string, rule: string): Feat => ({ k: 'tok:' + n, g: 'tok', w: 3, give: n + ' tokent hoz létre', need: 'a(z) ' + n + ' tokenekre épít', refs: '440, ' + rule });
 
 /** Egy lap give és need találatai (a token- és költségjellemzők nélkül, azokat a buildGraph egészíti ki). */
