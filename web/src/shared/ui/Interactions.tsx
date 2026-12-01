@@ -15,7 +15,6 @@ type MtCell = { r: string; w: string; f: string; l?: string; s?: GenSpec } | nul
 type MtBlock = { ab: string; rows: { e: string; c: MtCell[] }[] };
 type Data = { blocks: IBlock[]; mt: MtBlock[] | null; notes: [string, string, number?][]; sc: Sc[] };
 const COLS = ['Mielőtt a chainre kerül', 'A chainen, resolve előtt', 'Resolve után'];
-const namesOf = (cs: ChainState) => [cs.lg.A, cs.lg.B, ...cs.bd.map((b) => b.n), ...cs.steps.map((s) => s.n)].filter(Boolean) as string[];
 
 /** "Interakciók": a lap abilityjeinek viselkedése más hatásokkal (gépi esetek a Chain elemzőből), a kézi megjegyzések és a
     forgatókönyvek, amelyekben a lap szerepel, "Kipróbálom a Chainben" gombbal (#c= link). Lustán töltődik. */
@@ -26,11 +25,11 @@ export function Interactions({ card, onLeave }: { card: Card; onLeave: () => voi
     let on = true; setD(null);
     Promise.all([import('../../domain/chain/interact'), import('../../domain/chain/scenarios'), import('../../domain/chain/hardExamples'),
       import('../../domain/chain/genScenarios'), import('../../domain/chain/scenarios/sc_1.json'), import('../../domain/chain/scenarios/sc_2.json'), import('../../domain/chain/scenarios/sc_3.json'),
-      import('../../domain/chain/mitortenik/mt_1.json'), import('../../domain/chain/mitortenik/mt_2.json'), import('../../domain/chain/mitortenik/mt_3.json'), import('../../domain/chain/mitortenik/mt_4.json')]).then(([I, S, H, G, g1, g2, g3, m1, m2, m3, m4]) => {
+      import('../../domain/chain/mitortenik/mt_1.json'), import('../../domain/chain/mitortenik/mt_2.json'), import('../../domain/chain/mitortenik/mt_3.json'), import('../../domain/chain/mitortenik/mt_4.json'), import('../../domain/chain/scenarios/part.json')]).then(([I, S, H, G, g1, g2, g3, m1, m2, m3, m4, P]) => {
       if (!on) return;
       const gen = ([...g1.default, ...g2.default, ...g3.default] as GenSc[]).filter((x) => x.c === card.n)
         .map((x): Sc => ({ id: x.id, q: x.q, a: x.a, refs: x.r, flag: x.f, cs: x.cs ? () => G.genCs(x.cs!) : null, why: x.why }));
-      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => namesOf(x.cs()).includes(card.n)), ...gen];
+      const sc: Sc[] = [...S.SCENARIOS.filter((x) => x.cards.includes(card.n)), ...H.HARD_EXAMPLES.filter((x) => ((P.default as Record<string, string[]>)[x.id] || []).includes(card.n)), ...gen];
       const mts = [m1, m2, m3, m4].map((m) => m.default as Record<string, MtBlock[]>);
       const mt = mts.find((m) => card.n in m)?.[card.n] ?? null;
       setD({ blocks: mt ? [] : I.interactions(card), mt, notes: S.NOTES[card.n] || [], sc });

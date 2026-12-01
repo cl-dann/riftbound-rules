@@ -14,7 +14,8 @@ type LastKnown = { m?: number | null; ctrl?: string | null; loc?: string; kws?: 
 export type GameObj = {
   id: string; name: string; card?: CardLike | null; ctrl: string | null; own: string | null; zone: string; type: string;
   loc?: string; baseOf?: string | null; m?: number | null; dmg?: number; dealt?: boolean; atk?: string; ex?: boolean; st?: boolean;
-  bu?: boolean; emp?: boolean; mods?: Mod[]; kws?: string[]; board?: boolean; lk?: LastKnown | null; shields?: { n: number; next?: boolean; used?: boolean }[] | null;
+  /** unit gear (178.1.a.1): az eredeti Might, a boardról távozáskor visszaáll */ ug?: { m: number | null } | null;
+  bu?: boolean; /** további buffok száma ("I can have any number of buffs", 427.1.b.1) */ bun?: number; emp?: boolean; mods?: Mod[]; kws?: string[]; board?: boolean; lk?: LastKnown | null; shields?: { n: number; next?: boolean; used?: boolean }[] | null;
   save?: { pay: boolean; src: string } | null; dbl?: boolean | null; dieTo?: string | null; baseSet?: number | null; untgt?: boolean | null; prev?: unknown;
   until?: { src: string; prev: string | null } | null; ord?: number; gen?: number; on?: string | null; accel?: boolean; accelG?: boolean; src?: string;
   stepJ?: number; token?: boolean; toHand?: boolean; zone0?: string;
@@ -155,7 +156,10 @@ export type EngineCtx = {
   mightOf: (id: string) => number | null; BUF2: (p: string | null) => boolean; lethal: (id: string) => boolean;
   zcMove: (id: string, to: string) => void; zoneIds: (z: string, p: string) => string[];
   zcWhy: (zr: ZoneRef, ids: string[], pl: string, res: boolean, ctx?: CostCtx) => string; zctx: (it: ChainItem, s: EStep | null | undefined) => CostCtx;
-  nm: (id: string) => string; deathRepl: (id: string) => DeathRepl | null;
+  nm: (id: string) => string;
+  /** "plays it to any battlefield": a lépés Hova mezője, ha battlefield; különben az utolsó ismert battlefield, végül az 1. battlefield */
+  unitGear: (id: string, parts: string[], refs: string[]) => void;
+  anyBf: (dest: string | undefined, last: string | null | undefined) => string; deathRepl: (id: string) => DeathRepl | null;
   killObj: (id: string, why: string, parts: string[], refs: string[], srcName?: string) => 'ok' | 'neg';
   resolveAll: () => void; evalState: (cd: Cond, it: ChainItem, s: EStep | null | undefined, tv: string | null | undefined) => boolean | null;
   condSrc: (cd: Cond) => string; evalCond: (cd: Cond | null | undefined, it: ChainItem, s: EStep | null | undefined, xi: number, tv: string | null | undefined) => boolean | null;

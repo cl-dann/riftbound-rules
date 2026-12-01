@@ -15,18 +15,28 @@ const ballCs = (mode: number) => () => base({ turn: 'A', lg: { A: 'Orianna, Lady
 
 export const SCENARIOS: Scenario[] = [
   {
-    id: 'ball-prefect-deal', cards: ['The Ball', 'Ravenbloom Prefect', 'Orianna, Lady of Clockwork', 'Orianna, Exquisite'], flag: 1,
+    id: 'ball-prefect-deal', cards: ['The Ball', 'Ravenbloom Prefect'], flag: 1,
     q: 'A The Ballt egy battlefieldre játszod, a play triggerén a "Deal 2 to enemy units here" módot választod. Az ellenfél Ravenbloom Prefectje erre banisheli a Ballt. Kap valaki damage-et?',
     a: 'A két trigger egyszerre keletkezik; előbb te teszed fel a sajátodat, utána az ellenfél, ezért a Prefect resolve-ol előbb (383.3.d.1). A mód a Ball triggerének chainre tételekor eldőlt, utólag nem cserélhető (355.3). A Prefect banisheli a Ballt és önmagát (428). A Ball triggere ettől még lefut, mert a chainen lévő trigger független a forrástól. A "here" viszont a végrehajtáskor a forrás helyét kérdezi, ami már nincs, ezért null, és az utasítás Ignored (359.3.f.2, 359.3.e.12). A 359.3.e.13 visszatekintés itt nem segít, mert nem ez az ability mozdította el a Ballt. Senki nem kap damage-et.',
     refs: '383.3.d.1, 355.3, 428, 359.3.f.2, 359.3.e.12, 359.3.e.13', cs: ballCs(1),
     expect: { items: ['Ravenbloom Prefect triggere', 'The Ball (play trigger)'], st: { 'The Ball (play trigger)': ['ignored'] } },
   },
   {
-    id: 'ball-prefect-draw', cards: ['The Ball', 'Ravenbloom Prefect', 'Orianna, Lady of Clockwork'], flag: 1,
+    id: 'ball-prefect-draw', cards: ['The Ball', 'Ravenbloom Prefect'], flag: 1,
     q: 'Ugyanez, de a Ball triggerén a "Draw 1" módot választod. Húzol, ha a Prefect banisheli a Ballt?',
     a: 'Igen. A "Draw 1" nem hivatkozik a forrásra (nincs "here", "my" vagy "me"), ezért a forrás eltűnése nem érinti, a trigger lefut, és húzol 1 lapot (359.3.f.1, 414). A két mód közül csak az fut le, amelyiket a chainre tételkor választottad (355.3): a forrás elvesztése nem teszi lehetővé, hogy utólag a húzásra válts.',
     refs: '359.3.f.1, 414, 355.3', cs: ballCs(0),
     expect: { items: ['Ravenbloom Prefect triggere', 'The Ball (play trigger)'], st: { 'The Ball (play trigger)': ['executed'] } },
+  },
+  {
+    id: 'orianna-unit-gear', cards: ['Orianna, Lady of Clockwork', 'The Ball', 'Star-Crossed'], flag: 1,
+    q: 'A Main Phase elején Orianna, Lady of Clockwork triggerével a battlefielden álló The Ballt választod. Mi lesz a Ballal, és mit tehet vele az ellenfél?',
+    a: 'A "you may pay [1]" döntés és a gear kiválasztása a chainre tételkor történik, a gear célpont (383.3.a, 355.7). Resolve-kor a The Ball unit gear lesz, a Mightja az Energy költsége, 5 (178.1.a.1). Mostantól unit is, ezért unitot választó hatás választhatja: az ellenfél Star-Crossed lapja a saját unitja mellett a Ballt is a kezedbe küldi (056.2).',
+    refs: '383.3.a, 355.7, 178.1.a.1, 056.2',
+    cs: () => base({ turn: 'A', lg: { A: 'Orianna, Lady of Clockwork', B: "Kai'Sa, Daughter of the Void" },
+      bd: [{ n: 'The Ball', pl: 'A', loc: 'bf0' }, { n: 'Vanguard Sergeant', pl: 'B', loc: 'bf0' }],
+      steps: [{ k: 'tg', src: 'LA', ti: 0, pl: 'A', tg: ['b0'] }, { k: 'res' }, { k: 'card', n: 'Star-Crossed', pl: 'B', from: 'hand', tg: ['b1', 'b0'], ext: {} }] }),
+    expect: { items: ['Orianna, Lady of Clockwork triggere', 'Star-Crossed'], st: { 'Orianna, Lady of Clockwork triggere': ['executed', 'executed'] }, obj: { b0: { zone: 'hand' } } },
   },
 ];
 

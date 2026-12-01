@@ -63,7 +63,9 @@ let LEGACY=false;
 export function withLegacyPhrases<T>(f:()=>T):T{const o=LEGACY;LEGACY=true;try{return f();}finally{LEGACY=o;}}
 /** Feltétel-tagmondatban ("if", "only if", "unless", "while", "when" a mondatrész elejétől) álló kifejezés nem célpont: a feltétel a játékállapotot írja le. */
 const inCondClause=(e:string,at:number)=>{const pre=e.slice(0,at);const cut=Math.max(pre.lastIndexOf('.'),pre.lastIndexOf(','),pre.lastIndexOf(';'));return /\b(?:if|unless|while|when|whenever)\b/i.test(pre.slice(cut+1));};
-export function phrasesTxt(e:string){
+export function phrasesTxt(e0:string){
+  /* az "until ..." időtartam-feltétel nem célpont (Orianna, Lady of Clockwork: "until you choose another gear with me"; Dazzling Aurora) */
+  const e=e0.replace(/\buntil\b[^.]*/gi,'');
   const out:TargetParam[]=[];
   const re=/\b(a|an|another|one|two|three|up to (\d+|one|two|three|four|five)|any number of)\s+((?:(?:other|another|friendly|enemy|attacking|defending|exhausted|ready|stunned|equipped|buffed|damaged|detached|attached|\[Mighty\]|Mighty)\s+)*)(units?|gear|spells?|equipment|abilit(?:y|ies))\b/gi;let m;
   const mm=/(\d+) \[S\] or less/i.exec(e);

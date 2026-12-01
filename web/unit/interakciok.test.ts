@@ -5,6 +5,7 @@ import { CARDS, RULES, findCard } from '../src/domain/data/store';
 import { interactions } from '../src/domain/chain/interact';
 import { NOTES, SCENARIOS } from '../src/domain/chain/scenarios';
 import { analyze } from '../src/render/html/chainReport';
+import { participants } from './resztvevok';
 
 const ids = new Set(RULES.map((r) => r[0]));
 const DASH = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']');
@@ -44,6 +45,9 @@ describe('kézi forgatókönyvek', () => {
     const r = analyze(JSON.parse(JSON.stringify(s.cs()))) as any;
     expect(r.items.map((i: any) => i.name)).toEqual(s.expect.items);
     Object.entries(s.expect.st || {}).forEach(([n, v]) => expect(r.items.find((i: any) => i.name === n)!.instr.map((x: any) => x.st), n).toEqual(v));
+    Object.entries(s.expect.obj || {}).forEach(([id, o]) => Object.entries(o).forEach(([k, v]) => expect(r.objs[id][k], id + '.' + k).toEqual(v)));
+    /* a forgatókönyv csak olyan lapnál jelenik meg, amelynek a szövege részt vesz a helyzetben */
+    const p = participants(s.cs()); s.cards.forEach((n) => expect(p, s.id + ': ' + n).toContain(n));
   });
   it('az Orianna lapok kézi megjegyzései: létező lap és szabályszám, flag 2 alak', () => {
     Object.entries(NOTES).forEach(([n, L]) => { expect(findCard(n), n).toBeTruthy(); L.forEach(([t, r, f]) => {
