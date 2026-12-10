@@ -4,7 +4,7 @@
 import { D } from '../data/store';
 import { actOf } from './actions';
 import { abilitiesOf, phrasesTxt, splitInstr } from './parser';
-import { COST_LINE, DK_LINE, KW_HEAD, KW_ONLY, TRIG_LINE, stripRem } from './text';
+import { COST_LINE, DK_LINE, KW_HEAD, KW_ONLY, OR_ACT, TRIG_LINE, stripRem } from './text';
 import type { CardLike, TargetParam } from './types';
 
 type HowStep = { t: string; r: string };
@@ -34,7 +34,11 @@ function targetsHu(e: string): string | null {
   /* "up to N units, gear, and/or runes" (Acceleration Gate): egy összesített felső korlát vegyes típusokra */
   const mix = /\bup to (\d+) ((?:units?|gear|runes?)(?:, (?:units?|gear|runes?))*,? (?:and\/or|or) (?:units?|gear|runes?))\b/i.exec(e);
   if (mix) return 'összesen legfeljebb ' + mix[1] + ' ' + mix[2].replace(/,? (?:and\/or|or) /, ' vagy ').replace(/\b(unit|rune)s\b/g, '$1');
-  const L = phrasesTxt(e); if (!L.length) return null;
+  const L = phrasesTxt(e);
+  /* "ready or exhaust a legend" (Royal Entourage), "ready a friendly legend": the legend is a target (355.10.a example), the parser has no legend target type */
+  const lg = /\b(?:ready|exhaust)\b[^.]*?\b(?:an?|(friendly|enemy)) legend\b/i.exec(e);
+  if (!L.length && lg) return '1 ' + (lg[1] ? REL[lg[1].toLowerCase()] : '') + 'legend';
+  if (!L.length) return null;
   /* "a spell": csak spell; "spell or ability": mindkettő; csak "ability": ability */
   const spTyp = (p: TargetParam) => (p.orAb ? 'spell vagy ability' : /\babilit(?:y|ies)\b/i.test(e) && !/\bspells?\b/i.test(e) ? 'ability' : 'spell');
   const key = (p: TargetParam) => (p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (p.type === 'spell' ? spTyp(p) : TYP[p.type] || p.type);
@@ -50,8 +54,6 @@ const deckRule = (t: string) => (/\bburn\b/i.test(t) ? '441' : /\bpredict\b/i.te
 /** "you may exhaust me to play a Gold gear token" at the start of a trigger: the part before "to" is the cost of the trigger, paid on
     finalization (383.3.b); the step after it is the effect */
 const COST_TO = /^(?:you may )?((?:exhaust|recycle|kill|banish|discard|pay|spend) [^.]*?) to (.+)$/i;
-/** "X or Y" between two actions (Buhru Captain "you may draw 1 or buff me"): one step for the choice made on resolution (355.18) */
-const OR_ACT = /\s+or\s+(?=(?:draw|buff|ready|channel|give|deal|kill|play|score|gain|discard|recycle|exhaust|stun|recall|return|predict|heal)\b)/i;
 /** a sentence that chooses a target (355.7, 355.8): chosen when the item goes on the chain, not on resolution; "Each player chooses"
     (355.10.e) and choices among revealed or trash cards stay resolution steps */
 const tgChoose = (t: string) => /^(?:then,? )?(?:you may )?choose\b/i.test(t.trim()) && !/\b(?:from (?:it|among)|revealed|in your trash|each player)\b|[\u2014:]\s*\.?$/i.test(t)
@@ -94,8 +96,11 @@ function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig'
   const tg = [targetsHu(tgText), op ? op + ' ellenfél' : '', pl ? pl + ' játékos' : ''].filter(Boolean).join(', ');
   const tqs = tq.length ? '; a lap szövegében: ' + tq.join(', ') : '';
   if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak' + tqs + (/[.!?]"$/.test(tqs) ? '' : '.'), r: '355.8' + (op || pl ? ', 355.7' : '') });
+  /* the trigger cost is paid to finalize the trigger to the chain (383.3.b.1): after the choices, before the chain step */
+  const isCost = (s: HowStep) => s.r === '383.3.b' && s.t.startsWith('Költség, a trigger');
+  out.push(...ins.filter(isCost));
   out.push({ t: chainT, r: chainR });
-  return out.concat(ins.filter((s) => !s.t.startsWith('Célpont: ')));
+  return out.concat(ins.filter((s) => !s.t.startsWith('Célpont: ') && !isCost(s)));
 }
 const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((x) => x.kw.toLowerCase() === kw.toLowerCase()); return g ? [g.short.split(/(?<=\.)\s/)[0], g.rule] as const : null; };
 
@@ -114,15 +119,22 @@ export function howItWorks(c: CardLike): HowBlock[] {
     if (/^[-\u2014\u2013*]\s+\S/.test(l) && !last && c.t === 'Spell') { const o = l.replace(/^[-\u2014\u2013*]\s*/, ''); optRaw.push(o); spellOpts.push({ t: 'Választható mód: ' + qe(o), r: '355.3' }); return; }
     if (/^[-\u2014\u2013*]\s+\S/.test(l) && last) { last.steps.push({ t: 'Választható mód: ' + qe(l.replace(/^[-\u2014\u2013*]\s*/, '')), r: '355.3' }); return; }
     if (KW_ONLY.test(l)) {
-      [...l.matchAll(/\[([A-Za-z' -]+?)(?: (\d+))?\]/g)].forEach((m) => { const g = glossShort(m[1]); if (g) kws.push({ t: '[' + m[1] + (m[2] ? ' ' + m[2] : '') + ']: ' + (m[2] ? g[0].replace(/\bX\b/g, m[2]) : g[0]), r: g[1] }); });
+      /* "[Deflect]" without a value: the value is 1 (809.1.b.3), payable with Power of any domain (809.1.c.1) */
+      [...l.matchAll(/\[([A-Za-z' -]+?)(?: (\d+))?\]/g)].forEach((m) => { const g = glossShort(m[1]); const d1 = !m[2] && m[1] === 'Deflect';
+        if (g) kws.push({ t: '[' + m[1] + (m[2] ? ' ' + m[2] : '') + ']: ' + (m[2] ? g[0].replace(/\bX\b/g, m[2]) : d1 ? g[0].replace(/\bX Powerrel\b/, '1 bármilyen Powerrel') : g[0]), r: d1 ? g[1] + ', 809.1.b.3, 809.1.c.1' : g[1] }); });
       return;
     }
     if (COST_LINE.test(l)) { const opt = /\byou may\b/i.test(l); extraCost.push({ t: 'További költség, ' + (opt ? 'a kijátszáskor döntesz róla és fizeted' : 'a kijátszáskor fizeted') + ': ' + q(l) + '.', r: '204.2' + (opt ? ', 356.2.b.1' : '') + (/\bspend [^.]*\bbuffs?\b/i.test(l) ? ', 702.2.b' : '') }); return; }
     const m = DK_LINE.exec(l) || TRIG_LINE.exec(l);
     if (m) {
-      const eff = l.slice(m[0].length).trim(); const why = (DK_LINE.test(l) ? '[' + (DK_LINE.exec(l) as RegExpExecArray)[1] + ']' : l.slice(0, m[0].length).replace(/,\s*$/, '')).trim();
+      const eff0 = l.slice(m[0].length).trim();
+      /* "When you play me, if you paid the additional cost, draw 1." (Clockwork Keeper): an "if" right after the condition is part of
+         the trigger condition, not of the effect (383.2.a.1) */
+      const ifc = DK_LINE.test(l) ? null : /^(if [^,.]+),\s*(.+)$/i.exec(eff0); const eff = ifc ? ifc[2] : eff0; const why = (DK_LINE.test(l) ? '[' + (DK_LINE.exec(l) as RegExpExecArray)[1] + ']' : l.slice(0, m[0].length).replace(/,\s*$/, '')).trim();
       const dk = /Deathknell/i.test(why);
-      last = { title: 'Triggered ability: ' + q(why), steps: [{ t: dk ? 'Akkor triggerel, amikor ez a lap meghal (a boardról a trashbe kerül).' : 'Akkor triggerel, amikor a feltétel teljesül: ' + q(why) + '.', r: dk ? '808' : '383.1' },
+      /* "[Empowered][>][>>][Deathknell]" (Baccai Witherclaw): only a death while Empowered triggers it (828) */
+      const dkE = dk && /^\[Empowered\]/i.test(l);
+      last = { title: 'Triggered ability: ' + q(why), steps: [{ t: dk ? 'Akkor triggerel, amikor ez a lap ' + (dkE ? 'Empowered állapotban ' : '') + 'meghal (a boardról a trashbe kerül).' : 'Akkor triggerel, amikor a feltétel teljesül: ' + q(why) + (ifc ? ', és a hozzá tartozó feltétel is igaz: ' + q(ifc[1]) : '') + '.', r: dk ? (dkE ? '808, 828' : '808') : ifc ? '383.1, 383.2.a.1' : '383.1' },
         ...body(eff, 'A triggered ability a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '383.3, 340.1', 'trig')] };
       blocks.push(last); return;
     }
