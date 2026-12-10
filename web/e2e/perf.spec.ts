@@ -1,5 +1,5 @@
 /* Teljesítménymérés a buildelt oldalon (vite preview). Csak PERF=1 mellett fut (playwright.config.ts "perf" projekt):
-   PERF=1 PW_CHROME=/usr/bin/google-chrome npx playwright test --project=perf
+   npm run perf (Playwright's own Chromium; another browser: PW_CHROME=<path>)
    - kezdő letöltés: az első tile megjelenéséig betöltött JS és JSON chunkok gzip mérete (a dist fájljaiból, zlib 9),
      mert a vite preview nem tömörít, a transferSize ott a nyers méret;
    - első tile: a navigáció kezdetétől az első .tile megjelenéséig, 4x CPU lassítással, 5 futás mediánja;

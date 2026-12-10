@@ -7,6 +7,7 @@
    elő (x, a kártyakészletre igaz állítás, a teszt ellenőrzi), nem számolt (u, okkal; ilyenkor soha nem "nem hat").
    Elvárt állapotok: unit/gen/mtexpect_<köteg>.json (a számolt cellák helyzetének utasítás-állapota). */
 import { it } from 'vitest';
+import { genOut } from './out';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { CARDS } from '../../src/domain/data/store';
 import { analyze } from '../../src/render/html/chainReport';
@@ -672,10 +673,9 @@ it('táblázat', () => {
     out[c.n] = blocks.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map(({ v: _v, ...rest }) => rest)] as [number, string, Cell[]]) }));
     EXP[c.n] = blocks.map((b) => ({ nm: b.nm, pk: b.pk, bs: b.bs, v: b.rows.map((r) => r[2].map((x) => (x.v ? x.k + ':' + x.v : x.k))) }));
   });
-  const path = only ? '/tmp/mt/only_' : 'unit/gen/mtraw_';
+  const path = only ? genOut('only_') : 'unit/gen/mtraw_';
   writeFileSync(path + B + '.json', JSON.stringify(out));
   if (!only) writeFileSync('unit/gen/mtexpect_' + B + '.json', JSON.stringify(EXP));
-  else writeFileSync('/tmp/mt/only_exp.json', JSON.stringify(EXP));
-  mkdirSync('/tmp/syn', { recursive: true });
-  writeFileSync('/tmp/syn/mt_' + B + '.stat.json', JSON.stringify({ ...stat, untracked: UNTRACKED }));
+  else writeFileSync(genOut('only_exp.json'), JSON.stringify(EXP));
+  writeFileSync(genOut('mt_' + B + '.stat.json'), JSON.stringify({ ...stat, untracked: UNTRACKED }));
 });

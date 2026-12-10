@@ -5,6 +5,7 @@
    amelyik szabályos (nincs "Nem szabályos" és "nincs megadva" sor), és az ellenhatás ténylegesen érvényesül; a többi lapnál
    szöveges forgatókönyv készül a gépi esetből, gomb nélkül, indokkal. Kimenet: src/domain/chain/scenarios/sc_<köteg>.json. */
 import { it } from 'vitest';
+import { genOut } from './out';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { CARDS } from '../../src/domain/data/store';
 import { analyze } from '../../src/render/html/chainReport';
@@ -404,6 +405,6 @@ it('generálás', () => {
   mkdirSync('src/domain/chain/scenarios', { recursive: true });
   writeFileSync('src/domain/chain/scenarios/sc_' + B + '.json', JSON.stringify(out.map(({ x, kind, why, ...s }) => ({ ...s, q: s.q.replace(DASH, ': '), a: s.a.replace(DASH, ': '), ...(s.cs ? {} : { why: why || NOTRUN }) })), null, 0));
   writeFileSync('unit/gen/expect_' + B + '.json', JSON.stringify(Object.fromEntries(out.filter((s) => s.x).map((s) => [s.id, { k: s.kind, ...s.x }]))));
-  writeFileSync('/tmp/syn/scgen_' + B + '.stat.json', JSON.stringify({ ...stat, missing: MISSING }));
-  writeFileSync('/tmp/syn/scgen_' + B + '.dbg.json', JSON.stringify(DBG, null, 1));
+  writeFileSync(genOut('scgen_' + B + '.stat.json'), JSON.stringify({ ...stat, missing: MISSING }));
+  writeFileSync(genOut('scgen_' + B + '.dbg.json'), JSON.stringify(DBG, null, 1));
 });

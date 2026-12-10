@@ -15,7 +15,7 @@
     "check:dashes": "node ../scripts/check-dashes.mjs",
     "bench": "rm -f bench-results.json && vitest bench --run --no-file-parallelism",
     "perf": "rm -f perf-results.json && PERF=1 playwright test --project=perf --reporter=line",
-    "golden:capture": "rm -f /tmp/golden-capture.jsonl && vitest run -c vitest.capture.config.ts && node unit/golden/capture.mjs",
+    "golden:capture": "rm -f golden-capture.jsonl && vitest run -c vitest.capture.config.ts && node unit/golden/capture.mjs",
     "lint": "lint/node_modules/.bin/eslint src && npm run lint:deps",
     "lint:deps": "lint/node_modules/.bin/depcruise --config lint/.dependency-cruiser.cjs --ignore-known lint/known-violations.json src",
     "lint:deps:baseline": "lint/node_modules/.bin/depcruise --config lint/.dependency-cruiser.cjs --baseline lint/known-violations.json src",

@@ -1,14 +1,15 @@
-/* Kézi próba az elemzőn (nem része a tesztkörnek): /tmp/mt/in.json {cards, specs} -> /tmp/mt/out.txt.
+/* Kézi próba az elemzőn (nem része a tesztkörnek): tools/review/out/gen/in.json {cards, specs} -> out.txt ugyanott.
    Futtatás: npx vitest run --config unit/gen/vitest.config.ts unit/gen/probe.gen.ts */
 import { it } from 'vitest'; import { appendFileSync, readFileSync, writeFileSync } from 'fs';
+import { genOut } from './out';
 import { analyze } from '../../src/render/html/chainReport';
 import { genCs } from '../../src/domain/chain/genScenarios';
 import { triggersOf, abilitiesOf } from '../../src/domain/chain/parser';
 import { findCard } from '../../src/domain/data/store';
-const L = (...a: any[]) => appendFileSync('/tmp/mt/out.txt', a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n');
+const L = (...a: any[]) => appendFileSync(genOut('out.txt'), a.map((x) => typeof x === 'string' ? x : JSON.stringify(x)).join(' ') + '\n');
 it('x', () => {
-  writeFileSync('/tmp/mt/out.txt', '');
-  const inp = JSON.parse(readFileSync('/tmp/mt/in.json', 'utf8'));
+  writeFileSync(genOut('out.txt'), '');
+  const inp = JSON.parse(readFileSync(genOut('in.json'), 'utf8'));
   for (const n of inp.cards || []) { const c: any = findCard(n); L('CARD', n, c.t, JSON.stringify(c.txt)); L(' trig', (triggersOf(c) as any[]).map((t) => ({ why: t.why, eff: t.eff, opts: t.opts, modal: t.modal })));
     L(' ab', (abilitiesOf(c) as any[]).map((a) => ({ label: a.label, cost: a.cost, eff: a.eff, add: a.add }))); }
   for (const sp of inp.specs || []) {
