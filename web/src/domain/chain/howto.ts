@@ -15,7 +15,7 @@ const ACT: Record<string, [string, string]> = {
   draw: ['Húzás', '414'], might: ['Might módosítás', '143.2'], deck: ['A deck lapjai', '437'], token: ['Token létrehozása', '440'],
   choose: ['Választás', '355.10'], dmg: ['Damage', '418'], dmgM: ['Damage a Might alapján', '418'], dmgKw: ['Damage a keyword értékével', '418'],
   fight: ['Kölcsönös damage', '418'], kill: ['Kill', '429'], ready: ['Ready', '416'], runes: ['Rune-ok readyzése', '416'], move: ['Mozgatás', '421'],
-  base: ['Mozgatás a base-be', '421'], buff: ['Buff', '427'], hand: ['Kézbe kerül', ''], playcard: ['Kijátszás hatásból', '420.3'], replay: ['Újrakijátszás', '420.3'],
+  base: ['Mozgatás a base-be', '421'], grantAb: ['Képesség adása', '479.3.a'], buff: ['Buff', '427'], hand: ['Kézbe kerül', ''], playcard: ['Kijátszás hatásból', '420.3'], replay: ['Újrakijátszás', '420.3'],
   banish: ['Banish', '428'], kw: ['Keyword adása', ''], add: ['Erőforrás hozzáadása', '430'], channel: ['Channel', '431'], costmod: ['Költségmódosítás', '356'],
   cost: ['További költség', '204.2'], stun: ['Stun', '424'], discard: ['Discard', '423'], modal: ['Mód választása', '355.3'], restrict: ['Korlátozás', ''],
   xp: ['XP', '728'], exhaust: ['Exhaust', '415'], score: ['Pontszerzés', '469'], counter: ['Counter', '426'], delayed: ['Késleltetett hatás', '390'],

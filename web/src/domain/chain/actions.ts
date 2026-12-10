@@ -12,6 +12,9 @@ export function actOf(t:string):Act{const e=String(t||'').replace(/^[-\u2014\u20
     if(/\binstead\b/i.test(e)&&!o.unsure&&!['saveNext','dieRepl'].includes(o.k)){if(cd)o.alt=true;else o.unsure='replacement ("instead") feltétel nélkül, az elemzés csak jelzi';}
     return o;};
   if(COST_LINE.test(e))return {k:'cost'};
+  /* "This turn, that unit has "When I conquer, you may move me to my base."" (Relentless Pursuit), "give it "[A][A]: Ready me."" (Dominus):
+     the instruction grants the quoted ability; the action inside the quotes is not performed now (479.3.a) */
+  if((m=/^(?:this turn,\s*)?(?:give (?:it|that unit|me|a [^"]*?)|(?:it|that unit|I) (?:has|have|gains?))\s*"([^"]+)"(?:\s*this turn)?\.?$/i.exec(e))&&/^(?:when|whenever|at )|:\s/i.test(m[1]))return {k:'grantAb',body:m[1]};
   if((m=/^otherwise,?\s+(.+)$/i.exec(e))){const inner=actOf(m[1]);return Object.assign({},inner,{otherwise:true});}
   if(/^when you play it, \[?buff\]? it\b/i.test(e))return {k:'delayed',inner:'buff'};
   if(/^the next unit you play this turn\b[^.]*\bcan be played to any battlefield\b/i.test(e))return {k:'perm'};
