@@ -88,8 +88,9 @@ describe('2. kör: copy effectek (446.1, 446.3, 479.1.b, 479.1.b.1, 479.1.c)', (
   });
   it('LeBlanc, Deceiver: a token ott jön létre, ahol a conquer volt (359.3.f.3), egy másik ott álló unit másolata, [Temporary]', () => {
     const cb = { bf: 'bf0', dead: [], recall: [], ctrl: 'A', label: 'teszt' };
-    const x = run(cs({ turn: 'A', lg: { A: 'LeBlanc, Deceiver' }, bd: [{ n: 'Mountain Drake', pl: 'B', loc: 'bf0' }, { n: 'Mega-Mech', pl: 'A', loc: 'bf0' }], steps: [{ k: 'tr', n: 'LeBlanc, Deceiver', src: 'LA', pl: 'A', eff: 'you may discard 1 and exhaust me to play a ready Reflection unit token there. Then do this: It becomes a copy of another unit there. Give it [Temporary].', why: 'When you conquer or hold', tg: ['b1'], cb }] }));
+    const x = run(cs({ turn: 'A', lg: { A: 'LeBlanc, Deceiver' }, bd: [{ n: 'Mountain Drake', pl: 'B', loc: 'bf0' }, { n: 'Mega-Mech', pl: 'A', loc: 'bf0' }], steps: [{ k: 'tr', n: 'LeBlanc, Deceiver', src: 'LA', pl: 'A', eff: 'you may discard 1 and exhaust me to play a ready Reflection unit token there. Then do this: It becomes a copy of another unit there. Give it [Temporary].', why: 'When you conquer or hold', tg: [], cb, dec: { 'tg:LeBlanc, Deceiver reflexív triggere#0': 'b1' } }] }));
     expect(tokens(x).map((t) => [t.name, t.m, t.loc, t.kws])).toEqual([['Mega-Mech (másolat)', 8, 'bf0', ['Temporary']]]);
+    expect(x.text).toMatch(/reflexív trigger, a választás a finalizáláskor, az előző utasítások utáni helyzetből történik.*\(355\.5\.b\)/);
     expect(x.o('LA').ex).toBe(true);
     expect(x.o('b1').kws).toEqual([]);
   });
@@ -157,6 +158,17 @@ describe('3. kör: rejtett adat a pályás építőben megadott lapokból (108.4
     const u = rv('Shipyard Skulker');
     expect(u.r.objs.zdA_1).toMatchObject({ zone: 'deck' });
     expect(u.r.objs.zdA_1.ord).toBeGreaterThanOrEqual(900);
+  });
+  it('Forgotten Relic, Ivern, Nurturer: a "do this:" utáni célpontot a reflexív trigger választja, nem a fő trigger; ha nincs legális, lekerül (355.5.b, 403.4)', () => {
+    const rel = go(zb({ deck: dk('Mega-Mech'), bd: [{ n: 'Forgotten Relic', pl: 'A', loc: 'base' }, { n: 'Daring Poro', pl: 'A', loc: 'base' }], steps: [{ k: 'tg', src: 'b0', ti: 0, pl: 'A', n: 'Forgotten Relic', tg: [], ext: {} }] }));
+    expect(rel.text).not.toMatch(/^355\.7 /m);
+    expect(rel.text).toMatch(/reflexív trigger, a választás a finalizáláskor.*\(355\.5\.b\); az elemzés az első legális választással számol: 1\. célpont: Daring Poro/);
+    const none = go(zb({ deck: dk('Mega-Mech'), bd: [{ n: 'Forgotten Relic', pl: 'A', loc: 'base' }], steps: [{ k: 'tg', src: 'b0', ti: 0, pl: 'A', n: 'Forgotten Relic', tg: [], ext: {} }] }));
+    expect(none.text).toMatch(/nincs legális választás, ezért a trigger választás nélkül lekerül a chainről \(403\.4; ez nem counter\)/);
+    const iv = go(zb({ deck: dk('Long Sword', 'Daring Poro'), bd: [{ n: 'Mega-Mech', pl: 'A', loc: 'base' }, { n: 'Daring Poro', pl: 'A', loc: 'base' }], steps: [{ k: 'card', n: 'Ivern, Nurturer', pl: 'A', loc: 'base', tg: [], ext: {}, zp: { 1: ['zdA_2'] }, dec: { 'tg:Ivern, Nurturer reflexív triggere#0': 'b1' } }] }));
+    expect(iv.text).not.toMatch(/^355\.7 /m);
+    expect(iv.o('b1').bu).toBe(true);
+    expect(iv.o('b0').bu).toBe(false);
   });
   it('Forgotten Relic: [Burn 1] a felső lapot a trashbe teszi; unit esetén annak Mightja, más lapnál nincs reflexív hatás', () => {
     const fr = (top: string) => go(zb({ deck: dk(top), bd: [{ n: 'Forgotten Relic', pl: 'A', loc: 'base' }, { n: 'Daring Poro', pl: 'A', loc: 'base' }], steps: [{ k: 'tg', src: 'b0', ti: 0, pl: 'A', n: 'Forgotten Relic', tg: ['b1'], ext: {} }] }));
