@@ -18,6 +18,7 @@ import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
 import { mtSpec, mtChunkOf, MT_CHUNKS, MT_EFF, MT_PROBE } from '../../src/domain/chain/mtTable';
 import type { MtKind, MtBase } from '../../src/domain/chain/mtTable';
 import { FLAG2, flag2Text } from './flag2';
+import { srcModes, srcModesCell } from './modes';
 
 type Card = any; type Step = any; type R = any;
 const XID = 'b8';
@@ -466,6 +467,9 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
     return H('új trigger', 'ez az elem ugyanúgy lefut; ' + NEWTRIG(c), '359.3.e.4, 383.4.a.2', { ...cb2, l: W + '. ' + long(it), v: sig(it) }); }
   if (ei === 4 && o.src && c.kind === 'play') { const cl = cmp(r, it, base, bIt, 'nem hivatkozik a forrásra, ezért ugyanígy lefut', '359.3.f.2', W, cellBase, ei, 0);
     return cl.k === 'h' || cl.k === 'n' ? { ...cl, k: 'h', r: cl.k === 'n' ? 'új trigger' : cl.r, w: (cl.k === 'n' ? 'ez az elem ugyanúgy lefut' : cl.w) + '; ' + NEWTRIG(c), f: [...new Set((cl.f + ', 383.4.a.2').split(/,\s*/).filter(Boolean))].join(', ') } : cl; }
+  /* modes the analyzer does not split (Udyr, Wildman): the result depends on the mode chosen on activation */
+  const md = o.src && ZONE.has(ei) && sig(it) === sig(bIt) ? srcModes(CARD && CARD.txt, c.eff) : null;
+  if (md) return H('a módtól függ', srcModesCell(md), '355.3, 359.3.e.6, 359.3.e.12', { ...cellBase, l: W + '. ' + long(it), v: sig(it) });
   return cmp(r, it, base, bIt, o.src ? 'nem hivatkozik a forrásra, ezért ugyanígy lefut' : o.kind === 'spell' ? 'a hatás ugyanígy lefut' : 'a célpont a resolve-kor is legális, ugyanígy lefut', o.src ? '359.3.f.2' : '359.3.e.5, 359.3.e.6', W, cellBase, ei, 0);
 }
 /** the replayed card is a new object and its play trigger triggers again (383.4.a.2); a target is chosen again only if it has one,

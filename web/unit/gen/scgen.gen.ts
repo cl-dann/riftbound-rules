@@ -17,6 +17,7 @@ import { SCENARIOS } from '../../src/domain/chain/scenarios';
 import { art, Art } from '../../src/domain/chain/engine/labels';
 import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
 import { FLAG2, flag2Text } from './flag2';
+import { srcModes, srcModesStep } from './modes';
 
 type Cs = any; type Card = any;
 const LG_A = GEN_LG_A;
@@ -187,10 +188,13 @@ function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: str
   if (it.instr.some((x: any) => x.st === 'executed' && REF.test(x.t))) return null;
   const anyIgn = it.instr.some((x: any) => x.st === 'ignored');
   const f2 = flag2(r);
+  /* modes the analyzer does not split (Udyr, Wildman): name them and what each does without the source */
+  const md = srcModes(c.txt, it.instr.map((x: any) => x.t).join(' '));
+  if (md) ['355.3', '359.3.e.6', '359.3.e.12'].forEach((v) => refs.add(v));
   return {
     id: '', c: c.n, kind: 'forras', f: f2 ? 2 : 1, cs, x: { items: r.items.map((i: any) => i.name), st: { [it.name]: it.instr.map((x: any) => x.st) } },
     q: label + ' Az ellenfél válaszként a Star-Crossed lappal visszaküldi ' + art(c.n) + ' lapot a kezedbe (és a saját ' + OWN[own] + ' unitját a kezébe). Mi fut le?',
-    a: ['1. A Star-Crossed később került a chainre, ezért előbb resolve-ol (340.1); ' + c.n + ' a kezedbe kerül.', '2. ' + Art(it.name) + ' ettől még a chainen marad és resolve-ol: a forrás elvesztése nem törli. A forrásra vonatkozó adatot a végrehajtáskor nézi a játék (359.3.f.2).', ...lines.map((l: string) => '   ' + l), '3. ' + (anyIgn ? 'Ami a forrásra hivatkozik, elmarad; ami nem, lefut.' : 'Egyik utasítás sem hivatkozik a forrásra, ezért minden lefut.'), ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
+    a: ['1. A Star-Crossed később került a chainre, ezért előbb resolve-ol (340.1); ' + c.n + ' a kezedbe kerül.', '2. ' + Art(it.name) + ' ettől még a chainen marad és resolve-ol: a forrás elvesztése nem törli. A forrásra vonatkozó adatot a végrehajtáskor nézi a játék (359.3.f.2).', ...lines.map((l: string) => '   ' + l), '3. ' + (md ? srcModesStep(md) : anyIgn ? 'Ami a forrásra hivatkozik, elmarad; ami nem, lefut.' : 'Egyik utasítás sem hivatkozik a forrásra, ezért minden lefut.'), ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
     r: sumRefs(refs), why: sid,
   };
 }
