@@ -6,7 +6,7 @@
    {
     "name": "Awaken Phase",
     "rule": "315.1.b",
-    "text": "A Turn Player (akinek a köre van) minden általa controllált, ready-vé tehető lapot ready-vé tesz. Az előző körben exhaustolt (elhasznált, oldalra fordított) unitok, gearek és rune-ok újra használhatók."
+    "text": "A Turn Player (akinek a köre van) minden általa kontrollált, ready-vé tehető lapot ready-vé tesz. Az előző körben exhaustolt (elhasznált, oldalra fordított) unitok, gearek és rune-ok újra használhatók."
    },
    {
     "name": "Beginning Phase: Beginning Step",
@@ -16,7 +16,7 @@
    {
     "name": "Beginning Phase: Scoring Step",
     "rule": "315.2.b.2",
-    "text": "A Turn Player Holdol (megtartásként pontoz) minden általa controllált battlefieldet. Ha az adott battlefieldet ebben a körben még nem score-olta, ez pontot adhat, és elindítja a Hold triggereket."
+    "text": "A Turn Player Holdol (megtartásként pontoz) minden általa kontrollált battlefieldet. Ha az adott battlefieldet ebben a körben még nem score-olta, ez pontot adhat, és elindítja a Hold triggereket."
    },
    {
     "name": "Channel Phase",
@@ -148,7 +148,7 @@
    {
     "name": "Unit helyszíne",
     "rule": "355.2.a",
-    "text": "Unit alapból a saját base-edre vagy egy általad controllált battlefieldre játszható. Más helyszínhez külön engedélyt adó effect kell (355.2.b)."
+    "text": "Unit alapból a saját base-edre vagy egy általad kontrollált battlefieldre játszható. Más helyszínhez külön engedélyt adó effect kell (355.2.b)."
    },
    {
     "name": "3. Determine Total Cost",
@@ -189,7 +189,7 @@
    {
     "name": "Showdown indul",
     "rule": "344",
-    "text": "Ha egy battlefield Contested (vitatott, mert olyan játékos unitja lépett oda, aki nem controllálja) lesz, a cleanup (automatikus rendrakás) Showdownt nyit, ha a kör Neutral Open State-ben van (nincs showdown vagy combat, és üres a chain). Ha két játékos unitjai vannak ott, a Showdown a Combat első lépése (344.1)."
+    "text": "Ha egy battlefield Contested (vitatott, mert olyan játékos unitja lépett oda, aki nem kontrollálja) lesz, a cleanup (automatikus rendrakás) Showdownt nyit, ha a kör Neutral Open State-ben van (nincs showdown vagy combat, és üres a chain). Ha két játékos unitjai vannak ott, a Showdown a Combat első lépése (344.1)."
    },
    {
     "name": "Focus és váltás",

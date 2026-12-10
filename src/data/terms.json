@@ -165,7 +165,7 @@
   "t": "ready",
   "m": "ready",
   "r": "416",
-  "d": "A lap visszafordítása álló helyzetbe, újra használható. A saját köröd elején minden általad controllált, exhausted lap ready lesz."
+  "d": "A lap visszafordítása álló helyzetbe, újra használható. A saját köröd elején minden általad kontrollált, exhausted lap ready lesz."
  },
  {
   "t": "recycle",
@@ -249,7 +249,7 @@
   "t": "hold",
   "m": "hold\\w*",
   "r": "471.2",
-  "d": "Pontszerzés: a saját Beginning Phase-edben még te controllálod a battlefieldet, és ebben a körben még nem score-oltad."
+  "d": "Pontszerzés: a saját Beginning Phase-edben még te kontrollálod a battlefieldet, és ebben a körben még nem score-oltad."
  },
  {
   "t": "token",
@@ -417,7 +417,7 @@
   "t": "friendly",
   "m": "friendly|saját unit\\w*",
   "r": "740.1.a",
-  "d": "Az a lap, amelynek ugyanaz a controllere, mint a tiédnek (csapatjátékban a csapattársé is). Neked az általad controllált lapok friendlyk."
+  "d": "Az a lap, amelynek ugyanaz a controllere, mint a tiédnek (csapatjátékban a csapattársé is). Neked az általad kontrollált lapok friendlyk."
  },
  {
   "t": "opponent",
@@ -447,7 +447,7 @@
   "t": "Hide",
   "m": "hide|hidden|rejt\\w*",
   "r": "422",
-  "d": "Lap facedown (lefordítva) elhelyezése egy általad controllált battlefielden. Később onnan kijátszható."
+  "d": "Lap facedown (lefordítva) elhelyezése egy általad kontrollált battlefielden. Később onnan kijátszható."
  },
  {
   "t": "Channel",
@@ -543,7 +543,7 @@
   "t": "Hidden",
   "m": "\\[?Hidden\\]?",
   "r": "811",
-  "d": "A kártyát a kezedből vagy a Champion Zone-ból [A]-ért (1 bármilyen domainű Powerért) facedown (lefordítva) elrejtheted egy általad controllált battlefielden. A következő körtől [Reaction] időzítéssel kijátszhatod onnan, és a nyomtatott árát (base cost) nem kell kifizetned."
+  "d": "A kártyát a kezedből vagy a Champion Zone-ból [A]-ért (1 bármilyen domainű Powerért) facedown (lefordítva) elrejtheted egy általad kontrollált battlefielden. A következő körtől [Reaction] időzítéssel kijátszhatod onnan, és a nyomtatott árát (base cost) nem kell kifizetned."
  },
  {
   "t": "Legion",
@@ -585,13 +585,13 @@
   "t": "Equip",
   "m": "\\[?Equip\\]?",
   "r": "818",
-  "d": "Az Equip után megadott ár (cost) kifizetésével ezt a geart egy általad controllált unithoz csatolod (attach)."
+  "d": "Az Equip után megadott ár (cost) kifizetésével ezt a geart egy általad kontrollált unithoz csatolod (attach)."
  },
  {
   "t": "Quick-Draw",
   "m": "\\[?Quick-Draw\\]?",
   "r": "819",
-  "d": "A gear [Reaction] időzítéssel is kijátszható (akár válaszként, az opponent körében is), és kijátszásakor automatikusan egy általad controllált unithoz csatolódik."
+  "d": "A gear [Reaction] időzítéssel is kijátszható (akár válaszként, az opponent körében is), és kijátszásakor automatikusan egy általad kontrollált unithoz csatolódik."
  },
  {
   "t": "Repeat",
@@ -603,13 +603,13 @@
   "t": "Weaponmaster",
   "m": "\\[?Weaponmaster\\]?",
   "r": "821",
-  "d": "Amikor kijátszod ezt a unitot, választhatsz egy általad controllált Equipmentet (unitra csatolható geart), és ha kifizeted az Equip árát [A]-val (1 bármilyen domainű Powerrel) csökkentve, erre a unitra csatolod."
+  "d": "Amikor kijátszod ezt a unitot, választhatsz egy általad kontrollált Equipmentet (unitra csatolható geart), és ha kifizeted az Equip árát [A]-val (1 bármilyen domainű Powerrel) csökkentve, erre a unitra csatolod."
  },
  {
   "t": "Ambush",
   "m": "\\[?Ambush\\]?",
   "r": "822",
-  "d": "A unit olyan battlefieldre is kijátszható, ahol van általad controllált unit, és ilyenkor [Reaction]-je van, tehát válaszként vagy az opponent körében is kijátszható."
+  "d": "A unit olyan battlefieldre is kijátszható, ahol van általad kontrollált unit, és ilyenkor [Reaction]-je van, tehát válaszként vagy az opponent körében is kijátszható."
  },
  {
   "t": "Hunt",
@@ -663,6 +663,6 @@
   "t": "Show Off",
   "m": "\\[?Show\\sOff\\]?",
   "r": "832",
-  "d": "Kijátszáskor megmutathatod (reveal) a kulcsszó után megnevezett lapot a kezedből, vagy kiválaszthatod (pick) a boardon lévő friendly (általad controllált) lapjaid közül. A kártya más szövegei erre hivatkozhatnak."
+  "d": "Kijátszáskor megmutathatod (reveal) a kulcsszó után megnevezett lapot a kezedből, vagy kiválaszthatod (pick) a boardon lévő friendly (általad kontrollált) lapjaid közül. A kártya más szövegei erre hivatkozhatnak."
  }
 ]

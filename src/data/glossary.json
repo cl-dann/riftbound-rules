@@ -58,7 +58,7 @@
    ],
    [
     "806.3",
-    "Csak időzítési engedély, a kártya utasításain nem változtat. Az [Action] unit is csak a base-edre vagy egy általad controllált battlefieldre játszható (355.2.a)."
+    "Csak időzítési engedély, a kártya utasításain nem változtat. Az [Action] unit is csak a base-edre vagy egy általad kontrollált battlefieldre játszható (355.2.a)."
    ],
    [
     "806.4.b",
@@ -200,7 +200,7 @@
   "rule": "811",
   "kind": "Prerequisite keyword for the Hide Discretionary Action",
   "on": "Spells, Units, Gear",
-  "short": "A kártyát a kezedből vagy a Champion Zone-ból [A]-ért (1 bármilyen domainű Powerért) facedown (lefordítva) elrejtheted egy általad controllált battlefielden. A következő körtől [Reaction] időzítéssel kijátszhatod onnan, és a nyomtatott árát (base cost) nem kell kifizetned.",
+  "short": "A kártyát a kezedből vagy a Champion Zone-ból [A]-ért (1 bármilyen domainű Powerért) facedown (lefordítva) elrejtheted egy általad kontrollált battlefielden. A következő körtől [Reaction] időzítéssel kijátszhatod onnan, és a nyomtatott árát (base cost) nem kell kifizetned.",
   "points": [
    [
     "811.1.b",
@@ -250,7 +250,7 @@
    ],
    [
     "812.2",
-    "Egyetlen korábban kijátszott kártya az összes általad controllált Legion feltételét teljesíti."
+    "Egyetlen korábban kijátszott kártya az összes általad kontrollált Legion feltételét teljesíti."
    ]
   ],
   "stack": "Nem kell Legionönként külön kártya: egy kijátszott kártya az összes Legion abilityt működésbe hozza, és mindegyik [Text] külön érvényes (812.2)."
@@ -276,7 +276,7 @@
    ],
    [
     "813.3.a",
-    "Csak időzítési engedély. A [Reaction] unit is csak a base-edre vagy egy általad controllált battlefieldre játszható."
+    "Csak időzítési engedély. A [Reaction] unit is csak a base-edre vagy egy általad kontrollált battlefieldre játszható."
    ],
    [
     "357.1.a",
@@ -406,11 +406,11 @@
   "rule": "818",
   "kind": "Activated Ability keyword",
   "on": "Gear with the Equipment tag",
-  "short": "Az Equip után megadott ár (cost) kifizetésével ezt a geart egy általad controllált unithoz csatolod (attach).",
+  "short": "Az Equip után megadott ár (cost) kifizetésével ezt a geart egy általad kontrollált unithoz csatolod (attach).",
   "points": [
    [
     "818.1.c.2",
-    "Rövidítés: \"[Cost]: Attach this gear to a unit you control.\" A [Cost] az Equip kulcsszó után megadott ár. Enemy (opponent által controllált) unitra nem csatolható."
+    "Rövidítés: \"[Cost]: Attach this gear to a unit you control.\" A [Cost] az Equip kulcsszó után megadott ár. Enemy (opponent által kontrollált) unitra nem csatolható."
    ],
    [
     "818.1.b.1",
@@ -440,7 +440,7 @@
   "rule": "819",
   "kind": "Triggered Ability keyword and Permissive keyword",
   "on": "Gear with Equip abilities",
-  "short": "A gear [Reaction] időzítéssel is kijátszható (akár válaszként, az opponent körében is), és kijátszásakor automatikusan egy általad controllált unithoz csatolódik.",
+  "short": "A gear [Reaction] időzítéssel is kijátszható (akár válaszként, az opponent körében is), és kijátszásakor automatikusan egy általad kontrollált unithoz csatolódik.",
   "points": [
    [
     "819.1.d",
@@ -500,7 +500,7 @@
   "rule": "821",
   "kind": "Triggered Ability keyword",
   "on": "Units",
-  "short": "Amikor kijátszod ezt a unitot, választhatsz egy általad controllált Equipmentet (unitra csatolható geart), és ha kifizeted az Equip árát [A]-val (1 bármilyen domainű Powerrel) csökkentve, erre a unitra csatolod.",
+  "short": "Amikor kijátszod ezt a unitot, választhatsz egy általad kontrollált Equipmentet (unitra csatolható geart), és ha kifizeted az Equip árát [A]-val (1 bármilyen domainű Powerrel) csökkentve, erre a unitra csatolod.",
   "points": [
    [
     "821.1.c",
@@ -534,11 +534,11 @@
   "rule": "822",
   "kind": "Passive Ability keyword",
   "on": "Units",
-  "short": "A unit olyan battlefieldre is kijátszható, ahol van általad controllált unit, és ilyenkor [Reaction]-je van, tehát válaszként vagy az opponent körében is kijátszható.",
+  "short": "A unit olyan battlefieldre is kijátszható, ahol van általad kontrollált unit, és ilyenkor [Reaction]-je van, tehát válaszként vagy az opponent körében is kijátszható.",
   "points": [
    [
     "822.1.b",
-    "A helyszínhez elég, ha a battlefielden van általad controllált unit. Magát a battlefieldet nem kell controllálnod."
+    "A helyszínhez elég, ha a battlefielden van általad kontrollált unit. Magát a battlefieldet nem kell kontrollálnod."
    ],
    [
     "822.1.b",
@@ -766,7 +766,7 @@
    ],
    [
     "830.1.b.1",
-    "Enemy unitokkal elfoglalt és üres battlefieldre is kijátszható, nem kell controllálnod."
+    "Enemy unitokkal elfoglalt és üres battlefieldre is kijátszható, nem kell kontrollálnod."
    ],
    [
     "830.1.b.3",
@@ -814,7 +814,7 @@
   "rule": "832",
   "kind": "Passive Ability keyword",
   "on": "Cards",
-  "short": "Kijátszáskor megmutathatod (reveal) a kulcsszó után megnevezett lapot a kezedből, vagy kiválaszthatod (pick) a boardon lévő friendly (általad controllált) lapjaid közül. A kártya más szövegei erre hivatkozhatnak.",
+  "short": "Kijátszáskor megmutathatod (reveal) a kulcsszó után megnevezett lapot a kezedből, vagy kiválaszthatod (pick) a boardon lévő friendly (általad kontrollált) lapjaid közül. A kártya más szövegei erre hivatkozhatnak.",
   "points": [
    [
     "832.1.c",
