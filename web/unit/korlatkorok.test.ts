@@ -169,7 +169,8 @@ describe('3. kör: rejtett adat a pályás építőben megadott lapokból (108.4
     const st = (x: any) => x.r.items.find((i: any) => i.name === 'Relentless Pursuit').instr.map((i: any) => i.st);
     const ok = rp('bf0', 'b1');
     expect(st(ok)).toEqual(['executed', 'executed', 'executed']);
-    expect(ok.text).toMatch(/megkapja a képességet ebben a körben: .When I conquer, you may move me to my base\..; most nem hajtódik végre semmi/);
+    expect(ok.text).toMatch(/Shipyard Skulker megkapja a képességet ebben a körben: .When I conquer, you may move me to my base\..; most nem hajtódik végre semmi/);
+    expect(ok.text).not.toMatch(/Doran's Ring megkapja a képességet/);
     expect(st(rp('base', 'b1'))).toEqual(['negated', 'executed', 'executed']);
     expect(rp('bf0', 'b2').text).toMatch(/irányítója nem azonos a választott unitéval \("with the same controller"\)/);
   });
