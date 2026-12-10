@@ -1,6 +1,7 @@
-import json,re
-c=json.load(open('/home/claude/riftbound-rules/web/src/generated/cards.json'))
-R={x[0] for x in json.load(open('/home/claude/riftbound-rules/web/src/generated/rules.json'))}
+import json,re,os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')  # repository root, independent of the working directory
+c=json.load(open(os.path.join(ROOT,'web/src/generated/cards.json'),encoding='utf-8'))
+R={x[0] for x in json.load(open(os.path.join(ROOT,'web/src/generated/rules.json'),encoding='utf-8'))}
 iss=[]
 for x in c:
     s=x.get('sh') or ''

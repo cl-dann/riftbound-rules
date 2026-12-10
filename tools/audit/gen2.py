@@ -1,9 +1,10 @@
-import json,sys,re
+import json,sys,re,os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')  # repository root, independent of the working directory
 # Kompakt köteg: csak a megadott lapok, és a notes által hivatkozott szabályok szövege és példái
 K=int(sys.argv[1]); names=json.load(open(sys.argv[2])); n=int(sys.argv[3])
-c={x['n']:x for x in json.load(open('/home/claude/riftbound-rules/web/src/generated/cards.json'))}
-R={x[0]:x for x in json.load(open('/home/claude/riftbound-rules/web/src/generated/rules.json'))}
-G=json.load(open('/home/claude/riftbound-rules/src/data/glossary.json'))
+c={x['n']:x for x in json.load(open(os.path.join(ROOT,'web/src/generated/cards.json'),encoding='utf-8'))}
+R={x[0]:x for x in json.load(open(os.path.join(ROOT,'web/src/generated/rules.json'),encoding='utf-8'))}
+G=json.load(open(os.path.join(ROOT,'src/data/glossary.json'),encoding='utf-8'))
 kwrule={g['kw']:g['rule'] for g in G}
 L=lambda v: v if isinstance(v,list) else ([] if v in (None,'') else v)
 out=[]

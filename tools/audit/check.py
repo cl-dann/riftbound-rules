@@ -1,7 +1,8 @@
-import json,sys,re
+import json,sys,re,os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')  # repository root, independent of the working directory
 O=json.load(open(sys.argv[1]));C={c['name']:c for c in json.load(open(sys.argv[2]))};err=[]
 if not isinstance(O.get('checked'),int): err.append('checked missing')
-R={x['id'] for x in json.load(open('/home/claude/riftbound-rules/src/data/rules.json'))}
+R={x['id'] for x in json.load(open(os.path.join(ROOT,'src/data/rules.json'),encoding='utf-8'))}
 for n,v in (O.get('fixes') or {}).items():
     if n not in C: err.append('UNKNOWN: '+n);continue
     if not v.get('why'): err.append(n+': why missing')

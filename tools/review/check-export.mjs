@@ -1,6 +1,6 @@
 // Completeness of an exported card: every text the data files hold for the card has to be in its file.
 // The texts computed in the page (the generated "Működés lépésenként", "Melyik legenddel játszható", "Együtt működik") have no
-// data file; for those the section has to be there.
+// data file; for those only the section heading is checked, a lost section body is not detected.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 

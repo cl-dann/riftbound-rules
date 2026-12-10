@@ -5,10 +5,10 @@
   python3 rule.py -s "mistarget" -> search rule text/examples (case-insensitive), prints matching rule ids + text
   python3 rule.py -h3            -> list all 3-digit rule headings
 """
-import json,sys,re
+import json,sys,re,os
 # The rules contain characters that a Windows code page (pipe, redirect) cannot encode.
 sys.stdout.reconfigure(encoding='utf-8')
-R=json.load(open('data/rules.json',encoding='utf-8'))
+R=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','rules.json'),encoding='utf-8'))
 a=sys.argv[1:]
 if not a: print(__doc__); sys.exit()
 if a[0]=='-h3':

@@ -6,7 +6,9 @@ export function wrap(line, next = '') {
   const out = [];
   let rest = line;
   while (rest.length > WIDTH) {
-    let at = rest.lastIndexOf(' ', WIDTH);
+    // In name lists ("A; B, C; D") the break goes after a "; " so that no card name ("Rumble, Scrapper") is split.
+    const semi = rest.lastIndexOf('; ', WIDTH - 1);
+    let at = semi > WIDTH / 2 ? semi + 1 : rest.lastIndexOf(' ', WIDTH);
     if (at <= next.length) at = rest.indexOf(' ', WIDTH); // one word longer than the line
     if (at < 0) break;
     out.push(rest.slice(0, at));

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate a notes batch. Usage: python3 check_notes.py batches/batch_03_notes.json batches/batch_03_cards.json"""
-import json,sys
+import json,sys,os
 # Card names and notes contain characters that a Windows code page (pipe, redirect) cannot encode.
 sys.stdout.reconfigure(encoding='utf-8')
-R={r['id'] for r in json.load(open('data/rules.json',encoding='utf-8'))}
+R={r['id'] for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','rules.json'),encoding='utf-8'))}
 N=json.load(open(sys.argv[1],encoding='utf-8')); C=json.load(open(sys.argv[2],encoding='utf-8')) if len(sys.argv)>2 else None
 err=[]
 for name,notes in N.items():
