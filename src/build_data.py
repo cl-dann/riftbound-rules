@@ -1,8 +1,8 @@
 import json,re,collections,sys
 sys.path.insert(0,'.')
 from notes import NOTES
-C=json.load(open('data/cards.json'))
-R=json.load(open('data/rules.json'))
+C=json.load(open('data/cards.json',encoding='utf-8'))
+R=json.load(open('data/rules.json',encoding='utf-8'))
 def fix(s):
     if s is None: return None
     s=s.replace('▲','').replace('[OLD TEXT]','').replace('[NEW TEXT]','')
@@ -283,7 +283,7 @@ if 'patchnotes' in EXTRA:
             if r and (tr or r not in RID):
                 c['text']=('Tournament Rules ' if tr else '')+r+': '+c['text']; c['rule']=''
 out={'meta':META,'rules':[[r['id'],r['t'],r.get('ex',[])] for r in R],'topics':T,'general':GENERAL,'cards':cards,'extra':EXTRA}
-json.dump(out,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(out,open('data.json','w',encoding='utf-8',newline='\n'),ensure_ascii=False,separators=(',',':'))
 print('cards',len(cards),'topics',len(T),'bytes',len(json.dumps(out,ensure_ascii=False)))
 print('errata',sum(c['err'] is not None for c in cards),collections.Counter(c['err'] for c in cards if c['err'] is not None))
 print('banned',[c['n'] for c in cards if c['ban']]); print('future ban',[c['n'] for c in cards if c.get('banf')])

@@ -5,12 +5,12 @@
 // Bemenet: web/src/generated/cards.json és rules.json (npm run data vagy a pytest állítja elő). Futtatás: cd web && npm run synergy
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..', 'web');
 const GEN = join(WEB, 'src', 'generated');
-const { runnerImport } = await import(join(WEB, 'node_modules', 'vite', 'dist', 'node', 'index.js'));
+const { runnerImport } = await import(pathToFileURL(join(WEB, 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
 const { module: F } = await runnerImport(join(WEB, 'src', 'domain', 'synergy', 'features.ts'), { configFile: false, root: WEB, logLevel: 'error' });
 const cards = JSON.parse(readFileSync(join(GEN, 'cards.json'), 'utf8'));
 const rules = JSON.parse(readFileSync(join(GEN, 'rules.json'), 'utf8'));

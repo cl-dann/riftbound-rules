@@ -3,8 +3,9 @@
 // gyökérhez kötött "/assets/ hivatkozás. Futtatás: node scripts/check-dist.mjs (a web/dist-et nézi).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../web/dist/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../web/dist/', import.meta.url));
 const bad = [];
 const walk = (d) => readdirSync(d).forEach((f) => {
   const p = join(d, f);
