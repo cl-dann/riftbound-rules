@@ -9,6 +9,13 @@ import type { Card } from '../../domain/data/schema';
 import { refHash } from '../../domain/rules/refs';
 export const DOMS:Record<string,string>={R:'Fury',G:'Calm',B:'Mind',O:'Body',P:'Chaos',Y:'Order'};
 const SYMT:Record<string,[string,string]>={A:['A','Power, bármely domain'],C:['C','Power, a kártya saját domainje'],S:['Might','Might'],T:['Exhaust','Exhaust (a kártya kimerítése költségként)'],E:['Exhaust','Exhaust (a kártya kimerítése költségként)']};
+/** Where a missing Effect Text came from: a Core Rules example quoting it verbatim, the printed card, or a community source (marked as filled in) */
+function effNote(src:string){
+  const cr=/^Core Rules (.+)$/.exec(src);
+  if(cr)return 'Az Effect Text a hivatalos adatforrásból hiányzott; a szövegét a Core Rules '+esc(cr[1])+' példája szó szerint idézi.';
+  if(!/^https?:/.test(src))return 'Az Effect Text a hivatalos adatforrásból hiányzott, a nyomtatott lapról pótolva.';
+  return 'Az Effect Text a hivatalos adatforrásból hiányzott, közösségi forrásból pótolva: <a href="'+esc(src)+'">'+esc(src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a>.';
+}
 function cardText(t:string|null|undefined){
   if(!t)return '<p class="rem">Nincs szabályszöveg.</p>';
   return t.split('\n').map((line:string)=>{
@@ -79,7 +86,7 @@ export function cardHeadHTML(c:Card,tag:string){
   if(c.ban===1)h+='<div class="banbox">Ez a kártya '+(c.banNew?'a '+esc(BF.title)+' cikk szerint':'a Rules Hub szerint')+' tiltott a Constructed formátumban (érvényes: '+(c.banNew?c.banf:META.ban_updated)+'). A keresőben csak a "banned kártyák is" kapcsolóval jelenik meg.</div>';
   if(c.ban===2)h+='<div class="banbox">Ez a legend a Rules Hub szerint a 2v2 Constructed formátumban tiltott (lista frissítve: '+META.ban_updated+'). 1v1 Constructedben játszható.</div>';
   h+='<h3>'+(c.err!=null?'Jelenlegi szöveg (errata után)':'Kártyaszöveg')+'</h3><div class="ctext">'+cardText(c.txt)+'</div>';
-  if(c.eff)h+='<h3>Effect Text<span class="n">a felszerelt unit kapja meg, csak csatolva aktív (136)</span></h3><div class="ctext eff">'+cardText(c.eff)+'</div><p class="note">Az Effect Text a hivatalos adatforrásból hiányzott, közösségi forrásból pótolva: <a href="'+esc(c.effsrc||'')+'">'+esc((c.effsrc||'').replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a>.</p>';
+  if(c.eff)h+='<h3>Effect Text<span class="n">a felszerelt unit kapja meg, csak csatolva aktív (136)</span></h3><div class="ctext eff">'+cardText(c.eff)+'</div><p class="note">'+effNote(c.effsrc||'')+'</p>';
   if(c.sh)h+='<div class="short"><b>Röviden</b>'+glossify(esc(c.sh))+'<small>Egyszerűsített összefoglaló, nem hivatalos. A pontos szabályok lent.</small></div>';
   if(c.err!=null){
     const a=META.articles[c.err];

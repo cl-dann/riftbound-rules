@@ -1,0 +1,364 @@
+{
+ "fixes": {
+  "Cannon Barrage": {
+   "notes": [
+    [
+     "355.10.d,355.5.a",
+     0,
+     "\"All enemy units in combat\": nincs target, a spell feltétel alapján hat. Deflect és \"can't be chosen\" nem véd ellene."
+    ],
+    [
+     "740.2.c",
+     0,
+     "Csak azokra az enemy unitokra hat, amelyek a resolve-kor olyan battlefielden állnak, ahol combat zajlik, és Attacker vagy Defender jelölésük van. Combaton kívül kijátszva nem csinál semmit."
+    ],
+    [
+     "319.8,323.2.a,740.2.c",
+     1,
+     "A combat kezdete után érkezett unit az érkezés utáni cleanupban megkapja a controllere jelölését (Attacker vagy Defender). Mire a spell resolve-ol, már combatban van, a spell őt is sebzi."
+    ],
+    [
+     "143.2.b,468.1.a.1",
+     1,
+     "A 2 damage a Combat Cleanupig a unitokon marad, a combat damage hozzáadódik. Akit a spell megöl, az a combat damage kiosztásakor már nincs ott, nem sebez."
+    ],
+    [
+     "429.5.c",
+     0,
+     "A cleanupban meghaló unitok megölése a spellnek és neked számít be, a \"when you kill a unit with a spell\" jellegű effectekhez."
+    ]
+   ]
+  },
+  "Card Sharp": {
+   "notes": [
+    [
+     "187.5,184.1",
+     0,
+     "A Gold token exhausted lép be, a saját Exhaust költségű abilityje abban a körben nem használható."
+    ],
+    [
+     "355.10.e",
+     1,
+     "Senki nem target. Hogy a játékosok mikor döntenek a Gold kéréséről, az nyitott kérdés (lásd lent)."
+    ],
+    [
+     "383.3.a",
+     2,
+     "Nyitott kérdés: a \"you and each opponent may\" az effect eleji \"you may\"-nek számít-e? 1. értelmezés: igen, a döntés a chainre tételkor születik (383.3.a). Eredmény: mindenki a finalizáláskor dönt, a resolve előtt. 2. értelmezés: nem, mert az ellenfél is dönt, a 383.3.a csak a forrás irányítóját nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ],
+    [
+     "182,183",
+     1,
+     "Az opponent játssza ki és kontrollálja a Gold tokenjét (182); a token ownere a Card Sharp controllere (183). 1v1-ben a legjobb eset neked 2 Gold, neki 1."
+    ],
+    [
+     "185.2.a",
+     1,
+     "A tokeneket kijátsszák (play), ezért a gear kijátszására figyelő triggerek lefutnak rájuk."
+    ]
+   ]
+  },
+  "Clairvoyance": {
+   "short": "Megnézed a Main Deck felső 5 lapját, bármennyit a pakli aljára teszel, a többit tetszőleges sorrendben visszarakod, majd húzol 2-t. [Reaction]: az ellenfél körében is kijátszható, ha valami a chainen van (válaszként) vagy showdown alatt.",
+   "notes": [
+    [
+     "437.1.a",
+     0,
+     "Predict 5: megnézed a felső 5 lapot, bármennyit recycle-ölsz közülük, a többit tetszőleges sorrendben visszateszed a deck tetejére. Utána a 2 lapot már az így elrendezett deckből húzod."
+    ],
+    [
+     "417.5",
+     0,
+     "A recycle-ölt lapok véletlen sorrendben kerülnek a Main Deck aljára."
+    ],
+    [
+     "437.4,437.4.a,414.4",
+     0,
+     "Ha 5-nél kevesebb lap van a deckben, annyit nézel meg, amennyi van, Burn Out nélkül. A Draw 2 viszont Burn Outot okoz, ha nem marad elég lap."
+    ],
+    [
+     "813.1.c.1,312.2",
+     0,
+     "[Reaction]: Closed State-ben bármelyik játékos körében kijátszható, így az ellenfél körében is, ha valami a chainen van (válaszként) vagy showdown alatt. Chain nélkül az ellenfél körében nincs priorityd (312.2)."
+    ],
+    [
+     "370.1.c.1",
+     1,
+     "A Predict \"look at\" típusú megnézés, ezért kiváltja az \"as you look at me\" replacement effecteket a megnézett lapokon (például Nocturne, Horrifying)."
+    ]
+   ]
+  },
+  "Brutal Hunter": {
+   "short": "3 Energyért, a saját Main Phase-edben, showdownon kívül Empowered lesz: +2 Mightot kap, és battlefieldről battlefieldre is mozoghat. Az Empower nem exhaustolja, így ha ready, ugyanabban a körben még léphet. Ha elveszíti az állapotot vagy lekerül, mindkettő megszűnik."
+  },
+  "Bushwhack": {
+   "notes": [
+    [
+     "811.1.b,811.6",
+     0,
+     "Hide: a saját körödben, Neutral Open State-ben (showdownon kívül, 411.1.a) [A]-ért facedown tehető egy általad kontrollált battlefieldre, ahol még nincs facedown lapod. A következő körtől [Reaction]-t kap és a base cost nélkül kijátszható, akár az opponent körében is."
+    ],
+    [
+     "811.1.d.2,355.5.a",
+     1,
+     "A spell semmit nem választ: a \"friendly units\" feltétel alapján hat, a Gold pedig létrejön. Ezért facedown-ból kijátszva sincs battlefieldhez kötött target, és mistargetelni sem lehet."
+    ],
+    [
+     "369.3,317.2.c",
+     1,
+     "Az \"enter ready\" replacement effect, amely a resolve-tól a kör végéig él. Csak az ezután belépő friendly unitokra hat, token unitokra is. A már boardon lévő exhausted unitokat nem readyzi."
+    ],
+    [
+     "155,811.3",
+     0,
+     "Kézből, teljes costért csak a saját körödben, showdownon kívül játszható ki. Ha előbb unitot játszol ki, az még exhausted lép be, a sorrend számít."
+    ],
+    [
+     "187.5,184.1",
+     1,
+     "A Gold gear token a base-be kerül és exhausted lép be. Az abilityje Exhaust costot kér, ezért abban a körben még nem ad Powert."
+    ]
+   ]
+  },
+  "Bushwhack Trap": {
+   "notes": [
+    [
+     "830.1.b,830.1.b.1",
+     0,
+     "Deploy: bármelyik battlefieldre kijátszható és ott marad. Ha egy opponent holdol itt, meghal."
+    ],
+    [
+     "811.1.b",
+     0,
+     "Alapból battlefieldenként egy facedown lapod lehet. A Trap mellett egy második is elrejthető ugyanoda, a szokásos [A] costért, a saját körödben."
+    ],
+    [
+     "811.1.b,323.6.a",
+     1,
+     "Az engedély csak addig él, amíg te (vagy egy ally) kontrollálod a battlefieldet. Ha elveszíted a kontrollt, a cleanup minden ott lévő Hidden lapodat a trashbe teszi."
+    ],
+    [
+     "107.3.b.1,107.3.b.2",
+     1,
+     "Ha a Trap elhagyja a boardot, miközben két facedown lapod van itt, a férőhely visszaesik 1-re, és a 107.3.b.2 szerint a többletet a Facedown Zone controllerének a trashbe kell tennie."
+    ],
+    [
+     "148.1.a.3",
+     0,
+     "Gearként célozható és megölhető, az opponent így spellel is megszüntetheti az extra helyet."
+    ]
+   ]
+  },
+  "Carrion Dredger": {
+   "notes": [
+    [
+     "808.1.c,808.1.d.2",
+     0,
+     "[Deathknell]: \"When I die\" trigger. Még azelőtt chain-re kerül, hogy a unit a trashbe menne, lehet rá reagálni, és akkor is resolve-ol, ha a unit már nincs a boardon."
+    ],
+    [
+     "808.1.d,808.1.d.1,428.2.a",
+     0,
+     "Nem triggerel, ha a unit nem a trashbe kerül: banish, kézbe vétel, recycle. Ha a halálát replacement effect lecseréli, a már chainre került trigger lekerül a chainről, nem fut le (808.1.d.1)."
+    ],
+    [
+     "187.7,185.2.d",
+     0,
+     "A Bird token 1 Mightú, domain nélküli unit Bird taggel és [Deflect]-tel. A base-edbe érkezik, exhausted."
+    ],
+    [
+     "186.1",
+     0,
+     "A token megszűnik, ha kézbe, deckbe vagy trashbe kerülne."
+    ],
+    [
+     "133.8.a",
+     1,
+     "A Dredger Mech tagű, Rumble, Hotheaded mellett Assaultot kap. A Bird token kifizetheti a Stalking Wolf kiegészítő költségét."
+    ]
+   ]
+  },
+  "Chakram Dancer": {
+   "notes": [
+    [
+     "822.1.b,813.1.c.1",
+     0,
+     "[Ambush]: olyan battlefieldre is kijátszható, ahol van unitod, és amíg ilyen helyre játszod, [Reaction]-je van: Closed State-ben, bárki körében, combat közben is lejöhet. Base-be játszva nincs [Reaction]-je."
+    ],
+    [
+     "466.2.c.3.a,323.2.a",
+     0,
+     "Folyó combatba érkezve a következő cleanupban megkapja a controllere szerinti Attacker vagy Defender designationt, tehát a Mightja beleszámít a combat damage-be."
+    ],
+    [
+     "355.5.a",
+     0,
+     "A play effect nem targetel, az ott lévő összes többi unitod megkapja a [Shield]-et."
+    ],
+    [
+     "814.1.c,814.2,814.3",
+     0,
+     "A [Shield] csak defender uniton ad +1 Mightot, és a meglévő Shield értékhez hozzáadódik. Támadáskor kijátszva a +1 Might nem jár, mert nem defenderek; a Shield viszont megvan rajtuk, a rá hivatkozó hatások látják (814.3)."
+    ],
+    [
+     "359.3.f.2,359.3.e.12",
+     0,
+     "A \"here\" a resolve-kor dől el. Ha a Dancer addigra elhagyta a boardot, az instruction ignorálódik."
+    ]
+   ]
+  },
+  "Chemtech Cask": {
+   "short": "Amikor az ellenfél körében kijátszol egy spellt, exhaustolhatod a Caskot, és kapsz egy exhausted Gold gear tokent. Mivel a Cask exhaustolódik, egy újabb Goldhoz előbb ready állapotba kell kerülnie. Ha a spellt counterelik, a trigger nem triggerel, arra nincs Gold.",
+   "notes": [
+    [
+     "420.4.a,420.4.a.1",
+     0,
+     "A trigger akkor triggerel, amikor a spell resolve-olt. Ha a spellt counterelik, nincs Gold."
+    ],
+    [
+     "806.1.c.1,813.1.c.1",
+     1,
+     "Az opponent körében csak [Action] vagy [Reaction] spellt tudsz kijátszani, ezért a Cask csak ilyen lapokkal működik."
+    ],
+    [
+     "359.3.e.10",
+     1,
+     "Ha a spell minden targetje illegális lett, a spell hatás nélkül resolve-ol, de kijátszottnak számít, a Cask triggerel."
+    ],
+    [
+     "383.3.a,383.3.b,415.4",
+     0,
+     "Az exhaust a trigger costja, a finalizáláskor fizeted. Exhausted Cask nem tud fizetni, ezért egy opponent körben csak akkor ad újabb Goldot, ha közben valami readyzi."
+    ],
+    [
+     "187.5,415.4",
+     1,
+     "A Gold exhausted lép be. Mivel a saját abilityjének costja az exhaust, csak akkor használható, ha már ready lett."
+    ],
+    [
+     "315.1.b",
+     0,
+     "A Cask és a Gold is a saját Awaken Phase-edben lesz újra ready."
+    ]
+   ]
+  },
+  "Charm": {
+   "notes": [
+    [
+     "355.10,355.9.b",
+     0,
+     "Az enemy unit target, base-ben és battlefielden is választható. Saját unitot nem mozgathatsz vele."
+    ],
+    [
+     "355.4,355.4.a",
+     0,
+     "A célt te választod kijátszáskor: bármely érvényes location a unit jelenlegi helyén kívül. Ganking nélkül is mehet battlefieldről battlefieldre."
+    ],
+    [
+     "323.6",
+     1,
+     "A gyakorlatban a cél a unit saját base-e vagy egy battlefield. Más játékos base-éből a cleanup úgyis visszarecallolná a controllere base-ébe."
+    ],
+    [
+     "412.4,421.1,383.3.a",
+     0,
+     "A Move-ért te vagy a felelős, a \"when you move an enemy unit\" triggereid lefutnak. A unit saját \"when I move\" triggere is lefut, az ellenfél irányításával."
+    ],
+    [
+     "190.3.a.1,466.2.c.1",
+     1,
+     "Ha olyan battlefieldre mozgatod, amit a controllere nem kontrollál, a unit Contested státuszt tesz rá. A te battlefieldedre húzva ő lesz az attacker, te a defender."
+    ],
+    [
+     "359.3.e.2",
+     0,
+     "Ha a resolve-ra a unit már nem enemy vagy elhagyta a boardot, illegális target, a spell nem csinál semmit."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ]
+   ]
+  },
+  "Cithria of Cloudfield": {
+   "notes": [
+    [
+     "420.4.a",
+     0,
+     "Akkor triggerel, amikor a másik unit kijátszása befejeződött, vagyis a unit már a boardon van."
+    ],
+    [
+     "185.2.a",
+     1,
+     "A unit tokeneket is kijátszod (play), ezért a token unitok is kiváltják."
+    ],
+    [
+     "427.1.b.1,702.3",
+     0,
+     "Egy uniton egyszerre egy buff lehet. Ha Cithria már buffolt, a további triggerek nem csinálnak semmit."
+    ],
+    [
+     "384.2",
+     0,
+     "Cithriának a boardon kell lennie, amikor a másik unit belép. A Cithria előtt kijátszott unitokra nem triggerel utólag."
+    ],
+    [
+     "383.4.a.4",
+     0,
+     "Ez nem play effect, mert más kártya kijátszására triggerel."
+    ]
+   ]
+  },
+  "Chronobreak": {
+   "notes": [
+    [
+     "204.2.a,356.2.a.1,355.1",
+     1,
+     "A Power fizetése mandatory additional cost, de az összeg szabad, 0 is lehet. Az összeget és a unitokat a finalizáláskor rögzíted, utólag nem módosítható."
+    ],
+    [
+     "355.5,355.10",
+     1,
+     "A banishelt unitok targetek: pontosan annyi általad kontrollált unitot kell választani, amennyi Powert fizettél."
+    ],
+    [
+     "124,124.1",
+     0,
+     "A visszajátszott unit új objektum: a damage, a buff, a \"this turn\" hatások és az Empowered státusz lekerül róla."
+    ],
+    [
+     "186.1",
+     1,
+     "Token unitot nem érdemes választani: a Banishmentbe kerülve a token azonnal megszűnik létezni, ezért nincs mit visszajátszani, a rá fizetett Power elveszett."
+    ],
+    [
+     "719.5,436.4.b",
+     0,
+     "A banishelt unitról az Equipment leválik és azon a locationön marad, ahol a unit állt. A visszatérő unitra nem kerül vissza magától."
+    ],
+    [
+     "356.1.b.1,356.1.b.3",
+     0,
+     "\"Ignoring its cost\": az Energy és a Power cost is nulla. Optional additional cost (például Accelerate) ettől még kifizethető, különben a unit exhausted lép be."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ],
+    [
+     "103.3.d,103.3.d.1,103.3.d.2",
+     0,
+     "Signature lap: a deckben összesen legfeljebb 3 Signature kártya lehet, és mindnek a legend Champion tagjét (Ekko) kell viselnie."
+    ],
+    [
+     "420.3.a,420.3.b,358.4",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése (420.3)? A Chronobreak a banishelt unitokat a saját resolve-ja közben játssza vissza. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a unitok a lap szövege szerint visszakerülnek. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: [Reaction] nélküli unit ilyenkor nem játszható ki, a banishelt unitok nem térnek vissza. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  }
+ },
+ "note": "2026-12-10 card review round 1, cards 0120-0159: corrections from the content audit"
+}

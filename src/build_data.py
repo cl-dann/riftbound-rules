@@ -77,7 +77,7 @@ for c in cards:
     fn=c['_fn']
     if fn in EFF:
         e=EFF[fn]
-        if e.get('effect'): c['eff']=e['effect']; c['effsrc']=e.get('source') or ''
+        if e.get('effect'): c['eff']=e['effect']; c['effsrc']=('Core Rules '+e['rule']) if e.get('rule') else (e.get('source') or '')  # a Core Rules quote is an official source
         d=e.get('top_text_diff') or ''
         if d.startswith('Equip cost is [A]') and c['txt']: c['txt']=c['txt'].replace('[Equip] [C] ([C]:','[Equip] [A] ([A]:')
         if 'lacks brackets' in d and c['txt'] and '[Equip]' not in c['txt']: c['txt']=c['txt'].replace('Equip [C]','[Equip] [C]',1)

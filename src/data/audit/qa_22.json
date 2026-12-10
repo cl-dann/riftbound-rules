@@ -1,0 +1,209 @@
+{
+ "qa": {
+  "Cannon Barrage": [
+   [
+    "Kire hat pontosan?",
+    "Minden ellenséges unitra, amely a resolve-kor olyan battlefielden áll, ahol combat zajlik, és van Attacker vagy Defender jelölése. Targetje nincs.",
+    "355.10.d,740.2.c"
+   ],
+   [
+    "Mi történik, ha combaton kívül játszom ki?",
+    "Nem csinál semmit.",
+    "740.2.c"
+   ],
+   [
+    "Hat a combat közben érkezett unitra?",
+    "Igen: az érkezés utáni cleanupban jelölést kap, így a resolve-kor már combatban van, a spell őt is sebzi.",
+    "319.8,323.2.a,740.2.c"
+   ],
+   [
+    "Az így megölt unit még sebez a combatban?",
+    "Nem, a damage kiosztásakor már nincs ott. A túlélőkön a 2 damage a Combat Cleanupig megmarad.",
+    "143.2.b,468.1.a.1"
+   ]
+  ],
+  "Card Sharp": [
+   [
+    "Mikor dől el, hogy kérek-e Goldot?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a döntés a chainre tételkor születik (383.3.a). Eredmény: mindenki a finalizáláskor dönt, a resolve előtt. 2. értelmezés: nem, mert az ellenfél is dönt, a 383.3.a csak a forrás irányítóját nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "383.3.a"
+   ],
+   [
+    "Mennyi Goldot kap az ellenfél?",
+    "Ő játssza ki és kontrollálja a tokent (182). 1v1-ben a legjobb eset neked 2 Gold, neki 1.",
+    "182,183"
+   ],
+   [
+    "Használható a Gold azonnal?",
+    "Nem, exhausted lép be, a saját Exhaust costú abilityje abban a körben nem használható.",
+    "187.5,184.1"
+   ]
+  ],
+  "Clairvoyance": [
+   [
+    "Mikor játszható ki?",
+    "A saját körödben, amikor priorityd van; az ellenfél körében válaszként, ha valami a chainen van, vagy showdown alatt.",
+    "813.1.c.1,312.2"
+   ],
+   [
+    "Mikor húzok a Predict után?",
+    "Utána, az így elrendezett deckből húzol 2-t. A recycle-ölt lapok véletlen sorrendben mennek az aljára.",
+    "437.1.a,417.5"
+   ],
+   [
+    "Mi van, ha kevés lap van a deckben?",
+    "Annyit nézel meg, amennyi van, Burn Out nélkül. A Draw 2 viszont Burn Outot okozhat.",
+    "437.4,437.4.a,414.4"
+   ]
+  ],
+  "Bushwhack": [
+   [
+    "Miért érdemes unit előtt kijátszani?",
+    "Csak az ezután belépő saját unitokra hat (tokenekre is), a már kint lévő exhausted unitokat nem readyzi.",
+    "369.3,317.2.c"
+   ],
+   [
+    "Mikor játszható kézből, és mikor facedown?",
+    "Kézből a saját körödben, showdownon kívül. Hide: 1 Powerért facedown egy általad kontrollált battlefielden, a következő körtől Reactionként ingyen.",
+    "811.3,811.1.b"
+   ],
+   [
+    "Kell targetet választani?",
+    "Nem, semmit nem választ, ezért facedown-ból kijátszva sincs battlefieldhez kötött target.",
+    "811.1.d.2,355.5.a"
+   ],
+   [
+    "Ad azonnal Powert a Gold token?",
+    "Nem, exhausted lép be, az abilityje pedig Exhaust costot kér.",
+    "187.5,184.1"
+   ]
+  ],
+  "Bushwhack Trap": [
+   [
+    "Hova játszható ki, és mikor hal meg?",
+    "Csak battlefieldre, bármelyikre. Ha egy ellenfél ott holdol, meghal.",
+    "830.1.b,830.1.b.1"
+   ],
+   [
+    "Hány lapot rejthetek el azon a battlefielden?",
+    "Kettőt egy helyett, amíg te vagy egy ally kontrollálja. A második is a szokásos 1 Power costért, a saját körödben.",
+    "811.1.b"
+   ],
+   [
+    "Mi történik, ha elveszítem a battlefield kontrollját?",
+    "A cleanup minden ott lévő Hidden lapodat a trashbe teszi.",
+    "323.6.a"
+   ],
+   [
+    "Megszüntetheti az ellenfél a Trapet?",
+    "Igen, gearként célozható és megölhető. Ha két facedown lapod mellett lekerül, a többlet a trashbe megy.",
+    "148.1.a.3,107.3.b.2"
+   ]
+  ],
+  "Carrion Dredger": [
+   [
+    "Mikor kapom a Bird tokent?",
+    "Amikor a Dredger meghal, exhausted a base-edbe. A trigger akkor is resolve-ol, ha a Dredger már nincs a boardon.",
+    "808.1.c,808.1.d.2,187.7,185.2.d"
+   ],
+   [
+    "Mikor nem triggerel a Deathknell?",
+    "Ha a unit nem a trashbe kerül (banish, kézbe vétel, recycle), nem triggerel. Ha replacement effect cseréli le a halálát, a trigger lekerül a chainről, nem fut le.",
+    "808.1.d,808.1.d.1,428.2.a"
+   ],
+   [
+    "Mit tud a Bird token?",
+    "1 Might, Bird tag, Deflect. Ha kézbe, deckbe vagy trashbe kerülne, megszűnik.",
+    "187.7,186.1"
+   ]
+  ],
+  "Chakram Dancer": [
+   [
+    "Hova és mikor játszható ki Ambushsal?",
+    "Olyan battlefieldre, ahol van unitod, Reactionként, bárki körében, combat közben is. Base-be játszva nincs Reactionje.",
+    "822.1.b,813.1.c.1"
+   ],
+   [
+    "Kik kapnak Shieldet?",
+    "Az ott álló összes többi saját unit, target nélkül, erre a körre.",
+    "355.5.a"
+   ],
+   [
+    "Támadáskor kijátszva ér valamit?",
+    "A +1 Might nem jár, mert nem defenderek. A Shield viszont megvan rajtuk, és a rá hivatkozó hatások (például Armored Tusker) látják.",
+    "814.1.c,814.2,814.3"
+   ],
+   [
+    "Beleszámít a Dancer a folyó combatba?",
+    "Igen, a következő cleanupban megkapja az Attacker vagy Defender jelölést, így a Mightja számít.",
+    "466.2.c.3.a,323.2.a"
+   ]
+  ],
+  "Charm": [
+   [
+    "Kit mozgathatok, és hova?",
+    "Egy ellenséges unitot, base-ben vagy battlefielden állót, bármely érvényes helyre a mostanin kívül. Saját unitot nem.",
+    "355.10,355.9.b,355.4"
+   ],
+   [
+    "Mi történik, ha a saját battlefieldemre húzom?",
+    "Contested lesz, ő az attacker, te a defender.",
+    "190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Kinek futnak a Move triggerei?",
+    "A te \"when you move\" triggereid lefutnak, mert a Move-ért te felelsz. A unit saját \"when I move\" triggere is lefut, az ellenfél irányításával.",
+    "412.4,421.1,383.3.a"
+   ],
+   [
+    "Kell hozzá Ganking a battlefieldek közti mozgatáshoz?",
+    "Nem, Ganking nélkül is mehet battlefieldről battlefieldre.",
+    "355.4.a"
+   ]
+  ],
+  "Cithria of Cloudfield": [
+   [
+    "Triggerel unit tokenre is?",
+    "Igen, a tokeneket is kijátszod, ezért kiváltják.",
+    "185.2.a"
+   ],
+   [
+    "Nő tovább a buff több triggernél?",
+    "Nem, egy uniton egyszerre egy buff lehet, a további triggerek nem csinálnak semmit.",
+    "427.1.b.1,702.3"
+   ],
+   [
+    "Mikor kell a boardon lennie Cithriának?",
+    "Amikor a másik unit belép. A Cithria előtt kijátszott unitokra nem triggerel utólag.",
+    "384.2"
+   ]
+  ],
+  "Chronobreak": [
+   [
+    "Mennyi Powert fizethetek, és mit jelent?",
+    "Szabad összeg, 0 is lehet. Annyi saját unitot választasz, amennyi Powert fizettél, mindkettőt kijátszáskor rögzíted.",
+    "204.2.a,356.2.a.1,355.1,355.5,355.10"
+   ],
+   [
+    "Milyen állapotban jön vissza a unit?",
+    "Új objektumként: damage, buff, this turn hatások és Empowered nélkül, a kijátszási képessége újra lefut.",
+    "124,124.1"
+   ],
+   [
+    "Érdemes tokent választani?",
+    "Nem, a token Banishmentbe kerülve megszűnik, nincs mit visszajátszani, a Power elveszett.",
+    "186.1"
+   ],
+   [
+    "Mi lesz a unit Equipmentjével?",
+    "Leválik és a helyén marad, a visszatérő unitra nem kerül vissza magától.",
+    "719.5,436.4.b"
+   ],
+   [
+    "Biztosan visszajönnek a banishelt unitok?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a unitok visszakerülnek. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: [Reaction] nélküli unit ilyenkor nem játszható ki, nem tér vissza. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4"
+   ]
+  ]
+ }
+}

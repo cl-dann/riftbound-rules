@@ -86,7 +86,7 @@ async function exportCard(c) {
   const shown = new Set(top.map((x) => x[0])); const by = new Map();
   for (const [name, why, r] of await p.evaluate(readSynergy)) if (!shown.has(name)) { const k = why + (r ? ' (' + r + ')' : ''); by.set(k, [...(by.get(k) || []), name]); }
   const raw = (title, t) => (t ? title + ':\n' + t + '\n\n' : '');
-  return c.n + '\n\n' + raw('HIVATALOS SZÖVEG (txt)', c.txt || 'nincs szabályszöveg') + raw('HIVATALOS EFFECT TEXT (eff)', c.eff) + raw('NYOMTATOTT SZÖVEG ERRATA ELŐTT (old)', c.old)
+  return c.n + '\n\n' + raw('HIVATALOS SZÖVEG (txt)', c.txt || 'nincs szabályszöveg') + raw(/^https?:/.test(c.effsrc || '') ? 'PÓTOLT EFFECT TEXT (eff, közösségi forrás: ' + c.effsrc + ')' : 'HIVATALOS EFFECT TEXT (eff' + (c.effsrc ? ', ' + c.effsrc : '') + ')', c.eff) + raw('NYOMTATOTT SZÖVEG ERRATA ELŐTT (old)', c.old)
     + 'A KÁRTYA-ABLAK SZÖVEGE:\n' + page.trim() + '\n'
     + (by.size ? '\nEGYÜTT MŰKÖDIK, A TOVÁBBI LAPOK (Több gomb, minden legend), okonként:\n' + [...by].map(([k, v]) => '- ' + k + ' [' + v.length + ' lap] ' + v.join('; ')).join('\n') + '\n' : '');
 }
