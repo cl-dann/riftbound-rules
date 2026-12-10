@@ -57,6 +57,8 @@ export type ChainItem = {
   hit?: string[]; flL?: boolean; fl2?: boolean; mp?: Record<string, string>; raiseBase?: string | null; paid?: boolean; kwSrc?: string | null; mSrc?: string | null;
   /** Move destination per target, chosen when the item is played (355.4); null: no valid destination then */
   destAt?: Record<string, string | null>; endTrig?: boolean;
+  /** "all enemy units at a battlefield, then move your unit there" (Stormbringer): the chosen battlefield */
+  atBf?: string;
   coNote?: string; zAmongCard?: string | null; zNone?: boolean; zRunes?: number | null; zRuneId?: string; zRuneD?: string; basedVal?: Record<number, unknown>; zRev?: string; zLastT?: string; zLastN?: string; zGuess?: string; zBurn?: string[]; zAmongDone?: boolean; zTop?: string; zLook?: string[]; zEach?: Record<string, string>;
   zEachTop?: Record<string, string>; zDisc?: string; zDivine?: boolean; zKeep?: Set<string>; dl?: boolean;
 };

@@ -123,15 +123,17 @@ export const isPermC=(c:CardLike|null|undefined)=>c&&(c.t==='Unit'||c.t==='Gear'
 export const OV_ACTS=[['kill','kill'],['dmg','damage N'],['base','move to base'],['move','move (cél a lépésnél)'],['hand','return to hand'],['banish','banish'],['recall','recall'],['stun','stun'],['buff','buff'],['might','Might módosítás N'],['ready','ready'],['exhaust','exhaust'],['control','gain control'],['attach','attach'],['detach','detach'],['draw','draw N'],['channel','channel N'],['discard','discard N'],['counter','counter'],['choose','választás (célpont kijelölése)'],['none','semmi'],['other','nem követett hatás']];
 export const OV_LBL:Record<string,string>=Object.fromEntries(OV_ACTS);
 export const OV_N=new Set(['dmg','draw','might','channel','discard']);
+/** "then move your unit there" (Stormbringer): "your unit" is the unit chosen by the earlier instruction, so the move is linked (359.3.e.14) */
+const YOUR_UNIT=/\bmove your unit there\b/i;
 export function interp(s:{ov?:Record<number,InstrOv|null>},inf:Partial<StepInfo>):Instr[]{const eff=inf.eff||'';const list=inf.list||[];
   let INS=splitInstr(eff).map(t=>({t,n:phrasesTxt(t).length}));
   if(INS.reduce((x,y)=>x+y.n,0)!==list.length)INS=[{t:eff,n:list.length}];
   let k=0;return INS.map((x,xi)=>{const tis:number[]=[];for(let q=0;q<x.n;q++)tis.push(k++);
-    const det=actOfCard(x.t,inf.c&&inf.c.n);const dir=DIRECT_RE.test(x.t);const detLk=xi>0&&(dir||LINK_RE.test(x.t.replace(/\bits (?:own )?(?:base(?! Might)|location)\b/ig,'')));
+    const det=actOfCard(x.t,inf.c&&inf.c.n);const dir=DIRECT_RE.test(x.t);const detLk=xi>0&&(dir||YOUR_UNIT.test(x.t)||LINK_RE.test(x.t.replace(/\bits (?:own )?(?:base(?! Might)|location)\b/ig,'')));
     const ov=(s.ov&&s.ov[xi])||null;const act=ov&&ov.k?Object.assign({},det,{k:ov.k,n:ov.n!=null?ov.n:(det.n!=null?det.n:1)}):det;
     const lk=xi>0&&(ov&&ov.lk!=null?!!ov.lk:detLk);
     const unsure:string[]=[];if(!(ov&&ov.k)&&det.k==='other')unsure.push('a műveletet nem ismerem fel, az elemzés nem követi');
     if(!(ov&&ov.k)&&det.unsure)unsure.push(det.unsure);
-    if(!(ov&&ov.lk!=null)&&detLk&&!dir)unsure.push('a linked kapcsolatot csak névmásból ("it", "its") következtetem');
+    if(!(ov&&ov.lk!=null)&&detLk&&!dir&&!YOUR_UNIT.test(x.t))unsure.push('a linked kapcsolatot csak névmásból ("it", "its") következtetem');
     return {t:x.t,n:x.n,tis,det,act,lk,detLk,dir,manual:!!(ov&&(ov.k||ov.lk!=null)),unsure,st:'',ref:'',why:''};});}
 

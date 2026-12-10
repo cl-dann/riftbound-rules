@@ -30,7 +30,7 @@ export function installExecute(X: EngineCtx) {
     case 'hand':case 'banish':X.story.push(Art(srcName)+' lefut: '+ob.name+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül':'banishelődik')+'.');X.leaveTrigs(v,false);X.leaveBoard(v,act.k);parts.push(esc(ob.name)+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül (056.2)':'banishelődik')+'.');refs.push(act.k==='hand'?'056.2':'428');return;
     case 'recall':{if(ob.loc==='base'&&ob.baseOf===ob.ctrl){parts.push(esc(ob.name)+' már a base-ben van.');return 'neg';}ob.loc='base';ob.baseOf=ob.ctrl;Object.values(X.O).forEach((g)=>{if(g.on===v)g.loc='base';});X.EV.push({k:'recall',id:v,name:ob.name});parts.push(esc(ob.name)+' visszakerül a base-be (recall, nem Move, 457).');refs.push('457');X.story.push(Art(srcName)+' lefut: '+ob.name+' recall-olódik a base-be.');return;}
     case 'base':return X.moveObj(v,'base',parts,refs,srcName,/\bto your base\b/i.test(act.t||'')?it.pl:undefined);
-    case 'move':{let to=it.dest;
+    case 'move':{let to=it.dest||(it.atBf&&/\bthere\b/i.test(act.t||'')?it.atBf:undefined);
       /* "Then, choose an opponent. They move a unit they control to the same battlefield." (Call to Battle): the chosen player moves a unit
          of their own; the linked object of the earlier instruction does not move again */
       if(/^they move (?:a|an|up to \w+) [^.]*\bthey control\b/i.test(act.t||'')){parts.push('"'+esc(act.t||'')+'": a választott játékos a saját unitját mozgatja; ezt az elemzés nem modellezi, a korábban mozgatott unit a helyén marad.');return;}
@@ -49,7 +49,7 @@ export function installExecute(X: EngineCtx) {
     case 'dmg':case 'dmgM':{let n=act.k==='dmg'?act.n:null;
       if(act.k==='dmgM'&&act.who==='linked'&&it.soM!=null&&/\bshowed off\b|\bthat unit's Might\b/i.test(act.t||'')){n=+it.soM;parts.push('A Show Off-olt unit ('+esc(it.soName)+') Mightja a finalizáláskor: '+n+'; a későbbi változás nem számít (832.1.d, 832.1.d.1).');refs.push('832.1.d','832.1.d.1');}
       else if(act.k==='dmgM'){const lkd=act.who==='linked';const sid=lkd?it.mSrc:act.who==='self'?it.src:null;n=sid&&(!lkd||X.onB(sid))?X.mightOf(sid):null;if(n==null){parts.push(esc(ob.name)+': a damage '+(lkd?'a korábbi utasítás unitjának':'a forrás')+' Mightjától függ, de '+(lkd?'az a unit':'a forrás')+' már nincs a boardon, így az érték null, az utasítás Ignored (359.3.e.12).');refs.push('359.3.e.12');return 'ign';}
-        if(lkd){parts.push('A damage értéke '+esc(X.O[sid!].name)+' Mightja a végrehajtáskor: '+n+' (359.3.f.2).');refs.push('359.3.f.2');}}
+        if(lkd){const m='A damage értéke '+esc(X.O[sid!].name)+' Mightja a végrehajtáskor: '+n+' (359.3.f.2).';if(!parts.includes(m))parts.push(m);refs.push('359.3.f.2');}}
       let note='';if(act.each&&act.each.cnt){const k=X.countEach(act.each.cnt,it,v);if(k!=null){note='szorzó: '+k+' ('+act.each.txt+'), '+n+' x '+k;n=n!*k;refs.push('418.8');}}
       const b=X.bonusDmg(it.pl)+(act.bonus||0);if(b){refs.push('715.1');note=(note?note+', ':'')+'+'+b+' Bonus Damage';}const tot=n!+b;
       const d=X.dealDmg(v,tot,parts,refs,note);const mt=X.mightOf(v);
