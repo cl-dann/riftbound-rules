@@ -144,7 +144,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   `node tools/review/regen.mjs scenarios` (forgatókönyvek és part.json), utána az export. Elemző próba:
   `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
 - Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
-  0120-0159 (próbaköteg, natív Windowson): első kör kész, javítva (2026-12-10), újraellenőrzés következik.
+  0120-0159 (próbaköteg, natív Windowson): első kör kész, harmadik javítókör kész (2026-12-10), újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -274,6 +274,17 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      kijátszhatósága érvényes célhely nélkül (355.4 vagy 355.10.b); Chronobreak Röviden. A 420.3 kérdés 2. értelmezése: resolve
      közben a chain nem üres, csak [Reaction] lap játszható ki (309.1.a, 358.4): Blind Fury, Clocktower Guardian, Drakehound
      Packmaster jegyzet és GYIK.
+  62. Harmadik javítókör (2026-12-10). Elemző: "damage equal to its Might" a linked unit Mightjával számol, ha az a boardon van
+     (359.3.e.14; 2 lap: Last Breath, Stormbringer); a linked unitok közti fight az előző utasítások célpontjain fut (Gentlemen's
+     Duel, Dragon's Rage); a Move célhelye kijátszáskor dől el, resolve-kor csak ellenőrzés (355.4, 355.4.a; 12 lap). Táblázat:
+     feltételes halál-trigger (combat, Empowered) a feltételen kívül nem triggerel (3 lap); kiegészítő költség soronként (Akshan,
+     Pyke); a leváló felszerelés cellája megnevezi az elvesző Effect Textet és Might bónuszt (36 lap); "- " módsor nem külön blokk
+     (7 lap); gear exhaust és kontrollváltás sor indokkal (39 lap); a "lefut, más eredménnyel" cella csak az eltérő utasítás
+     szabályszámát adja (124 lap); azonos nevű próbalapnál a #szám marad (8 lap); emlékeztető szöveg után nincs szóköz az
+     írásjel előtt (6 lap). Működés lépésenként: a trigger költsége a chain lépés előtt (383.3.b). Forgatókönyv: halál-trigger a
+     trashbe kerülés előtt kerül a chainre (808.1.d.2), 60 forgatókönyv. Flag 2: D4 kiterjesztve (Blind Fury, Drakehound
+     Packmaster, Arcane Shift, a "Banish és visszajátszás" sor minden táblázat alatt), D9 Shadow Dash (`r25_01_out.json`,
+     `qa_23.json`, `steps/ws_02.json`).
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
