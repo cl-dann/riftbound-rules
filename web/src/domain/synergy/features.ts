@@ -118,7 +118,7 @@ const RULES: RuleDef[] = [
 /** Keyword, amit egy lap kihasznál ("my [Assault]", "units with [Tank]"), és amit más lapok adnak vagy maguktól tudnak. */
 const KWS = ['Assault', 'Shield', 'Tank', 'Ganking', 'Deflect', 'Temporary'];
 const KWREF: Record<string, string> = { Assault: '807', Shield: '814', Tank: '815', Ganking: '810', Deflect: '809', Temporary: '816' };
-KWS.forEach((K) => RULES.push({ k: 'kw:' + K, g: 'mech', w: 2, refs: KWREF[K], give: '[' + K + ']-ot ad vagy tud', need: 'a [' + K + '] keywordre épít',
+KWS.forEach((K) => RULES.push({ k: 'kw:' + K, g: 'mech', w: 2, refs: KWREF[K], give: '[' + K + ']-ot ad vagy tud', need: (/^[AEIOU]/.test(K) ? 'az [' : 'a [') + K + '] keywordre épít',
   giveIf: (c: Card) => (c.t === 'Unit' && kwLine(c, K) ? '[' + K + ']' : null),
   giveP: [P(new RegExp('\\bgives?\\b[^.]*\\[' + K, 'i')), P(new RegExp('\\b(?:units?|Mechs?|Equipment)\\b[^.]* have \\[' + K, 'i')), P(new RegExp('\\beach give \\[' + K, 'i'))],
   needP: [P(new RegExp('\\b(?:my|its) \\[' + K + '\\]', 'i'), { self: true }), P(new RegExp('\\bunits (?:here )?with \\[' + K + '\\]', 'i')), P(new RegExp('\\btheir \\[' + K + '\\]', 'i'))] }));
