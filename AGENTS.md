@@ -33,6 +33,7 @@ src/                    Python adat pipeline
   data/audit/           ellenőrző körök kimenetei és javításai (lásd lent)
 scripts/                check-dashes.mjs (U+2013/U+2014 tiltás, pre-commit és CI), check-dist.mjs (nincs abszolút /assets/ a dist-ben),
                         verify.mjs (push előtti teljes tesztkör), check-deps.mjs (a node_modules és a lockfile összevetése a verify-hoz),
+                        export-cards.mjs (a kártya-ablak szövege laponként fájlba, a lapátnézéshez; a tools/review/export.mjs indítja),
                         synergy.mjs (a build első lépése: web/src/generated/synergy.json a domain/synergy/features.ts-ből, Vite runnerImport),
                         card-pages.mjs (a build után: dist/card/<slug>/index.html minden laphoz meta, Open Graph, Twitter card és
                         canonical taggel, átirányítás a #kartya/<slug> útvonalra; sitemap.xml, robots.txt; alap URL: SITE)
@@ -67,6 +68,8 @@ tools/
   audit/                ellenőrző körök briefje és szkriptjei (RBRIEF.md, gen2.py, lint.py, check.py)
   img/                  nyomtatott lapról leolvasás briefjei (IBRIEF.md, CBRIEF.md), eredmény: src/data/audit/printed.json
   prices/fetch.py       Cardmarket árletöltő; history.py: ártörténet hozzáfűzése
+  review/               lapátnézés: export.mjs (köteg exportja és ellenőrzése), rules-txt.mjs (rules.txt), uniq.mjs (egyedi cellaszövegek),
+                        regen.mjs (a táblázat- és forgatókönyv-generátorok újrafuttatása); kimenet: review/out/ (nincs verziókezelve)
 .github/workflows/      tests.yml (teljes tesztkör, workflow_call), e2e.yml (PR és kézi indítás, update-snapshots bemenettel a vizuális
                         baseline-t commitolja), deploy.yml (a tests.yml után build és Pages), prices.yml (kézi árfrissítés);
                         actions v7 (Node 24), permissions alapból contents: read, írás csak az azt igénylő jobnál, timeout minden jobon
@@ -163,7 +166,13 @@ VISUAL=1 npx playwright test --project=visual-1300 --project=visual-390   # 24 k
 npm run bench                                 # analyze(), tryStep, targetOpts, setupFrame, zoneCands, filterCards, glossify
 npm run perf                                  # kezdő letöltés, első tile, long taskok (4x CPU)
 npm run golden:capture                        # a unit tesztek analyze() bemeneteinek újragyűjtése (unit/golden/cases.json)
+cd ..
+node tools/review/export.mjs 120 159          # lapátnézés: data, build, helyi preview, a 120-159. lap exportja és a rules.txt
 ```
+
+A repó minden szövegfájlja LF sorvéggel kerül a munkafába is, platformtól és `core.autocrlf`-től függetlenül (`.gitattributes`);
+a képek és fontok binárisak. A scriptek nem használnak `/tmp`-t: a generátorok munkafájljai a `tools/review/out/gen/`, a golden
+gyűjtés a `web/golden-capture.jsonl` alá kerül, mindkettő `.gitignore`-ban.
 
 A golden tesztek (`unit/golden/`) a chain elemzés teljes kimenetét, a kártya HTML-t, a deck ellenőrzést, a régi linkeket és a határokat
 (#c=, #d=, rb-deck, rb-view2, prices.json) rögzítik: refaktor után byte-azonosnak kell maradniuk; szándékos változásnál
@@ -177,7 +186,7 @@ Típusosság: egyik fájlban sincs `@ts-nocheck`, a domain strict tsconfiggal fo
 (2026-11-30), a `react-hooks/exhaustive-deps` 9 szándékos figyelmeztetése marad. Új kódba ne kerüljön any vagy suppression.
 A knip nem talál nem használt fájlt, függőséget vagy exportot.
 
-Megjegyzés: `npx tsc --noEmit -p .` nem azonos a CI-vel, mindig `npm run build`-del ellenőrizz. Ahol a Playwright saját böngészője nem tölthető le, a rendszer Chrome-ja megadható: `PW_CHROME=/usr/bin/google-chrome npm run test:e2e`. A commit előtti hook (`.githooks/pre-commit`, a `npm ci` bekapcsolja, `--ignore-scripts` mellett kézzel: `git config core.hooksPath .githooks`) a kötőjel-ellenőrzést futtatja.
+Megjegyzés: `npx tsc --noEmit -p .` nem azonos a CI-vel, mindig `npm run build`-del ellenőrizz. A Playwright a saját Chromiumát használja; más böngésző a `PW_CHROME` változóban adható meg (a böngésző futtatható fájljának útvonala), ugyanígy az `export-cards.mjs`-nél. A commit előtti hook (`.githooks/pre-commit`, a `npm ci` bekapcsolja, `--ignore-scripts` mellett kézzel: `git config core.hooksPath .githooks`) a kötőjel-ellenőrzést futtatja.
 
 ## Ismert korlátok
 

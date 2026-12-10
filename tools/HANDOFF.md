@@ -1,4 +1,4 @@
-# Munkaállapot és döntések (állapot: 2026-12-01)
+# Munkaállapot és döntések (állapot: 2026-12-10)
 
 A projekt áttekintése, felépítése és az ellenőrzés módja az `AGENTS.md`-ben van. Ez a fájl a folyamatban lévő munkát,
 a nyitott pontokat és a korábbi döntéseket rögzíti.
@@ -18,7 +18,8 @@ a nyitott pontokat és a korábbi döntéseket rögzíti.
 
 ## Folyamatban
 
-Munkamód: kis lépések (15-20 perc), minden lépés végén WIP commit és push a munkaágra, és ennek a szakasznak a frissítése.
+Munkamód: kis lépések, minden lezárt lépés után helyi commit a `mitortenik` ágra, és ennek a szakasznak a frissítése. Push a munkaágra
+kb. 40 laponként, zöld verify és lezárt átnézés után; merge a mainre kb. 150-200 laponként.
 Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
 - Ág: `mitortenik`. Feladat: "Mi történik, ha..." táblázat minden szöveges lapra (1086), abilitynként, effekttípus x időpont
@@ -51,8 +52,8 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     banish "nem triggerel" (808.1.d, 428.2.a), a chainen és utána "nem fordulhat elő" (808.1.d.2). Legendnél külön "Legend"
     blokk. "Nem fordulhat elő" cella, ahol a kártyakészletben nincs ilyen lap (Reaction gear-eltávolítás, a teszt ellenőrzi).
     "Nem számolt" cella, ahol az elemző a választást nem követi célpontként (Tideturner, 3 cella).
-  - 1. köteg újragenerálva: 185 lap, 499 sor, 1299 cella, 0 flag 2. Minta (ugyanaz a 30 lap, `node /tmp/mt/dump2.js ... sample`,
-    LCG mag 7): az új generátor első futása 23/30 hibátlan (Azir, Ascendant és Akali: az alapfutással azonos sorok; LeBlanc,
+  - 1. köteg újragenerálva: 185 lap, 499 sor, 1299 cella, 0 flag 2. Minta (ugyanaz a 30 lap, mintavevő szkripttel, LCG mag 7;
+    a szkript nem maradt meg): az új generátor első futása 23/30 hibátlan (Azir, Ascendant és Akali: az alapfutással azonos sorok; LeBlanc,
     Evelynn, Seraphine, Lillia, Viktor: a legend sor hiányzott vagy rossz blokkban; Kennen, Keeper of Balance: a folyamatos
     hatás sora hiányzik; Tideturner: nem számolt cella), javítás után 27/30 (marad: Kennen folyamatos sora, Tideturner,
     Evelynn és Seraphine legend sora, mert a triggerüket a parser nem bontja).
@@ -63,7 +64,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   `BATCH=1..4`; a felület a lap kötegét tölti (`mtLoad`: előbb mt_1, különben típus szerint), gzip: mt_1 26, mt_2 51, mt_3 12,
   mt_4 33 KB; a kezdő letöltés nem változott. Folyamatos hatás blokk két oszloppal ("A hatás közben", "A hatás megszűnése"),
   csak ahol az elemző a hatást számolja (Falling Star próba). Equipment: a felszerelt unit kill, return, banish után "leválik".
-  Minta (30 lap kötegenként, `/tmp/mt/dump2.js ... sample`, egyenletes lépésköz): 2. köteg 27/30 (Megatusk "your units here"
+  Minta (30 lap kötegenként, egyenletes lépésköz): 2. köteg 27/30 (Megatusk "your units here"
   nem lett Ignored, Sprite Queen "When you play me or at the start..." play triggernek számított, Imposing Challenger üres cella),
   javítás után 29/30; 3. köteg 28/30 (The Ball és Concert Poster play triggerénél hiányzott a forrás sora), javítás után 30/30
   (a The Ball "here" módja csak a forgatókönyvben); 4. köteg 26/30 (Blood Money "2 [S] or less" célpont, Lilting Lullaby counter
@@ -76,7 +77,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   utána a sor visszatehető). Szabályszámok a generátor mintáiban: megmarad 340.1, 433.1.a; a statikus "megmarad" 142.2, 142.3;
   "nem aktiválható" 380 (eddig 365.1); a felszerelés leválása 719.5, 436.4.b, 436.1.e (eddig 143.5.b, ami a unittá váló gearről
   szól); célpontos "lefut" 359.3.e.5, 359.3.e.6; a return előtti "nem triggerel" halál-triggernél csak 808.1.d. 50 véletlen cella
-  szúrópróbája (/tmp/mt/audit.js, mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
+  szúrópróbája (mag 12345): előtte 10/50 hibás hivatkozás, utána ugyanazon a 50 cellán 0/50, egy új 50-es
   mintán is 0/50. 2248 cella változott a 7608-ból.
 - TELJES TÁBLÁZAT (kész, 2026-12-01; a felhasználó: "az összes kártyán az összes reakciót szeretném látni; ha az van rá írva, nem hat,
   akkor nem hat"): minden lapon (1086) minden abilityhez (trigger, activated ability, spell, folyamatos hatás, kulcsszó; 1557 blokk) mind
@@ -103,7 +104,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
     #338ced szaggatott, nem fordulhat elő színtelen pontozott; minden pár CVD dE 12.8, normál 19.4, kontraszt 3:1 felett).
   - Méret: 24 chunk név szerinti hash-sel (`mtChunkOf`), gzip 11 és 22 KB között laponként egy chunk (előtte 12 és 51 KB); az
     Interakciók blokk és a betöltő (`shared/ui/mtLoad.ts`) lusta, a kezdő JS gzip 99,97 KB (a main 100,98 KB).
-  - Mintavétel (30 lap kötegenként, `/tmp/mt/sample.js`, egyenletes lépésköz; és 24 véletlen "nem hat" cella): hibák és javítás:
+  - Mintavétel (30 lap kötegenként, egyenletes lépésköz; és 24 véletlen "nem hat" cella): hibák és javítás:
     spell forrás azonosító ütközés (prevent "nem triggerel"), prevent megelőzés nem látszott (Tibbers), "only while at a
     battlefield" nem ellenőrzött (Caitlyn), költségcsökkentő sor "megszűnik" (Master Yi), Ornn's Forge irányítás, Akshan
     (ellenfél gear mozgatás és irányítás), Vi, Hotheaded ("my" a távozó forrásra), additional cost nélküli play triggerek
@@ -118,24 +119,32 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 
 ## Lapátnézés
 
-- Eszköz: `scripts/export-cards.mjs` (a repó gyökeréből; előtte `cd web && npm run build && npx vite preview --port 4179`):
-  `node scripts/export-cards.mjs /tmp/lapok <első index> <db>`; laponként `NNNN_<slug>.txt`, a kártya-ablak szövege minden
-  lenyitható résszel (Röviden, Működés lépésenként, Melyik legenddel játszható, Interakciók: "Mi történik, ha..." táblázat soronként
-  "effekt | előtte | chainen | utána", forgatókönyvek; Együtt működik; Gyakori kérdések; Szabályi részletek). A nyomatok, árak, a
-  Core Rules szakaszok és a hasonló lapok kimaradnak. Sorrend: a `cards.json` sorrendje (0 = Abandon). Egy lap kb. 1,5 s.
-- Módszer: kötegenként kb. 40 lap teljes végigolvasása (értelmes magyar mondat, a lapra illik, nincs ellentmondás, nincs csonka
-  sablonmaradvány, a szabályszám alátámasztja); mintahiba a forrásnál (generátor, sablon) és az összes érintett lap ellenőrzése;
-  egyedi hiba a lap override rétegében. Kb. 150-200 laponként zöld verify után merge.
-- Segédek (nem verziókezelt, /tmp alatt elveszhetnek): `/tmp/rv/compact.mjs` (az export tömör olvasata: azonos cellák egyszer),
-  `/tmp/rv/uniq.mjs <mitortenik mappa>` (az összes egyedi cellaszöveg darabszámmal), `/tmp/rv/r.py <szám|/regex>` (rules.json).
-- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
-  ebben a munkamenetben 80 lap (0040-0119); export /tmp/lapok 0-119. Szűkített olvasat: `python3 /tmp/rv/slim.py <rd kimenet>`
-  (az Együtt működik azonos okú partnerei közül 3).
-  Olvasás: `TERSE=1 /tmp/rv/rd.sh <első> <utolsó>` (csak az új cellaszövegek és a rájuk mutató sorok).
-  Újragenerálás: `/tmp/rv/regen.sh` (a 4 köteg és a PACK, kb. 1,5 perc), `/tmp/rv/regensc.sh` (forgatókönyvek és part.json),
-  utána `npm run build` (synergy.json) és az export. Elemző próba: `/tmp/rv/pr.sh '<spec tömb>'` (ROWS=1 OBJS=1; a
-  `web/unit/gen/zz_probe.gen.ts` segédfájl, `.git/info/exclude`-ban). Ha a /tmp elveszett: a rd.sh a compact.mjs-t hívja
-  (azonos cellák egyszer), a regen.sh a mtgen.gen.ts fejlécében leírt BATCH=1..4 és PACK=1 futás.
+- Menet kötegenként (kb. 40 lap): 1. export és `rules.txt`; 2. teljes végigolvasás, leletlista; 3. javítás (mintahiba a forrásnál:
+  generátor, sablon, és az összes érintett lap ellenőrzése; egyedi hiba a lap override rétegében), teszt, commit, az érintett lapok
+  új exportja, e szakasz frissítése; 4. a kód reviewja és verify, valamint a javított és a mintahibával érintett lapok újraolvasása;
+  5. push, ha nincs nyitott BLOCKER vagy MAJOR. Merge előtt a mainre kerülő lapokat egy friss olvasás nézi át, az első kör leletei
+  nélkül. Szempontok: értelmes magyar mondat, a lapra illik, nincs ellentmondás, nincs csonka sablonmaradvány, a szabályszám
+  alátámasztja.
+- Export: `node tools/review/export.mjs <első index> <utolsó index>` (a repó gyökeréből, letöltés nélkül; kb. 1,5 s laponként).
+  Lépései: `npm run data`, `npm run build`, `vite preview` a 4179-es porton (a végén leáll), `scripts/export-cards.mjs`, a `rules.txt`,
+  végül ellenőrzés: a lapszám, és hogy a lap minden adatfájlbeli szövege (txt, eff, old, sh, nt, qa, ws, a táblázat cellái a
+  részletekkel, a forgatókönyvek) benne van-e a fájlban; hiánynál nem nulla kóddal áll meg. `SKIP_BUILD=1`: a meglévő builddel.
+  Kimenet: `tools/review/out/cards/NNNN_<slug>.txt` (laponként egy fájl, 2-25 KB, sorok legfeljebb 240 karakter, Read eszközzel
+  olvasható), sorrend a `cards.json` sorrendje (0 = Abandon). Tartalom: a hivatalos szöveg (txt, eff, old) a jelölésekkel, utána a
+  kártya-ablak szövege minden lenyitható résszel (Röviden, Működés lépésenként, Melyik legenddel játszható, Interakciók, Együtt
+  működik, Gyakori kérdések, Szabályi részletek), a végén az Együtt működik további partnerei (Több gomb, minden legend) okonként.
+  A "Mi történik, ha..." táblázat cellánként egy sor (fajta, eredmény, ok, szabályszám, részletek); egy fájlon belül az azonos
+  cellaszöveg először számmal (`#12`), utána csak hivatkozással (`= #12`). A nyomatok, árak, hasonló lapok és a Core Rules
+  szakaszok kimaradnak.
+- Core Rules: `tools/review/out/rules.txt`, soronként `<szám> <szöveg>`, folytatás `<szám>+`, példa `<szám> EX`, folytatása
+  `<szám> EX+`; keresés például `^359\.3\.e\.6 ` mintával. Parancssorból: `python3 rule.py <szám>` a `src/` mappából.
+- Mintahiba hatóköre: `node tools/review/uniq.mjs [regex]` (`tools/review/out/uniq.txt`: az egyedi cellaszövegek darabszámmal;
+  regexszel az összes érintett lap).
+- Újragenerálás generátor- vagy elemzőjavítás után: `node tools/review/regen.mjs tables` (a 4 köteg és a PACK, kb. 1 perc),
+  `node tools/review/regen.mjs scenarios` (forgatókönyvek és part.json), utána az export. Elemző próba:
+  `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel).
+  Következő köteg: 0120-0159 (próbaköteg, natív Windowson).
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -162,7 +171,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   12. Tipp a szövegben ("valószínűleg"): Antagonistic Apparatus (359.3.e.12: Ignored), Annie, Fiery (418.6.b.3), Battering Ram
      (185), Illaoi, Prophet of the Great Kraken (187.10): JAVÍTVA szabályszámmal (`notes_patch.json`, `qa_21.json`); a teljes
      kártyakészletben más "valószínűleg, talán, feltehetően" nincs.
-  13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`, segéd: /tmp/rv/qafix.py "Lapnév" '[["régi","új"]]'): Adaptatron,
+  13. Egyedi GYIK szövegek (`src/data/audit/qa_21.json`): Adaptatron,
      Ahri Nine-Tailed Fox, Akali Brash, Akali Rogue Assassin, Akali Silent.
   14. Exporter: legendnél az árak is bekerültek: JAVÍTVA (`scripts/export-cards.mjs`).
   15. (0040-tól) Más lapokra ható költség- vagy belépés-módosítás ("Your spells cost less", "Other units enter ready", "This
@@ -242,7 +251,6 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Nyitott (nem javított, megfigyelés): Acceleration Gate próbája ready unitokon fut (a ready nem csinál semmit, a cellák
   helyesek, de keveset mondanak); Alpha Strike minden cellája "nem számolt" (a damage kiosztás nincs megadva); Ivern, Green
   Father szinergia-idézete a Poro említés nélküli mondat (a kapcsolat az emlékeztető szövegből jön).
-- Következő lap: 0120 Brush.
 
 ## Nyitott pontok (forrás nélkül nem dönthetők el)
 
