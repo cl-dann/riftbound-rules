@@ -29,7 +29,8 @@ describe('Működés lépésenként', () => {
     const b = howItWorks(findCard("Rek'Sai, Void Burrower")!)[0];
     expect(b.title).toBe('Triggered ability: "When you conquer"');
     expect(b.steps[1]).toEqual({ t: 'A "may" döntés a chainre tételkor születik; ha nem élsz vele, a trigger nem csinál semmit.', r: '383.3.a' });
-    expect(b.steps.slice(3).map((s) => s.t.split(':')[0])).toEqual(['Exhaust', 'Banish', 'Kijátszás hatásból', 'A deck lapjai']);
+    expect(b.steps.slice(3).map((s) => s.t.split(':')[0])).toEqual(['Költség, a trigger finalizálásakor fizeted', 'A deck lapjai', 'Banish', 'Kijátszás hatásból', 'A deck lapjai']);
+    expect(b.steps[3].r).toBe('383.3.b'); // "you may exhaust me to <effect>": the exhaust is the cost of the trigger
   });
   it('keyword a szójegyzékből, Add ability chain nélkül, Choose one módok', () => {
     expect(steps('Kennen, Keeper of Balance')[1]).toMatch(/^Keywordök: \[Hidden\]: /);
