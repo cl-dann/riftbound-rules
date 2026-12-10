@@ -62,7 +62,9 @@ const N = (w: string, f: string, o: Partial<Cell> = {}): Cell => ({ k: 'n', r: '
 const H = (r: string, w: string, f: string, o: Partial<Cell> = {}): Cell => ({ k: 'h', r, w, f, ...o });
 const ST: Record<string, string> = { executed: 'végrehajtódik', ignored: 'Ignored', negated: 'Negated', partial: 'csak a még legális célpontra hajtódik végre', skipped: 'kimarad, a feltétele nem teljesül' };
 const long = (it: any) => it.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t))
-  .map((x: any) => qi(x) + ': ' + (ST[x.st] || 'nem hajtódik végre') + (x.ref ? ' (' + x.ref + ')' : '')).join('; ');
+  .map((x: any) => qi(x) + ': ' + (ST[x.st] || 'nem hajtódik végre') + (x.ref ? ' (' + x.ref + ')' : '')
+    /* an executed instruction an open rule question (flag 2) is about: the result holds only under the first reading */
+    + (x.st === 'executed' && FLAG2[CUR]?.exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; ' + flag2Text(FLAG2[CUR]) + ')' : '')).join('; ');
 const sig = (it: any) => it ? (it.res === 'countered' ? 'C' : it.instr.map((x: any) => x.st).join(',')) : '-';
 /** az elem resolve sora a riportból (a példányszám nélkül), az eredmény összevetéséhez; the play trigger item "X (play trigger)" resolves as "X play triggere" in the report */
 const resText = (r: R, it: any, keepNo = false) => { const rs = r.rows.map((x: any) => String(x[1]).replace(/<[^>]+>/g, '')).filter((x: string) => x.replace(/ #\d+/g, '').startsWith(it.name.replace(/ #\d+/g, '').replace(/ \(play trigger\)$/, ' play triggere') + ' resolve-ol')).map((x: string) => (keepNo ? x : x.replace(/ #\d+/g, '')));
