@@ -1,5 +1,5 @@
 /* Felépítés: tétel a lépésből, a chain felépítése (playMain), cleanup (a runChain() csoportja, S20) */
-import type { EngineCtx, PlayRun } from './ctx';
+import type { EngineCtx, EStep, PlayRun } from './ctx';
 import type { Act, Instr } from '../types';
 import { esc } from '../../text/norm';
 import { vsCard } from '../../data/store';
@@ -14,7 +14,10 @@ export function installBuild(X: EngineCtx) {
     const so=X.O['s'+s.j];const abn=so&&(s.k==='ab'||s.k==='tg')?so.name:c.n+(s.k==='ab'?' abilityje':' triggere');
     const label=s.k==='ab'||s.k==='tg'?abn:((so&&so.name)||c.n)+(perm?' (play trigger)':'');
     const src=s.k==='ab'||s.k==='tg'?s.src:perm?'s'+s.j:null;
-    return {kind:'step',s,label,name:s.k==='ab'||s.k==='tg'?abn:so&&so.no?so.name:c.n,pl:s.k==='tg'?((X.O[s.src!]&&X.O[s.src!].ctrl)||s.pl):s.pl,eff:s.eff,list:s.list,tg:s.tg,src,perm,from:s.k==='card'?s.from:null,loc:s.k==='card'?(s.loc||(s.from==='facedown'?'bf0':'base')):null,objId:s.k==='card'||s.k==='ab'||s.k==='tg'?'s'+s.j:null,dest:s.dest,ov:s.ov,pays:s.pays,may:s.may,isTg:s.k==='tg',evPlay:X.EV.length,soM:s.so?(String(s.so).startsWith('h:')?((vsCard(String(s.so).slice(2))||{}).m??null):(X.O[s.so]?X.mightOf(s.so):null)):null,soName:s.so?(String(s.so).startsWith('h:')?String(s.so).slice(2)+' (kézből felfedve)':(X.O[s.so]?X.O[s.so].name:'')):'',notedLoc:s.k==='tg'&&s.tr&&/\bmove from a location\b/i.test(s.tr.why||'')?(s.mfrom||'base'):null};};
+    return {kind:'step',s,label,name:s.k==='ab'||s.k==='tg'?abn:so&&so.no?so.name:c.n,pl:s.k==='tg'?((X.O[s.src!]&&X.O[s.src!].ctrl)||s.pl):s.pl,eff:s.eff,list:s.list,tg:s.tg,src,perm,from:s.k==='card'?s.from:null,loc:s.k==='card'?(s.loc||(s.from==='facedown'?'bf0':'base')):null,objId:s.k==='card'||s.k==='ab'||s.k==='tg'?'s'+s.j:null,dest:s.dest,ov:s.ov,pays:s.pays,may:s.may,isTg:s.k==='tg',evPlay:X.EV.length,soM:s.so?(String(s.so).startsWith('h:')?((vsCard(String(s.so).slice(2))||{}).m??null):(X.O[s.so]?X.mightOf(s.so):null)):null,soName:s.so?(String(s.so).startsWith('h:')?String(s.so).slice(2)+' (kézből felfedve)':(X.O[s.so]?X.O[s.so].name:'')):'',notedLoc:s.k==='tg'&&s.tr&&/\bmove from a location\b/i.test(s.tr.why||'')?(s.mfrom||'base'):s.k==='tg'&&s.tr&&/\b(?:conquer|hold)\b/i.test(s.tr.why||'')?ctrlBf(s):null};};
+  /* "When you conquer or hold" (LeBlanc, Deceiver): "there" is the battlefield of the conquer or hold; without a combat step it is a
+     battlefield the trigger's controller controls, because conquering and holding both mean controlling it (348.2.a, 468.5) */
+  const ctrlBf=(s:EStep)=>{const pl=(s.src&&X.O[s.src]&&X.O[s.src].ctrl)||s.pl;return s.dest&&/^bf[01]$/.test(String(s.dest))?String(s.dest):['bf0','bf1'].find((b)=>X.BF[b]&&X.BF[b].ctrl===pl)||null;};
   X.playMain=()=>X.MAIN.forEach((s,ix)=>{X.CURJ=s.j;
     if(s.k==='end'){X.playEnd();return;}
     if(X.NEXT){X.rows+=X.line('315','<span class="stbad">Nem szabályos:</span> a "Következő kör" az utolsó lépés: az elemzés a következő kör Main Phase-ének elején megáll, az utána felvett lépés kimarad.',0);return;}
