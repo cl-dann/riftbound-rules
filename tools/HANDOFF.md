@@ -295,6 +295,11 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      (Arcane Shift, 1 forgatókönyv). Folytatás: a "do this:" utáni választás minden lapnál a reflexív triggeré, nem a lap vagy a fő
      trigger célpontja (355.5.b, 388); nincs legális választás: lekerül (403.4). Érintett: Forgotten Relic, Ivern, Nurturer, LeBlanc,
      Deceiver (a LeBlanc másolata a tokent nem választhatja, "another"); a "do this:" lapok közül több nem választ célpontot.
+     Folytatás 2 (a 32 újraolvasás MAJOR-jai): az idézett képesség adása ("that unit has "When I conquer, ..."", "give it "[A][A]:
+     Ready me."") nem a képesség műveletét hajtja végre, hanem képességet ad (479.3.a), Negated Move után is (359.3.e.14.b;
+     Relentless Pursuit, Dominus); az attach után a "that unit" a unit marad; "an Equipment with the same controller" a választott
+     unit irányítójáé (Relentless Pursuit, Angle Shot); a conquer és hold trigger "there"-je célpont-lépésnél az irányított
+     battlefield (348.2.a, 468.5; LeBlanc, Deceiver forgatókönyve).
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
