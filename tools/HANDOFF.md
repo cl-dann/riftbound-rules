@@ -143,8 +143,8 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - Újragenerálás generátor- vagy elemzőjavítás után: `node tools/review/regen.mjs tables` (a 4 köteg és a PACK, kb. 1 perc),
   `node tools/review/regen.mjs scenarios` (forgatókönyvek és part.json), utána az export. Elemző próba:
   `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
-- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel).
-  Következő köteg: 0120-0159 (próbaköteg, natív Windowson).
+- Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
+  0120-0159 (próbaköteg, natív Windowson): első kör kész, javítva (2026-12-10), újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -230,6 +230,30 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   39. Spell reflexív "then do this:" kettőspontja activated ability költségeként (Bone Skewer, Arise!, Mirror Image, Death from
      Below, Disintegrate, Dragon's Rage, Guards!, Wild Claw, Alpha Strike): JAVÍTVA (`abilitiesOf`).
   40. Összegzés: ami az alapesethez képest most lefut, "helyette végrehajtódik" (Blood Money kontrollváltás után a "friendly" ág).
+- Hibák mintánként, 0120-0159 első kör (2026-12-10; érintett lapszám a teljes készleten):
+  41. "nem fordulhat elő" ok a 808.1.d.2 ellentéte ("a trigger akkor kerül a chainre, amikor a forrás már a trashben van"):
+     JAVÍTVA (28 lap; "a trashbe kerülés előtt a chainre kerül, de mire reagálni lehet, a forrás már a trashben van").
+  42. [Deploy] gear: a Move "nem fordulhat elő" és a recall oka "csak a cleanupban": JAVÍTVA (14 lap; Move "nem számolt",
+     830.1.b.2; recall ok 830.1.b.3).
+  43. Play trigger a forrás visszajátszása után "a célpontját újra választod" célpont nélküli triggernél: JAVÍTVA (79-ből 40 lapnál
+     elmaradt; intervening if esetén "újra triggerel, ha a feltétele újra teljesül").
+  44. Forgatókönyv counter sora "a Power is" Power költség nélkül: JAVÍTVA (246-ból 110 lapnál elmaradt).
+  45. Célpont a hatás után nem legális, az elemző a kijátszást elutasítja: "nem választható ... másik legális célpontot kell
+     választani" (355.8), státusz `ILL` (125 lap, korábban 48).
+  46. Unit által osztott damage megelőzve (Unyielding Spirit, 418.6.b.3): JAVÍTVA (11 lap, korábban 5 helyesen).
+  47. Csonka cella- és Részletek-szöveg: JAVÍTVA (`cut`: mondat- vagy szóhatár, nyitott zárójel nélkül, "...").
+  48. Play trigger eredménye mindig üres volt az összevetésben ("X play triggere" név): JAVÍTVA (`resText`).
+  49. "or" utasítás, amelynek egyik ága a forrásra hivatkozik (Buhru Captain): a választott ág végrehajtódik (355.18; 1 lap).
+  50. "They move ... they control" (Call to Battle), célhely nélküli "to a battlefield" mozgatás (Cataclysm): `execute.ts`.
+  51. Működés lépésenként: a deck lépés szabályszáma az actioné (441, 437, 425, 417; kb. 88 lap), "you may <költség> to <hatás>"
+     trigger költsége külön lépés (383.3.b; kb. 53 lap), [Ambush] Reaction csak unitos battlefieldre (822.1.b, 822.1.c; 15 lap),
+     opcionális kiegészítő költség (356.2.b.1), activated ability "aktiváláskor", Champion Zone csak azonos champion legenddel.
+  52. Nyitott kérdés (flag 2) a generált szövegben: Call to Battle cellái (D1) és forgatókönyve, Clocktower Guardian és
+     Chronobreak (D4) forgatókönyve, illetve Részletek; mindkét értelmezéssel (`web/unit/gen/flag2.ts`).
+  53. Effect Text forrása: a Core Rules által szó szerint idézett szöveg (Brutalizer, Guardian Angel 136.2.d; The Zero Drive 396)
+     hivatalos, a közösségi forrásból pótolt az exportban "PÓTOLT" (D5 alapjavaslat).
+  54. Egyedi jegyzet és GYIK (`r24_01_out.json`, `qa_22.json`): Cannon Barrage, Card Sharp, Clairvoyance, Chronobreak, Brutal
+     Hunter, Bushwhack, Bushwhack Trap, Carrion Dredger, Chakram Dancer, Chemtech Cask, Charm, Cithria of Cloudfield.
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
