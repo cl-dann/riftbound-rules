@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const tryJson = (p) => { try { return readJson(p); } catch { return null; } };
 
 // Semantics of the package.json "os" and "cpu" fields: allow list, or deny list with "!" entries.
 function allows(list, value) {
@@ -22,12 +23,14 @@ function mayBeAbsent(pkg) {
 
 /** Differences between <dir>/node_modules and <dir>/package-lock.json, one line each; empty if they match. */
 export function depProblems(dir) {
+  // First, because the npm ci command printed for every other problem needs the lockfile too.
+  const want = tryJson(join(dir, 'package-lock.json'))?.packages;
+  if (!want) return ['package-lock.json is missing or unreadable: restore it from git first, npm ci needs it'];
   if (!existsSync(join(dir, 'node_modules'))) return ['node_modules is missing'];
   // npm writes this file at the end of every install: the tree that is actually installed.
   const hidden = join(dir, 'node_modules', '.package-lock.json');
-  if (!existsSync(hidden)) return ['node_modules/.package-lock.json is missing (incomplete install)'];
-  const want = readJson(join(dir, 'package-lock.json')).packages;
-  const have = readJson(hidden).packages;
+  const have = tryJson(hidden)?.packages;
+  if (!have) return ['node_modules/.package-lock.json is missing or unreadable (incomplete install)'];
   const out = [];
   for (const [path, pkg] of Object.entries(want)) {
     if (!path) continue; // the root project itself
