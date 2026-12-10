@@ -59,11 +59,17 @@ const COST_TO = /^(?:you may )?((?:exhaust|recycle|kill|banish|discard|pay|spend
 const tgChoose = (t: string) => /^(?:then,? )?(?:you may )?choose\b/i.test(t.trim()) && !/\b(?:from (?:it|among)|revealed|in your trash|each player)\b|[\u2014:]\s*\.?$/i.test(t)
   && !/\b(?:and|then) (?:reveal|draw|deal|look|move|give|stun|kill|ready|exhaust|play|return|banish|recall|buff|heal)\b/i.test(t)
   && (/\bchoose an? (?:opponent|player)\b/i.test(t) || phrasesTxt(t).length > 0);
+const RX_CHOOSE = /^(?:then,?\s*)?do this:\s*choose\b[^.]*\bat its destination\b/i;
 function instrSteps(e: string, trig = false): HowStep[] {
   /* "you may pay [1] and exhaust this to draw 1" (Spirit Wheel): the cost is the whole part before "to" of the first sentence (383.3.b) */
   const s1 = /^([^.]*?)(\.\s*|$)([\s\S]*)$/.exec(e.trim()); const cs = trig && s1 && /^you may /i.test(s1[1]) ? COST_TO.exec(s1[1]) : null;
   if (cs) return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(cs[1]), r: '383.3.b' }, ...instrSteps((cs[2] + '. ' + s1![3]).trim())];
-  return splitInstr(e).flatMap((t, i): HowStep[] => {
+  const S = splitInstr(e);
+  /* "Then do this: Choose another enemy unit at its destination. They deal damage ..." (Dragon's Rage): the rest of the text is one
+     reflexive trigger, its choice is made when the trigger is finalized, after the move (355.5.b, 388) */
+  const rx = S.findIndex((t) => RX_CHOOSE.test(t));
+  if (rx >= 0) return [...instrSteps(S.slice(0, rx).join(' ')), { t: 'Reflexív trigger: ' + qe(S.slice(rx).join(' ')) + ' A trigger a chainre kerül; a másik unitot a finalizálásakor, a mozgatás utáni helyzetből választod, nem a kijátszáskor; a célhely a kijátszáskor választott célhely. Ha ott nincs másik enemy unit, a trigger választás nélkül lekerül a chainről.', r: '388, 355.5.b, 355.4, 403.4' }];
+  return S.flatMap((t, i): HowStep[] => {
     const ct = trig && i === 0 ? COST_TO.exec(t) : null;
     if (ct) { const rest = ct[2].replace(/^./, (x) => x.toUpperCase()); const k2 = actOf(rest).k; const a2 = ACT[k2] || ACT.other;
       return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(ct[1]), r: '383.3.b' }, { t: a2[0] + ': ' + qe(ct[2]), r: k2 === 'deck' ? deckRule(ct[2]) : a2[1] }]; }
