@@ -123,17 +123,22 @@ export const isPermC=(c:CardLike|null|undefined)=>c&&(c.t==='Unit'||c.t==='Gear'
 export const OV_ACTS=[['kill','kill'],['dmg','damage N'],['base','move to base'],['move','move (cél a lépésnél)'],['hand','return to hand'],['banish','banish'],['recall','recall'],['stun','stun'],['buff','buff'],['might','Might módosítás N'],['ready','ready'],['exhaust','exhaust'],['control','gain control'],['attach','attach'],['detach','detach'],['draw','draw N'],['channel','channel N'],['discard','discard N'],['counter','counter'],['choose','választás (célpont kijelölése)'],['none','semmi'],['other','nem követett hatás']];
 export const OV_LBL:Record<string,string>=Object.fromEntries(OV_ACTS);
 export const OV_N=new Set(['dmg','draw','might','channel','discard']);
+/** "Then do this: Choose another enemy unit at its destination. They deal damage ..." (Dragon's Rage): the reflexive trigger is the rest of
+    the text after "do this:", so the later sentences belong to it and do not resolve with the card itself (388, 389.1) */
+function rxMerge(INS:Instr[]):Instr[]{const ri=INS.findIndex((x)=>x.act.k==='reflex'&&!x.manual&&/^choose\b/i.test(x.act.body||''));if(ri<0||ri===INS.length-1)return INS;
+  const rest=INS.splice(ri+1);const r=INS[ri];r.t=[r.t,...rest.map((y)=>y.t)].join(' ');r.n+=rest.reduce((a,y)=>a+y.n,0);r.tis=r.tis.concat(...rest.map((y)=>y.tis));
+  r.act=Object.assign({},r.act,{body:[r.act.body,...rest.map((y)=>y.t)].join(' ')});return INS;}
 /** "then move your unit there" (Stormbringer): "your unit" is the unit chosen by the earlier instruction, so the move is linked (359.3.e.14) */
 const YOUR_UNIT=/\bmove your unit there\b/i;
 export function interp(s:{ov?:Record<number,InstrOv|null>},inf:Partial<StepInfo>):Instr[]{const eff=inf.eff||'';const list=inf.list||[];
   let INS=splitInstr(eff).map(t=>({t,n:phrasesTxt(t).length}));
   if(INS.reduce((x,y)=>x+y.n,0)!==list.length)INS=[{t:eff,n:list.length}];
-  let k=0;return INS.map((x,xi)=>{const tis:number[]=[];for(let q=0;q<x.n;q++)tis.push(k++);
+  let k=0;return rxMerge(INS.map((x,xi)=>{const tis:number[]=[];for(let q=0;q<x.n;q++)tis.push(k++);
     const det=actOfCard(x.t,inf.c&&inf.c.n);const dir=DIRECT_RE.test(x.t);const detLk=xi>0&&(dir||YOUR_UNIT.test(x.t)||LINK_RE.test(x.t.replace(/\bits (?:own )?(?:base(?! Might)|location)\b/ig,'')));
     const ov=(s.ov&&s.ov[xi])||null;const act=ov&&ov.k?Object.assign({},det,{k:ov.k,n:ov.n!=null?ov.n:(det.n!=null?det.n:1)}):det;
     const lk=xi>0&&(ov&&ov.lk!=null?!!ov.lk:detLk);
     const unsure:string[]=[];if(!(ov&&ov.k)&&det.k==='other')unsure.push('a műveletet nem ismerem fel, az elemzés nem követi');
     if(!(ov&&ov.k)&&det.unsure)unsure.push(det.unsure);
     if(!(ov&&ov.lk!=null)&&detLk&&!dir&&!YOUR_UNIT.test(x.t))unsure.push('a linked kapcsolatot csak névmásból ("it", "its") következtetem');
-    return {t:x.t,n:x.n,tis,det,act,lk,detLk,dir,manual:!!(ov&&(ov.k||ov.lk!=null)),unsure,st:'',ref:'',why:''};});}
+    return {t:x.t,n:x.n,tis,det,act,lk,detLk,dir,manual:!!(ov&&(ov.k||ov.lk!=null)),unsure,st:'',ref:'',why:''};}));}
 

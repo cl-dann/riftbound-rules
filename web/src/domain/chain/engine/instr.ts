@@ -46,6 +46,17 @@ export function installInstr(X: EngineCtx) {
         if(/for each unit this kills/i.test(x.t)){times=(it.hit||[]).filter((v:string)=>X.lethal(v)||X.O[v].zone==='trash').length;x.why='reflexív trigger, annyiszor kerül a chainre, ahány unitot ez megölt ('+times+'; a lethal damage-es unitok a következő cleanupban halnak meg, 429.5.c)';}
         else x.why='reflexív trigger ("do this"), külön chain elemként kerül a chainre (388.1)';
         if(x.act.cond&&x.act.cond.how!=='known'){const tv=R.lastT?R.lastT.tis.map((ti:number)=>it.tg[ti]).find((v:string)=>v&&X.O[v]):null;const cv=X.evalCond(x.act.cond,it,s,xi,tv);if(cv===false){times=0;x.why='a reflexív trigger feltétele nem teljesül';}}
+        /* "Then do this: Choose another enemy unit at its destination." (Dragon's Rage): the choice is made when the trigger is finalized,
+           from the situation after the move (355.5.b); without a legal choice the trigger leaves the chain (403.4) */
+        if(times===1&&/^choose\b[^.]*\bat its destination\b/i.test(x.act.body||'')){const body=x.act.body!;
+          const mv=prev?prev.tis.map((ti:number)=>it.tg[ti]).find(Boolean)||null:null;
+          const dest=!mv?null:it.dest?it.dest:it.destAt&&it.destAt[mv]!==undefined?it.destAt[mv]:X.onB(mv)?X.O[mv].loc!:null;
+          const tr:ChainItem={kind:'auto',label:srcName+' reflexív triggere',name:srcName+' reflexív triggere',src:it.src,pl:it.pl,eff:body,why:'do this',list:phrasesTxt(body),tg:[],from:it.from,loc:it.loc,perm:false,selfObj:it.selfObj||it.objId||undefined,fxCard:it.fxCard||(it.kind==='step'&&s&&s.c?s.c:undefined),rxWith:mv,rxDest:dest};
+          const tt=X.autoTg(tr);refs.push('388','355.5.b');
+          if(tr.list.some((p,ti)=>!p.opt&&!tr.tg[ti])){x.st='negated';x.ref='388, 403.4';x.why='a reflexív trigger a chainre kerül, de a választásához nincs legális lehetőség, ezért lekerül (403.4)';refs.push('403.4');
+            parts.push('Reflexív trigger: "'+esc(body)+'" a chainre kerül, a választás a finalizáláskor, a mozgatás utáni helyzetből történik (355.5.b). A célhelyen ('+(dest?esc(X.locLabel(dest)):'nem ismert')+') nincs másik enemy unit, ezért a trigger választás nélkül lekerül a chainről (403.4; ez nem counter).');
+            X.story.push(Art(srcName)+' reflexív triggere lekerül a chainről, mert a célhelyen nincs másik enemy unit.');return;}
+          X.pushTrig(tr);parts.push('Reflexív trigger: "'+esc(body)+'" a chainre kerül, a választás a finalizáláskor, a mozgatás utáni helyzetből történik (355.5.b)'+(tt?'; '+tt:'.')+' Ez után resolve-ol (388, 388.1).');return;}
         for(let q=0;q<times;q++)X.pushTrig({kind:'auto',label:srcName+' reflexív triggere',name:srcName+' reflexív triggere',src:it.src,pl:it.pl,eff:x.act.body!,why:'do this',list:x.tis.map((ti:number)=>it.list[ti]),tg:x.tis.map((ti:number)=>it.tg[ti]),from:it.from,loc:it.loc,perm:false,selfObj:it.selfObj||it.objId||undefined,fxCard:it.fxCard||(it.kind==='step'&&s&&s.c?s.c:undefined)});
         parts.push('Reflexív trigger: "'+esc(x.act.body)+'"'+(times!==1?' ('+times+' alkalommal)':'')+' a chainre kerül, és ez után resolve-ol (388, 388.1).');refs.push('388');if(x.tis.length)R.lastT=x;return;}
       if(x.act.field)x.act.fv=s&&s.hv&&s.hv[xi]!=null&&s.hv[xi]!==''?s.hv[xi]:x.act.field.def;
@@ -330,6 +341,8 @@ export function installInstr(X: EngineCtx) {
              the two earlier instructions together (359.3.e.14), not only of the last one */
           if(pt.length<2){const tis=INS.slice(0,xi).flatMap((y)=>y.tis);pt=[...new Set(tis.map((ti:number)=>it.tg[ti]).filter(Boolean))];
             lv=pt.filter((v:string)=>X.onB(v)&&tis.some((ti:number)=>it.tg[ti]===v&&tgOut[ti]!=='ign'));}
+          /* the reflexive trigger of Dragon's Rage: "They" are the moved unit and the unit chosen at its destination */
+          if(pt.length<2&&it.rxWith){pt=[it.rxWith,...pt];if(X.onB(it.rxWith))lv=[it.rxWith,...lv];}
           if(lv.length===2&&pt.length===2){const [p1,p2]=lv;const m1=X.mightOf(p1),m2=X.mightOf(p2);
             ([[p1,m2,p2],[p2,m1,p1]] as [string,number|null,string][]).forEach(([v,n,by])=>{if(n==null)return;X.dealDmg(v,n,parts,refs,'forrás: '+X.O[by].name+', 418.6.b.3');});refs.push('418.6.b.3');X.story.push(Art(X.O[p1].name)+' és '+art(X.O[p2].name)+' sebzi egymást ('+m1+' és '+m2+' Might).');}
           else{x.st='ignored';x.ref='359.3.e.14.a, 359.3.e.12';x.why='a két kiválasztott unit közül legalább egy nem érvényes célpont, a Mightja nem elérhető';}}

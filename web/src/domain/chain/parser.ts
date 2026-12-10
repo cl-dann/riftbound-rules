@@ -80,7 +80,10 @@ export function phrasesTxt(e0:string){
   const smA=sm?sm.index:-1,smB=sm?sm.index+sm[0].length:-1;
   const splitP=sm?{type:'unit',rel:(sm[1]||'any').trim().toLowerCase()||'any',max:null,bf:/battlefield/i.test(sm[3]),same:/single battlefield/i.test(sm[3]),here:/here/i.test(sm[3]),opt:true,split:true}:null;
   let orSkip=-1; // "a unit ... or a gear" (Burn Away): egy célpont, unit vagy gear; a második említés nem külön célpont
-  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
+  /* "Then do this: Choose another enemy unit at its destination." (Dragon's Rage): the choice belongs to the reflexive trigger and is made
+     when that trigger is finalized, not when the card is played (355.5.b, 388) */
+  const rxAt=/\bdo this:\s*choose\b/i.exec(e);
+  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(rxAt&&m.index>rxAt.index)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
     const before=e.slice(Math.max(0,m.index-14),m.index);const tail=e.slice(m.index+m[0].length,m.index+m[0].length+90);const adj=(m[3]||'').toLowerCase();
     if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
     if(/\[Show Off\]\s*$|showed off\s*$|\bchooses\s*$/i.test(before))continue;
@@ -102,7 +105,7 @@ export function phrasesTxt(e0:string){
       same:/\bat the same (?:battlefield|location)\b/i.test(sent)||!!totM,totalMax:totM?+totM[1]:null,opt:!!m[2]||q==='any number of',
       here:/^\s*(?:you control\s+|an opponent controls\s+)?(?:here|there)\b/i.test(sent),free:/\bat (?:another|a different) location\b/i.test(sent),
       base:/^\s*(?:you control\s+)?in (?:a|your|their|its owner's) base\b/i.test(sent),eq:/equipped/.test(adj)||raw==='equipment',equipOnly:raw==='equipment',
-      ...(costCondOf(sent)?{cost:costCondOf(sent)}:{}),mighty:/mighty/.test(adj),another:q==='another'||/\bother\b/.test(adj),attacking:/attacking/.test(adj),stunned:/stunned/.test(adj),any:q==='any number of',orAb:ty==='spell'&&/^\s*or abilit/i.test(tail),chooseOnly:/^[^.]*\bthat chooses it and no other friendly unit\b/i.test(tail),...(LEGACY&&notTg(m.index,tail)?{cond:true}:{}),...(/^\s*(?:you control\s+|an opponent controls\s+)?there\b/i.test(sent)?{there:true}:{})};
+      ...(costCondOf(sent)?{cost:costCondOf(sent)}:{}),mighty:/mighty/.test(adj),another:q==='another'||/\bother\b/.test(adj),attacking:/attacking/.test(adj),stunned:/stunned/.test(adj),any:q==='any number of',orAb:ty==='spell'&&/^\s*or abilit/i.test(tail),chooseOnly:/^[^.]*\bthat chooses it and no other friendly unit\b/i.test(tail),...(LEGACY&&notTg(m.index,tail)?{cond:true}:{}),...(/^\s*(?:you control\s+|an opponent controls\s+)?there\b/i.test(sent)?{there:true}:{}),...(/^\s*at its destination\b/i.test(sent)?{atDest:true}:{})};
     for(let i=0;i<Math.min(n,totM?6:3);i++)out.push(Object.assign({},p,{opt:p.opt||(i>0&&!!m[2])}));}
   if(splitP){const dn=/\bdeal (\d+) damage split\b/i.exec(e);const slots=dn?Math.min(10,+dn[1]+3):10;for(let i=0;i<slots;i++)out.push(Object.assign({},splitP));}
   return out;

@@ -20,6 +20,8 @@ export type TargetParam = {
   cond?: boolean;
   /** "there": a trigger feltételéből feljegyzett location (359.3.f.3), ha van */
   there?: boolean;
+  /** "another enemy unit at its destination" (Dragon's Rage): only at the destination of the moved object (ChainItem.rxDest) */
+  atDest?: boolean;
   /** Shady Spectacles: a csatoláskor választott, másolandó unit; nem az utasítás célpontja */
   copySrc?: boolean;
 };

@@ -38,6 +38,9 @@ export function installTargeting(X: EngineCtx) {
     if(p.mighty){const mt=X.mightOf(v);if(mt!=null&&mt<5)why.push(N+' nem Mighty (Might '+mt+', 5 kell, 708).');}
     if(p.another&&it.tg&&it.tg.some((x:string,k:number)=>k!==ti&&x===v))why.push(N+' már egy másik célpont, a lap "another" egységet kér.');
     if(p.another&&it.src===v&&p.rel!=='enemy')why.push(N+' maga a forrás, a lap másik unitot kér.');
+    /* reflexive trigger "Choose another enemy unit at its destination" (Dragon's Rage): not the moved unit, and only at its destination */
+    if(p.another&&it.rxWith===v)why.push(N+' a mozgatott unit, a lap egy másikat kér.');
+    if(p.atDest&&it.rxDest!==undefined&&ob.loc!==it.rxDest)why.push(N+' nem a mozgatott unit célhelyén ('+(it.rxDest?X.locLabel(it.rxDest):'nem ismert')+') áll.');
     if(it.from==='facedown'&&!p.free&&it.loc){const at=it.perm&&phase==='res'?(X.onB(it.objId!)?it.loc:null):it.loc;
       if(at==null)why.push('a facedown-ból kijátszott forrás már nincs a boardon, így nem tudni, melyik battlefieldről jött (811.1.d.3.a)');
       else if(ob.loc!==at)why.push(phase==='res'?'már nem azon a battlefielden áll, ahonnan a lapot facedown-ból kijátszották (811.1.d.2, 359.3.e.2.a)':'Facedown-ból kijátszva csak azon a battlefielden választhat ('+esc(X.locLabel(at))+'), '+(it.perm?'ahová a lap került (811.1.d.3)':'ahol el volt rejtve (811.1.d.2)')+'.');}
