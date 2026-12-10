@@ -20,7 +20,7 @@ export function installExecute(X: EngineCtx) {
     if(BARE_MOVE(t))return ['base','bf0','bf1'].filter((l)=>l!==ob.loc);
     return null;};
   /* the Move destination is chosen when the item is played (355.4), from the board at that moment; on resolution it is only checked */
-  X.fixDest=(it)=>{if(it.dest||it.kind!=='step'||!it.s)return;let INS;try{INS=interp(it.s,it.s);}catch{return;}
+  X.fixDest=(it)=>{if(it.dest||it.kind!=='step'||!it.s||!/\bmove\b/i.test(it.s.eff||''))return;let INS;try{INS=interp(it.s,it.s);}catch{return;}
     INS.forEach((x)=>{if(x.act.k!=='move')return;x.tis.forEach((ti:number)=>{const v=it.tg[ti];if(!v||!X.onB(v))return;const o=X.moveOpts(x.t,v,it.pl);if(!o)return;
       (it.destAt=it.destAt||{})[v]=o.length?o[0]:null;});});};
   X.applyTo=(v,act,it,parts,refs)=>{const ob=X.O[v];const srcName=it.name!;
