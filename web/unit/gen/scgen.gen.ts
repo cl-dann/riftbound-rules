@@ -71,7 +71,8 @@ function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | ''
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));
     /* open rule question (flag 2): the step shows both readings instead of a result */
     const f2 = FLAG2[CUR];
-    if (f2 && f2.re.test(x.t) && (f2.exec || x.st !== 'executed')) { const ft = flag2Text(f2); (ft.match(/\b\d{3}(?:\.[\da-z]+)+/g) || []).forEach((v) => refs.add(v)); return t + ': ' + ft; }
+    /* exec: the question is whether the executed instruction can be followed; an Ignored one (359.3.e.14.a) is decided by the rules */
+    if (f2 && f2.re.test(x.t) && (f2.exec ? x.st === 'executed' || x.st === 'negated' : x.st !== 'executed')) { const ft = flag2Text(f2); (ft.match(/\b\d{3}(?:\.[\da-z]+)+/g) || []).forEach((v) => refs.add(v)); return t + ': ' + ft; }
     if (x.st === 'executed') return t + ': végrehajtódik.';
     if (x.st === 'partial') { refs.add('359.3.e.8'); return t + ': csak a még legális célpontra hajtódik végre (359.3.e.8).'; }
     /* the words of the text that refer to the target or the source ("They", "their"; "We", "our") */
