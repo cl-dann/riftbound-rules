@@ -94,6 +94,11 @@ describe('2. kör: copy effectek (446.1, 446.3, 479.1.b, 479.1.b.1, 479.1.c)', (
     expect(x.o('LA').ex).toBe(true);
     expect(x.o('b1').kws).toEqual([]);
   });
+  it('LeBlanc, Deceiver célpont-lépésként: a "there" az általad kontrollált battlefield (conquer, hold), a másolás végrehajtódik (348.2.a, 468.5)', () => {
+    const x = run({ ...cs({ turn: 'A', lg: { A: 'LeBlanc, Deceiver' }, bd: [{ n: 'Mountain Drake', pl: 'B', loc: 'bf0' }, { n: 'Mega-Mech', pl: 'A', loc: 'bf0' }], steps: [{ k: 'tg', src: 'LA', ti: 0, pl: 'A', tg: [] }] }), bf: [{ n: '', c: 'A' }, { n: '', c: '' }] });
+    expect(x.r.items[0].instr.map((i: any) => i.st)).toEqual(['executed', 'executed', 'executed', 'executed']);
+    expect(tokens(x).map((t) => t.loc)).toEqual(['bf0']);
+  });
   it('Zilean, Time Mage battlefielden: körönként egyszer egy további token-másolat (369.1, 446.3)', () => {
     const z = (loc: string) => run(cs({ turn: 'A', bd: [{ n: 'Zilean, Time Mage', pl: 'A', loc }], steps: [{ k: 'card', n: 'Recruit the Vanguard', pl: 'A' }, { k: 'res' }, { k: 'card', n: 'Recruit the Vanguard', pl: 'A' }, { k: 'res' }] }));
     expect(tokens(z('bf0'))).toHaveLength(9);
@@ -158,6 +163,15 @@ describe('3. kör: rejtett adat a pályás építőben megadott lapokból (108.4
     const u = rv('Shipyard Skulker');
     expect(u.r.objs.zdA_1).toMatchObject({ zone: 'deck' });
     expect(u.r.objs.zdA_1.ord).toBeGreaterThanOrEqual(900);
+  });
+  it('Relentless Pursuit: a harmadik utasítás képességet ad, nem mozgat; Negated Move után is végrehajtódik (359.3.e.14.b, 479.3.a)', () => {
+    const rp = (loc: string, ring: string) => run(cs({ turn: 'A', bd: [{ n: 'Shipyard Skulker', pl: 'A', loc }, { n: "Doran's Ring", pl: 'A', loc: 'base' }, { n: "Doran's Ring", pl: 'B', loc: 'base' }], steps: [{ k: 'card', n: 'Relentless Pursuit', pl: 'A', tg: ['b0', ring], dest: 'base' }] }));
+    const st = (x: any) => x.r.items.find((i: any) => i.name === 'Relentless Pursuit').instr.map((i: any) => i.st);
+    const ok = rp('bf0', 'b1');
+    expect(st(ok)).toEqual(['executed', 'executed', 'executed']);
+    expect(ok.text).toMatch(/megkapja a képességet ebben a körben: .When I conquer, you may move me to my base\..; most nem hajtódik végre semmi/);
+    expect(st(rp('base', 'b1'))).toEqual(['negated', 'executed', 'executed']);
+    expect(rp('bf0', 'b2').text).toMatch(/irányítója nem azonos a választott unitéval \("with the same controller"\)/);
   });
   it('Forgotten Relic, Ivern, Nurturer: a "do this:" utáni célpontot a reflexív trigger választja, nem a fő trigger; ha nincs legális, lekerül (355.5.b, 403.4)', () => {
     const rel = go(zb({ deck: dk('Mega-Mech'), bd: [{ n: 'Forgotten Relic', pl: 'A', loc: 'base' }, { n: 'Daring Poro', pl: 'A', loc: 'base' }], steps: [{ k: 'tg', src: 'b0', ti: 0, pl: 'A', n: 'Forgotten Relic', tg: [], ext: {} }] }));
