@@ -292,7 +292,9 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      triggerben fut. Mindkét minta 1-1 lapot érint (a dmgM linked többi lapja: Last Breath, Strike Down változatlan). Táblázat és
      forgatókönyv: Udyr, Wildman módjai (activated ability, "* " sorok) a forrás távozásakor megnevezve (355.3, 359.3.e.6,
      359.3.e.12; 1 lap, `unit/gen/modes.ts`); a D4 flag 2 szöveg csak végrehajtott utasításnál, Ignored banish után 359.3.e.14.a
-     (Arcane Shift, 1 forgatókönyv).
+     (Arcane Shift, 1 forgatókönyv). Folytatás: a "do this:" utáni választás minden lapnál a reflexív triggeré, nem a lap vagy a fő
+     trigger célpontja (355.5.b, 388); nincs legális választás: lekerül (403.4). Érintett: Forgotten Relic, Ivern, Nurturer, LeBlanc,
+     Deceiver (a LeBlanc másolata a tokent nem választhatja, "another"); a "do this:" lapok közül több nem választ célpontot.
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
