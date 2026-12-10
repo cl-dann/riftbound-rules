@@ -50,11 +50,25 @@ const deckRule = (t: string) => (/\bburn\b/i.test(t) ? '441' : /\bpredict\b/i.te
 /** "you may exhaust me to play a Gold gear token" at the start of a trigger: the part before "to" is the cost of the trigger, paid on
     finalization (383.3.b); the step after it is the effect */
 const COST_TO = /^(?:you may )?((?:exhaust|recycle|kill|banish|discard|pay|spend) [^.]*?) to (.+)$/i;
+/** "X or Y" between two actions (Buhru Captain "you may draw 1 or buff me"): one step for the choice made on resolution (355.18) */
+const OR_ACT = /\s+or\s+(?=(?:draw|buff|ready|channel|give|deal|kill|play|score|gain|discard|recycle|exhaust|stun|recall|return|predict|heal)\b)/i;
+/** a sentence that chooses a target (355.7, 355.8): chosen when the item goes on the chain, not on resolution; "Each player chooses"
+    (355.10.e) and choices among revealed or trash cards stay resolution steps */
+const tgChoose = (t: string) => /^(?:then,? )?(?:you may )?choose\b/i.test(t.trim()) && !/\b(?:from (?:it|among)|revealed|in your trash|each player)\b|[\u2014:]\s*\.?$/i.test(t)
+  && !/\b(?:and|then) (?:reveal|draw|deal|look|move|give|stun|kill|ready|exhaust|play|return|banish|recall|buff|heal)\b/i.test(t)
+  && (/\bchoose an? (?:opponent|player)\b/i.test(t) || phrasesTxt(t).length > 0);
 function instrSteps(e: string, trig = false): HowStep[] {
+  /* "you may pay [1] and exhaust this to draw 1" (Spirit Wheel): the cost is the whole part before "to" of the first sentence (383.3.b) */
+  const s1 = /^([^.]*?)(\.\s*|$)([\s\S]*)$/.exec(e.trim()); const cs = trig && s1 && /^you may /i.test(s1[1]) ? COST_TO.exec(s1[1]) : null;
+  if (cs) return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(cs[1]), r: '383.3.b' }, ...instrSteps((cs[2] + '. ' + s1![3]).trim())];
   return splitInstr(e).flatMap((t, i): HowStep[] => {
     const ct = trig && i === 0 ? COST_TO.exec(t) : null;
     if (ct) { const rest = ct[2].replace(/^./, (x) => x.toUpperCase()); const k2 = actOf(rest).k; const a2 = ACT[k2] || ACT.other;
       return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(ct[1]), r: '383.3.b' }, { t: a2[0] + ': ' + qe(ct[2]), r: k2 === 'deck' ? deckRule(ct[2]) : a2[1] }]; }
+    if (tgChoose(t)) return [{ t: 'Célpont: ' + q(t), r: '355.8' }];
+    const br = t.replace(/^(?:you|they) may\s+/i, '').replace(/\.\s*$/, '').split(OR_ACT);
+    if (br.length === 2) { const ks = br.map((b) => ACT[actOf(b.replace(/^./, (x) => x.toUpperCase())).k] || ACT.other);
+      if (ks.every((a) => a !== ACT.other)) return [{ t: 'Választás a resolve-kor (' + ks.map((a) => a[0].toLowerCase()).join(' vagy ') + '): ' + qe(t), r: ['355.18', ...ks.map((a) => a[1]).filter(Boolean)].join(', ') }]; }
     const k = actOf(t).k;
     /* "For each buff spent, channel 1 rune" (Albus Ferros): a művelet a channel, a buff csak a számláló */
     const a = (k === 'buff' && /\bchannel\b/i.test(t) && !/\bbuff (?:a|an|me|it|all|each|another|up)\b/i.test(t) ? ACT.channel : ACT[k]) || ACT.other;
@@ -64,6 +78,7 @@ function instrSteps(e: string, trig = false): HowStep[] {
 function timing(line0: string, what: string): HowStep {
   const line = stripRem(line0);
   if (/\[Ambush\]/.test(line) && !/\[Reaction\]/.test(line)) return { t: '[Ambush]: [Reaction]-ként csak akkor ' + what + ', ha olyan battlefieldre játszod, ahol van unitod; máskor csak a saját körödben, üres chainnél, showdownon kívül.', r: '822.1.b, 310.1.a' };
+  if (/\[Quick-Draw\]/.test(line) && !/\[Reaction\]/.test(line)) return { t: '[Quick-Draw]: a lapnak beépített [Reaction]-je van, ezért bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '819.1.b, 813' };
   if (/\[Reaction\]/.test(line)) return { t: '[Reaction]: bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '813' };
   if (/\[Action\]/.test(line)) return { t: '[Action]: a saját körödben és showdownban is ' + what + '.', r: '806' };
   return { t: 'Időzítés: csak a saját körödben, üres chainnél, showdownon kívül ' + what + '.', r: '310.1.a' };
@@ -71,11 +86,16 @@ function timing(line0: string, what: string): HowStep {
 const costTxt = (s: string) => s.replace(/\[>\]/g, '').replace(/\[(?:Reaction|Action)\],?\s*/g, '').trim();
 function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig' | 'ab', tgText = eff): HowStep[] {
   const out: HowStep[] = [];
-  if (/^(?:you|they) may\b/i.test(eff) && when === 'trig') out.push({ t: 'A "may" döntés a chainre tételkor születik; ha nem élsz vele, a trigger nem csinál semmit.', r: '383.3.a' });
-  const tg = targetsHu(tgText);
-  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak.', r: '355.8' });
+  if (/^(?:you|they) may\b/i.test(eff) && when === 'trig') out.push({ t: 'A "may" döntés a chainre tételkor születik; ha nem élsz vele, a trigger lekerül a chainről, és úgy számít, mintha nem triggerelt volna.', r: '383.3.a, 383.3.a.2' });
+  const ins = instrSteps(eff, when === 'trig');
+  /* target choosing sentences belong to the target step, chosen with the other targets (355.8); a chosen player is a target too (355.7) */
+  const tq = ins.filter((s) => s.t.startsWith('Célpont: ')).map((s) => s.t.slice(9));
+  const op = tq.filter((s) => /\bchoose an opponent\b/i.test(s)).length; const pl = tq.filter((s) => /\bchoose a player\b/i.test(s)).length;
+  const tg = [targetsHu(tgText), op ? op + ' ellenfél' : '', pl ? pl + ' játékos' : ''].filter(Boolean).join(', ');
+  const tqs = tq.length ? '; a lap szövegében: ' + tq.join(', ') : '';
+  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak' + tqs + (/[.!?]"$/.test(tqs) ? '' : '.'), r: '355.8' + (op || pl ? ', 355.7' : '') });
   out.push({ t: chainT, r: chainR });
-  return out.concat(instrSteps(eff, when === 'trig'));
+  return out.concat(ins.filter((s) => !s.t.startsWith('Célpont: ')));
 }
 const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((x) => x.kw.toLowerCase() === kw.toLowerCase()); return g ? [g.short.split(/(?<=\.)\s/)[0], g.rule] as const : null; };
 
