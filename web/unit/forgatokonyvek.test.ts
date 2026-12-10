@@ -41,5 +41,6 @@ describe('generált forgatókönyvek', () => {
       if (!ok) bad.push(s.id);
     });
     expect(bad).toEqual([]);
-  });
+    /* runs the analyzer on every scenario: about 2 s alone and over 5 s next to the golden project */
+  }, 30000);
 });

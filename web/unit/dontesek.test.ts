@@ -50,5 +50,6 @@ describe('Látható döntések leltára', () => {
     expect((cp.get('may (automatikus)') || new Set()).size).toBeGreaterThan(0);
     // választó nélkül maradt automatikus döntés legfeljebb ennyi lapon (csak csökkenhet)
     expect([...txt.values()].reduce((a, v) => a + v.size, 0)).toBeLessThanOrEqual(LIMIT);
-  });
+    /* a sweep over every card takes about 2 s alone and over 5 s next to the golden project */
+  }, 30000);
 });
