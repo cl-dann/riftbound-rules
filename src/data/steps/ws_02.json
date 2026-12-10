@@ -1,0 +1,48 @@
+{
+ "Arcane Shift": [
+  [
+   "Action: a saját körödben vagy showdownban játszható ki.",
+   "806"
+  ],
+  [
+   "Resolve-kor egy friendly unitot banisholsz, és a lap szerint a tulajdonosa költség nélkül újra kijátssza, új objektumként, a play triggere újra lefut; hogy ez a resolve közben ténylegesen megtörténik-e, arra nincs hivatalos döntés (nyitott kérdés).",
+   "428, 420.3.a, 420.3.b, 358.4, 359.3.e.4"
+  ],
+  [
+   "Utána 3 damage-et adsz egy battlefielden álló enemy unitnak.",
+   "418"
+  ],
+  [
+   "Végül maga a spell banisholódik, nem a trashbe kerül.",
+   "428"
+  ]
+ ],
+ "Tideturner": [
+  [
+   "Hidden: [A]-ért elrejtheted.",
+   "811"
+  ],
+  [
+   "Kijátszáskor választhatsz egy másik helyen álló saját unitot.",
+   "383.3.a"
+  ],
+  [
+   "Resolve-kor helyet cserélnek.",
+   "421.1"
+  ]
+ ],
+ "Spinning Axe": [
+  [
+   "Quick-Draw: Reaction időzítéssel játszható ki és csatolható.",
+   "819.1.b, 819.1.c"
+  ],
+  [
+   "Equip [A]: saját unitra csatolod.",
+   "818"
+  ],
+  [
+   "Temporary: ha csatolatlan, a következő Beginning Phase-ed elején, a scoring előtt meghal; csatolva nem triggerel.",
+   "816.1.b, 722.2"
+  ]
+ ]
+}

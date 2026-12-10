@@ -1,0 +1,102 @@
+{
+ "fixes": {
+  "Shadow Dash": {
+   "notes": [
+    [
+     "103.3.d,103.2.b.4",
+     0,
+     "Signature lap: a deckben összesen legfeljebb 3 Signature kártya lehet, mindnek a legend Champion tagjét (Shen) kell viselnie, és a legendnek a lap mindkét domainjét tartalmaznia kell."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ],
+    [
+     "355.10,355.4",
+     0,
+     "Az enemy unit target. A célt kijátszáskor választod: olyan battlefield, ahol van unitod, és nem a unit jelenlegi helye."
+    ],
+    [
+     "190.3.a.1,466.2.c.1",
+     1,
+     "Ha a battlefieldet te kontrollálod, az odamozgatott enemy unit teszi Contested-dé: a combatban az ő controllere az attacker, a te unitjaid defenderek, a Shieldjük él."
+    ],
+    [
+     "359.3.f.2",
+     1,
+     "Az \"exactly two units\" feltételt a resolve-kor nézi a játék. Egy vagy három unitnál nincs +1."
+    ],
+    [
+     "359.3.e.5,358.3.a",
+     0,
+     "Ha az enemy unit illegális target lesz, a Move ignorálódik. Ha mozgást tiltó effect áll fenn, a Move negálódik."
+    ],
+    [
+     "829.1.b,829.1.c.1,829.1.b.2",
+     0,
+     "Flow: a trashből [5] és 2 bármilyen domainű Power-ért újra kijátszható, ez a base cost helyére lép, utána a lap banishelődik. Az időzítés nem változik, a trashből is csak a saját körödben megy."
+    ],
+    [
+     "359.3.e.14,359.3.e.14.a,355.4,359.3.f.2",
+     2,
+     "Nyitott kérdés: jár-e a +1, ha a Move Ignored (például mert a target illegális lett)? 1. értelmezés: a \"there\" a Move által végrehajtott game actionre hivatkozik, a két utasítás linked, ezért a Move Ignored állapotában ez is Ignored (359.3.e.14, 359.3.e.14.a). Eredmény: nincs +1. 2. értelmezés: a \"there\" a kijátszáskor választott célhely (355.4), amely a resolve-kor is ismert (359.3.f.2). Eredmény: ha ott pontosan két unitod van, a +1 jár a Move sikerétől függetlenül. Versenyen a head judge dönt (Tournament Rules 204.4.f)."
+    ]
+   ]
+  },
+  "Blind Fury": {
+   "short": "Minden ellenfél felfedi a Main Deck felső lapját, te egyet választasz, banisholod, és a lap szerint ingyen kijátszod, te kontrollálod; hogy egy [Reaction] nélküli lap a resolve közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). A többi felfedett lapot recycle-ölöd. A saját körödben vagy showdown alatt bárki körében játszható ki."
+  },
+  "Drakehound Packmaster": {
+   "short": "9 Mightú unit. Kijátszáskor felfordítod minden ellenfél deckjének felső lapját, egyet kiválasztasz, és a lap szerint ingyen te játszod ki; hogy egy [Reaction] nélküli lap a resolve közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). A lapot te irányítod, de az ellenfélé marad. Ha nem játszható ki (a 2. értelmezés szerint a [Reaction] nélküli lap sem), a Banishmentben marad."
+  },
+  "Clocktower Guardian": {
+   "short": "Kijátszáskor, és amikor holdolsz egy battlefieldet, ahol ő áll, Predict 3: megnézed a Main Deck felső 3 lapját, bármennyit recycle-ölsz, a többit tetszőleges sorrendben visszarakod. Deathknell: amikor meghal, banisheled a deck felső lapját, és a lap szerint kijátszhatod Energy cost nélkül, a Power costot fizetve; hogy egy [Reaction] nélküli lap a resolve közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent)."
+  },
+  "Arcane Shift": {
+   "short": "Egy saját unitodat félreteszed (banish), majd a lap szerint a tulajdonosa (általában te) ingyen újra kijátssza (hogy ez a resolve közben ténylegesen megtörténik-e, arra nincs hivatalos döntés, lent), közben 3 damage-et adsz egy battlefielden álló ellenségnek. A visszatérő unit friss lap: damage és buff nélkül, de a kijátszási képessége újra lefut. A saját körödben vagy showdownban játszható, utána a spell is félrekerül.",
+   "notes": [
+    [
+     "806.1.c.1,358.4",
+     0,
+     "[Action]: a saját körödben és showdown alatt bárki körében kijátszható. Closed State-ben, egy másik spellre válaszul nem."
+    ],
+    [
+     "355.7,355.8",
+     0,
+     "Két target: egy friendly unit bárhol, és egy battlefielden lévő enemy unit. Bármelyik hiányában a spell nem játszható ki."
+    ],
+    [
+     "124.1,719.5",
+     0,
+     "A banishelt unit új objektumként tér vissza: a damage, a buff és az ideiglenes hatások lekerülnek róla, az Equipment leválik és a boardon marad."
+    ],
+    [
+     "356.1.b.1,355.2.a",
+     1,
+     "A tulajdonosa cost nélkül játssza ki, és nincs \"same location\" megkötés: a base-ébe vagy általa kontrollált battlefieldre teheti, exhausted. A play effectje újra lefut."
+    ],
+    [
+     "359.3.e.5",
+     1,
+     "A két rész nem linked: ha az egyik target illegálissá válik, a másik rész ettől még végrehajtódik."
+    ],
+    [
+     "428.1,426.1.a.1",
+     1,
+     "A \"Banish this\" miatt a lap a resolve után a Banishmentbe megy. Ha counterelik, a trashbe kerül."
+    ],
+    [
+     "103.3.d",
+     0,
+     "Signature lap: a deckben összesen legfeljebb 3 Signature kártya lehet, és mindnek a legend Champion tagjét (Ezreal) kell viselnie."
+    ],
+    [
+     "420.3.a,420.3.b,358.4,309.1.a",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése (420.3)? Az Arcane Shift a banishelt unitot a saját resolve-ja közben játszatja vissza. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a unit a lap szövege szerint visszakerül. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli unit nem játszható ki (309.1.a, 358.4), a banishelt unit nem tér vissza. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  }
+ }
+}

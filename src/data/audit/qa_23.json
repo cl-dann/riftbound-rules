@@ -1,0 +1,114 @@
+{
+ "qa": {
+  "Shadow Dash": [
+   [
+    "Hová mozgathatom az enemy unitot?",
+    "Olyan battlefieldre, ahol van unitod, és nem a unit jelenlegi helyére. A célt kijátszáskor választod.",
+    "355.10,355.4"
+   ],
+   [
+    "Mikor jár a +1 Might?",
+    "Ha a resolve-kor pontosan két unitod van ott. Ha a Move nem hajtódik végre (Ignored), arra nincs hivatalos döntés. 1. értelmezés: a \"there\" a Move-hoz kapcsolt utasítás, ezért ez is Ignored, nincs +1. 2. értelmezés: a \"there\" a kijátszáskor választott célhely, a +1 a Move sikerétől függetlenül jár, ha ott pontosan két unitod van. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "359.3.f.2,359.3.e.14.a,355.4"
+   ],
+   [
+    "Mi történik, ha a battlefieldet én kontrollálom?",
+    "Az odamozgatott enemy unit Contested-dé teszi, combatban az ő controllere az attacker, a te unitjaid defenderek, a Shieldjük él.",
+    "190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Hogyan működik a Flow?",
+    "A trashből 5 Energy és 2 bármilyen domainű Power áron játszható újra, utána banisholódik. Az időzítés nem változik.",
+    "829.1.b,829.1.c.1,829.1.b.2"
+   ]
+  ],
+  "Drakehound Packmaster": [
+   [
+    "Kinek a deckjét nézem meg, és célzok valamit?",
+    "Minden ellenfél Main Deckjének felső lapját felfordítod, és a felfedettek közül a resolve közben választasz. Nincs target. Ha egy ellenfél decke üres, nála nincs mit felfedni, Burn Out nélkül.",
+    "355.10.a,355.18,432.1.c"
+   ],
+   [
+    "Mennyit fizetek a lapért, és kié lesz?",
+    "Az Energy és a Power cost nulla, additional costok viszont rákerülhetnek. Te kontrollálod, de a tulajdonosa az ellenfél marad, ha elhagyja a boardot, az ő zónájába megy.",
+    "356.1.b.1,356.1.b.3,191.2,056.2"
+   ],
+   [
+    "Mi van, ha a lapot nem lehet kijátszani?",
+    "Például targetes spell érvényes target nélkül: a Banishmentben marad. 1v1-ben nincs rest, nincs mit recycle-ölni.",
+    "420.3.c"
+   ],
+   [
+    "Kijátszható a felfordított lap, ha nincs [Reaction] keywordje?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "358.4,420.3.b,309.1.a"
+   ]
+  ],
+  "Arcane Shift": [
+   [
+    "Kiket választhatok?",
+    "Egy friendly unitot bárhol, és egy battlefielden álló enemy unitot. Mindkettő kell a kijátszáshoz.",
+    "355.7,355.8"
+   ],
+   [
+    "Mi történik a visszatérő unittal?",
+    "Új objektumként tér vissza: damage és buff nélkül, az Equipment leválik és a boardon marad.",
+    "124.1,719.5"
+   ],
+   [
+    "Hova kerül a unit?",
+    "Ingyen, exhausted a base-be vagy egy általad kontrollált battlefieldre.",
+    "356.1.b.1,355.2.a"
+   ],
+   [
+    "Mi van, ha az egyik target illegális lesz?",
+    "A másik rész ettől még végrehajtódik.",
+    "359.3.e.5"
+   ],
+   [
+    "Biztosan visszajön a banishelt unit?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a unit visszakerül. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: [Reaction] nélküli unit ilyenkor nem játszható ki, nem tér vissza. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4,309.1.a"
+   ]
+  ],
+  "Chemtech Cask": [
+   [
+    "Milyen spellre triggerel?",
+    "Az ellenfél körében csak Action vagy Reaction spellt játszhatsz ki, ezért csak ilyenekkel működik. Counterelt spellre nincs Gold.",
+    "806.1.c.1,813.1.c.1,420.4.a"
+   ],
+   [
+    "Hányszor használható az ellenfél körében?",
+    "Alapból egyszer: az exhaust a trigger costja, exhausted Cask nem fizethet. Újabb Goldhoz előbb ready kell, ami a saját Awaken Phase-edben történik, hacsak közben nem readyzi valami.",
+    "383.3.b,415.4,315.1.b"
+   ],
+   [
+    "Triggerel, ha a spell minden targetje illegális lett?",
+    "Igen, a spell kijátszottnak számít, ezért a Cask triggerel.",
+    "359.3.e.10"
+   ]
+  ],
+  "Blast Corps Cadet": [
+   [
+    "Mikor döntök a ráfizetésről?",
+    "Kijátszáskor, a 2. lépésben, a unit costjával együtt fizeted. Fizetés nélkül a trigger nem kerül chain-re.",
+    "356.2.b.1,355.1.a,383.2.a.1"
+   ],
+   [
+    "Mikor választom a célpontot?",
+    "Nem kijátszáskor, hanem a trigger chain-re kerülésekor, amikor a Cadet már a boardon van.",
+    "355.5.b"
+   ],
+   [
+    "Mi van, ha nincs unit battlefielden?",
+    "A trigger elvész, és a kifizetett additional cost nem jár vissza.",
+    "355.8"
+   ],
+   [
+    "Célozhatja saját magát?",
+    "Célozhatja, a trigger kötelező: ha battlefieldre játszod, és egyik battlefielden sincs más unit, a 2 damage-et magára kapja, és meghal.",
+    "355.8,355.9.c"
+   ]
+  ]
+ }
+}
