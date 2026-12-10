@@ -169,7 +169,7 @@ function targetGone(c: Card, lgA: string, srcStep: any, extraBd: any[], label: s
 }
 
 /** A forrás eltávolítása: B Star-Crossed-dal az X unitot és a saját unitját kézbe küldi, mielőtt X triggere vagy abilityje resolve-ol. */
-function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: string, label: string, sid: string): Sc | null {
+function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: string, label: string, sid: string, eff = ''): Sc | null {
   if (/can't be chosen/i.test(c.txt || '')) return null; // a választhatósági tiltást a helyzet nem modellezi
   const own = ['b1', 'b7', 'b5'].find((v) => !(srcStep.tg || []).includes(v))!;
   const resp = { k: 'card', n: 'Star-Crossed', pl: 'B', from: 'hand', tg: [own, xid], ext: {} };
@@ -177,7 +177,10 @@ function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: str
   const cs = mk(lgA, [...BASE_BD(), ...extraBd], [srcStep, resp]); const r = run(cs);
   if (bad(r)) return null;
   if (r.items[0].name !== 'Star-Crossed') return null;
-  const it = r.items[1]; if (!it || !it.instr.length) return null;
+  /* several items of the card (Akshan: Weaponmaster trigger and play trigger): the one with most instructions of this effect */
+  const lc = eff.toLowerCase(); const scr = (i: any) => (i.instr || []).filter((x: any) => lc.includes(String(x.t || '').replace(/\.\s*$/, '').toLowerCase().slice(0, 40))).length;
+  const rest = r.items.slice(1); const it = eff && rest.length > 1 ? rest.reduce((a: any, b: any) => (scr(b) > scr(a) ? b : a), rest[0]) : rest[0];
+  if (!it || !it.instr.length) return null;
   const refs = new Set<string>(['340.1', '359.3.f.2']);
   const lines = instrLines(it, refs, 'forras');
   /* ha a forrásra hivatkozó utasítás mégis végrehajtódna, az elemző ezt a helyzetet nem követi: nincs forgatókönyv */
@@ -202,11 +205,12 @@ function dies(c: Card, lgA: string, label: string): Sc | null {
   const refs = new Set<string>(['340.1']);
   const lines = instrLines(it, refs); const f2 = flag2(r);
   const dk = /Deathknell/.test(label);
-  if (dk) refs.add('808');
+  if (dk) refs.add('808'); refs.add('808.1.d.2');
   return {
     id: '', c: c.n, kind: 'halal', f: f2 ? 2 : 1, cs, x: { items: r.items.map((i: any) => i.name), st: { [it.name]: it.instr.map((x: any) => x.st) } },
     q: 'Az ellenfél a saját körében Vengeance-szel megöli ' + art(c.n) + ' lapot. Mi történik ' + label + ' hatással?',
-    a: ['1. A Vengeance resolve-ol, ' + c.n + ' meghal és a trashbe kerül.', '2. A halála triggerel' + (dk ? ' (Deathknell, 808)' : '') + ': a trigger a chainre kerül, és resolve-ol (340.1).', ...lines.map((l: string) => '   ' + l), ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
+    /* the death trigger is added to the chain before the card is moved to the trash (808.1.d.2) */
+    a: ['1. A Vengeance resolve-ol, ' + c.n + ' meghal.', '2. A halála triggerel' + (dk ? ' (Deathknell, 808)' : '') + ': a trigger még azelőtt a chainre kerül, hogy a lap a trashbe kerülne (808.1.d.2); utána a lap a trashbe kerül, a trigger pedig resolve-ol (340.1).', ...lines.map((l: string) => '   ' + l), ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
     r: sumRefs(refs),
   };
 }
@@ -242,12 +246,17 @@ function stays(c: Card, lgA: string, step: any, label: string, sid: string): Sc 
 }
 /** What the killed card loses, from its own text: passive lines and keywords (365.1), triggers other than the death trigger, and
     buffs or Might changes it gives itself (124.1). Only the parts the card has (Buhru Captain has no passive ability). */
-function afterKill(c: Card, refs: Set<string>): string {
+function afterKill(c: Card, refs: Set<string>): { main: string; self: string } {
   const ls = (c.txt || '').split('\n').map((l: string) => stripRem(l).trim()).filter(Boolean);
   const trig = ls.filter((l: string) => TRIG_LINE.test(l) || DK_LINE.test(l));
-  const abil = (abilitiesOf(c) as any[]).length;
+  const abs = abilitiesOf(c) as any[]; const abil = abs.length;
   const kw = ls.some((l: string) => KW_ONLY.test(l));
-  const pas = ls.filter((l: string) => !KW_ONLY.test(l) && !TRIG_LINE.test(l) && !DK_LINE.test(l) && !/^[^.]*\]\s*:|^[^.]*:\s|^[-*\u2013\u2014]\s/.test(l)).length > 0; // modal option lines belong to their trigger
+  /* an activated ability line starts with its own cost and a colon; other lines with a colon stay passive lines */
+  const abLine = (l: string) => /^[^.]*\]\s*:/.test(l) || abs.some((a: any) => { const k = String(a.cost || '').trim(); return !!k && l.startsWith(k) && l.slice(k.length).trim().startsWith(':'); });
+  /* lines that only count while the card is played ("You may pay [C] as an additional cost to play me", "I cost [1] less") are not
+     continuous effects on the board (366.2.a) */
+  const playOnly = (l: string) => /\bas an additional cost\b|\bas you play (?:me|this)\b|\bI cost\b|\benter ready\b|\bplay (?:me|this) from\b/i.test(l);
+  const pas = ls.filter((l: string) => !KW_ONLY.test(l) && !TRIG_LINE.test(l) && !DK_LINE.test(l) && !abLine(l) && !playOnly(l) && !/^[-*\u2013\u2014]\s/.test(l)).length > 0; // modal option lines belong to their trigger
   const other = trig.filter((l: string) => !/Deathknell|\bwhen I die\b/i.test(l)).length > 0;
   const self = /\bbuff me\b|\bgive me\b|\bI get\b/i.test(c.txt || '');
   const out: string[] = [];
@@ -255,8 +264,9 @@ function afterKill(c: Card, refs: Set<string>): string {
   if (kw) { out.push('a keywordjei sem érvényesek tovább'); refs.add('365.1'); }
   if (other) out.push('a triggerei ezután nem triggerelnek');
   if (abil) out.push('az activated abilityje nem aktiválható');
-  if (self) { out.push('ha a saját hatása buffot vagy Might módosítást adott neki, az elvész, mert a trashbe került lap új objektum'); refs.add('124.1'); }
-  return out.length ? out.join(', ') : 'a lapnak nincs a boardhoz kötött hatása';
+  const sf = self ? 'Ha a saját hatása buffot vagy Might módosítást adott neki, az elvész, mert a trashbe került lap új objektum.' : '';
+  if (self) refs.add('124.1');
+  return { main: out.length ? out.join(', ') : self ? 'a saját magának adott módosítások elvesznek' : 'a lapnak nincs a boardhoz kötött hatása', self: out.length ? sf : '' };
 }
 /** Unit vagy gear, amelyre más archetípus nem illik: az ellenfél a saját körében megöli (Vengeance, illetve An Offer You Can't Refuse). */
 function killed(c: Card, lgA: string): Sc | null {
@@ -268,11 +278,11 @@ function killed(c: Card, lgA: string): Sc | null {
   if (bad(r) || r.items[0]?.name !== k) return null;
   const refs = new Set<string>(['340.1']);
   const lines = r.items.map((it: any, i: number) => [(i + 1) + '. ' + Art(it.name) + ': ' + (RES[it.res] || it.res) + '.', ...instrLines(it, refs).map((l: string) => '   ' + l)]).flat();
-  const f2 = flag2(r);
+  const f2 = flag2(r); const ak = afterKill(c, refs);
   return {
     id: '', c: c.n, kind: 'kill', f: f2 ? 2 : 1, cs, x: { items: r.items.map((i: any) => i.name), res: Object.fromEntries(r.items.map((i: any) => [i.name, i.res])) },
     q: 'Az ellenfél a saját körében ' + art(k) + ' lappal megöli ' + art(c.n) + ' lapot. Mi marad meg a lap hatásaiból?',
-    a: [...lines, (unit ? 'A unit' : 'A gear') + ' a trashbe kerül: ' + afterKill(c, refs) + '; ami már a chainen volt, az ettől még resolve-ol (359.3.f.2).', ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
+    a: [...lines, (unit ? 'A unit' : 'A gear') + ' a trashbe kerül: ' + ak.main + '; ami már a chainen volt, az ettől még resolve-ol (359.3.f.2).' + (ak.self ? ' ' + ak.self : ''), ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
     r: sumRefs(new Set([...refs, '359.3.f.2'])),
   };
 }
@@ -369,14 +379,16 @@ function forCard(c: Card, lgA: string): { sc: Sc[]; text: Sc[] } {
       for (const mode of modes) {
         const vars = tgVariants(mode === undefined ? eff : t.eff + ' ' + t.opts[mode]);
         const mk1 = (mtg: string[]) => {
-        const step: any = isPlay && !isLegend ? { k: 'card', n: c.n, pl: 'A', from: 'hand', loc: xloc, tg: mtg, ext: {}, ...(mode !== undefined ? { mode } : {}) }
+        /* "You may pay [C][C] as an additional cost to play me" on any line (Akshan): paid, so an "if you paid" play trigger triggers */
+        const addc = (c.txt || '').split('\n').some((l: string) => /^you may pay [^.]*as an additional cost/i.test(stripRem(l))) || /^as you play (?:me|this), you may pay/im.test(c.txt || '');
+        const step: any = isPlay && !isLegend ? { k: 'card', n: c.n, pl: 'A', from: 'hand', loc: xloc, tg: mtg, ext: {}, ...(mode !== undefined ? { mode } : {}), ...(addc ? { addc: true } : {}) }
           : { k: 'tg', src: srcId, ti, pl: 'A', tg: mtg, ...(mode !== undefined ? { mode } : {}) };
         const bd = isPlay && !isLegend ? [] : xBd;
         const lab = isPlay && !isLegend ? 'Kijátszod ' + art(c.n) + ' lapot, a play triggere (' + q(t.why) + ') a chainre kerül' + (mode !== undefined ? ', a választott mód: ' + q(t.opts[mode]) : '') + '.'
           : Art(c.n) + ' triggere (' + q(t.why) + ') a chainre kerül' + (mode !== undefined ? ', a választott mód: ' + q(t.opts[mode]) : '') + '.';
         return { step, bd, lab }; };
         const sid = 't' + ti + 'm' + mode;
-        if (isUnit && (REF.test(eff) || !sc.some((s) => s.kind === 'forras'))) add(firstOk(vars, (tg) => { const m = mk1(tg); return sourceGone(c, lgA, m.step, m.bd, isPlay ? 's0' : xid, m.lab, sid); }));
+        if (isUnit && (REF.test(eff) || !sc.some((s) => s.kind === 'forras'))) add(firstOk(vars, (tg) => { const m = mk1(tg); return sourceGone(c, lgA, m.step, m.bd, isPlay ? 's0' : xid, m.lab, sid, eff); }));
         if (vars.length && vars[0].length) add(firstOk(vars, (tg) => { const m = mk1(tg); return targetGone(c, lgA, m.step, m.bd, m.lab.replace(/\.$/, ''), sid); }));
         else if ((isLegend || c.t === 'Battlefield') && !sc.length) { const m = mk1([]); add(stays(c, lgA, m.step, m.lab, sid)); }
       }
