@@ -61,6 +61,8 @@ export type ChainItem = {
   atBf?: string;
   /** Reflexive trigger choosing "at its destination" (Dragon's Rage): the moved object and its destination (355.5.b, 388) */
   rxWith?: string | null; rxDest?: string | null;
+  /** Inline reflexive choice "a copy of another unit there" (LeBlanc, Deceiver): the object the body calls "it", not a legal "another" choice */
+  rxSelf?: string | null;
   coNote?: string; zAmongCard?: string | null; zNone?: boolean; zRunes?: number | null; zRuneId?: string; zRuneD?: string; basedVal?: Record<number, unknown>; zRev?: string; zLastT?: string; zLastN?: string; zGuess?: string; zBurn?: string[]; zAmongDone?: boolean; zTop?: string; zLook?: string[]; zEach?: Record<string, string>;
   zEachTop?: Record<string, string>; zDisc?: string; zDivine?: boolean; zKeep?: Set<string>; dl?: boolean;
 };

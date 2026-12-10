@@ -41,6 +41,17 @@ export function installInstr(X: EngineCtx) {
         if(cv===false){x.st='skipped';x.why='a feltétel ("'+cd.t+'") nem teljesül '+X.condSrc(cd);if(!zs)parts.push('"'+esc(x.t)+'": '+esc(x.why)+'.');if(cd.how==='hidden'&&cd.from==='default')R.fl=Math.max(R.fl,1);return;}
         if(cv==null){parts.push('"'+esc(x.t)+'": a feltétel ("'+esc(cd.t)+'") az adott helyzetben nem értékelhető ki (nincs hozzá célpont vagy forrás); az elemzés teljesültnek veszi.');R.fl=Math.max(R.fl,1);}
         else if(!zs)parts.push('"'+esc(x.t)+'": a feltétel ("'+esc(cd.t)+'") teljesül '+esc(X.condSrc(cd))+'.');}
+      /* a choice inside an inline "do this:" body (Forgotten Relic, Ivern, Nurturer, LeBlanc, Deceiver) is made when the reflexive trigger
+         is finalized, from the situation after the earlier instructions, not on play (355.5.b, 388); without a legal choice the trigger
+         leaves the chain (403.4) */
+      const rxB=x.act.k!=='reflex'&&!x.tis.length?/\bdo this:\s*(.+)$/i.exec(x.t):null;const rxL=rxB?phrasesTxt(rxB[1]):[];
+      if(rxL.length&&!(prev&&prev.st==='ignored')){const made=(R.made||[]).filter((v:string)=>X.onB(v));
+        const rn=srcName.replace(/ triggere$/,'')+' reflexív triggere';const tr:ChainItem=Object.assign({},it,{label:rn,name:rn,list:rxL,tg:[],rxSelf:made.length?made[0]:null});
+        const tt=X.autoTg(tr);refs.push('388','355.5.b');
+        if(rxL.some((p,ti)=>!p.opt&&!tr.tg[ti])){x.st='negated';x.ref='388, 403.4';x.why='a reflexív trigger választásához nincs legális lehetőség, ezért lekerül a chainről (403.4)';refs.push('403.4');
+          parts.push('"'+esc(x.t)+'": reflexív trigger, a választás a finalizáláskor, az előző utasítások utáni helyzetből történik (355.5.b); nincs legális választás, ezért a trigger választás nélkül lekerül a chainről (403.4; ez nem counter).');return;}
+        const base=it.list.length;it.list=it.list.concat(rxL);rxL.forEach((_p,k)=>{it.tg[base+k]=tr.tg[k]||'';x.tis.push(base+k);});
+        parts.push('"'+esc(x.t)+'": reflexív trigger, a választás a finalizáláskor, az előző utasítások utáni helyzetből történik, nem a lap vagy a fő trigger célpontjaival együtt (355.5.b)'+(tt?'; '+tt:'.'));}
       if(x.act.k==='reflex'&&!(prev&&prev.st==='ignored')&&!(prev&&prev.st==='negated'&&dir)){x.st='executed';x.ref='388';
         let times=1;const tm=/do this (\w+) times/i.exec(x.t);if(tm)times=numOf(tm[1]);
         if(/for each unit this kills/i.test(x.t)){times=(it.hit||[]).filter((v:string)=>X.lethal(v)||X.O[v].zone==='trash').length;x.why='reflexív trigger, annyiszor kerül a chainre, ahány unitot ez megölt ('+times+'; a lethal damage-es unitok a következő cleanupban halnak meg, 429.5.c)';}

@@ -40,6 +40,7 @@ export function installTargeting(X: EngineCtx) {
     if(p.another&&it.src===v&&p.rel!=='enemy')why.push(N+' maga a forrás, a lap másik unitot kér.');
     /* reflexive trigger "Choose another enemy unit at its destination" (Dragon's Rage): not the moved unit, and only at its destination */
     if(p.another&&it.rxWith===v)why.push(N+' a mozgatott unit, a lap egy másikat kér.');
+    if(p.another&&it.rxSelf===v)why.push(N+' maga az a unit, amelyre a hatás vonatkozik ("it"), a lap egy másikat kér.');
     if(p.atDest&&it.rxDest!==undefined&&ob.loc!==it.rxDest)why.push(N+' nem a mozgatott unit célhelyén ('+(it.rxDest?X.locLabel(it.rxDest):'nem ismert')+') áll.');
     if(it.from==='facedown'&&!p.free&&it.loc){const at=it.perm&&phase==='res'?(X.onB(it.objId!)?it.loc:null):it.loc;
       if(at==null)why.push('a facedown-ból kijátszott forrás már nincs a boardon, így nem tudni, melyik battlefieldről jött (811.1.d.3.a)');

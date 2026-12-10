@@ -80,9 +80,10 @@ export function phrasesTxt(e0:string){
   const smA=sm?sm.index:-1,smB=sm?sm.index+sm[0].length:-1;
   const splitP=sm?{type:'unit',rel:(sm[1]||'any').trim().toLowerCase()||'any',max:null,bf:/battlefield/i.test(sm[3]),same:/single battlefield/i.test(sm[3]),here:/here/i.test(sm[3]),opt:true,split:true}:null;
   let orSkip=-1; // "a unit ... or a gear" (Burn Away): egy célpont, unit vagy gear; a második említés nem külön célpont
-  /* "Then do this: Choose another enemy unit at its destination." (Dragon's Rage): the choice belongs to the reflexive trigger and is made
-     when that trigger is finalized, not when the card is played (355.5.b, 388) */
-  const rxAt=/\bdo this:\s*choose\b/i.exec(e);
+  /* "do this: Choose another enemy unit at its destination." (Dragon's Rage), "do this: Give a friendly unit ..." (Forgotten Relic),
+     "do this: [Buff] a friendly unit." (Ivern, Nurturer), "do this: It becomes a copy of another unit there." (LeBlanc, Deceiver):
+     a choice after "do this:" belongs to the reflexive trigger and is made when that trigger is finalized, not on play (355.5.b, 388) */
+  const rxAt=/\bdo this:/i.exec(e);
   while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(rxAt&&m.index>rxAt.index)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
     const before=e.slice(Math.max(0,m.index-14),m.index);const tail=e.slice(m.index+m[0].length,m.index+m[0].length+90);const adj=(m[3]||'').toLowerCase();
     if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
