@@ -7,7 +7,7 @@ import type { GenSpec } from '../../domain/chain/genScenarios';
 import { refHash } from '../../domain/rules/refs';
 import { b64e } from '../../domain/text/b64';
 import type { MtBlock, MtKind } from '../../domain/chain/mtTable';
-import { MT_BOARD } from '../../domain/chain/mtTable';
+import { MT_BOARD, MT_REPLAY_F2 } from '../../domain/chain/mtTable';
 
 const refLinks = (r: string) => r.split(/,\s*/).filter(Boolean).map((x) => <a key={x} href={refHash(x)} data-ref={x}>{x}</a>);
 type Sc = { id: string; q: string; a: string; refs: string; flag: number; cs: (() => ChainState) | null; why?: string };
@@ -63,6 +63,7 @@ export function Interactions({ card, onLeave }: { card: Card; onLeave: () => voi
         <div className="mt-head"><p className="mt-legend">{(['h', 'n', 'x', 'u'] as MtKind[]).map((k) => <span key={k}><Kb k={k} />: {KDESC[k]}</span>)}</p>
           <label className="chk"><input type="checkbox" checked={onlyH} onChange={(e) => setOnlyH(e.target.checked)} /> Csak ami hat rá</label></div>
         <p className="mt-sum">{MT_BOARD}</p>
+        <p className="mt-sum f2">{MT_REPLAY_F2}</p>
         {d.mt.map((b, i) => { const rows = onlyH ? b.rows.filter((r) => r.c.some((c) => c.k === 'h')) : b.rows; return (
           <div key={i}><h4>{b.ab}</h4>{b.ch && <p className="mt-sum mt-ch"><b>Chainre kerül: </b>{chLine(b.ch)}</p>}{b.pb && <p className="mt-sum">{b.pb}</p>}{b.tg && <p className="mt-sum">A próbában {b.tg.length > 1 ? 'a célpontok: ' + b.tg.map((x, j) => (j + 1) + '. ' + x).join(', ') : 'a célpont: ' + b.tg[0]}.</p>}{!rows.length ? <p className="mt-sum">Ennél az abilitynél nincs "hat" cella; a "nem számolt" cellák a teljes nézetben láthatók.</p> : <div className="mt-wrap" tabIndex={0} role="region" aria-label={'Mi történik, ha: ' + b.ab}><table className="mt-t"><thead><tr><th scope="col">Mi történik, ha...</th>{(b.k === 'stat' ? (/^(igen|részben)/.test(b.ch || '') ? COLS_KWT : COLS_STAT) : b.nc ? COLS_NC : COLS).map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
             <tbody>{rows.map((r, k) => <tr key={k}><th scope="row">{r.e}</th>{r.c.map((c, j) => b.nc && j === 1 ? null : <td key={j} className={'mt-c mt-c-' + c.k}><details><summary><Kb k={c.k} />{c.k === 'h' && <b> {c.r}</b>} <span className="mt-w">{c.w}</span></summary>
