@@ -1,7 +1,7 @@
 /* Activated ability with modes the analyzer does not split (Udyr, Wildman: "Spend my buff: Choose one you've not chosen this turn"
    with "* " mode lines). The mode is chosen when the ability is activated (355.3); the modes that refer to the source ("me", "my",
    "here") are Ignored once the source has left the board (359.3.e.6, 359.3.e.12), the others resolve the same way. */
-const MODE_LINE = /^\s*[-*–—]\s+/;
+const MODE_LINE = /^\s*[-*\u2013\u2014]\s+/;
 const SELF = /\b(?:me|my|I|here)\b/;
 
 /** The modes of the "choose one" line in the card text, when only some of them refer to the source; otherwise null. */
