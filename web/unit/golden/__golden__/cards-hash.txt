@@ -42,7 +42,7 @@ Applied Researchers | ven-055-166 | head:5203febf707537d7 | rules:9e6f603f8006e7
 Apprentice Mage | ven-047-166 | head:d3ddf50c9e759e2f | rules:3e6bb50ddb5f5fe7 | qa:7d98ae1b9092002d | notes:4a216b5338df36f6 | gloss:f519172735aadf70
 Apprentice Smith | sfd-041-221 | head:0a9703c2a5128a0a | rules:3c5fc1792e510425 | qa:42c49c2b5cc309a6 | notes:81c022350e494516 | gloss:a5bd31d77566a815
 Arachnoid Horror | unl-117-219 | head:ab83fc4e1a692923 | rules:7a3395c016074f3c | qa:44dbd7058c47ad21 | notes:34495b472378799e | gloss:95d8b239374dbe34
-Arcane Shift | sfd-200-221 | head:81d2557aa3ca499e | rules:ca4d25dc477db544 | qa:cf580727ae44c928 | notes:7ef350dbce2af424 | gloss:75b1d1239a93e7cc
+Arcane Shift | sfd-200-221 | head:d2c01c707f4044b1 | rules:53eea2be7d84d36c | qa:406b10756c36cfc1 | notes:670e7e6fd73283ff | gloss:40050da43d137061
 Arena Bar | ogn-124-298 | head:10f0e5b7904d95ce | rules:6bacf13f85a911a2 | qa:19d8b819d1a226e0 | notes:a35c95ad0570fe17 | gloss:b64d39d0a7aeb8eb
 Arena Kingpin | unl-001-219 | head:8458bf5420f1814d | rules:320142bc855ed422 | qa:9689e1330e102647 | notes:f214c919aee1b536 | gloss:fcd89f3ac61e566b
 Arise! | sfd-198-221 | head:ee60aabafe6216fb | rules:b03c85b846703ef0 | qa:66612ab4fabd30a3 | notes:43ef75e423bd52d4 | gloss:79c66336810309cd
@@ -94,12 +94,12 @@ Blade of the Exile | rad-150-167 | head:891531349c8a5abf | rules:2e2900655146c08
 Blade of the Ruined King | sfd-178-221 | head:05831c45b1f113b2 | rules:e2f2f8f92e8c8eb3 | qa:eee93e1719bcf479 | notes:8b741ace98b33562 | gloss:e8a65e0205ca3ed3
 Blade Twirler | ven-002-166 | head:d2a05799a7189a17 | rules:7f4075683b78d0aa | qa:aa585e7eb5959af8 | notes:6437a104ec9115d9 | gloss:a1c0e8516ac7b42a
 Blast Cone | unl-133-219 | head:aa297c645dee03ce | rules:b0e1fd405493bd2f | qa:4373eeefc73d3eb6 | notes:f2af5d2c1f53734c | gloss:56c0ac998330127c
-Blast Corps Cadet | sfd-013-221 | head:0aab72b2658e6b2c | rules:a38af94ebe4e6fdb | qa:01c0722f61ab2aed | notes:9e731c5eafba4495 | gloss:2e6b1712bc23114c
+Blast Corps Cadet | sfd-013-221 | head:0aab72b2658e6b2c | rules:30f7c92882d71aac | qa:104d1d56f692dcee | notes:9e731c5eafba4495 | gloss:2e6b1712bc23114c
 Blast of Power | ogs-012-024 | head:25111774bf7bedd4 | rules:fddfe9616b9fe54b | qa:230d0add800e7b25 | notes:89bd8add2b8be100 | gloss:67b3206762ce3468
 Blastcone Fae | ogn-097-298 | head:6291a208cac2b340 | rules:bf1f57fa8ced487e | qa:7618d74e49381738 | notes:c3eb273fff9169a3 | gloss:90216a77a2b0f8d7
 Blazing Scorcher | ogn-001-298 | head:5626f8820610557c | rules:1f375643d4a17b01 | qa:e6e7abf0a8cf3690 | notes:2724f5554f47176e | gloss:2a9030ed34c738c6
 Blighted Battleaxe | unl-019-219 | head:964daac7a26b5639 | rules:bb9da951b1b011db | qa:71d4b875b638511c | notes:73a9298798c991fe | gloss:d8c39c8469642330
-Blind Fury | ogn-025-298 | head:a822fb9637904fa8 | rules:79e2b2817d8f8997 | qa:6cbede807cdcc5cd | notes:f7d60fed4031109d | gloss:af93d2361ea40316
+Blind Fury | ogn-025-298 | head:7daab7fa412474b8 | rules:79e2b2817d8f8997 | qa:6cbede807cdcc5cd | notes:f7d60fed4031109d | gloss:c00cb9a988e6efc8
 Blitzcrank, Impassive | ogn-067-298 | head:f3aea6fde936a477 | rules:4ce681b6a51e4fa8 | qa:4681dc9151155934 | notes:1fd103f444b6a68f | gloss:f0c4b1c48a092b57
 Block | ogn-057-298 | head:8b0fece527573e27 | rules:cd08e7690fd6c051 | qa:9967c044065a1a4c | notes:fd9b0ec3a91b2ca4 | gloss:1c37e33c3299b973
 Blood Money | sfd-162-221 | head:050309b3a5e26745 | rules:f16729802d1f977b | qa:ec4525aa476bdf4b | notes:23abab91f0e7267b | gloss:8c1e0b90d2d12384
@@ -146,7 +146,7 @@ Chakram Dancer | unl-071-219 | head:a7c623d87de6e5d9 | rules:d3c1a8244e254e41 | 
 Challenge | ogn-128-298 | head:dbfc857a874c4721 | rules:ef3e7d8131734251 | qa:b2d791974923dd44 | notes:8d87d20e578a92df | gloss:c82aa512058c34d2
 Chaos Rune | rad-r05 | head:cb110c2a4e894698 | rules:cc4265edf2198157 | qa:a745901d49fbaefe | notes:2cc9643314a720a0 | gloss:c0b9003b0355018b
 Charm | ogn-043-298 | head:ea7a91817011d7c5 | rules:701445591435c41f | qa:e01ea5d7ac6d3186 | notes:53c453da61bef18f | gloss:fb5484a80474c27b
-Chemtech Cask | sfd-063-221 | head:8e82868d1f6fc0fc | rules:c693b0e680990888 | qa:deb80e1dbe028716 | notes:ad2f7a7968880ba9 | gloss:933a7c4235dbf7fe
+Chemtech Cask | sfd-063-221 | head:8e82868d1f6fc0fc | rules:0f20ed5db21853eb | qa:93e01d6076557319 | notes:ad2f7a7968880ba9 | gloss:933a7c4235dbf7fe
 Chemtech Enforcer | ogn-003-298 | head:2a70a5a925aa7943 | rules:5d72fba690986f35 | qa:d4f2339e01596022 | notes:bbe4a1e1cdd1d46a | gloss:32ca250360aa1a4b
 Chronobreak | rad-140-167 | head:7a4c7ada81f0d4da | rules:703af6b42b6d3215 | qa:fc945df579669696 | notes:90824eb29ddc74f3 | gloss:10610fab15973c90
 Cithria of Cloudfield | ogn-139-298 | head:20017afb3ceeead1 | rules:dd585d722069c667 | qa:487767574dc26dfd | notes:3ee6e134dde98b45 | gloss:74464c13c6503945
@@ -154,7 +154,7 @@ Clairvoyance | ven-056-166 | head:203f0f927303269c | rules:50dbd1d60ca022a7 | qa
 Clanging Sentry | rad-055-167 | head:1454f30110f90bd7 | rules:469b0db011cb47cf | qa:f48a415ff97abf6c | notes:2d3a774e2be72fd1 | gloss:6e9ee1a6bc960d31
 Clash of Giants | unl-110-219 | head:3c620afdcbb7929c | rules:ca85ec52631b7de2 | qa:49fc4974146810bc | notes:29aea16c0f69614d | gloss:03abffe62dca37f8
 Cleave | ogn-004-298 | head:bd9f952b5bf99aab | rules:bb5bd6b5e776b227 | qa:5e6f49d73a556139 | notes:f4f5c223963668c9 | gloss:647ab103d7d65a40
-Clocktower Guardian | rad-067-167 | head:5d53cf413145c4d7 | rules:9d511d30685b9737 | qa:f0e2bbc53a3dbdce | notes:8be1e6545cff0aef | gloss:50ac751e5c7ab14c
+Clocktower Guardian | rad-067-167 | head:b59b7f89d500b6d3 | rules:9d511d30685b9737 | qa:f0e2bbc53a3dbdce | notes:8be1e6545cff0aef | gloss:2d313f3d3c748dbe
 Clockwork Keeper | ogn-044-298 | head:990238d3557a00f7 | rules:c68ba485ebe2d33e | qa:08c65688fd6e6221 | notes:b0aa054c5311a5f5 | gloss:04bf2bef12617342
 Cloth Armor | sfd-064-221 | head:4af4811129d9eac4 | rules:a6ffed70e74873dd | qa:cc3a67b5e76e5a33 | notes:9a3b11ed7cac9c11 | gloss:0b536b23b36c05e9
 Cloud Drake | ven-048-166 | head:b59f3735fadc5964 | rules:a2f77b587e76019b | qa:38c830c370f1c422 | notes:037c720a2e3ba068 | gloss:785945c598731094
@@ -247,7 +247,7 @@ Dragon Form | ven-116-166 | head:ebba65e91bc248ad | rules:4a28130cb29cbed2 | qa:
 Dragon Roost | ven-157-166 | head:4e70807f1aae6880 | rules:7119acc3ae404041 | qa:105d7baad73e11ba | notes:5e7fced550943013 | gloss:fe36b23625be5b36
 Dragon's Rage, Lee Sin | ogn-258-298 | head:be62718bd008701f | rules:9ba82ea44ecccfbd | qa:35705569dfd24563 | notes:a49e509f2a5dae4b | gloss:3a506564643eea52
 Dragonsoul Sage | unl-093-219 | head:2d64f25500b2f70a | rules:2f11d05d527cd9e5 | qa:72f73bc30e756cdb | notes:467d28aaf9ee9847 | gloss:462456f186b2d44c
-Drakehound Packmaster | rad-018-167 | head:4b42ebf6c15a61ef | rules:a460229b70f98ec9 | qa:9c1068314a4a1ac4 | notes:7597213227a19dfb | gloss:8919c4cc97c73845
+Drakehound Packmaster | rad-018-167 | head:a369fa48381cd2b9 | rules:39ec3646235e6791 | qa:171205dee0b051fa | notes:7597213227a19dfb | gloss:0d513755cb0d7162
 Dramatic Visionary | unl-062-219 | head:d28d70829c014231 | rules:49a6e43597afc43a | qa:7ecb934434dc963b | notes:38e110671e579e64 | gloss:8ce5af6ad21603e6
 Draven, Audacious | sfd-148-221 | head:f78f5f0ca723e358 | rules:c36b99760be34a3c | qa:329112d5561aebc3 | notes:7163f8f6ebbb3f34 | gloss:876bbf875a46415d
 Draven, Glorious Executioner | sfd-185-221 | head:f85393ef4eacf997 | rules:8df697ad4831b834 | qa:040980852827fa22 | notes:f74b2c1fdbb54ef5 | gloss:fe1fe37821da5170
@@ -832,7 +832,7 @@ Sett, Kingpin | ogn-240-298 | head:b83e3bf01145c3de | rules:bf0d24c1302d68f5 | q
 Sett, The Boss | ogn-269-298 | head:0eace63286335bc1 | rules:f8324c99eaac50dc | qa:9d3892e00c6287b3 | notes:22e0681c381ebb1c | gloss:aa443112a3c2bb37
 Shadow | unl-194-219 | head:e13d5ad6de2acf49 | rules:0cdcc0cf8108eb3d | qa:b35276ea5909bc09 | notes:aea8aab00e416065 | gloss:428b9daeec022c36
 Shadow Assassin | ven-013-166 | head:00a9da53aef93fb2 | rules:a62d94b15dc1508a | qa:c762a6a0e2707811 | notes:93ff3bf6c1dcbfe1 | gloss:cd3577f8a7d17229
-Shadow Dash | ven-148-166 | head:696c7551c98cd6d3 | rules:198d03b806bb6245 | qa:6c5e6677e751e26f | notes:856860ca11392c52 | gloss:314eee8a4b2cc4c4
+Shadow Dash | ven-148-166 | head:696c7551c98cd6d3 | rules:a2602a53b5dc0509 | qa:4db302323ec867ef | notes:adb10cfc740f0e00 | gloss:314eee8a4b2cc4c4
 Shadow Fiend | ven-014-166 | head:acba330dcfbf1cfb | rules:512bd5ae74ebeef4 | qa:e1653110f7529d14 | notes:c87639bf9e55c38d | gloss:4374cddbb586e8e4
 Shadow Order Disciple | ven-095-166 | head:02a6c8b4c0c31d0a | rules:87bb1350b6e9973b | qa:451f1c0c03f060f1 | notes:fb551cfea3911060 | gloss:b29f935dcfd280b6
 Shadow Temple | ven-165-166 | head:84a559e8c4b76ffa | rules:61b6eeb691f06216 | qa:c329844acf307ce2 | notes:1bc29b3e073e065c | gloss:d45d2b388b338fdc
