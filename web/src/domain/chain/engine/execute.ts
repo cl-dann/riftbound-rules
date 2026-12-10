@@ -4,7 +4,7 @@ import type { ChainItem, EngineCtx, ReadyInfo } from './ctx';
 import { esc } from '../../text/norm';
 import { phrasesTxt, triggersOf } from '../parser';
 import { stripRem } from '../text';
-import { ALT2, art, Art, WHO, WHOC } from './labels';
+import { ALT2, art, Art, other, WHO, WHOC } from './labels';
 
 export function installExecute(X: EngineCtx) {
   X.applyTo=(v,act,it,parts,refs)=>{const ob=X.O[v];const srcName=it.name!;
@@ -14,7 +14,19 @@ export function installExecute(X: EngineCtx) {
     case 'hand':case 'banish':X.story.push(Art(srcName)+' lefut: '+ob.name+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül':'banishelődik')+'.');X.leaveTrigs(v,false);X.leaveBoard(v,act.k);parts.push(esc(ob.name)+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül (056.2)':'banishelődik')+'.');refs.push(act.k==='hand'?'056.2':'428');return;
     case 'recall':{if(ob.loc==='base'&&ob.baseOf===ob.ctrl){parts.push(esc(ob.name)+' már a base-ben van.');return 'neg';}ob.loc='base';ob.baseOf=ob.ctrl;Object.values(X.O).forEach((g)=>{if(g.on===v)g.loc='base';});X.EV.push({k:'recall',id:v,name:ob.name});parts.push(esc(ob.name)+' visszakerül a base-be (recall, nem Move, 457).');refs.push('457');X.story.push(Art(srcName)+' lefut: '+ob.name+' recall-olódik a base-be.');return;}
     case 'base':return X.moveObj(v,'base',parts,refs,srcName,/\bto your base\b/i.test(act.t||'')?it.pl:undefined);
-    case 'move':return X.moveObj(v,it.dest||'base',parts,refs,srcName);
+    case 'move':{let to=it.dest;
+      /* "Then, choose an opponent. They move a unit they control to the same battlefield." (Call to Battle): the chosen player moves a unit
+         of their own; the linked object of the earlier instruction does not move again */
+      if(/^they move (?:a|an|up to \w+) [^.]*\bthey control\b/i.test(act.t||'')){parts.push('"'+esc(act.t||'')+'": a választott játékos a saját unitját mozgatja; ezt az elemzés nem modellezi, a korábban mozgatott unit a helyén marad.');return;}
+      /* "to a battlefield you control", "to an occupied enemy battlefield": without a chosen destination the first valid battlefield
+         other than the current location (355.4, 355.4.a); if there is none, the move cannot be performed */
+      if(!to&&/\bto (?:a|an|another|any)\b[^.]*\bbattlefields?\b/i.test(act.t||'')){const t=act.t||'';
+        const own=/\bbattlefields? you control\b/i.test(t);const enemy=/\benemy battlefield/i.test(t);const occ=/\boccupied\b/i.test(t);const open=/\bopen battlefield/i.test(t);
+        const units=(l:string,f:(o:{ctrl?:string|null})=>boolean)=>Object.values(X.O).some((o)=>o.zone==='board'&&o.type==='unit'&&o.loc===l&&f(o));
+        const opts=['bf0','bf1'].filter((l)=>l!==ob.loc&&(!own||X.BF[l].ctrl===it.pl)&&(!enemy||X.BF[l].ctrl===other(it.pl!))&&(!occ||units(l,(o)=>o.ctrl!==it.pl))&&(!open||!units(l,()=>true)));
+        if(!opts.length){parts.push(esc(ob.name)+': nincs érvényes célhely a mozgatáshoz ("'+esc(t)+'"), a mozgás Negated (355.4.a, 359.3.e.6).');refs.push('355.4.a','359.3.e.6');return 'neg';}
+        to=opts[0];}
+      return X.moveObj(v,to||'base',parts,refs,srcName);}
     case 'dmg':case 'dmgM':{let n=act.k==='dmg'?act.n:null;
       if(act.k==='dmgM'&&act.who==='linked'&&it.soM!=null&&/\bshowed off\b|\bthat unit's Might\b/i.test(act.t||'')){n=+it.soM;parts.push('A Show Off-olt unit ('+esc(it.soName)+') Mightja a finalizáláskor: '+n+'; a későbbi változás nem számít (832.1.d, 832.1.d.1).');refs.push('832.1.d','832.1.d.1');}
       else if(act.k==='dmgM'){const sid=act.who==='self'?it.src:null;n=sid?X.mightOf(sid):null;if(n==null){parts.push(esc(ob.name)+': a damage a forrás Mightjától függ, de a forrás már nincs a boardon, így az érték null, az utasítás Ignored (359.3.e.12).');refs.push('359.3.e.12');return 'ign';}}

@@ -16,6 +16,7 @@ import { HARD_TIER, HARD_EXAMPLES } from '../../src/domain/chain/hardExamples';
 import { SCENARIOS } from '../../src/domain/chain/scenarios';
 import { art, Art } from '../../src/domain/chain/engine/labels';
 import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
+import { FLAG2, flag2Text } from './flag2';
 
 type Cs = any; type Card = any;
 const LG_A = GEN_LG_A;
@@ -64,12 +65,22 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
   return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) && !/^Use only\b/i.test(x.t)).map((x: any) => {
-    const t = q(x.t.length > 90 ? x.t.slice(0, 87) + '...' : x.t);
+    const t = q(x.t.length > 90 ? x.t.slice(0, 87).replace(/\s+\S*$/, '') + '...' : x.t);
     const ref = x.ref || '';
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));
+    /* open rule question (flag 2): the step shows both readings instead of a result */
+    const f2 = FLAG2[CUR];
+    if (f2 && f2.re.test(x.t) && (f2.exec || x.st !== 'executed')) { const ft = flag2Text(f2); (ft.match(/\b\d{3}(?:\.[\da-z]+)+/g) || []).forEach((v) => refs.add(v)); return t + ': ' + ft; }
     if (x.st === 'executed') return t + ': végrehajtódik.';
+    if (x.st === 'partial') { refs.add('359.3.e.8'); return t + ': csak a még legális célpontra hajtódik végre (359.3.e.8).'; }
+    /* the words of the text that refer to the target or the source ("They", "their"; "We", "our") */
+    const lw = (re: RegExp) => [...new Set((String(x.t).match(re) || []).map((w: string) => '"' + w + '"'))].slice(0, 3).join(', ');
+    if (x.st === 'ignored' && ctx === 'forras' && (REF.test(x.t) || /\b(?:we|our|us)\b/i.test(x.t))) {
+      ['359.3.e.12', '359.3.e.6'].forEach((v) => refs.add(v));
+      return t + ': Ignored, mert a forrásra hivatkozik (' + lw(/\b(?:here|my|me|I|I'm|we|our|us)\b/gi) + '), és a forrás már nincs a boardon, így az adata (például a Mightja) null (359.3.e.12, ' + (ref || '359.3.e.6') + ').';
+    }
     if (x.st === 'ignored') {
-      if (/359\.3\.f\.2|359\.3\.e\.12/.test(ref)) return t + ': Ignored, mert ' + (ctx === 'celpont' ? 'a már illegális célpont adatára hivatkozik ("its", "it")' : ctx === 'forras' ? 'a forrásra hivatkozik ("here", "my", "me"), és a forrás már nincs a boardon' : 'a hivatkozott objektum már nem elérhető') + ', így az érték null (' + ref + ').';
+      if (/359\.3\.f\.2|359\.3\.e\.12/.test(ref)) return t + ': Ignored, mert ' + (ctx === 'celpont' ? 'a már illegális célpont adatára hivatkozik (' + (lw(/\b(?:its|it|they|their|them|that unit|each other)\b/gi) || 'a célpontra') + ')' : ctx === 'forras' ? 'a forrásra hivatkozik ("here", "my", "me"), és a forrás már nincs a boardon' : 'a hivatkozott objektum már nem elérhető') + ', így az érték null (' + ref + ').';
       if (/359\.3\.e\.14/.test(ref)) return t + ': Ignored, mert a hozzá kapcsolt korábbi utasítás Ignored lett (' + ref + ').';
       if (ctx === 'forras' && /\bhere\b/i.test(x.t)) return t + ': Ignored, mert a "here" a forrás helyét jelenti, a forrás már nincs a boardon, így a célpont nem felel meg a feltételnek (' + (ref || '359.3.e.6') + ', 359.3.f.2).';
       return t + ': Ignored, mert a célpontja már nem legális (' + (ref || '359.3.e.6') + ').';
@@ -104,7 +115,7 @@ function spellCounter(c: Card, lgA: string, tg: string[]): Sc | null {
     return {
       id: '', c: c.n, kind: 'counter', f: 0, cs, x: { items: r.items.map((i: any) => i.name), res: { [c.n]: 'countered' } },
       q: 'Kijátszod ' + art(c.n) + ' lapot, az ellenfél válaszként ' + art(k.n) + ' lappal counterelné. Sikerül, és mi lesz a költséggel?',
-      a: ['1. ' + Art(k.n) + ' később került a chainre, ezért előbb resolve-ol (340.1).', '2. ' + k.why, '3. ' + Art(c.n) + ' counterelve: semmit nem csinál, lekerül a chainről, és a trashbe kerül (426.1.a, 426.1.a.1).', '4. A kifizetett költség, a Power is, nem jár vissza (426.1.c).'].join('\n'),
+      a: ['1. ' + Art(k.n) + ' később került a chainre, ezért előbb resolve-ol (340.1).', '2. ' + k.why, '3. ' + Art(c.n) + ' counterelve: semmit nem csinál, lekerül a chainről, és a trashbe kerül (426.1.a, 426.1.a.1).', '4. A kifizetett költség' + ((c.p ?? 0) > 0 ? ', a Power is,' : '') + ' nem jár vissza (426.1.c).'].join('\n'),
       r: '340.1, ' + k.r + ', 426.1.a, 426.1.a.1, 426.1.c',
     };
   }
@@ -305,6 +316,8 @@ function bfText(c: Card): Sc | null {
   const units = /\b(unit|units)\b/i.test(line) && !PLAYER_ONLY.test(line);
   /* activated ability ("[A][A]: Draw 1", Black Market) vagy unitra nem ható folyamatos hatás (Aspirant's Climb): a unit kézbe vétele nem érinti, nincs forgatókönyv */
   if (!trig && (!units || /^[^.]*\]:/.test(line))) return null;
+  /* "Bird, Cat, Dog, Poro, and Ivern units here have +1 [S]" (Brush): the effect needs a tag the probe unit (Shipyard Skulker) does not have */
+  if (!trig && /\b(?!Units\b|Friendly\b|Enemy\b|Other\b|Your\b|All\b|Each\b)[A-Z][\w'-]*,? (?:(?:and|or) )?units?\b/.test(line)) return null;
   const qq = trig ? Art(c.n) + ' triggere (' + q(line.split(',')[0]) + ') a chainen van. Az ellenfél válaszként a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?'
     : 'A ' + q(line) + ' hatás érvényes ' + art(c.n) + ' battlefielden. Az ellenfél a Gust lappal visszaküldi a kezedbe az ott álló Shipyard Skulkeredet. Mi változik?';
   const a = trig ? (units
@@ -317,7 +330,7 @@ function bfText(c: Card): Sc | null {
 /* ---------- egy lap forgatókönyvei ---------- */
 function forCard(c: Card, lgA: string): { sc: Sc[]; text: Sc[] } {
   const sc: Sc[] = []; const text: Sc[] = [];
-  const add = (s: Sc | null) => { if (s && sc.length < 3 && !sc.some((o) => o.kind === s.kind && o.why === s.why)) sc.push(s); return !!s; };
+  const add = (s: Sc | null) => { if (s && /nyitott kérdés \(flag 2\)/.test(s.a)) s.f = 2; if (s && sc.length < 3 && !sc.some((o) => o.kind === s.kind && o.why === s.why)) sc.push(s); return !!s; };
   if (c.t === 'Spell') {
     const vars = tgVariants(effOf(c));
     if (vars.length && vars[0].length) add(firstOk(vars, (tg) => targetGone(c, lgA, { k: 'card', n: c.n, pl: 'A', from: 'hand', tg, ext: {} }, [], 'Kijátszod ' + art(c.n) + ' lapot', 'spell')));

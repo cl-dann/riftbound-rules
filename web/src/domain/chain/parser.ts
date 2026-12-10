@@ -109,7 +109,9 @@ export function phrasesTxt(e0:string){
 }
 
 /** Instruction felbontás (359.3.e.14): mondatonként, ", then" és " and ready/stun/..." mentén. */
-export const splitInstr=(eff:string)=>String(eff||'').replace(KW_HEAD,'').split(/(?<=\.)\s+/).flatMap(x=>DELAY_RE.test(x)||/\binstead\b|\bwould\b/i.test(x)?[x]:x.split(/,\s*then\s+|\s+and\s+(?=(?:ready|stun|exhaust|buff|draw|recall|give|channel|kill|deal|banish|discard)\b)/i)).map(x=>x.trim()).filter(Boolean);
+export const splitInstr=(eff:string)=>String(eff||'').replace(KW_HEAD,'').split(/(?<=\.)\s+/).flatMap(x=>DELAY_RE.test(x)||/\binstead\b|\bwould\b/i.test(x)?[x]:x.split(/,\s*then\s+|\s+and\s+(?=(?:ready|stun|exhaust|buff|draw|recall|give|channel|kill|deal|banish|discard)\b)/i)).map(x=>x.trim()).filter((x)=>x&&!USE_ONLY.test(x));
+/** "Use this ability only while I'm at a battlefield": an activation condition (377.2.b), not an instruction executed on resolution */
+const USE_ONLY=/^use (?:this ability|my abilities) only\b/i;
 export const DELAY_RE=/\bat (?:the )?end of (?:this |the )?turn\b|\bat the start of (?:your|its controller's|the) next\b|\buntil (?:your|the) next\b/i;
 export const LINK_RE=/\b(it|its|them|their|they|that unit|the friendly unit|the enemy unit|that spell|that gear|that equipment|the killed unit|the chosen unit|those units|each other|it's)\b/i;
 export const DIRECT_RE=/\bif you do\b|\bif (?:this|it) kills\b|\bif (?:it|that unit) dies\b|\bfor each unit this kills\b/i;

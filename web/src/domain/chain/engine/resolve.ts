@@ -8,6 +8,17 @@ import { numOf, phrasesTxt } from '../parser';
 import { stripRem as stripRemT } from '../text';
 import { ALT2, INS_ST, RES, art, Art, other, WHO } from './labels';
 
+/** "X or Y" choice inside one instruction ("you may draw 1 or buff me", Buhru Captain): the branch is chosen on resolution (355.18).
+    When the branch that refers to the source cannot be performed (the source left the board, or the buff is already there), the
+    other branch can still be chosen, so the instruction executes with that branch. */
+const OR_SPLIT=/\s+or\s+(?=(?:draw|buff|ready|channel|give|deal|kill|play|score|gain|discard|recycle|exhaust|stun|recall|return|predict|heal)\b)/i;
+function orBranch(X:EngineCtx,x:Instr,parts:string[],refs:string[]){
+  if((x.st!=='ignored'&&x.st!=='negated')||x.tis.length)return;
+  const br=x.t.replace(/^(?:you|they) may\s+/i,'').replace(/\.\s*$/,'').split(OR_SPLIT);if(br.length<2)return;
+  const ok=br.filter((b)=>!X.selfRef(b)&&!phrasesTxt(b).length);if(!ok.length||ok.length===br.length)return;
+  const bad=br.filter((b)=>!ok.includes(b));
+  parts.push('"'+esc(x.t)+'": a resolve-kor választott ág; '+bad.map((b)=>'"'+esc(b)+'"').join(', ')+' most nem hajtható végre, '+ok.map((b)=>'"'+esc(b)+'"').join(', ')+' választható és végrehajtódik (355.18).');
+  refs.push('355.18');x.st='executed';x.ref='355.18';x.why='';}
 /** A következő körre szóló késleltetett hatás ("at the start of your next Main Phase", "until your next Ending Phase"). */
 const NEXT_TURN=/\b(?:at the start of|until) your next\b/i;
 export function installResolve(X: EngineCtx) {
@@ -129,7 +140,7 @@ export function installResolve(X: EngineCtx) {
     INS.forEach((x,xi)=>{if(!x.act.alt)return;let pi=xi-1;while(pi>=0&&INS[pi].act.alt)pi--;const base=INS[pi];if(!base)return;
       const tv=base.tis.map((ti:number)=>it.tg[ti]).find((v:string)=>v&&X.O[v]);const cv=X.evalCond(x.act.cond,it,s,xi,tv);x.cv=cv;
       if(cv===true){base.act=Object.assign({},x.act,{alt:false,cond:null});base.altBy=x.t;x.altUsed=true;}});
-    INS.forEach((x,xi)=>X.resolveInstr(R,x,xi));
+    INS.forEach((x,xi)=>{X.resolveInstr(R,x,xi);orBranch(X,x,parts,refs);});
     X.resolveFinish(R);};
   /** Egy célpont végrehajtása az utasításon (359.3.e: a legalitás a resolve-kor). */
   X.resolveTarget=(R,x,ti)=>{const {it,perm,srcName,parts,refs,tgOut,mtT}=R;
