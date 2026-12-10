@@ -89,6 +89,7 @@ function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | ''
       if (ctx === 'forras' && /\bhere\b/i.test(x.t)) return t + ': Ignored, mert a "here" a forrás helyét jelenti, a forrás már nincs a boardon, így a célpont nem felel meg a feltételnek (' + (ref || '359.3.e.6') + ', 359.3.f.2).';
       return t + ': Ignored, mert a célpontja már nem legális (' + (ref || '359.3.e.6') + ').';
     }
+    if (x.st === 'negated' && /403\.4/.test(ref)) return t + ': a reflexív trigger választásához nincs legális lehetőség, ezért a trigger választás nélkül lekerül a chainről (' + ref + '; ez nem counter).';
     if (x.st === 'negated') return t + ': Negated, mert nem célpont miatt nem hajtható végre (például a forrás már ready, vagy nincs mire hatnia) (' + (ref || '359.3.e.6') + ').';
     return t + ': nem hajtódik végre, mert a feltétele nem teljesül' + (ref ? ' (' + ref + ')' : '') + '.';
   });
