@@ -44,7 +44,8 @@ describe('a gráf', () => {
     [D.g, D.d].forEach((side) => side.forEach((hs, i) => hs.forEach((h) => {
       const q = quoteOf(CARDS[i].txt, h[1]);
       expect(q.length, CARDS[i].n).toBeGreaterThan(0);
-      if (typeof h[1] === 'number') expect((CARDS[i].txt || '').replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ')).toContain(q.replace(/\s+/g, ' ').slice(0, 30));
+      /* the reminder text is removed as stripRem does it: no space is left before the punctuation after it */
+      if (typeof h[1] === 'number') expect((CARDS[i].txt || '').replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1')).toContain(q.replace(/\s+/g, ' ').slice(0, 30));
     })));
   });
   it('kötőjel (U+2013, U+2014) a jellemzők szövegében nincs', () => {
