@@ -80,7 +80,10 @@ function instrSteps(e: string, trig = false): HowStep[] {
     const k = actOf(t).k;
     /* "For each buff spent, channel 1 rune" (Albus Ferros): a művelet a channel, a buff csak a számláló */
     const a = (k === 'buff' && /\bchannel\b/i.test(t) && !/\bbuff (?:a|an|me|it|all|each|another|up)\b/i.test(t) ? ACT.channel : ACT[k]) || ACT.other;
-    return [{ t: a[0] + ': ' + qe(t), r: k === 'deck' ? deckRule(t) : a[1] }];
+    /* "do this: Give a friendly unit ..." (Forgotten Relic, Ivern, Nurturer, LeBlanc, Deceiver): the choice belongs to the reflexive trigger (355.5.b, 388) */
+    const rxb = /\bdo this:\s*(.+)$/i.exec(t); const rxt = rxb ? targetsHu(rxb[1]) : null;
+    const rxs: HowStep[] = rxt ? [{ t: 'Reflexív trigger ("do this"): a célpontot (' + rxt + ') a trigger finalizálásakor, az előző utasítások utáni helyzetből választod, nem a lap vagy a fő trigger célpontjaival együtt. Ha nincs legális választás, a trigger választás nélkül lekerül a chainről.', r: '388, 355.5.b, 403.4' }] : [];
+    return [{ t: a[0] + ': ' + qe(t), r: k === 'deck' ? deckRule(t) : a[1] }, ...rxs];
   });
 }
 function timing(line0: string, what: string): HowStep {

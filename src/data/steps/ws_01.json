@@ -923,8 +923,8 @@
    "440, 187.6"
   ],
   [
-   "Utána a token egy ott álló másik unit másolata lesz: a nyomtatott jellemzőit kapja, a buffját és damage-ét nem.",
-   "446.1, 479.1.c"
+   "Utána reflexív triggerként a token egy ott álló másik unit másolata lesz, amelyet a token létrejötte után, a trigger finalizálásakor választasz; a nyomtatott jellemzőit kapja, a buffját és damage-ét nem.",
+   "388, 355.5.b, 446.1, 479.1.c"
   ],
   [
    "A token Temporary: a következő köröd elején, pontozás előtt meghal.",
