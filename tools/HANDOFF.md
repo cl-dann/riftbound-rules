@@ -144,7 +144,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   `node tools/review/regen.mjs scenarios` (forgatókönyvek és part.json), utána az export. Elemző próba:
   `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
 - Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
-  0120-0159 (próbaköteg, natív Windowson): első kör kész, harmadik javítókör kész (2026-12-10), újraellenőrzés következik.
+  0120-0159 (próbaköteg, natív Windowson): első kör kész, negyedik (célzott) javítókör kész (2026-12-10), újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
@@ -285,6 +285,14 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      trashbe kerülés előtt kerül a chainre (808.1.d.2), 60 forgatókönyv. Flag 2: D4 kiterjesztve (Blind Fury, Drakehound
      Packmaster, Arcane Shift, a "Banish és visszajátszás" sor minden táblázat alatt), D9 Shadow Dash (`r25_01_out.json`,
      `qa_23.json`, `steps/ws_02.json`).
+  63. Negyedik, célzott javítókör (2026-12-10, a kötegen kívüli szúrópróba leletei). Elemző: Stormbringer, Volibear damage-e a
+     választott battlefield minden enemy unitjára megy, az érték a választott unit Mightja, a "move your unit there" linked a
+     választáshoz (359.3.e.14.a); Dragon's Rage, Lee Sin második unitját a reflexív trigger választja a finalizáláskor, a mozgatott
+     unit kijátszáskor rögzített célhelyén (355.5.b), ha ott nincs másik enemy unit, a trigger lekerül (403.4), a fight a
+     triggerben fut. Mindkét minta 1-1 lapot érint (a dmgM linked többi lapja: Last Breath, Strike Down változatlan). Táblázat és
+     forgatókönyv: Udyr, Wildman módjai (activated ability, "* " sorok) a forrás távozásakor megnevezve (355.3, 359.3.e.6,
+     359.3.e.12; 1 lap, `unit/gen/modes.ts`); a D4 flag 2 szöveg csak végrehajtott utasításnál, Ignored banish után 359.3.e.14.a
+     (Arcane Shift, 1 forgatókönyv).
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
