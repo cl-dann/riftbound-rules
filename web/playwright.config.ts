@@ -1,7 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-// A tesztek a buildelt oldalt nézik (vite preview). Helyben a rendszer Chrome-ja is megadható:
-// PW_CHROME=/usr/bin/google-chrome npx playwright test
+// The tests run against the built site (vite preview). PW_CHROME=<path> selects another browser than Playwright's own.
 export default defineConfig({
   testDir: 'e2e',
   timeout: 30_000,
@@ -22,5 +21,6 @@ export default defineConfig({
     ] : []),
   ],
   snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
-  webServer: { command: 'npx vite preview --port 4174 --strictPort', url: 'http://localhost:4174/', reuseExistingServer: !process.env.CI },
+  // The local vite binary, not npx: a missing package is an error here, not a download.
+  webServer: { command: 'node node_modules/vite/bin/vite.js preview --port 4174 --strictPort', url: 'http://localhost:4174/', reuseExistingServer: !process.env.CI },
 });

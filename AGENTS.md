@@ -32,6 +32,7 @@ src/                    Python adat pipeline
   data/                 forrásadatok (cards.json, rules.json, learn.json, formats.json, glossary.json, ...)
   data/audit/           ellenőrző körök kimenetei és javításai (lásd lent)
 scripts/                check-dashes.mjs (U+2013/U+2014 tiltás, pre-commit és CI), check-dist.mjs (nincs abszolút /assets/ a dist-ben),
+                        verify.mjs (push előtti teljes tesztkör), check-deps.mjs (a node_modules és a lockfile összevetése a verify-hoz),
                         synergy.mjs (a build első lépése: web/src/generated/synergy.json a domain/synergy/features.ts-ből, Vite runnerImport),
                         card-pages.mjs (a build után: dist/card/<slug>/index.html minden laphoz meta, Open Graph, Twitter card és
                         canonical taggel, átirányítás a #kartya/<slug> útvonalra; sitemap.xml, robots.txt; alap URL: SITE)
@@ -133,11 +134,15 @@ Frissítés kézzel: GitHub, Actions, "Cardmarket árak", Run workflow (ütemez�
 
 ## Futtatás és ellenőrzés
 
-Push előtt kötelező: `cd web && npm run verify` (`scripts/verify.mjs`). Ugyanazokat a lépéseket futtatja, ugyanabban a sorrendben, mint a
-`tests.yml`: ruff, pytest, kötőjelek (a nem verziókezelt fájlokra is), lint:install, lint, knip, build, unit és golden, Playwright e2e és
-axe, végül a visual-1300 és visual-390 projekt pixel-összevetés nélkül (`--ignore-snapshots`, mert a baseline ubuntun készül). A Playwright
-`CI=1`-gyel fut (retries 1, nem használ már futó preview szervert), és a rendszer Chrome-ját használja (`PW_CHROME`, alap:
-`/usr/bin/google-chrome`). Az első piros lépésnél megáll. Push csak zöld verify után; szándékos vizuális változásnál előbb az e2e.yml
+Push előtt kötelező: `cd web && npm run verify` (`scripts/verify.mjs`). Nem telepít és nem tölt le semmit: az első lépés előtt összeveti a
+`web/node_modules` és a `web/lint/node_modules` tartalmát a saját `package-lock.json`-jával (`scripts/check-deps.mjs`), és ha valamelyik
+hiányzik vagy eltér, megáll, és kiírja a hozzá tartozó `npm ci --ignore-scripts --prefix <mappa>` parancsot. Utána a `tests.yml` ellenőrző
+lépéseit futtatja, ugyanabban a sorrendben: ruff, pytest, kötőjelek (a nem verziókezelt fájlokra is), lint, knip, build, unit és golden,
+Playwright e2e és axe, végül a visual-1300 és visual-390 projekt pixel-összevetés nélkül (`--ignore-snapshots`, mert a baseline ubuntun
+készül). Az eszközöket `npm run` indítja a helyi `node_modules/.bin`-ből, a ruffot `python3 -m ruff`. Windowson az npm `script-shell`
+beállítása a Git Bash legyen, mert a scriptek POSIX shellre íródtak. A Playwright `CI=1`-gyel fut (retries 1, nem használ már futó preview
+szervert), a saját, előre telepített Chromiumával; más böngésző a `PW_CHROME` változóban adható meg.
+Az első piros lépésnél megáll. Push csak zöld verify után; szándékos vizuális változásnál előbb az e2e.yml
 workflow_dispatch update-snapshots fusson az ágra (a baseline-t a CI commitolja), és a bot commitja húzandó le a push előtt. Ha a CI mégis
 piros, nincs vak újrapush: előbb `gh run view <id> --log-failed`, és a különbség helyben kiderítendő. Az e2e.yml futásai ágonként
 `concurrency` csoportban vannak (`tests-<ref>`), az újabb futás leállítja a korábbit.
@@ -146,7 +151,9 @@ piros, nincs vak újrapush: előbb `gh run view <id> --log-failed`, és a külö
 python3 -m pytest src/tests                   # adatépítés kétszer (determinisztikus), web/src/generated/*.json; ártörténet kódolás;
                                               # árletöltő párosítás mentett Cardmarket mintán (src/tests/fixtures/cardmarket*)
 ruff check src/ tools/
-cd web && npm ci && npm run lint:install      # függőségek (a lint/ külön csomag)
+npm ci --ignore-scripts --prefix web          # függőségek, csak telepítéskor (a verify nem telepít)
+npm ci --ignore-scripts --prefix web/lint     # a lint/ külön csomag
+cd web
 npm run build                                 # tsc -b (a domain külön, strict tsconfiggal), vite build, lapoldalak, check-dist
 npm run lint                                  # ESLint (bulk suppression baseline: eslint-suppressions.json) és dependency-cruiser
 npx knip                                      # nem használt fájl és dependency (exportok csak figyelmeztetés)
@@ -170,7 +177,7 @@ Típusosság: egyik fájlban sincs `@ts-nocheck`, a domain strict tsconfiggal fo
 (2026-11-30), a `react-hooks/exhaustive-deps` 9 szándékos figyelmeztetése marad. Új kódba ne kerüljön any vagy suppression.
 A knip nem talál nem használt fájlt, függőséget vagy exportot.
 
-Megjegyzés: `npx tsc --noEmit -p .` nem azonos a CI-vel, mindig `npm run build`-del ellenőrizz. Ahol a Playwright saját böngészője nem tölthető le, a rendszer Chrome-ja megadható: `PW_CHROME=/usr/bin/google-chrome npm run test:e2e`. A commit előtti hook (`.githooks/pre-commit`, a `npm ci` bekapcsolja) a kötőjel-ellenőrzést futtatja.
+Megjegyzés: `npx tsc --noEmit -p .` nem azonos a CI-vel, mindig `npm run build`-del ellenőrizz. Ahol a Playwright saját böngészője nem tölthető le, a rendszer Chrome-ja megadható: `PW_CHROME=/usr/bin/google-chrome npm run test:e2e`. A commit előtti hook (`.githooks/pre-commit`, a `npm ci` bekapcsolja, `--ignore-scripts` mellett kézzel: `git config core.hooksPath .githooks`) a kötőjel-ellenőrzést futtatja.
 
 ## Ismert korlátok
 
