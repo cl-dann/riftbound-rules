@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Validate a notes batch. Usage: python3 check_notes.py batches/batch_03_notes.json batches/batch_03_cards.json"""
 import json,sys
-R={r['id'] for r in json.load(open('data/rules.json'))}
-N=json.load(open(sys.argv[1])); C=json.load(open(sys.argv[2])) if len(sys.argv)>2 else None
+# Card names and notes contain characters that a Windows code page (pipe, redirect) cannot encode.
+sys.stdout.reconfigure(encoding='utf-8')
+R={r['id'] for r in json.load(open('data/rules.json',encoding='utf-8'))}
+N=json.load(open(sys.argv[1],encoding='utf-8')); C=json.load(open(sys.argv[2],encoding='utf-8')) if len(sys.argv)>2 else None
 err=[]
 for name,notes in N.items():
     if not isinstance(notes,list) or not (2<=len(notes)<=9): err.append(f'{name}: needs 2-9 notes, has {len(notes) if isinstance(notes,list) else "?"}')

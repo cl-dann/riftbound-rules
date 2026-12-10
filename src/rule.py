@@ -6,7 +6,9 @@
   python3 rule.py -h3            -> list all 3-digit rule headings
 """
 import json,sys,re
-R=json.load(open('data/rules.json'))
+# The rules contain characters that a Windows code page (pipe, redirect) cannot encode.
+sys.stdout.reconfigure(encoding='utf-8')
+R=json.load(open('data/rules.json',encoding='utf-8'))
 a=sys.argv[1:]
 if not a: print(__doc__); sys.exit()
 if a[0]=='-h3':
