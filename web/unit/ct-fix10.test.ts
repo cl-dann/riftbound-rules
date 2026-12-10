@@ -17,11 +17,22 @@ describe('ct: COST_TO (trigger cost before "to")', () => {
     expect(costOf("Kha'Zix, Evolving Hunter")).toEqual(['"spend 3 XP".']);
     expect(costOf('Irelia, Blade Dancer')).toContain('"exhaust me and pay [A]".');
   });
-  it('the effect after the cost is its own step and keeps the effect text', () => {
+  it('the cost is paid to finalize the trigger to the chain (383.3.b.1): its step comes before the chain step, the effect step after it', () => {
+    for (const n of ['Chemtech Cask', 'Rumble, Hotheaded', "Kha'Zix, Evolving Hunter"]) {
+      const s = steps(n).map((x) => x.t);
+      const i = s.findIndex((t) => /^Költség, a trigger/.test(t));
+      const c = s.findIndex((t) => /^A triggered ability a chainre kerül/.test(t));
+      expect(i, n).toBeGreaterThan(-1);
+      expect(c, n).toBeGreaterThan(-1);
+      expect(i, n).toBeLessThan(c);
+    }
+  });
+  it('the effect after the cost is its own step, placed after the chain step, and keeps the effect text', () => {
     const s = steps('Chemtech Cask').map((x) => x.t);
-    const i = s.findIndex((t) => /^Költség, a trigger/.test(t));
-    expect(i).toBeGreaterThan(0);
-    expect(s[i + 1]).toMatch(/play a Gold gear token exhausted/i);
+    const c = s.findIndex((t) => /^A triggered ability a chainre kerül/.test(t));
+    const e = s.findIndex((t) => /play a Gold gear token exhausted/i.test(t));
+    expect(e).toBeGreaterThan(c);
+    expect(s.filter((t) => /^Költség, a trigger/.test(t))).toHaveLength(1);
   });
 });
 
