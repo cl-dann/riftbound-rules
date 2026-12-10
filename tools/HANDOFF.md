@@ -254,6 +254,26 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      hivatalos, a közösségi forrásból pótolt az exportban "PÓTOLT" (D5 alapjavaslat).
   54. Egyedi jegyzet és GYIK (`r24_01_out.json`, `qa_22.json`): Cannon Barrage, Card Sharp, Clairvoyance, Chronobreak, Brutal
      Hunter, Bushwhack, Bushwhack Trap, Carrion Dredger, Chakram Dancer, Chemtech Cask, Charm, Cithria of Cloudfield.
+  55. Második javítókör (2026-12-10), 0120-0159 újraellenőrzés után. Move korlátozott célhellyel ("battlefield you control",
+     "occupied enemy battlefield", "where you have units"): ha a közös próba-pályán nincs érvényes célhely (355.4, 355.4.a), a
+     blokk olyan pályán fut, ahol van (`GenSpec.c2`, a 2. battlefield irányítója; plusz Recruit), és ezt a blokk `pb` sora kimondja;
+     3 lap (Call to Battle, Cataclysm, Shadow Dash). Az `execute.ts` a "where you have units" feltételt is nézi.
+  56. `cut`: a vágott szöveg mindig "..."-ra végződik, mondatvégen is (" ..."); az "1. battlefield" nem mondatvég (a `textDiff`
+     sem bontja ott). 34 lap.
+  57. Halálra triggerelő ability, ha a kill helyett recall történik (Tactical Retreat): "lekerül a chainről" (808.1.d.1); 26 lap.
+     Play kulcsszavas gear (Quick-Draw, Hidden, Unique) Exhaust és Kontrollváltás sora az Equip blokkéval egyezik; a Quick-Draw
+     "kézből újra kijátszva" indok csak a Return sorban.
+  58. Visszajátszott play trigger forrásra hivatkozó hatással (Buhru Captain): az eredeti trigger eredménye eltérhet, a cella ezt
+     mutatja; a "you may X or Y" ág nem "Negated", ha a buff ág nem tesz semmit (427.1.c).
+  59. Működés lépésenként: "you may pay ... and exhaust ... to" teljes költség (383.3.b); "X or Y" választás egy lépés (355.18);
+     a célpontválasztó mondat a célpont-lépésbe kerül (355.7, 355.8), a választott játékos is célpont; [Quick-Draw] Reaction
+     időzítés (819.1.b); a "may" elutasítása 383.3.a.2. 185 lap lépései változtak.
+  60. Kill forgatókönyv: a lap saját szövegéből mondja, mi szűnik meg (folyamatos hatás, keyword, trigger, activated ability,
+     saját buff 124.1), 150 forgatókönyv.
+  61. Flag 2 (a megbízó döntéséig, "Ha nem döntesz"): Card Sharp token ownere (183 vagy 440.4); Cataclysm és Call to Battle
+     kijátszhatósága érvényes célhely nélkül (355.4 vagy 355.10.b); Chronobreak Röviden. A 420.3 kérdés 2. értelmezése: resolve
+     közben a chain nem üres, csak [Reaction] lap játszható ki (309.1.a, 358.4): Blind Fury, Clocktower Guardian, Drakehound
+     Packmaster jegyzet és GYIK.
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
