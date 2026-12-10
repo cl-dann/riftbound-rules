@@ -112,8 +112,8 @@ const RULES: RuleDef[] = [
     giveP: [P(/(?<!opponent[^.]*)\byou score \d+ points?\b/i), P(/^(?:\[[^\]]+\]\s*)*score \d+ points?\b/i), P(/,\s*score \d+ points?\b/i)],
     needP: [P(/\byour points\b/i), P(/\bincreased by your points\b/i), P(/(?<!opponent's )\byour score\b(?! is not)/i)] },
   { k: 'conquer', g: 'res', w: 1, refs: '471.1', give: 'unitot juttat battlefieldre (mozgatás, [Ganking])', need: 'conquerre triggerel',
-    giveP: [P(/\bgive [^.]*\[Ganking\]/i), P(/\bunits?\b[^.]* have \[Ganking\]/i), P(/\bcan be played to any battlefield\b/i), P(/\bmove (?:a|any number of|up to \w+|an exhausted)? ?(?:friendly )?units?[^.]* to (?:a|this|that|any|its) battlefield\b/i)],
-    needP: [P(/\bwhen you conquer(?! here)\b/i)] },
+    giveP: [P(/\bgive [^.]*\[Ganking\]/i), P(/\bunits?\b[^.]* have \[Ganking\]/i), P(/\bcan be played to any battlefield\b/i), P(/\bmove (?:a|any number of|up to \w+|an exhausted)? ?(?:friendly )?units?[^.]* to (?:a|this|that|any|its) battlefield\b(?! you control)/i)],
+    needP: [P(/\bwhen you conquer(?! here)\b/i)] }, // a move to a battlefield you already control is no conquer (471.1)
 ];
 /** Keyword, amit egy lap kihasznál ("my [Assault]", "units with [Tank]"), és amit más lapok adnak vagy maguktól tudnak. */
 const KWS = ['Assault', 'Shield', 'Tank', 'Ganking', 'Deflect', 'Temporary'];

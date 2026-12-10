@@ -45,27 +45,37 @@ const q = (s: string) => '"' + s.replace(/\s+/g, ' ').trim() + '"';
 /** Idézet a mondat végén: ha az idézet ponttal zárul, nincs külön pont. */
 const qe = (s: string) => { const t = s.replace(/\s+/g, ' ').trim(); return q(t) + (/[.!?]$/.test(t) ? '' : '.'); };
 /** Az utasítások sorban, egy lépés egy utasítás. */
-function instrSteps(e: string): HowStep[] {
-  return splitInstr(e).map((t) => {
+/** "A deck lapjai": the rule of the action named in the text (Burn 441, Predict 437, Reveal 425, Recycle 417); a plain "look at" has no own rule */
+const deckRule = (t: string) => (/\bburn\b/i.test(t) ? '441' : /\bpredict\b/i.test(t) ? '437' : /\breveal/i.test(t) ? '425' : /\brecycle/i.test(t) ? '417' : '');
+/** "you may exhaust me to play a Gold gear token" at the start of a trigger: the part before "to" is the cost of the trigger, paid on
+    finalization (383.3.b); the step after it is the effect */
+const COST_TO = /^(?:you may )?((?:exhaust|recycle|kill|banish|discard|pay|spend) [^.]*?) to (.+)$/i;
+function instrSteps(e: string, trig = false): HowStep[] {
+  return splitInstr(e).flatMap((t, i): HowStep[] => {
+    const ct = trig && i === 0 ? COST_TO.exec(t) : null;
+    if (ct) { const rest = ct[2].replace(/^./, (x) => x.toUpperCase()); const k2 = actOf(rest).k; const a2 = ACT[k2] || ACT.other;
+      return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(ct[1]), r: '383.3.b' }, { t: a2[0] + ': ' + qe(ct[2]), r: k2 === 'deck' ? deckRule(ct[2]) : a2[1] }]; }
     const k = actOf(t).k;
     /* "For each buff spent, channel 1 rune" (Albus Ferros): a művelet a channel, a buff csak a számláló */
     const a = (k === 'buff' && /\bchannel\b/i.test(t) && !/\bbuff (?:a|an|me|it|all|each|another|up)\b/i.test(t) ? ACT.channel : ACT[k]) || ACT.other;
-    return { t: a[0] + ': ' + qe(t), r: a[1] };
+    return [{ t: a[0] + ': ' + qe(t), r: k === 'deck' ? deckRule(t) : a[1] }];
   });
 }
-function timing(line: string, what: string): HowStep {
+function timing(line0: string, what: string): HowStep {
+  const line = stripRem(line0);
+  if (/\[Ambush\]/.test(line) && !/\[Reaction\]/.test(line)) return { t: '[Ambush]: [Reaction]-ként csak akkor ' + what + ', ha olyan battlefieldre játszod, ahol van unitod; máskor csak a saját körödben, üres chainnél, showdownon kívül.', r: '822.1.b, 310.1.a' };
   if (/\[Reaction\]/.test(line)) return { t: '[Reaction]: bármikor ' + what + ', amikor prioritásod van, az ellenfél körében és válaszként is.', r: '813' };
   if (/\[Action\]/.test(line)) return { t: '[Action]: a saját körödben és showdownban is ' + what + '.', r: '806' };
   return { t: 'Időzítés: csak a saját körödben, üres chainnél, showdownon kívül ' + what + '.', r: '310.1.a' };
 }
 const costTxt = (s: string) => s.replace(/\[>\]/g, '').replace(/\[(?:Reaction|Action)\],?\s*/g, '').trim();
-function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig', tgText = eff): HowStep[] {
+function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig' | 'ab', tgText = eff): HowStep[] {
   const out: HowStep[] = [];
   if (/^(?:you|they) may\b/i.test(eff) && when === 'trig') out.push({ t: 'A "may" döntés a chainre tételkor születik; ha nem élsz vele, a trigger nem csinál semmit.', r: '383.3.a' });
   const tg = targetsHu(tgText);
-  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak.', r: '355.8' });
+  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak.', r: '355.8' });
   out.push({ t: chainT, r: chainR });
-  return out.concat(instrSteps(eff));
+  return out.concat(instrSteps(eff, when === 'trig'));
 }
 const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((x) => x.kw.toLowerCase() === kw.toLowerCase()); return g ? [g.short.split(/(?<=\.)\s/)[0], g.rule] as const : null; };
 
@@ -84,10 +94,10 @@ export function howItWorks(c: CardLike): HowBlock[] {
     if (/^[-\u2014\u2013*]\s+\S/.test(l) && !last && c.t === 'Spell') { const o = l.replace(/^[-\u2014\u2013*]\s*/, ''); optRaw.push(o); spellOpts.push({ t: 'Választható mód: ' + qe(o), r: '355.3' }); return; }
     if (/^[-\u2014\u2013*]\s+\S/.test(l) && last) { last.steps.push({ t: 'Választható mód: ' + qe(l.replace(/^[-\u2014\u2013*]\s*/, '')), r: '355.3' }); return; }
     if (KW_ONLY.test(l)) {
-      [...l.matchAll(/\[([A-Za-z' -]+?)(?: (\d+))?\]/g)].forEach((m) => { const g = glossShort(m[1]); if (g) kws.push({ t: '[' + m[1] + (m[2] ? ' ' + m[2] : '') + ']: ' + g[0], r: g[1] }); });
+      [...l.matchAll(/\[([A-Za-z' -]+?)(?: (\d+))?\]/g)].forEach((m) => { const g = glossShort(m[1]); if (g) kws.push({ t: '[' + m[1] + (m[2] ? ' ' + m[2] : '') + ']: ' + (m[2] ? g[0].replace(/\bX\b/g, m[2]) : g[0]), r: g[1] }); });
       return;
     }
-    if (COST_LINE.test(l)) { extraCost.push({ t: 'További költség, a kijátszáskor fizeted: ' + q(l) + '.', r: '204.2' }); return; }
+    if (COST_LINE.test(l)) { const opt = /\byou may\b/i.test(l); extraCost.push({ t: 'További költség, ' + (opt ? 'a kijátszáskor döntesz róla és fizeted' : 'a kijátszáskor fizeted') + ': ' + q(l) + '.', r: '204.2' + (opt ? ', 356.2.b.1' : '') + (/\bspend [^.]*\bbuffs?\b/i.test(l) ? ', 702.2.b' : '') }); return; }
     const m = DK_LINE.exec(l) || TRIG_LINE.exec(l);
     if (m) {
       const eff = l.slice(m[0].length).trim(); const why = (DK_LINE.test(l) ? '[' + (DK_LINE.exec(l) as RegExpExecArray)[1] + ']' : l.slice(0, m[0].length).replace(/,\s*$/, '')).trim();
@@ -100,7 +110,7 @@ export function howItWorks(c: CardLike): HowBlock[] {
     if (ab) {
       const steps: HowStep[] = [{ t: 'Költség, az aktiváláskor fizeted: ' + q(costTxt(ab.cost)) + '.', r: '377' }, timing(l, 'aktiválható')];
       if (ab.add) steps.push({ t: 'Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért nem lehet rá reagálni.', r: '430.2, 337.2' });
-      else steps.push(...body(ab.eff, 'Az ability a chainre kerül, és ha senki nem válaszol, resolve-ol.', '377, 340.1', 'play'));
+      else steps.push(...body(ab.eff, 'Az ability a chainre kerül, és ha senki nem válaszol, resolve-ol.', '377, 340.1', 'ab'));
       last = { title: 'Activated ability: ' + q(costTxt(ab.cost)), steps }; blocks.push(last); return;
     }
     const ke = /^\[(Equip|Empower)\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
@@ -119,7 +129,7 @@ export function howItWorks(c: CardLike): HowBlock[] {
   });
   /* kijátszás: a spell, a unit és a gear (token nélkül) */
   if (!tok && ['Spell', 'Unit', 'Gear'].includes(c.t)) {
-    const champ = c.t === 'Unit' && (c.st || []).includes('Champion');
+    const champ = c.t === 'Unit' && (c.st || []).includes('Champion') && (D?.cards || []).some((l) => l.t === 'Legend' && (c.tg || []).includes((l as { ch?: string }).ch || (l.tg || [])[0]));
     const cost = (c.e ?? 0) + ' Energy' + (c.p ? ' és ' + c.p + ' Power' : '');
     const steps: HowStep[] = [{ t: 'Kijátszod a kezedből' + (champ ? ' (Chosen Championként a Champion Zone-ból is)' : '') + ', a költsége ' + cost + '.', r: champ ? '349, 108.3.d' : '349' },
       timing(lines.find((x) => KW_ONLY.test(stripRem(x)) || KW_HEAD.test(x)) || '', 'játszható ki'), ...extraCost];
@@ -130,7 +140,7 @@ export function howItWorks(c: CardLike): HowBlock[] {
       steps.push(/\bBanish this\b/i.test(c.txt || '') ? { t: 'Resolve után a spell nem a trashbe, hanem a Banishmentbe kerül ("Banish this").', r: '428.1' } : { t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
     } else if (c.t === 'Unit') steps.push({ t: 'A unit a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
       enterReady.length ? { t: (/^I enter ready\.?$/i.test(enterReady[0].trim()) ? 'Resolve-kor a unit ready lép be a base-edbe vagy egy általad kontrollált battlefieldre (a lap szövege: ' + qe(enterReady[0]) + ').' : 'Resolve-kor a unit a base-edbe vagy egy általad kontrollált battlefieldre lép be: alapból exhausted, de ready, ha a lap szövege szerint teljesül: ' + qe(enterReady[0])), r: '143.4, 369.3, 355.2.a' }
-        : { t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre.', r: '143.4, 355.2.a' });
+        : { t: 'Resolve-kor a unit exhausted lép be a base-edbe vagy egy általad kontrollált battlefieldre' + (/\[Ambush\]/.test(c.txt || '') ? '; [Ambush]-sal olyan battlefieldre is, ahol van unitod' : '') + '.', r: '143.4, 355.2.a' + (/\[Ambush\]/.test(c.txt || '') ? ', 822.1.c' : '') });
     else steps.push({ t: 'A gear a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
       { t: 'Resolve-kor a gear a boardra kerül, és ott marad, amíg el nem távolítják.', r: '147' });
     blocks.unshift({ title: 'Kijátszás', steps });
