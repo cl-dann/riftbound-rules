@@ -163,7 +163,7 @@
 ],
 "Call to Glory": [
  ["356.2.b.1, 355.1.a", 0, "A buff elköltése optional additional cost. A kijátszás 2. lépésében döntesz róla, utólag nem változtatható."],
- ["702.2.b.1, 702.2.b.2, 704.1", 0, "Csak általad kontrollált unitról költhetsz buffot, amelyen van is. A buff nem target, a unit pedig elveszíti a buffból járó +1 Mightot."],
+ ["702.2.b.1, 702.2.b.2, 703, 704.1", 0, "Csak általad kontrollált unitról költhetsz buffot, amelyen van is. A buff nem target, a unit pedig elveszíti a buffból járó +1 Mightot."],
  ["356.1.b, 356.1.b.3", 0, "Ha fizettél, a spell base costja nulla. A később rákerülő additional cost (például Deflect) ettől még fizetendő."],
  ["426.1.c.1", 0, "Ha a spellt counterelik, az elköltött buff nem jár vissza."],
  ["206", 1, "Más effectek a nyomtatott 3 Energy costot látják, akkor is, ha a buffért cserébe ingyen játszottad ki."],

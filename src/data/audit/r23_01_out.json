@@ -904,9 +904,9 @@
      "A lapot te játszod ki, te kontrollálod. Ha később trashbe vagy kézbe kerül, a tulajdonosa zónájába megy."
     ],
     [
-     "420.3.a,420.3.b,358.4",
+     "420.3.a,420.3.b,358.4,309.1.a",
      2,
-     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Action] nélküli spell showdownban? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli lap? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
     ],
     [
      "420.3.c,428.1",
@@ -943,9 +943,9 @@
      "A \"you may play it\" a resolve-kor dől el, és a kijátszás a resolve része."
     ],
     [
-     "420.3.a,420.3.b,358.4,155",
+     "420.3.a,420.3.b,358.4,309.1.a",
      2,
-     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Action] nélküli spell nem üres chainnél? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli lap? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
     ],
     [
      "356.1.b.2",
@@ -992,9 +992,9 @@
      "Ha a lap nem játszható ki (például targetes spell érvényes target nélkül), a Banishmentben marad. 1v1-ben nincs \"rest\", nincs mit recycle-ölni."
     ],
     [
-     "420.3.a,420.3.b,358.4",
+     "420.3.a,420.3.b,358.4,309.1.a",
      2,
-     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Action] nélküli spell, miközben a chain nem üres? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli spell, miközben a chain nem üres? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
     ]
    ]
   },
@@ -1339,7 +1339,12 @@
     [
      "355.10,355.4,355.8",
      0,
-     "A saját unitod target, a cél battlefieldet kijátszáskor választod. Kell hozzá egy általad kontrollált battlefield, ami nem a unit mostani helye, különben a spell nem játszható ki."
+     "A saját unitod target, ezért saját unit nélkül a spell nem játszható ki. A cél battlefieldet kijátszáskor választod (355.4): egy általad kontrollált battlefield, ami nem a unit mostani helye (355.4.a)."
+    ],
+    [
+     "355.4,355.4.a,355.10.b,359.3.e.6",
+     2,
+     "Nyitott kérdés: kijátszható-e a lap, ha nincs általad kontrollált battlefield a unit mostani helyén kívül? 1. értelmezés: a célhely választása a kijátszás része (355.4). Eredmény: a spell nem játszható ki. 2. értelmezés: a \"to a battlefield you control\" nem target, csak korlátozás (355.10.b). Eredmény: a spell kijátszható, a saját unitod mozgatása a resolve-kor Negated (355.4.a, 359.3.e.6); hogy ilyenkor az ellenfél mozgatása elmarad-e, az a lenti másik nyitott kérdés. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4)."
     ],
     [
      "355.7",

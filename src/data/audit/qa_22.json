@@ -25,13 +25,13 @@
   "Card Sharp": [
    [
     "Mikor dől el, hogy kérek-e Goldot?",
-    "Nincs hivatalos döntés. 1. értelmezés: igen, a döntés a chainre tételkor születik (383.3.a). Eredmény: mindenki a finalizáláskor dönt, a resolve előtt. 2. értelmezés: nem, mert az ellenfél is dönt, a 383.3.a csak a forrás irányítóját nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "Nincs hivatalos döntés. 1. értelmezés: a chainre tételkor (finalizáláskor) dől el, mert a \"you and each opponent may\" az effect eleji \"you may\"-nek számít (383.3.a). Eredmény: mindenki a resolve előtt dönt. 2. értelmezés: a resolve-kor, mert az opponent is dönt, a 383.3.a pedig csak a forrás controllerét nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
     "383.3.a"
    ],
    [
     "Mennyi Goldot kap az ellenfél?",
     "Ő játssza ki és kontrollálja a tokent (182). 1v1-ben a legjobb eset neked 2 Gold, neki 1.",
-    "182,183"
+    "182"
    ],
    [
     "Használható a Gold azonnal?",

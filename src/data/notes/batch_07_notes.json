@@ -136,7 +136,12 @@
   [
    "355.10, 355.4, 355.8",
    0,
-   "A friendly unit target, a cél kijátszáskor dől el, és csak occupied enemy battlefield lehet. Ha nincs ilyen battlefield vagy nincs friendly unitod, a spell nem játszható ki."
+   "A friendly unit target, ezért friendly unit nélkül a spell nem játszható ki. A Move célhelyét kijátszáskor választod (355.4), és csak occupied enemy battlefield lehet."
+  ],
+  [
+   "355.4, 355.4.a, 355.10.b, 359.3.e.6",
+   2,
+   "Nyitott kérdés: kijátszható-e a lap, ha nincs occupied enemy battlefield, vagyis a Move-nak nincs érvényes célhelye? 1. értelmezés: a célhely választása a kijátszás része (355.4). Eredmény: a spell nem játszható ki. 2. értelmezés: a \"to an occupied enemy battlefield\" nem target, csak korlátozás (355.10.b). Eredmény: a spell kijátszható, a Move a resolve-kor Negated (355.4.a, 359.3.e.6), a spell tiltás ettől még életbe lép. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4)."
   ],
   [
    "359.3.c",

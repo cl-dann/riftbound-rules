@@ -47,9 +47,14 @@
      "Nyitott kérdés: a \"you and each opponent may\" az effect eleji \"you may\"-nek számít-e? 1. értelmezés: igen, a döntés a chainre tételkor születik (383.3.a). Eredmény: mindenki a finalizáláskor dönt, a resolve előtt. 2. értelmezés: nem, mert az ellenfél is dönt, a 383.3.a csak a forrás irányítóját nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
     ],
     [
-     "182,183",
+     "182",
      1,
-     "Az opponent játssza ki és kontrollálja a Gold tokenjét (182); a token ownere a Card Sharp controllere (183). 1v1-ben a legjobb eset neked 2 Gold, neki 1."
+     "Az opponent játssza ki és kontrollálja a Gold tokenjét (182). 1v1-ben a legjobb eset neked 2 Gold, neki 1."
+    ],
+    [
+     "183,440.4,440.2.c,186.1",
+     2,
+     "Nyitott kérdés: ki a Gold token ownere, ha az opponent kéri? 1. értelmezés: a token ownere a tokent létrehozó hatás controllere (183). Eredmény: a Card Sharp controllere. 2. értelmezés: a létrehozott objektum ownere az, aki létrehozza (440.4), és a \"play a Gold gear token\" kijátszással hozza létre (440.2.c). Eredmény: az opponent. A lap működése ettől nem függ: a token a boardon kívüli zónába kerülve megszűnik (186.1). Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4)."
     ],
     [
      "185.2.a",
@@ -77,9 +82,9 @@
      "Ha 5-nél kevesebb lap van a deckben, annyit nézel meg, amennyi van, Burn Out nélkül. A Draw 2 viszont Burn Outot okoz, ha nem marad elég lap."
     ],
     [
-     "813.1.c.1,312.2",
+     "813.1.c.1,813.1.b,806.1.c.1,312.2",
      0,
-     "[Reaction]: Closed State-ben bármelyik játékos körében kijátszható, így az ellenfél körében is, ha valami a chainen van (válaszként) vagy showdown alatt. Chain nélkül az ellenfél körében nincs priorityd (312.2)."
+     "[Reaction]: az ellenfél körében is kijátszható, ha valami a chainen van (válaszként, Closed State-ben), vagy showdown alatt, mert a [Reaction] az [Action] engedélyét is megadja (813.1.b, 806.1.c.1). Chain és showdown nélkül az ellenfél körében nincs priorityd (312.2)."
     ],
     [
      "370.1.c.1",
@@ -311,6 +316,7 @@
    ]
   },
   "Chronobreak": {
+   "short": "Kijátszáskor annyi Powert fizetsz, ahány saját unitodat akarod, és ezeket banisheled. A lap szerint ingyen visszajátszod őket ugyanoda vagy a base-be, friss lapként: damage, buff és Empowered állapot nélkül, a kijátszási képességük újra lefut. Hogy a visszajátszás a resolve közben ténylegesen megtörténik-e, arra nincs hivatalos döntés (nyitott kérdés, lent). Az Equipment a helyén marad. Csak a saját körödben, showdownon kívül játszható ki.",
    "notes": [
     [
      "204.2.a,356.2.a.1,355.1",

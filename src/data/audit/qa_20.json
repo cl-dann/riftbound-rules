@@ -510,9 +510,9 @@
     "420.3.c,428.1"
    ],
    [
-    "Kijátszható showdown alatt unit vagy Action nélküli spell?",
-    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
-    "420.3.b,358.4"
+    "Kijátszható a felfedett lap, ha nincs [Reaction] keywordje?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4,309.1.a"
    ],
    [
     "Kijátszhatok más domainű lapot?",
@@ -542,9 +542,9 @@
     "356.1.b.2"
    ],
    [
-    "Kijátszható a lap a saját körömön kívül, ha ekkor hal meg a Guardian?",
-    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
-    "420.3.b,358.4"
+    "Kijátszható a lap, ha nincs [Reaction] keywordje? (A Guardian triggere resolve-ol, a chain ekkor nem üres.)",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3.b,358.4,309.1.a"
    ]
   ],
   "Drakehound Packmaster": [
@@ -565,8 +565,8 @@
    ],
    [
     "Kijátszható a felfordított spell, ha a chain nem üres?",
-    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: ha a lapnak nincs [Action] vagy [Reaction] engedélye, ilyenkor nem játszható ki, és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
-    "358.4,420.3.b"
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap ilyenkor is kijátszható, showdownban és nem üres chainnél is. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), és a hatás ezen része elmarad. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "358.4,420.3.b,309.1.a"
    ]
   ],
   "Jayce, Man of Progress": [
@@ -755,8 +755,8 @@
   "Call to Battle": [
    [
     "Melyik unitot hova mozgathatom?",
-    "Egy saját unitot egy általad kontrollált battlefieldre, ami nem a mostani helye, különben nem játszható ki.",
-    "355.10,355.4,355.8"
+    "Egy saját unitot egy általad kontrollált battlefieldre, ami nem a mostani helye. Ha nincs ilyen battlefield, nincs hivatalos döntés. 1. értelmezés: a spell nem játszható ki, mert a célhely választása a kijátszás része (355.4). 2. értelmezés: kijátszható, a célhely nem target (355.10.b), a mozgatás a resolve-kor Negated. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "355.10,355.4,355.8,355.10.b"
    ],
    [
     "Ki választja az ellenfél unitját, és ki lesz az attacker?",

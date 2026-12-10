@@ -238,7 +238,7 @@
    [
     "Mennyit ad, ha ugyanarról a unitról költöm a buffot, amelyet erősítek?",
     "Csak nettó +2-t, mert a unit elveszíti a buffból járó +1 Mightot.",
-    "355.7,704.1"
+    "703,704.1"
    ],
    [
     "Visszajár a buff, ha counterelik a spellt?",
@@ -383,8 +383,8 @@
   "Cataclysm": [
    [
     "Mikor játszható, és mi kell hozzá?",
-    "Saját körödben, showdownon kívül. Kell egy saját unit és egy occupied enemy battlefield, különben nem játszható ki.",
-    "155,355.10,355.4,355.8"
+    "Saját körödben, showdownon kívül, és kell egy saját unit, mert az target. Hogy occupied enemy battlefield nélkül kijátszható-e, arra nincs hivatalos döntés. 1. értelmezés: nem, a célhely választása a kijátszás része (355.4). 2. értelmezés: igen, a célhely nem target (355.10.b); a Move a resolve-kor Negated, a spell tiltás életbe lép. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "155,355.10,355.4,355.8,355.10.b"
    ],
    [
     "Válaszolhat az ellenfél spellel?",
