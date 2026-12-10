@@ -17,6 +17,9 @@ function orBranch(X:EngineCtx,x:Instr,parts:string[],refs:string[]){
   const br=x.t.replace(/^(?:you|they) may\s+/i,'').replace(/\.\s*$/,'').split(OR_SPLIT);if(br.length<2)return;
   const ok=br.filter((b)=>!X.selfRef(b)&&!phrasesTxt(b).length);if(!ok.length||ok.length===br.length)return;
   const bad=br.filter((b)=>!ok.includes(b));
+  /* the buff branch on an already buffed unit: that branch does nothing (427.1.c), the instruction itself is not Negated */
+  for(let i=parts.length-1;i>=0;i--){const m=/^(.*) már buffolt, nem kap újabbat: a buff nem kerül fel, az utasítás Negated \(427\.1\.b\.1, 427\.1\.c\)\.$/.exec(parts[i]);
+    if(m){parts[i]=m[1]+' már buffolt: a buff ág nem tesz semmit (427.1.b.1, 427.1.c).';break;}}
   parts.push('"'+esc(x.t)+'": a resolve-kor választott ág; '+bad.map((b)=>'"'+esc(b)+'"').join(', ')+' most nem hajtható végre, '+ok.map((b)=>'"'+esc(b)+'"').join(', ')+' választható és végrehajtódik (355.18).');
   refs.push('355.18');x.st='executed';x.ref='355.18';x.why='';}
 /** A következő körre szóló késleltetett hatás ("at the start of your next Main Phase", "until your next Ending Phase"). */

@@ -21,9 +21,9 @@ export function installExecute(X: EngineCtx) {
       /* "to a battlefield you control", "to an occupied enemy battlefield": without a chosen destination the first valid battlefield
          other than the current location (355.4, 355.4.a); if there is none, the move cannot be performed */
       if(!to&&/\bto (?:a|an|another|any)\b[^.]*\bbattlefields?\b/i.test(act.t||'')){const t=act.t||'';
-        const own=/\bbattlefields? you control\b/i.test(t);const enemy=/\benemy battlefield/i.test(t);const occ=/\boccupied\b/i.test(t);const open=/\bopen battlefield/i.test(t);
+        const own=/\bbattlefields? you control\b/i.test(t);const enemy=/\benemy battlefield/i.test(t);const occ=/\boccupied\b/i.test(t);const open=/\bopen battlefield/i.test(t);const mine=/\bwhere you have units\b/i.test(t);
         const units=(l:string,f:(o:{ctrl?:string|null})=>boolean)=>Object.values(X.O).some((o)=>o.zone==='board'&&o.type==='unit'&&o.loc===l&&f(o));
-        const opts=['bf0','bf1'].filter((l)=>l!==ob.loc&&(!own||X.BF[l].ctrl===it.pl)&&(!enemy||X.BF[l].ctrl===other(it.pl!))&&(!occ||units(l,(o)=>o.ctrl!==it.pl))&&(!open||!units(l,()=>true)));
+        const opts=['bf0','bf1'].filter((l)=>l!==ob.loc&&(!own||X.BF[l].ctrl===it.pl)&&(!enemy||X.BF[l].ctrl===other(it.pl!))&&(!occ||units(l,(o)=>o.ctrl!==it.pl))&&(!open||!units(l,()=>true))&&(!mine||units(l,(o)=>o.ctrl===it.pl)));
         if(!opts.length){parts.push(esc(ob.name)+': nincs érvényes célhely a mozgatáshoz ("'+esc(t)+'"), a mozgás Negated (355.4.a, 359.3.e.6).');refs.push('355.4.a','359.3.e.6');return 'neg';}
         to=opts[0];}
       return X.moveObj(v,to||'base',parts,refs,srcName);}

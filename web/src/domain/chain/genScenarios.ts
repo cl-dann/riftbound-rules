@@ -10,11 +10,12 @@ export const GEN_BASE: BoardEntry[] = [
 ];
 export const GEN_LG_A = "Kai'Sa, Daughter of the Void";
 export const GEN_LG_B = "Rek'Sai, Void Burrower";
-/** l: az A legendje, f: az 1. battlefield neve, d: az A facedown lapja az 1. battlefielden, x: a pálya további lapjai, s: a lépések, t: kinek a köre. */
-export type GenSpec = { l: string; f?: string; d?: string; x?: BoardEntry[]; s: ChainStep[]; t?: 'A' | 'B' };
+/** l: az A legendje, f: az 1. battlefield neve, d: az A facedown lapja az 1. battlefielden, x: a pálya további lapjai, s: a lépések, t: kinek a köre.
+    c2: the controller of the 2nd battlefield (by default nobody controls it). */
+export type GenSpec = { l: string; f?: string; d?: string; x?: BoardEntry[]; s: ChainStep[]; t?: 'A' | 'B'; c2?: 'A' | 'B' };
 export function genCs(g: GenSpec): ChainState {
   return {
-    lg: { A: g.l, B: g.l === GEN_LG_B ? GEN_LG_A : GEN_LG_B }, bf: [{ n: g.f || '', c: 'A', ...(g.d ? { fd: 'A', fdn: g.d } : {}) }, { n: '', c: '' }],
+    lg: { A: g.l, B: g.l === GEN_LG_B ? GEN_LG_A : GEN_LG_B }, bf: [{ n: g.f || '', c: 'A', ...(g.d ? { fd: 'A', fdn: g.d } : {}) }, { n: '', c: g.c2 || '' }],
     bd: [...GEN_BASE, ...(g.x || [])], steps: g.s, hand: { A: [], B: [] }, ch: { A: '', B: '' }, turn: g.t || 'A',
   };
 }

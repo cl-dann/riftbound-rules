@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { CARDS } from '../../src/domain/data/store';
 import { analyze } from '../../src/render/html/chainReport';
 import { triggersOf, abilitiesOf, phrasesTxt } from '../../src/domain/chain/parser';
-import { stripRem } from '../../src/domain/chain/text';
+import { DK_LINE, KW_ONLY, TRIG_LINE, stripRem } from '../../src/domain/chain/text';
 import { interactions } from '../../src/domain/chain/interact';
 import { HARD_TIER, HARD_EXAMPLES } from '../../src/domain/chain/hardExamples';
 import { SCENARIOS } from '../../src/domain/chain/scenarios';
@@ -240,6 +240,24 @@ function stays(c: Card, lgA: string, step: any, label: string, sid: string): Sc 
     r: sumRefs(refs), why: sid,
   };
 }
+/** What the killed card loses, from its own text: passive lines and keywords (365.1), triggers other than the death trigger, and
+    buffs or Might changes it gives itself (124.1). Only the parts the card has (Buhru Captain has no passive ability). */
+function afterKill(c: Card, refs: Set<string>): string {
+  const ls = (c.txt || '').split('\n').map((l: string) => stripRem(l).trim()).filter(Boolean);
+  const trig = ls.filter((l: string) => TRIG_LINE.test(l) || DK_LINE.test(l));
+  const abil = (abilitiesOf(c) as any[]).length;
+  const kw = ls.some((l: string) => KW_ONLY.test(l));
+  const pas = ls.filter((l: string) => !KW_ONLY.test(l) && !TRIG_LINE.test(l) && !DK_LINE.test(l) && !/^[^.]*\]\s*:|^[^.]*:\s|^[-*\u2013\u2014]\s/.test(l)).length > 0; // modal option lines belong to their trigger
+  const other = trig.filter((l: string) => !/Deathknell|\bwhen I die\b/i.test(l)).length > 0;
+  const self = /\bbuff me\b|\bgive me\b|\bI get\b/i.test(c.txt || '');
+  const out: string[] = [];
+  if (pas) { out.push('a folyamatos hatása megszűnik'); refs.add('365.1'); }
+  if (kw) { out.push('a keywordjei sem érvényesek tovább'); refs.add('365.1'); }
+  if (other) out.push('a triggerei ezután nem triggerelnek');
+  if (abil) out.push('az activated abilityje nem aktiválható');
+  if (self) { out.push('ha a saját hatása buffot vagy Might módosítást adott neki, az elvész, mert a trashbe került lap új objektum'); refs.add('124.1'); }
+  return out.length ? out.join(', ') : 'a lapnak nincs a boardhoz kötött hatása';
+}
 /** Unit vagy gear, amelyre más archetípus nem illik: az ellenfél a saját körében megöli (Vengeance, illetve An Offer You Can't Refuse). */
 function killed(c: Card, lgA: string): Sc | null {
   if (/can't be chosen/i.test(c.txt || '')) return null;
@@ -254,7 +272,7 @@ function killed(c: Card, lgA: string): Sc | null {
   return {
     id: '', c: c.n, kind: 'kill', f: f2 ? 2 : 1, cs, x: { items: r.items.map((i: any) => i.name), res: Object.fromEntries(r.items.map((i: any) => [i.name, i.res])) },
     q: 'Az ellenfél a saját körében ' + art(k) + ' lappal megöli ' + art(c.n) + ' lapot. Mi marad meg a lap hatásaiból?',
-    a: [...lines, (unit ? 'A unit' : 'A gear') + ' a trashbe kerül: a folyamatos hatása megszűnik, és a triggerei ezután nem triggerelnek; ami már a chainen volt, az ettől még resolve-ol (359.3.f.2).', ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
+    a: [...lines, (unit ? 'A unit' : 'A gear') + ' a trashbe kerül: ' + afterKill(c, refs) + '; ami már a chainen volt, az ettől még resolve-ol (359.3.f.2).', ...(f2 ? ['Nyitott kérdés: ' + f2] : [])].join('\n'),
     r: sumRefs(new Set([...refs, '359.3.f.2'])),
   };
 }

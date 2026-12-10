@@ -23,13 +23,15 @@ type Card = any; type Step = any; type R = any;
 const XID = 'b8';
 const DASH = new RegExp('\\s*[' + String.fromCharCode(0x2013, 0x2014) + ']\\s*', 'g');
 const clean = (s: string) => s.replace(/\s+/g, ' ').replace(DASH, ': ').trim();
-/** Shortening at a sentence or word boundary with "...", never inside a rule number or an open parenthesis (Lapátnézés: no cut template text). */
+/** Shortening at a sentence or word boundary, never inside a rule number or an open parenthesis (Lapátnézés: no cut template text).
+    A shortened text always ends in "...", also after a full sentence, so it cannot be read as complete; "1. battlefield" is no sentence end. */
 const cut = (s0: string, n: number) => {
   const s = clean(s0); if (s.length <= n) return s;
-  let t = s.slice(0, n); const se = t.lastIndexOf('. '); t = se > n * 0.6 ? t.slice(0, se + 1) : t.replace(/\s+\S*$/, '');
+  let t = s.slice(0, n); const se = Math.max(-1, ...[...t.matchAll(/\.(?= (?!battlefield\b))/g)].map((m) => m.index as number));
+  t = se > n * 0.6 ? t.slice(0, se + 1) : t.replace(/\s+\S*$/, '');
   const op = t.lastIndexOf('('); if (op > t.lastIndexOf(')')) t = t.slice(0, op);
   const qs = (t.match(/"/g) || []).length; if (qs % 2) t = t.slice(0, t.lastIndexOf('"'));
-  return t.replace(/[\s,;:(]+$/, '') + (/[.]$/.test(t.trim()) ? '' : '...');
+  const u = t.replace(/[\s,;:(]+$/, ''); return u + (/[.]$/.test(u) ? ' ...' : '...');
 };
 let BF = ''; let CUR = ''; let CARD: Card = null;
 const run = (sp: any): R => { try { return analyze(JSON.parse(JSON.stringify(genCs(sp)))) as any; } catch { return null; } };
@@ -38,6 +40,17 @@ const illRows = (r: R) => (r ? r.rows.filter((x: any) => ILL.test(x[1])) : []);
 const illegal = (r: R) => !r || r.empty || illRows(r).length > 0;
 const unsure = (r: R) => r.rows.some((x: any) => /nincs megadva|nem követi|nem követett|feltételez/.test(x[1]));
 const RES = { k: 'res' };
+/** the analyzer found no valid Move destination (execute.ts, 355.4.a) */
+const noDest = (r: R) => !!r && r.rows.some((x: any) => /nincs érvényes célhely a mozgatáshoz/.test(String(x[1])));
+type DestExt = { c2?: 'A' | 'B'; add?: { n: string; pl: 'A' | 'B'; loc: string }; pb: string; lab: string };
+/** a probe board with a valid destination for the restriction in the text; lab names the added card in the cell details */
+function destExt(eff: string): DestExt | null {
+  if (/\bbattlefields? you control\b/i.test(eff)) return { c2: 'A', pb: 'a 2. battlefieldet te kontrollálod (unit nélkül)', lab: '' };
+  if (/\boccupied enemy battlefield/i.test(eff)) return { c2: 'B', add: { n: 'Recruit', pl: 'B', loc: 'bf1' }, pb: 'a 2. battlefieldet az ellenfél kontrollálja, és ott áll egy további Recruitja', lab: 'az ellenfél Recruitja a 2. battlefielden' };
+  if (/\bwhere you have units\b/i.test(eff)) return { add: { n: 'Recruit', pl: 'A', loc: 'bf1' }, pb: 'a 2. battlefielden áll egy további saját Recruit', lab: 'a saját Recruit a 2. battlefielden' };
+  return null;
+}
+let XLAB: Record<string, string> = {};
 
 const CANDS: Record<string, string[]> = { uf: ['b0', 'b6'], ue: ['b1', 'b7'], ub: ['b4'], gf: ['b2'], ge: ['b3'], bf: ['F0'], sp: ['s0'] };
 function tgOf(eff: string): string[] | null {
@@ -64,7 +77,9 @@ const ST: Record<string, string> = { executed: 'végrehajtódik', ignored: 'Igno
 const long = (it: any) => it.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t))
   .map((x: any) => qi(x) + ': ' + (ST[x.st] || 'nem hajtódik végre') + (x.ref ? ' (' + x.ref + ')' : '')
     /* an executed instruction an open rule question (flag 2) is about: the result holds only under the first reading */
-    + (x.st === 'executed' && FLAG2[CUR]?.exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; ' + flag2Text(FLAG2[CUR]) + ')' : '')).join('; ');
+    + (x.st === 'executed' && FLAG2[CUR]?.exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; ' + flag2Text(FLAG2[CUR]) + ')' : '')
+    /* an instruction left out under an open question the analyzer does not execute (Call to Battle): the state is the first reading */
+    + (x.st === 'ignored' && FLAG2[CUR] && !FLAG2[CUR].exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; nyitott kérdés, flag 2)' : '')).join('; ');
 const sig = (it: any) => it ? (it.res === 'countered' ? 'C' : it.instr.map((x: any) => x.st).join(',')) : '-';
 /** az elem resolve sora a riportból (a példányszám nélkül), az eredmény összevetéséhez; the play trigger item "X (play trigger)" resolves as "X play triggere" in the report */
 const resText = (r: R, it: any, keepNo = false) => { const rs = r.rows.map((x: any) => String(x[1]).replace(/<[^>]+>/g, '')).filter((x: string) => x.replace(/ #\d+/g, '').startsWith(it.name.replace(/ #\d+/g, '').replace(/ \(play trigger\)$/, ' play triggere') + ' resolve-ol')).map((x: string) => (keepNo ? x : x.replace(/ #\d+/g, '')));
@@ -264,7 +279,7 @@ const TG_EFF: Record<string, number[]> = { unit: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 
 const ZONE = new Set([0, 2, 3, 4]);
 
 /* ---------- egy ability blokk ---------- */
-type Raw = { ab: string; k?: 'stat'; ch?: string; nc?: 1; b?: MtBase; rows: [number, string, Cell[]][]; nm?: string; pk?: number; bs?: string };
+type Raw = { ab: string; k?: 'stat'; ch?: string; nc?: 1; pb?: string; b?: MtBase; rows: [number, string, Cell[]][]; nm?: string; pk?: number; bs?: string };
 const UNTRACKED: string[] = [];
 /** a lapnak saját [Hidden] keywordje van (a sor elején), nem csak említi ("play a card with [Hidden]", Ava Achiever) */
 const ownHidden = (t: string | null | undefined) => (t || '').split('\n').some((l) => /^\s*(?:\[[A-Z][\w ]*\]\s*)*\[Hidden\]/.test(l) && !/\bwith \[Hidden\]/.test(l.split('[Hidden]')[0]));
@@ -276,13 +291,23 @@ function niceWhy(s0: string): string {
   if ((s.match(/"/g) || []).length % 2) s = s.slice(0, s.indexOf('"')).replace(/[:\s]+$/, '') + ': a választás nincs megadva';
   let open = -1; let d = 0; for (let i = 0; i < s.length; i++) { if (s[i] === '(') { if (!d) open = i; d++; } else if (s[i] === ')') { if (d) d--; else { s = s.slice(0, i) + s.slice(i + 1); i--; } } }
   if (d) s = s.slice(0, open);
-  return cut(s.replace(/[\s.,:]+$/, ''), 160).replace(/\.\.\.$/, '');
+  return cut(s.replace(/[\s.,:]+$/, ''), 160).replace(/\s*\.\.\.$/, '');
 }
 function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string, kind: Ctx['kind'], src: Obj, pre: Step[] = [], death = false): Raw {
   const tg0 = tgOf(eff); const tg = tg0 || [];
   const S = mkS(tg); TGIDS = tg;
-  const B: MtBase = { l: lg, ...(BF ? { f: BF } : {}), ...(x.length ? { x } : {}), pre, S };
-  const base = tg0 === null ? null : run(mtSpec(B, [], 1));
+  let B: MtBase = { l: lg, ...(BF ? { f: BF } : {}), ...(x.length ? { x } : {}), pre, S };
+  let base = tg0 === null ? null : run(mtSpec(B, [], 1));
+  /* the Move destination is chosen on play (355.4): when the common probe board has no valid destination, the block runs on a board
+     that has one (Call to Battle, Cataclysm, Shadow Dash), and says so */
+  XLAB = {}; let pb = '';
+  const ext = base && noDest(base) ? destExt(eff) : null;
+  if (ext) {
+    const B2: MtBase = { ...B, ...(ext.add ? { x: [...(B.x || []), ext.add] } : {}), ...(ext.c2 ? { c2: ext.c2 } : {}) };
+    const b2 = run(mtSpec(B2, [], 1));
+    if (b2 && !noDest(b2) && !illegal(b2)) { if (ext.add) XLAB['b' + (8 + (B.x || []).length)] = ext.lab; B = B2; base = b2;
+      pb = 'Eltérő próba-pálya: ' + ext.pb + ', mert a közös próba-pályán a Move-nak nincs érvényes célhelye (355.4, 355.4.a).'; }
+  }
   GONE = new Set(base && base.objs ? Object.keys(base.objs).filter((k) => base.objs[k].zone !== 'board') : []);
   const pick = (a: any[]) => (pre.length ? a[a.length - 1] : a[0]);
   const bIt = base && !illegal(base) && !unsure(base) ? pick(base.items.filter((i: any) => i.name.startsWith(CUR))) : null;
@@ -322,7 +347,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
       rows.push([ei, lab, cells]);
     }
   }
-  return { ab: '', b: B, rows, nm: bIt.name, pk: pre.length ? 1 : 0, bs: sig(bIt) };
+  return { ab: '', b: B, ...(pb ? { pb } : {}), rows, nm: bIt.name, pk: pre.length ? 1 : 0, bs: sig(bIt) };
 }
 function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death: boolean, why: string, known = false): Raw {
   const ctx: Ctx = { kind, S: {}, tg, eff, item: 's0', death, exAt: () => false, buAt: () => false, mightOf: () => null, hidden: ownHidden(CARD.txt), deploy: /\[Deploy\]/.test(CARD.txt || '') };
@@ -352,7 +377,9 @@ function cellFor(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
     const fired = (ei === 1 || ei === 2) && r0.items.some((i: any) => i.name.startsWith(CUR));
     if (!fired && ei === 2 && r0.rows.some((y: any) => /csak Empowered állapotban halva/.test(String(y[1])))) return H('triggerel, ha Empowered', 'a forrás meghal; a Deathknell csak akkor triggerel, ha Empowered állapotban halt meg (a próbában nem az, így nem triggerel)', '828, 808.1.d', { s: sp, l: who(P) + '.', v: 'NT' });
     return fired ? H('triggerel', 'a forrás meghal, ez maga a kiváltó esemény', '808.1.d, 808.1.d.2', { s: sp, l: who(P) + '.', v: 'T' })
-      : H('nem triggerel', ei === 1 ? 'a forrás a halál helyett a base-be kerül, nem hal meg' : 'a forrás nem hal meg, csak elhagyja a boardot', ei === 3 || ei === 4 ? '808.1.d, 428.2.a' : ei === 1 ? '808.1.d, 369.1' : '808.1.d', { s: sp, l: who(P) + '.', v: 'NT' });
+      /* the kill is replaced by a recall (Tactical Retreat): the death trigger is removed from the chain (808.1.d.1, the Zhonya's Hourglass example) */
+      : ei === 1 ? H('lekerül a chainről', 'a halál helyett recall történik, a forrás nem kerül a trashbe; a trigger lekerül a chainről, nem fut le', '808.1.d.1', { s: sp, l: who(P) + '.', v: 'NT' })
+      : H('nem triggerel', 'a forrás nem hal meg, csak elhagyja a boardot', ei === 3 || ei === 4 ? '808.1.d, 428.2.a' : '808.1.d', { s: sp, l: who(P) + '.', v: 'NT' });
   }
   if (c.death && o.src && t !== 0 && ei !== 10 && ei !== 11 && ei !== 13) return XR.dead;
   const P0 = plan(ei, o, t, c);
@@ -420,7 +447,10 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   if (o.src && (ZONE.has(ei) || ei === 1 || ei === 6) && /\b(?:my|me|I|I'm|here|there)\b/.test(c.eff.replace(/\b(?:besides|other than|except|than) me\b/g, '')) && sig(it) === sig(bIt) && resText(r, it) === resText(base, bIt))
     return U('az ability a forrására hivatkozik ("my", "me", "here"); hogy a hivatkozás a forrás távozása vagy helyváltása után elmarad-e, azt az elemző itt nem bontja');
   /* a chainen visszajátszott forrás play triggere újra triggerel (Bilgewater Tracker, Blastcone Fae): a különbség az új trigger, nem ez az elem */
-  if (ei === 4 && o.src && c.kind === 'play' && sig(it) === sig(bIt)) { const { ex: _x, ...cb2 } = cellBase;
+  /* the same states but another result line of an effect that refers to its source (Buhru Captain: the original trigger's "buff me"
+     branch has no source any more) go to cmp; other effects differ only because the new trigger resolved first */
+  const selfRef = /\b(?:me|my|I)\b/.test(c.eff.replace(/\b(?:besides|other than|except|than) me\b/g, ''));
+  if (ei === 4 && o.src && c.kind === 'play' && sig(it) === sig(bIt) && (!selfRef || resText(r, it) === resText(base, bIt))) { const { ex: _x, ...cb2 } = cellBase;
     return H('új trigger', 'ez az elem ugyanúgy lefut; ' + NEWTRIG(c), '359.3.e.4, 383.4.a.2', { ...cb2, l: W + '. ' + long(it), v: sig(it) }); }
   if (ei === 4 && o.src && c.kind === 'play') { const cl = cmp(r, it, base, bIt, 'nem hivatkozik a forrásra, ezért ugyanígy lefut', '359.3.f.2', W, cellBase, ei, 0);
     return cl.k === 'h' || cl.k === 'n' ? { ...cl, k: 'h', r: cl.k === 'n' ? 'új trigger' : cl.r, w: (cl.k === 'n' ? 'ez az elem ugyanúgy lefut' : cl.w) + '; ' + NEWTRIG(c), f: [...new Set((cl.f + ', 383.4.a.2').split(/,\s*/).filter(Boolean))].join(', ') } : cl; }
@@ -440,7 +470,7 @@ const PNM = MT_PROBE;
 const ZN: Record<string, string> = { board: 'a boardon', hand: 'a kézben', trash: 'a trashben', banish: 'banishelve', banished: 'banishelve', deck: 'a deckben', chain: 'a chainen' };
 const locHu = (l: any) => (!l ? '?' : /base/.test(String(l)) ? 'a base-ben' : 'a battlefielden');
 let TGIDS: string[] = [];
-const roleOf = (id: string, nm: string) => { const i = TGIDS.indexOf(id); const p = PNM[id] || nm;
+const roleOf = (id: string, nm: string) => { const i = TGIDS.indexOf(id); const p = XLAB[id] || PNM[id] || nm;
   return i < 0 ? p : (TGIDS.length > 1 ? (i === 0 ? 'az 1. célpont' : 'a(z) ' + (i + 1) + '. célpont') : 'a célpont') + ' (' + p.replace(/^(?:a|az) /, '') + ')'; };
 function stateDiff(base: R, r: R, excl: Set<string>): string[] {
   const out: string[] = [];
@@ -460,7 +490,7 @@ function stateDiff(base: R, r: R, excl: Set<string>): string[] {
 }
 /** a resolve sor eltérése mondatonként: mi marad el, mi jön helyette */
 function textDiff(a: string, b: string): string {
-  const sp = (s: string) => clean(s).replace(/\s*\((?:\d{3}[\d.a-z]*(?:, )?)+\)/g, '').split(/(?<=\.)\s+|\s*\|\s*/).map((x) => x.trim()).filter((x) => x && !/resolve-ol\.?$/.test(x));
+  const sp = (s: string) => clean(s).replace(/\s*\((?:\d{3}[\d.a-z]*(?:, )?)+\)/g, '').split(/(?<=\.)\s+(?!battlefield\b)|\s*\|\s*/).map((x) => x.trim()).filter((x) => x && !/resolve-ol\.?$/.test(x));
   const A = sp(a); const B = sp(b);
   /* multihalmaz: az ismétlődő mondat (Bellows Breath: még egy "Lethal damage") is különbség */
   const minus = (X: string[], Y: string[]) => { const y = Y.slice(); return X.filter((x) => { const i = y.indexOf(x); if (i < 0) return true; y.splice(i, 1); return false; }); };
@@ -543,7 +573,9 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     else if (unparsed) cell = U('az elemző ezt a sort (feltételes trigger vagy replacement) próbahelyzetben nem futtatja');
     else if (kind === 'legend') cell = ei === 7 ? (/ready|exhaust/i.test(lc) ? U('a hatás a ready vagy exhausted állapotra hivatkozik') : N('a hatás nem függ attól, hogy a legend ready vagy exhausted', '415.2, 416.2')) : ei === 11 ? (/damage|\bdeal\b/i.test(lc) ? U('a hatás damage-re hivatkozik') : PRV_NO) : ei === 8 ? XR.lgCtl : XR.legend;
     else if (kind === 'bf') cell = ei === 8 ? (!/\b(?:you|your|friendly|enemy|control|controller|opponents?)\b/i.test(lc) ? N('a hatás nem a battlefield irányítójához kötött, minden játékosra ugyanúgy vonatkozik', '190.6') : U('a battlefield irányítója használja a hatást (190.6); ezt az elemző nem futtatja')) : ei === 11 ? (/damage|\bdeal\b/i.test(lc) ? U('a hatás damage-re hivatkozik') : PRV_NO) : ei === 7 ? XR.exrNo : XR.bf;
-    else if (kw && PLAYKW.has(kw)) cell = ei === 11 ? PRV_NO : isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei, DEP) : N(art(kw) + kwN + ' a kijátszáskor számít' + (kw === 'Quick-Draw' ? ', kézből újra kijátszva ismét érvényes' : '') + '; a boardon lévő lapot érő hatás nem változtat rajta', kw === 'Quick-Draw' ? '819.1.b, 819.1.c' : rule);
+    /* a gear is not exhausted or given away by an effect (the same cells as in the Equip block); only a return to hand lets it be played again */
+    else if (kw && PLAYKW.has(kw)) cell = ei === 11 ? PRV_NO : isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei, DEP) : isG && ei === 7 ? XR.gearExh : isG && ei === 8 ? XR.gearCtl
+      : N(art(kw) + kwN + ' a kijátszáskor számít' + (kw === 'Quick-Draw' && ei === 0 ? ', kézből újra kijátszva ismét érvényes' : '') + '; a boardon lévő lapot érő hatás nem változtat rajta', kw === 'Quick-Draw' ? '819.1.b, 819.1.c' : rule);
     else if (isG && [1, 4, 5, 6, 9, 12, 14].includes(ei)) cell = gearX(ei, DEP);
     else if (ZONE.has(ei) && ei !== 4) cell = H('megszűnik', kwN + ' csak a boardon érvényes; a lap elhagyja a boardot', kw ? rule + ', 365.1' : '365.1');
     else if (ei === 4) cell = H('újraindul', 'a lap új objektumként tér vissza: ' + kwN + ' újra érvényes, a korábbi állapot nélkül', '124, 365.1');
@@ -699,7 +731,7 @@ it('táblázat', () => {
     mkdirSync('src/domain/chain/mitortenik', { recursive: true });
     for (let n = 0; n < MT_CHUNKS; n++) {
       const D = new Map<string, number>(); const DA: any[] = []; const C: Record<string, any> = {};
-      Object.keys(all).filter((k) => mtChunkOf(k) === n).sort().forEach((k) => { C[k] = all[k].map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map((cl) => enc(cl, D, DA))]) })); });
+      Object.keys(all).filter((k) => mtChunkOf(k) === n).sort().forEach((k) => { C[k] = all[k].map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.pb ? { pb: b.pb } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map((cl) => enc(cl, D, DA))]) })); });
       writeFileSync('src/domain/chain/mitortenik/mt_' + n + '.json', JSON.stringify({ D: DA, C }));
     }
     return;
@@ -713,7 +745,7 @@ it('táblázat', () => {
     const blocks = cardBlocks(c);
     stat.cards++; stat.blocks += blocks.length;
     blocks.forEach((b) => b.rows.forEach((r) => { stat.rows++; r[2].forEach((x) => { stat[x.k]++; }); }));
-    out[c.n] = blocks.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map(({ v: _v, ...rest }) => rest)] as [number, string, Cell[]]) }));
+    out[c.n] = blocks.map((b) => ({ ab: b.ab, ...(b.k ? { k: b.k } : {}), ...(b.ch ? { ch: b.ch } : {}), ...(b.nc ? { nc: b.nc } : {}), ...(b.pb ? { pb: b.pb } : {}), ...(b.b ? { b: b.b } : {}), rows: b.rows.map(([e, o, cs]) => [e, o, cs.map(({ v: _v, ...rest }) => rest)] as [number, string, Cell[]]) }));
     EXP[c.n] = blocks.map((b) => ({ nm: b.nm, pk: b.pk, bs: b.bs, v: b.rows.map((r) => r[2].map((x) => (x.v ? x.k + ':' + x.v : x.k))) }));
   });
   const path = only ? genOut('only_') : 'unit/gen/mtraw_';
