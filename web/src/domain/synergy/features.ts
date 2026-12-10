@@ -56,7 +56,11 @@ const RULES: RuleDef[] = [
   { k: 'offhandspell', g: 'mech', w: 3, refs: '420.1.a, 420.3', give: 'spellt játszik ki nem a kézből', need: 'a nem kézből kijátszott spellre épít' },
   { k: 'oppturn', g: 'mech', w: 2, refs: '813', give: '[Reaction] lap, az ellenfél körében is kijátszható', need: 'az ellenfél körében kijátszott lapokra épít',
     giveIf: (c: Card) => (/^\[Reaction\]/.test(stripRem((c.txt || '').split('\n')[0]).trim()) && deckCard(c) ? '[Reaction]' : null),
-    giveP: [P(/\byour spells have \[Reaction\]/i)], needP: [P(/\bon an opponent's turn\b/i)] },
+    giveP: [P(/\byour spells have \[Reaction\]/i)], needP: [P(/(?<!\bplay a spell )\bon an opponent's turn\b/i)] },
+  /* "When you play a spell on an opponent's turn" (Chemtech Cask): only a [Reaction] spell meets it, a unit or gear does not (420.4) */
+  { k: 'oppturnspell', g: 'mech', w: 2, refs: '813, 420.4', give: '[Reaction] spell, az ellenfél körében is kijátszható', need: 'az ellenfél körében kijátszott spellekre épít',
+    giveIf: (c: Card) => (c.t === 'Spell' && /^\[Reaction\]/.test(stripRem((c.txt || '').split('\n')[0]).trim()) ? '[Reaction]' : null),
+    giveP: [P(/\byour spells have \[Reaction\]/i)], needP: [P(/\bplay a spell on an opponent's turn\b/i)] },
   { k: 'buff', g: 'mech', w: 3, refs: '427', give: 'buffot ad', need: 'a buffolt unitokra vagy a buff elköltésére épít',
     giveP: [P(/\[?buff\]? me\b/i, { self: true }), P(/(?<!spend (?:a|my|its) )\[Buff\]/i), P(/(?<!spend (?:a|my|its|any number of) )\bbuffs? (?:a|an|it|another|two|up to|all|the|each|them)\b/i)],
     needP: [P(/\bspend my buff\b/i, { self: true }), P(/\bwhile I'm buffed\b/i, { self: true }), P(/\bwhen you buff me\b/i, { self: true }), P(/\bI can have any number of buffs\b/i, { self: true }),
