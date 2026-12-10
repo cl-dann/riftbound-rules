@@ -2,11 +2,27 @@
 import { COPY_EQUIP } from '../steps';
 import type { ChainItem, EngineCtx, ReadyInfo } from './ctx';
 import { esc } from '../../text/norm';
+import { interp } from '../actions';
 import { phrasesTxt, triggersOf } from '../parser';
 import { stripRem } from '../text';
 import { ALT2, art, Art, other, WHO, WHOC } from './labels';
 
+/** "to a battlefield you control", "to an occupied enemy battlefield": the destination is part of the instruction */
+const TO_BF=/\bto (?:a|an|another|any)\b[^.]*\bbattlefields?\b/i;
+/** "Move a friendly unit" without any destination in the text */
+const BARE_MOVE=(t:string)=>/^(?:then,? )?(?:you may )?move\b/i.test(t)&&!/\bto\b|\bthere\b|\bhere\b/i.test(t);
 export function installExecute(X: EngineCtx) {
+  /* valid destinations of v (355.4.a: other than its current location); null when the text names no destination this function knows */
+  X.moveOpts=(t,v,pl)=>{const ob=X.O[v];if(!ob)return null;
+    if(TO_BF.test(t)){const own=/\bbattlefields? you control\b/i.test(t);const enemy=/\benemy battlefield/i.test(t);const occ=/\boccupied\b/i.test(t);const open=/\bopen battlefield/i.test(t);const mine=/\bwhere you have units\b/i.test(t);
+      const units=(l:string,f:(o:{ctrl?:string|null})=>boolean)=>Object.values(X.O).some((o)=>o.zone==='board'&&o.type==='unit'&&o.loc===l&&f(o));
+      return ['bf0','bf1'].filter((l)=>l!==ob.loc&&(!own||X.BF[l].ctrl===pl)&&(!enemy||X.BF[l].ctrl===other(pl))&&(!occ||units(l,(o)=>o.ctrl!==pl))&&(!open||!units(l,()=>true))&&(!mine||units(l,(o)=>o.ctrl===pl)));}
+    if(BARE_MOVE(t))return ['base','bf0','bf1'].filter((l)=>l!==ob.loc);
+    return null;};
+  /* the Move destination is chosen when the item is played (355.4), from the board at that moment; on resolution it is only checked */
+  X.fixDest=(it)=>{if(it.dest||it.kind!=='step'||!it.s)return;let INS;try{INS=interp(it.s,it.s);}catch{return;}
+    INS.forEach((x)=>{if(x.act.k!=='move')return;x.tis.forEach((ti:number)=>{const v=it.tg[ti];if(!v||!X.onB(v))return;const o=X.moveOpts(x.t,v,it.pl);if(!o)return;
+      (it.destAt=it.destAt||{})[v]=o.length?o[0]:null;});});};
   X.applyTo=(v,act,it,parts,refs)=>{const ob=X.O[v];const srcName=it.name!;
     switch(act.k){
     case 'counter':if(ob.type!=='spell'&&ob.type!=='ability')return 'skip';ob.zone='countered';if(act.toHand)ob.toHand=true;X.EV.push({k:'counter',id:v,name:ob.name});parts.push(esc(ob.name)+' counterelve.');refs.push('426.1');X.story.push(Art(srcName)+' countereli '+art(ob.name)+' lapot.');return;
@@ -20,16 +36,20 @@ export function installExecute(X: EngineCtx) {
       if(/^they move (?:a|an|up to \w+) [^.]*\bthey control\b/i.test(act.t||'')){parts.push('"'+esc(act.t||'')+'": a választott játékos a saját unitját mozgatja; ezt az elemzés nem modellezi, a korábban mozgatott unit a helyén marad.');return;}
       /* "to a battlefield you control", "to an occupied enemy battlefield": without a chosen destination the first valid battlefield
          other than the current location (355.4, 355.4.a); if there is none, the move cannot be performed */
-      if(!to&&/\bto (?:a|an|another|any)\b[^.]*\bbattlefields?\b/i.test(act.t||'')){const t=act.t||'';
-        const own=/\bbattlefields? you control\b/i.test(t);const enemy=/\benemy battlefield/i.test(t);const occ=/\boccupied\b/i.test(t);const open=/\bopen battlefield/i.test(t);const mine=/\bwhere you have units\b/i.test(t);
-        const units=(l:string,f:(o:{ctrl?:string|null})=>boolean)=>Object.values(X.O).some((o)=>o.zone==='board'&&o.type==='unit'&&o.loc===l&&f(o));
-        const opts=['bf0','bf1'].filter((l)=>l!==ob.loc&&(!own||X.BF[l].ctrl===it.pl)&&(!enemy||X.BF[l].ctrl===other(it.pl!))&&(!occ||units(l,(o)=>o.ctrl!==it.pl))&&(!open||!units(l,()=>true))&&(!mine||units(l,(o)=>o.ctrl===it.pl)));
+      /* the destination chosen on play (355.4): on resolution it must still be valid for the object (355.4.a, 359.3.e.6) */
+      const fx=!to&&it.destAt?it.destAt[v]:undefined;
+      if(fx){const ok=(X.moveOpts(act.t||'',v,it.pl)||[]).includes(fx);
+        if(!ok){parts.push(esc(ob.name)+': a kijátszáskor választott célhely ('+esc(X.locLabel(fx))+') a resolve-kor már nem érvényes célhely, a mozgás Negated (355.4, 355.4.a, 359.3.e.6).');refs.push('355.4','355.4.a','359.3.e.6');return 'neg';}
+        return X.moveObj(v,fx,parts,refs,srcName);}
+      if(!to&&TO_BF.test(act.t||'')){const t=act.t||'';
+        const opts=X.moveOpts(t,v,it.pl)||[];
         if(!opts.length){parts.push(esc(ob.name)+': nincs érvényes célhely a mozgatáshoz ("'+esc(t)+'"), a mozgás Negated (355.4.a, 359.3.e.6).');refs.push('355.4.a','359.3.e.6');return 'neg';}
         to=opts[0];}
       return X.moveObj(v,to||'base',parts,refs,srcName);}
     case 'dmg':case 'dmgM':{let n=act.k==='dmg'?act.n:null;
       if(act.k==='dmgM'&&act.who==='linked'&&it.soM!=null&&/\bshowed off\b|\bthat unit's Might\b/i.test(act.t||'')){n=+it.soM;parts.push('A Show Off-olt unit ('+esc(it.soName)+') Mightja a finalizáláskor: '+n+'; a későbbi változás nem számít (832.1.d, 832.1.d.1).');refs.push('832.1.d','832.1.d.1');}
-      else if(act.k==='dmgM'){const sid=act.who==='self'?it.src:null;n=sid?X.mightOf(sid):null;if(n==null){parts.push(esc(ob.name)+': a damage a forrás Mightjától függ, de a forrás már nincs a boardon, így az érték null, az utasítás Ignored (359.3.e.12).');refs.push('359.3.e.12');return 'ign';}}
+      else if(act.k==='dmgM'){const lkd=act.who==='linked';const sid=lkd?it.mSrc:act.who==='self'?it.src:null;n=sid&&(!lkd||X.onB(sid))?X.mightOf(sid):null;if(n==null){parts.push(esc(ob.name)+': a damage '+(lkd?'a korábbi utasítás unitjának':'a forrás')+' Mightjától függ, de '+(lkd?'az a unit':'a forrás')+' már nincs a boardon, így az érték null, az utasítás Ignored (359.3.e.12).');refs.push('359.3.e.12');return 'ign';}
+        if(lkd){parts.push('A damage értéke '+esc(X.O[sid!].name)+' Mightja a végrehajtáskor: '+n+' (359.3.f.2).');refs.push('359.3.f.2');}}
       let note='';if(act.each&&act.each.cnt){const k=X.countEach(act.each.cnt,it,v);if(k!=null){note='szorzó: '+k+' ('+act.each.txt+'), '+n+' x '+k;n=n!*k;refs.push('418.8');}}
       const b=X.bonusDmg(it.pl)+(act.bonus||0);if(b){refs.push('715.1');note=(note?note+', ':'')+'+'+b+' Bonus Damage';}const tot=n!+b;
       const d=X.dealDmg(v,tot,parts,refs,note);const mt=X.mightOf(v);

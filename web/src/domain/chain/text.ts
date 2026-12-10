@@ -1,5 +1,9 @@
 /* Lapszöveg segédek: emlékeztető szöveg törlése, sima szöveg, keyword és költségsor minták. (a chainCore.ts 1-405. sorából, S19) */
-export const stripRem=(s:string)=>(s||'').replace(/\([^()]*\)/g,' ').replace(/\s+/g,' ').trim();
+/* a reminder removed in the middle of a sentence ("a unit you control (here).") leaves no space before the punctuation */
+export const stripRem=(s:string)=>(s||'').replace(/\([^()]*\)/g,' ').replace(/\s+/g,' ').replace(/ ([.,;:])/g,'$1').trim();
+/** "X or Y" between two actions in one instruction ("you may draw 1 or buff me", Buhru Captain): the branch is chosen on resolution
+    (355.18); shared by the how-to steps and the chain engine */
+export const OR_ACT=/\s+or\s+(?=(?:draw|buff|ready|channel|give|deal|kill|play|score|gain|discard|recycle|exhaust|stun|recall|return|predict|heal)\b)/i;
 export const plainOf=(h:string)=>String(h).replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 /** Csak keywordöt (és költségjelet) tartalmazó sor, például "[Hidden]", "[Repeat] [2]", "[Equip] [C]". */
 export const KW_ONLY=/^(?:\[[A-Za-z' -]+(?: \d+)?\]\s*(?:\[[^\]]*\]\s*)*)+$/;

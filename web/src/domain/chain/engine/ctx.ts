@@ -54,7 +54,9 @@ export type ChainItem = {
   pays?: unknown; may?: boolean; isTg?: boolean; isTr?: boolean; evPlay?: number; ev0?: number; soM?: number | null; soName?: string;
   notedLoc?: string | null; why?: string; sent?: boolean; lk?: { loc?: string }; trigBy?: CardLike; trigId?: string; fxCard?: CardLike; selfObj?: string; dk?: boolean;
   zpGen?: Record<string, number>; rdBefore?: number; dropT?: Set<number>; prot758?: string[]; pre?: string[]; lkMight?: number | null;
-  hit?: string[]; flL?: boolean; fl2?: boolean; mp?: Record<string, string>; raiseBase?: string | null; paid?: boolean; kwSrc?: string | null; endTrig?: boolean;
+  hit?: string[]; flL?: boolean; fl2?: boolean; mp?: Record<string, string>; raiseBase?: string | null; paid?: boolean; kwSrc?: string | null; mSrc?: string | null;
+  /** Move destination per target, chosen when the item is played (355.4); null: no valid destination then */
+  destAt?: Record<string, string | null>; endTrig?: boolean;
   coNote?: string; zAmongCard?: string | null; zNone?: boolean; zRunes?: number | null; zRuneId?: string; zRuneD?: string; basedVal?: Record<number, unknown>; zRev?: string; zLastT?: string; zLastN?: string; zGuess?: string; zBurn?: string[]; zAmongDone?: boolean; zTop?: string; zLook?: string[]; zEach?: Record<string, string>;
   zEachTop?: Record<string, string>; zDisc?: string; zDivine?: boolean; zKeep?: Set<string>; dl?: boolean;
 };
@@ -150,6 +152,8 @@ export type EngineCtx = {
   kwVal: (id: string, kw: string) => number; countEach: (cnt: EachCnt, it: ChainItem, tv?: string | null) => number | null;
   endStep: () => void; expiration: () => void;
   applyTo: (v: string, act: Instr['act'], it: ChainItem, parts: string[], refs: string[]) => string | void;
+  /** valid Move destinations of an object for a move instruction (355.4.a); fixDest records them on the item when it is played (355.4) */
+  moveOpts: (t: string, v: string, pl: string) => string[] | null; fixDest: (it: ChainItem) => void;
   pside: (p: string | null | undefined) => 'me' | 'opp' | null; itemName: (it: ChainItem) => string;
   snap: (label: string, items: ChainItem[], sj?: number) => void; LOCS: () => [string, string][]; locLabel: (l: string | null | undefined) => string;
   line: (ref: string, txt: string, fl?: number | null, extra?: string) => string; bfC: (n: string | undefined) => Card | null; onB: (id: string) => boolean;

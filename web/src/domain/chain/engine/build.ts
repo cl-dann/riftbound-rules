@@ -36,7 +36,7 @@ export function installBuild(X: EngineCtx) {
     const verb=s.k==='tg'?Art(c.n)+' triggerel':s.pl==='A'?(ix&&!empty?'Válaszként ':'')+(s.k==='ab'?'aktiválod':'kijátszod'):'Az ellenfél '+(ix&&!empty?'válaszként ':'')+(s.k==='ab'?'aktiválja':'kijátssza');
     const what=s.k==='tg'?'('+esc(s.tr?s.tr.why:'?')+')':s.k==='ab'?art(c.n)+' abilityjét ('+esc(s.ab?s.ab!.label:'?')+')':art(c.n)+' lapot';
     const Verb=verb[0].toUpperCase()+verb.slice(1);
-    const it=X.itemOf(s);s.it=it;if(X.ZC)X.out.zsnap![s.j]={board:Object.keys(X.O).filter((id:string)=>(X.O[id].type==='unit'||X.O[id].type==='gear')&&X.O[id].zone==='board'),ctx:X.zctx(it,s),hand:{A:X.zoneIds('hand','A'),B:X.zoneIds('hand','B')},trash:{A:X.zoneIds('trash','A'),B:X.zoneIds('trash','B')},deck:{A:X.zoneIds('deck','A'),B:X.zoneIds('deck','B')}};
+    const it=X.itemOf(s);s.it=it;X.fixDest(it);if(X.ZC)X.out.zsnap![s.j]={board:Object.keys(X.O).filter((id:string)=>(X.O[id].type==='unit'||X.O[id].type==='gear')&&X.O[id].zone==='board'),ctx:X.zctx(it,s),hand:{A:X.zoneIds('hand','A'),B:X.zoneIds('hand','B')},trash:{A:X.zoneIds('trash','A'),B:X.zoneIds('trash','B')},deck:{A:X.zoneIds('deck','A'),B:X.zoneIds('deck','B')}};
     const P:PlayRun={s,ix,c,tm,perm,empty,Verb,what,it,costV:null,pick:[],trigBad:null};
     if(X.playCheck(P))return;
     if(perm&&c.t==='Unit'&&X.ACCELNEXT[s.pl]){X.ACCELNEXT[s.pl]=false;X.O['s'+s.j].accelG=true;} // a kijátszáskor kapja meg (805.1.b), nem a belépéskor

@@ -5,23 +5,24 @@ import { esc } from '../../text/norm';
 import { OV_LBL, OV_N, interp } from '../actions';
 import { printedCost } from '../cost';
 import { numOf, phrasesTxt } from '../parser';
-import { stripRem as stripRemT } from '../text';
+import { OR_ACT as OR_SPLIT, stripRem as stripRemT } from '../text';
 import { ALT2, INS_ST, RES, art, Art, other, WHO } from './labels';
 
 /** "X or Y" choice inside one instruction ("you may draw 1 or buff me", Buhru Captain): the branch is chosen on resolution (355.18).
     When the branch that refers to the source cannot be performed (the source left the board, or the buff is already there), the
     other branch can still be chosen, so the instruction executes with that branch. */
-const OR_SPLIT=/\s+or\s+(?=(?:draw|buff|ready|channel|give|deal|kill|play|score|gain|discard|recycle|exhaust|stun|recall|return|predict|heal)\b)/i;
 function orBranch(X:EngineCtx,x:Instr,parts:string[],refs:string[]){
   if((x.st!=='ignored'&&x.st!=='negated')||x.tis.length)return;
   const br=x.t.replace(/^(?:you|they) may\s+/i,'').replace(/\.\s*$/,'').split(OR_SPLIT);if(br.length<2)return;
   const ok=br.filter((b)=>!X.selfRef(b)&&!phrasesTxt(b).length);if(!ok.length||ok.length===br.length)return;
   const bad=br.filter((b)=>!ok.includes(b));
   /* the buff branch on an already buffed unit: that branch does nothing (427.1.c), the instruction itself is not Negated */
+  let buffed=false;
   for(let i=parts.length-1;i>=0;i--){const m=/^(.*) már buffolt, nem kap újabbat: a buff nem kerül fel, az utasítás Negated \(427\.1\.b\.1, 427\.1\.c\)\.$/.exec(parts[i]);
-    if(m){parts[i]=m[1]+' már buffolt: a buff ág nem tesz semmit (427.1.b.1, 427.1.c).';break;}}
-  parts.push('"'+esc(x.t)+'": a resolve-kor választott ág; '+bad.map((b)=>'"'+esc(b)+'"').join(', ')+' most nem hajtható végre, '+ok.map((b)=>'"'+esc(b)+'"').join(', ')+' választható és végrehajtódik (355.18).');
-  refs.push('355.18');x.st='executed';x.ref='355.18';x.why='';}
+    if(m){parts[i]=m[1]+' már buffolt: a buff ág nem tesz semmit (427.1.b.1, 427.1.c).';buffed=true;break;}}
+  /* an already buffed unit can still be chosen for a buff (427.1.c): that branch is choosable, it only does nothing */
+  parts.push('"'+esc(x.t)+'": a resolve-kor választott ág; '+bad.map((b)=>'"'+esc(b)+'"').join(', ')+(buffed?' választható, de nem tesz semmit (427.1.b.1, 427.1.c), ':' most nem hajtható végre, ')+ok.map((b)=>'"'+esc(b)+'"').join(', ')+' választható és végrehajtódik (355.18).');
+  refs.push('355.18');x.st='executed';x.ref=buffed?'355.18, 427.1.b.1, 427.1.c':'355.18';x.why='';}
 /** A következő körre szóló késleltetett hatás ("at the start of your next Main Phase", "until your next Ending Phase"). */
 const NEXT_TURN=/\b(?:at the start of|until) your next\b/i;
 export function installResolve(X: EngineCtx) {

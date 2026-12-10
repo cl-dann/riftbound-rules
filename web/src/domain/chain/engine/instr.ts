@@ -75,6 +75,8 @@ export function installInstr(X: EngineCtx) {
         const from=G.on;G.on=U.id;G.loc=U.loc;X.EV.push({k:'attach',id:G.id,name:G.name,to:U.id});parts.push(esc(G.name)+' csatolva: '+esc(U.name)+(from&&X.O[from]?' (leválik '+esc(X.O[from].name)+' lapról, 435.1.f)':'')+' (435).');refs.push('435');x.st='executed';R.lastT=x;return;}
       if(x.act.k==='mightFromSpell'&&prev){const pts=prev.tis.map((ti:number)=>it.tg[ti]).filter(Boolean);const U=pts.map((v:string)=>X.O[v]).find((o)=>o&&o.type==='unit'&&o.zone==='board');const SP=pts.map((v:string)=>X.O[v]).find((o)=>o&&o.type==='spell');
         if(!U||!SP){x.st='ignored';x.ref='359.3.e.14.a';x.why='a unit vagy a spell nem érvényes';return;}const n=+(SP.card&&SP.card.e||0);const b0=X.mightOf(U.id);U.mods!.push({n});X.EV.push({k:'might',id:U.id,name:U.name,from:b0,to:X.mightOf(U.id)});parts.push(esc(U.name)+' +'+n+' Might ('+esc(SP.name)+' nyomtatott Energy költsége, 206).');x.st='executed';return;}
+      /* "It deals damage equal to its Might" (Last Breath): the Might of the linked object of the earlier instruction (359.3.e.14) */
+      if(x.act.k==='dmgM'&&x.act.who==='linked')it.mSrc=prev?prev.tis.map((ti:number)=>it.tg[ti]).find((v:string)=>v&&X.O[v]&&X.O[v].zone==='board')||null:null;
       if(x.act.k==='dmgKw'&&x.act.who==='linked'&&prev)it.kwSrc=prev.tis.map((ti:number)=>it.tg[ti]).find((v:string)=>v&&X.O[v]&&X.O[v].zone==='board')||null;
       if(x.act.k==='swapMight'&&x.tis.length===2&&!(prev&&prev.st==='ignored')){const vs=x.tis.map((ti:number)=>it.tg[ti]);
         const bad=x.tis.filter((ti:number)=>!it.tg[ti]||X.tgWhy(it,it.list[ti],it.tg[ti],ti,'res').length);x.tis.forEach((ti:number)=>{if(it.tg[ti]){R.tot++;if(!bad.includes(ti)){R.legal++;tgOut[ti]='ok';mtT.push({n:X.O[it.tg[ti]].name,ok:true});}else{tgOut[ti]='ign';mtT.push({n:X.O[it.tg[ti]].name,ok:false,why:'illegális célpont'});}}});
@@ -236,7 +238,7 @@ export function installInstr(X: EngineCtx) {
       X.playTrigs({c:pc,j:-1,pl:it.pl,from:'other',objId:pid}).forEach((t)=>{X.pushTrig(t);parts.push('Triggerel: '+esc(t.label)+' (420.4.a).');});});
     refs.push('420.3','108.6');x.st='executed';};
   /** A művelet a célpont nélküli, a linked és az "all/each" utasításokra. */
-  X.resolveAct=(R,x,xi,prev,lk,live,a,sc)=>{const {it,s,srcName,parts,refs}=R;
+  X.resolveAct=(R,x,xi,prev,lk,live,a,sc)=>{const {it,s,srcName,parts,refs,INS,tgOut}=R;
         if(/^reveal the top rune of your rune deck\b/i.test(x.t)&&X.RDK[it.pl]){const id=X.zoneIds('runedeck',it.pl)[0];if(id){it.zRuneId=id;const c=X.O[id].card!;it.zRuneD=(c.d||[])[0]||'';parts.push('"'+esc(x.t)+'": felfedve '+esc(c.n)+' (a Rune Deck teteje a pályás építőben megadva, 108.4.e mintájára titkos sorrend).');}else parts.push('"'+esc(x.t)+'": a megadott Rune Deck üres.');return;}
         if(X.RPK[it.pl]&&/\brecycle all your runes\b|\byou must recycle one of your runes\b/i.test(x.t)){const pool=X.poolIds(it.pl);const one=/\bone of your runes\b/i.test(x.t);const rk='rune:'+xi;const rd=X.decOf(rk);const rp=one&&rd&&pool.includes(rd)?rd:pool[0];
           if(one&&pool.length>1)X.choice({kind:'tg',key:rk,label:srcName+': recycle rune',item:srcName,opts:pool.map((id,k)=>({v:id,n:X.O[id].name+' ('+(k+1)+'.)'})),cur:rp,auto:rp!==rd});
@@ -323,7 +325,11 @@ export function installInstr(X: EngineCtx) {
         else if(a.k==='loseCtrl'){const ids=(prev?prev.tis.map((ti:number)=>it.tg[ti]):[]).filter((v:string)=>v&&X.O[v]&&X.O[v].zone==='board');
           if(!ids.length)parts.push('"'+esc(x.t)+'": nincs a boardon olyan unit, amelynek a kontrollja visszaállna.');
           ids.forEach((v:string)=>{const ob=X.O[v];const to=(ob.until&&ob.until.prev)||ob.own;if(ob.ctrl===it.pl&&to!==it.pl){X.setCtrl(v,to,'391.2','levezetés: a kontroll elvesztésével az előző irányítóhoz kerül vissza');parts.push(esc(ob.name)+' irányítása visszakerül: '+WHO[to!]+' (levezetés).');}else parts.push(esc(ob.name)+': '+WHO[it.pl]+' már nem irányítja, nincs mit elveszíteni.');});x.tis=prev?prev.tis.slice():[];}
-        else if(a.k==='fight'){const pt=prev?prev.tis.map((ti:number)=>it.tg[ti]).filter(Boolean):[];const lv=pt.filter((v:string)=>X.onB(v)&&live.some((ti:number)=>it.tg[ti]===v));
+        else if(a.k==='fight'){let pt=prev?prev.tis.map((ti:number)=>it.tg[ti]).filter(Boolean):[];let lv=pt.filter((v:string)=>X.onB(v)&&live.some((ti:number)=>it.tg[ti]===v));
+          /* "Give a friendly unit +3 [S] this turn. Then choose an enemy unit. They deal ..." (Gentlemen's Duel): "They" are the objects of
+             the two earlier instructions together (359.3.e.14), not only of the last one */
+          if(pt.length<2){const tis=INS.slice(0,xi).flatMap((y)=>y.tis);pt=[...new Set(tis.map((ti:number)=>it.tg[ti]).filter(Boolean))];
+            lv=pt.filter((v:string)=>X.onB(v)&&tis.some((ti:number)=>it.tg[ti]===v&&tgOut[ti]!=='ign'));}
           if(lv.length===2&&pt.length===2){const [p1,p2]=lv;const m1=X.mightOf(p1),m2=X.mightOf(p2);
             ([[p1,m2,p2],[p2,m1,p1]] as [string,number|null,string][]).forEach(([v,n,by])=>{if(n==null)return;X.dealDmg(v,n,parts,refs,'forrás: '+X.O[by].name+', 418.6.b.3');});refs.push('418.6.b.3');X.story.push(Art(X.O[p1].name)+' és '+art(X.O[p2].name)+' sebzi egymást ('+m1+' és '+m2+' Might).');}
           else{x.st='ignored';x.ref='359.3.e.14.a, 359.3.e.12';x.why='a két kiválasztott unit közül legalább egy nem érvényes célpont, a Mightja nem elérhető';}}
