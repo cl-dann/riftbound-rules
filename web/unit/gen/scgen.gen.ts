@@ -46,7 +46,9 @@ function tgVariants(eff: string): string[][] {
   const keys: string[] = []; let split = false;
   for (const p of ps) {
     if (p.split) { if (split) continue; split = true; }
-    const k = p.type === 'unit' ? (p.rel === 'friendly' ? (p.base ? 'ub' : 'uf') : 'ue') : p.type === 'gear' ? (p.rel === 'friendly' ? 'gf' : 'ge') : p.type === 'perm' ? 'ue' : p.type === 'battlefield' ? 'bf' : p.type === 'spell' || p.type === 'ability' ? 'sp' : null;
+    /* "an Equipment with the same controller" (Relentless Pursuit, Angle Shot): the gear of the controller of the unit chosen with it */
+    const sc = p.sameCtrl && p.type === 'gear' ? (keys.some((x) => x === 'uf' || x === 'ub') ? 'gf' : 'ge') : null;
+    const k = sc ? sc : p.type === 'unit' ? (p.rel === 'friendly' ? (p.base ? 'ub' : 'uf') : 'ue') : p.type === 'gear' ? (p.rel === 'friendly' ? 'gf' : 'ge') : p.type === 'perm' ? 'ue' : p.type === 'battlefield' ? 'bf' : p.type === 'spell' || p.type === 'ability' ? 'sp' : null;
     if (!k) return [];
     keys.push(k);
   }

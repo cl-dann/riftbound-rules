@@ -22,6 +22,8 @@ export type TargetParam = {
   there?: boolean;
   /** "another enemy unit at its destination" (Dragon's Rage): only at the destination of the moved object (ChainItem.rxDest) */
   atDest?: boolean;
+  /** "an Equipment with the same controller" (Relentless Pursuit, Angle Shot): controlled by the controller of the unit chosen with it */
+  sameCtrl?: boolean;
   /** Shady Spectacles: a csatoláskor választott, másolandó unit; nem az utasítás célpontja */
   copySrc?: boolean;
 };
