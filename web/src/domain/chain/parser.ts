@@ -88,7 +88,8 @@ export function phrasesTxt(e0:string){
   const cst=/(?:^|\.\s+)(?:you may )((?:exhaust|recycle|kill|banish|discard|pay|spend) [^.]*?)(?<!\bup) to (?=[a-z])(?!(?:one|two|three|four|five|\d)\b)/i.exec(e);const cA=cst?cst.index:-1,cB=cst?cst.index+cst[0].length:-1;
   while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(cst&&m.index>=cA&&m.index<cB)continue;if(rxAt&&m.index>rxAt.index)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
     const before=e.slice(Math.max(0,m.index-14),m.index);const tail=e.slice(m.index+m[0].length,m.index+m[0].length+90);const adj=(m[3]||'').toLowerCase();
-    if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
+    /* "play a unit costing no more than [3] ... from your trash" (Spectral Matron): the card to play is in a non-board zone, no board target */
+    if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||/^[^.]*?\bfrom (?:your|their|its owner's|an opponent's|a player's) (?:hand|trash|deck|main deck)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
     if(/\[Show Off\]\s*$|showed off\s*$|\bchooses\s*$/i.test(before))continue;
     const notTg=(i:number,tl:string)=>inCondClause(e,i)||/^\s*banished with (?:this|me)\b/i.test(tl); // feltétel-tagmondat; a forrással banishelt lap (nem a board lapja)
     if(!LEGACY&&notTg(m.index,tail))continue;

@@ -68,7 +68,9 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
-  return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) && !/^Use only\b/i.test(x.t)).map((x: any) => {
+  /* a cost modifier is no instruction of the effect; a play instruction with a cost condition ("play a unit with cost no more than [3]",
+     Glasc Mixologist) is */
+  return item.instr.filter((x: any) => (!/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) || /^\s*(?:you may )?play\b/i.test(x.t)) && !/^Use only\b/i.test(x.t)).map((x: any) => {
     /* a triggered ability's cost (383.3.b) is no instruction of the effect: the quote leaves it out, and when the effect does not
        happen the step says that the paid cost is not given back */
     const tc = / triggere$/.test(String(item.name)) ? TRIG_COST.exec(String(x.t).trim()) : null;
