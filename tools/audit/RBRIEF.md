@@ -2,7 +2,7 @@
 
 Egy Riftbound szabálykereső oldal minden kártyájához tartozik:
 - `short`: rövid, kezdőknek szóló magyar összefoglaló,
-- `notes`: részletes magyarázat pontokban, formátum `[szabályszámok vesszővel, flag, szöveg]`, ahol flag 0 = szabályból közvetlenül, 1 = levezetés, 2 = nyitott kérdés (judge dönt),
+- `notes`: részletes magyarázat pontokban, formátum `[szabályszámok vesszővel, flag, szöveg]`, ahol flag 0 = szabályból közvetlenül, 1 = levezetés (ahol a Core Rules nem dönt egyértelműen, a hivatalos szabályokból levezetett, legjobban alátámasztott olvasat a fő állítás, szabályszámmal; a másik olvasat indokkal a jegyzetbe kerül), 2 = valódi döntetlen (egyik olvasat sem támasztható alá jobban; a megbízó dönt),
 - kártyaadatok: type, supertypes, domain, tags, energy, power, might, text (hivatalos szöveg erratával), equip_effect_text.
 
 A felhasználó 100%-os pontosságot kér. Te független ellenőr vagy. Minden lapnál MINDEN állítást ellenőrizz.
@@ -43,7 +43,7 @@ A felhasználó 100%-os pontosságot kér. Te független ellenőr vagy. Minden l
 
 ## Mit ellenőrizz
 1. `short`: minden állítás igaz, nincs túlzás, kitalált vagy elhagyott feltétel (may, up to, this turn, friendly/enemy, here, another, controller/owner), időzítés pontos (Action: saját kör vagy showdown; Reaction: bármikor; activated ability keyword nélkül csak saját Main Phase-ben, showdownon kívül), keywordök lényege pontos, költségek kiírva (Energy; Power a domain nevével), minden képesség lényege szerepel, érthető.
-2. `notes`: minden pont igaz a szabályszöveg szerint, a hivatkozott szabályszám létezik és azt mondja, a flag megfelelő (ami nyitott kérdés, ne legyen 0 vagy 1-es tényállítás; ami szabályból közvetlenül jön, lehet 0). Nincs ellentmondás a pontok és a short között.
+2. `notes`: minden pont igaz a szabályszöveg szerint, a hivatkozott szabályszám létezik és azt mondja, a flag megfelelő (ami szabályból közvetlenül jön, lehet 0; ahol a szabály nem dönt egyértelműen, a legjobban alátámasztott olvasat 1-es levezetés szabályszámmal, a másik olvasat indokkal mellette; 2 csak valódi döntetlen, ott nem lehet 0 vagy 1-es tényállítás). Nincs ellentmondás a pontok és a short között.
 3. Kártyaadatok: a domain, típus, költség és Might konzisztens a szöveggel (például a [C] költségű lapnak van domainje; Equip költség a szövegben). Ha adatot gyanúsnak találsz, a `data_issues`-be írd, ne a fixes-be.
 
 ## Kimenet

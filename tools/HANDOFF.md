@@ -440,3 +440,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   - R6 (alap): Kai'Sa, Rebel "While I'm in a showdown" a combat megnyerésekor (468.3): a showdown már lezárult (467.2), a combat
     még tart (308.1, 343.1). A "win a combat" triggerek Reaction-cellája mindkét értelmezést mutatja.
   - R7: a showdownban is triggerelő, kulcsszó nélküli trigger Reaction-cellája "nem számolt", mint a Kai'Sa, Rebel cellái.
+- 2026-12-12: flag-szabály (a megbízó). Ahol a Core Rules nem dönt egyértelműen, a lap a hivatalos szabályokból levezetett,
+  legjobban alátámasztott olvasatot mondja fő állításként, flag 1-gyel (levezetés) és szabályszámmal; a másik olvasat indokkal a
+  jegyzetbe kerül. Flag 2 csak valódi döntetlennél marad, amikor egyik olvasat sem támasztható alá jobban; ezekben a megbízó dönt.
+  A korábbi flag 2 tételeket külön content-auditor lépés értékeli újra (a flag2 kör R1-R7 végrehajtása változatlan).
