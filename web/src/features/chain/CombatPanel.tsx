@@ -200,7 +200,7 @@ export function CombatPanel({ board, frameLabel, bfi, isLast = true, focus }: { 
     const nd = [...A, ...D].filter((u) => u.opt.nodmg && (asg[u.id] || 0) > 0);
     if (nd.length) result.push({ t: nd.map((u) => u.n).join(', ') + ' nem sebezhető: a ráosztott damage nem okoz halált.', r: '467.2.c.10' });
     const rp = [...A, ...D].filter((u) => hit(u) && u.opt.repl);
-    if (rp.length) result.push({ t: 'Halál helyett replacement effect: ' + rp.map((u) => u.n + (u.opt.note ? ' (' + u.opt.note + ')' : '') + (u.opt.stay ? ', a battlefielden marad' : ', elhagyja a battlefieldet')).join('; ') + '. Mivel nem kerül a trashbe, a Deathknell nem triggerel.', r: '369.1, 808.1.d.1' });
+    if (rp.length) result.push({ t: 'Halál helyett replacement effect: ' + rp.map((u) => u.n + (u.opt.note ? ' (' + u.opt.note + ')' : '') + (u.opt.stay ? ', a battlefielden marad' : ', elhagyja a battlefieldet')).join('; ') + '. Mivel nem kerül a trashbe, a Deathknell nem fut le. Nyitott megfogalmazás: a 808.1.d.1 szerint chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.', r: '369.1, 808.1.d.1, 383.2.c.3.a' });
     if (sA.length || sD.length) result.push({ t: 'A túlélők damage-e a Combat Cleanupban gyógyul.', r: '468.1.a.1' });
     const ctrl = f?.ctrl || null;
     const takes = (s: Side) => { winner = s; conquer = ctrl !== s; return ctrl === s

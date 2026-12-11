@@ -42,7 +42,7 @@ const XCHECK: [RegExp, () => void][] = [
   [/legend irányítását átvevő/, () => expect(ALL.filter((x) => /\bcontrol of (?:a|an|your|their|target) legend/i.test(x.l))).toEqual([])],
   [/geart választó recall/, () => expect(names(ALL.filter((x) => /\brecall\b/i.test(x.l) && /\bgears?\b/i.test(x.l)))).toEqual([]) /* a Glowstone csak önmagát recall-olja */],
   [/^saját geart mozgató Reaction/, () => expect(FAST.filter((x) => /\bmove\b[^.]*\bgear/i.test(x.l))).toEqual([])],
-  [/saját geart csak a Command: Attack/, () => expect(ALL.filter((x) => /\bmove\b[^.]*\bgear/i.test(x.l) && !/\bplay (?:a|an) [^.]*\bgear token/i.test(x.l)).map((x) => x.n + ': ' + /\[Deploy\]|\benemy gear\b/.test(x.l))).toEqual(['Akshan, Mischievous: true', 'Command: Attack: true'])],
+  [/saját geart csak a Command: Attack|^saját, nem \[Deploy\] geart a chainen mozgató/, () => expect(ALL.filter((x) => /\bmove\b[^.]*\bgear/i.test(x.l) && !/\bplay (?:a|an) [^.]*\bgear token/i.test(x.l)).map((x) => x.n + ': ' + /\[Deploy\]|\benemy gear\b/.test(x.l))).toEqual(['Akshan, Mischievous: true', 'Command: Attack: true'])],
   [/a copy hatás unitot választ/, () => expect(ALL.filter((x) => /\bcop(y|ies)\b/i.test(x.l) && !/\bunits?\b|\btoken\b|\bme\b|\btext\b/i.test(x.l))).toEqual([])],
   [/abilityt csak a Not So Fast és a Repulse counterel/, () => expect(names(ALL.filter((x) => /\bcounter\b[^.]*\babilit/i.test(x.l)))).toEqual(['Not So Fast', 'Repulse'])],
   [/battlefieldet vagy spellt exhaustoló/, () => expect(ALL.filter((x) => /\b(?:ready|exhaust) (?:a|an|the|that|this|target|all|each)?\s*(?:enemy |friendly )?(?:battlefields?|spells?)\b/i.test(x.l))).toEqual([])],
