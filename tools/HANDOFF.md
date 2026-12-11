@@ -148,7 +148,10 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   0160-0259: első kör kész (2026-12-11), javítókör (2026-12-11): minden BLOCKER javítva; a MAJOR-ok közül 22 javítva (a D4, D10,
   D11 lapok a "Ha nem döntesz" oszlop szerint), 2 csak részben: a Decree-ciklus domain-feltételes célpontja (06 L4/07 L5: "nem
   számolt", a 0212 célpont-sorai hiányoznak) és a trigger-költség cellaszövege (11 L3: a költség az Ignored utasításban, 0254
-  forgatókönyv). A review MAJOR-ja (Ravenborn Tome howto, Bonus Damage) javítva. Nyitott MAJOR van: újraellenőrzés vagy döntés kell.
+  forgatókönyv). A review MAJOR-ja (Ravenborn Tome howto, Bonus Damage) javítva. Második javítókör (2026-12-11): a domain-feltételes
+  célpont (0208, 0210, 0212 célpont-sorokkal, "nem számolt"), a 0192 D4 és a 0163 D13 flag 2, a 0254 trigger-költség és a 0724
+  Prevent javítva; a D12 két megfogalmazása, a Tournament Rules mondatok törlése és a MINOR minták a generátorban és a build_data-ban.
+  Újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
