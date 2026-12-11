@@ -69,7 +69,7 @@ describe('5. Szabályszámok', () => {
     const sm = run(cs({ bd: [{ n: 'Shipyard Skulker', pl: 'B', loc: 'bf0' }], steps: [{ k: 'card', n: 'Smite', pl: 'A', tg: ['b0'] }] }));
     expect(sm.changes + sm.text).toMatch(/383\.2\.c\.3\.a/);
     /* decided 2026-12-11 (D12, both readings): the replaced death names 808.1.d.1 only as one of the two open wordings */
-    expect(sm.changes + sm.text).toMatch(/nyitott megfogalmazás: a 808\.1\.d\.1 szerint chainre kerülnek és lekerülnek, a 383\.2\.c\.3\.a szerint nem is triggerelnek/);
+    expect(sm.changes + sm.text).toMatch(/a Core Rules a mechanizmust kétféleképpen írja le: a 808\.1\.d\.1 szerint chainre kerülnek és lekerülnek, a 383\.2\.c\.3\.a szerint nem is triggerelnek/);
   });
 });
 

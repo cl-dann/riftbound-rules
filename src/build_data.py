@@ -214,7 +214,7 @@ BNFIX=json.load(open('data/notes/batch_zfix_notes.json',encoding='utf-8'))
 NO_TR=re.compile(r'\s*(?:Versenyen a head judge dönt(?:, és a döntése végleges)? \(Tournament Rules [\d.a-z, ]+\)\.|Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound\.com errata- és szabálycikkeiben jelenhet meg\.)')
 def no_tr(t): return NO_TR.sub('',t).strip()
 D12_RE=re.compile(r'replacement|lecserél|Zhonya|halála helyett|nem hal meg')
-D12_TXT='Nyitott megfogalmazás: a 808.1.d.1 szerint a trigger chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.'
+D12_TXT='A Core Rules a mechanizmust kétféleképpen írja le: a 808.1.d.1 szerint a trigger chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.'
 # Replaced deaths whose note names no replacement word (Smite: "If it would die this turn, banish it instead")
 D12_CARDS={'Smite',"Zhonya's Hourglass"}
 def d12_hit(r,t,n=''): return '808.1.d.1' in str(r).split(',') and (bool(D12_RE.search(t)) or n in D12_CARDS) and D12_TXT not in t
@@ -353,7 +353,7 @@ for c in cards:
     if c.get('sh'): c['sh']=no_tr(c['sh'])
     if c.get('nt'): c['nt']=[[r,f,no_tr(t)] for r,f,t in c['nt'] if no_tr(t)]
     if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
-    # A death trigger when the death is replaced: open wording, both readings in the same words everywhere (same game result)
+    # A death trigger when the death is replaced: it does not resolve; both rule wordings in the same words everywhere (same game result)
     if c.get('nt'): c['nt']=[[d12r(r,t,c['n']),f,d12(r,t,c['n'])] for r,f,t in c['nt']]
     if c['n'] in D4_CARDS and not any(D4_HEAD in t for r,f,t in c.get('nt',[])):
         c['nt']=[[r,f,t+(D4_MARK if f!=2 and d4_assume(t) else '')] for r,f,t in c.get('nt',[])]+[[D4_REF,2,d4_note(D4_CARDS[c['n']])]]

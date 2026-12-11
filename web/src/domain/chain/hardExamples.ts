@@ -244,7 +244,7 @@ export const HARD_EXAMPLES: HardExample[] = [
   {
     id: 'ornn-ga', cat: 'Deathknell és replacement', lg: ['Ornn, Fire Below the Mountain', "Kai'Sa, Daughter of the Void"], flag: 0,
     q: 'A Guardian Angel megmenti a Scuttle Crabet. Lefut a Scuttle Crab Deathknellje?',
-    a: 'Nem: a halál helyett a Guardian Angel replacement effectje fut le, a Scuttle Crab gyógyulva, exhausted a base-be kerül (369.1, 457). A Deathknell trigger feltétele, hogy a lap a trashbe kerüljön; ha a kill helyettesítve van, a trigger nem fut le. Nyitott megfogalmazás: a 808.1.d.1 szerint chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos (808.1.d, 808.1.d.1, 383.2.c.3.a). A Guardian Angel maga a trashbe kerül.',
+    a: 'Nem: a halál helyett a Guardian Angel replacement effectje fut le, a Scuttle Crab gyógyulva, exhausted a base-be kerül (369.1, 457). A Deathknell trigger feltétele, hogy a lap a trashbe kerüljön; ha a kill helyettesítve van, a trigger nem fut le. A Core Rules a mechanizmust kétféleképpen írja le: a 808.1.d.1 szerint chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos (808.1.d, 808.1.d.1, 383.2.c.3.a). A Guardian Angel maga a trashbe kerül.',
     refs: '369.1, 457, 808.1.d, 808.1.d.1, 383.2.c.3.a', src: [S_ORNN, S_KAISA],
     cs: () => base({ turn: 'A', lg: { A: "Kai'Sa, Daughter of the Void", B: 'Ornn, Fire Below the Mountain' },
       bd: [{ n: 'Scuttle Crab', pl: 'B', loc: 'bf0' }, { n: 'Guardian Angel', pl: 'B', loc: 'bf0', on: 0 }, { n: 'Pit Crew', pl: 'B', loc: 'bf0' }],
