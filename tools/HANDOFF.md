@@ -312,7 +312,10 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      `[Add]` sorú erőforrás-ability fejléce a lap saját sora 22 lapon (Gold, Energy Conduit, a Seal lapok, Kai'Sa, Honeyfruit,
      Malzahar). A 0160-0259 köteg ekkor 520 lapja változott.
   65. Döntések átvezetése és MINOR-ok (2026-12-11, a "Döntések" szakasz 2026-12-11 tétele). Flag lista: Call to Battle és
-     Shadow Dash ki (D1, D9: a cellák "nem fut le" és "Ignored"), Rift Herald be (D4). Jegyzet és GYIK: `r27_01_out.json`,
+     Shadow Dash ki (D1, D9: a cellák "nem fut le" és "Ignored"), Rift Herald be (D4). D4 a teljes kártyakészletben (keresés:
+     "play ... from your hand/trash, ignoring its cost"): Ava Achiever, Fizz, Trickster, Glasc Mixologist, Kai'Sa,
+     Evolutionary, Kharox, Last Rites, Soulgorger, Spectral Matron, Tail-Cloaked Matriarch, The Harrowing, Transpositionist,
+     Undying Loyalty: flag lista, jegyzet és GYIK (`build_data.py` `D4_CARDS`). Jegyzet és GYIK: `r27_01_out.json`,
      `qa_26.json` (Call to Battle, Card Sharp, Cataclysm, Cataclysmic Duel, Shadow Dash, Rift Herald). D8: a Cataclysmic Duel,
      Acceptable Losses, Cull the Weak, King's Edict, Party Favors Counter cellája kiszámolva (Wind Wall). D5: a közösségi
      forrásból pótolt Effect Text címkéje "pótolt" (lap, Működés lépésenként, táblázat, PDF), a rá épülő mondat "nem

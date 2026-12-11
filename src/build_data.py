@@ -239,6 +239,15 @@ def d12_neutral(t):
     return t
 def d12(r,t): return (d12_neutral(t).rstrip()+' '+D12_TXT) if d12_hit(r,t) else t
 def d12r(r,t): return (str(r)+',383.2.c.3.a') if d12_hit(r,t) and '383.2.c.3.a' not in str(r).split(',') else r
+# D4 (2026-12-11, alap): a card played while an effect resolves; the timing question stays open on every such card
+D4_REF='420.3.a,420.3.b,358.4,309.1.a'
+D4_CARDS={'Ava Achiever':'a [Hidden] lap a kezedben marad','Fizz, Trickster':'a spell a trashben marad','Glasc Mixologist':'a unit a trashben marad',
+ "Kai'Sa, Evolutionary":'a spell a trashben marad','Kharox':'a unit az ellenfél trashében marad','Last Rites':'a unit a trashben marad',
+ 'Soulgorger':'a unit a trashben marad','Spectral Matron':'a unit a trashben marad','Tail-Cloaked Matriarch':'a unit a trashben marad',
+ 'The Harrowing':'a unit a trashben marad','Transpositionist':'a unit nem kerül a boardra','Undying Loyalty':'a unit a trashben marad'}
+def d4_note(stay): return ('Nyitott kérdés (flag 2): hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés. 1. értelmezés (420.3.a): '
+    'a kijátszás a lap szövege szerint megtörténik. 2. értelmezés (420.3.b, 358.4): amíg a chain nem üres, [Reaction] nélküli lap nem '
+    'játszható ki, így '+stay+'.')
 EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
 # What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
 EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
@@ -306,6 +315,10 @@ for c in cards:
     if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
     # A death trigger when the death is replaced: open wording, both readings in the same words everywhere (same game result)
     if c.get('nt'): c['nt']=[[d12r(r,t),f,d12(r,t)] for r,f,t in c['nt']]
+    if c['n'] in D4_CARDS and not any('358.4' in str(r) for r,f,t in c.get('nt',[])):
+        c['nt']=c.get('nt',[])+[[D4_REF,1,d4_note(D4_CARDS[c['n']])]]
+        c['qa']=c.get('qa',[])+[['Kijátszható a lap, miközben a hatás resolve-ol?','Nincs hivatalos döntés. 1. értelmezés: igen (420.3.a). 2. értelmezés: '
+            'nem, amíg a chain nem üres, csak [Reaction] lap játszható ki (420.3.b, 358.4), így '+D4_CARDS[c['n']]+'.',D4_REF]]
     if c.get('qa'): c['qa']=[[q,d12(r,a),d12r(r,a)] for q,a,r in c['qa']]
     if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
     # Effect Text filled in from a community source (no Card Gallery or printed card): every statement built on it is unverified

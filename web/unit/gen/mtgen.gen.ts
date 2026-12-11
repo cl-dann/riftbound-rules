@@ -531,7 +531,7 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   const effIll = ill.find((x: any) => { const h = String(x[1]).split('?')[0]; return !h.includes(CUR) && names.some((n: string) => h.includes(n)); });
   /* after the resolve the chain is not empty only because the card played itself again (Dancing Grenade): that holds under the first
      reading of the open timing question (flag 2, 420.3.a), so the reason says so */
-  const f2chain = t === 2 && FLAG2[CUR]?.exec && /amíg van valami a chainen/.test(String(effIll?.[1] || '')) ? ' (ha a lap az 1. értelmezés szerint újra kijátszható, 420.3.a; nyitott kérdés, flag 2)' : '';
+  const f2chain = t === 2 && FLAG2[CUR]?.exec && /amíg van valami a chainen/.test(String(effIll?.[1] || '')) ? ' (ha a lap az 1. értelmezés szerint resolve közben kijátszható, 420.3.a; nyitott kérdés, flag 2)' : '';
   if (effIll) return U('a próba lap (' + names.join(', ') + ') itt nem használható: ' + cut(String(effIll[1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, ''), 160) + f2chain);
   if (unsure(r)) return U('az elemző ebben a helyzetben feltételezéssel számol');
   if (t === 2) { const { ex: _x, ...cb2 } = cellBase; return after(ei, o, r, base, init, W, cb2); }
