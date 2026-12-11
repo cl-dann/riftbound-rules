@@ -215,11 +215,13 @@ NO_TR=re.compile(r'\s*(?:Versenyen a head judge dönt(?:, és a döntése végle
 def no_tr(t): return NO_TR.sub('',t).strip()
 D12_RE=re.compile(r'replacement|lecserél|Zhonya|halála helyett|nem hal meg')
 D12_TXT='Nyitott megfogalmazás: a 808.1.d.1 szerint a trigger chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.'
-def d12_hit(r,t): return '808.1.d.1' in str(r).split(',') and bool(D12_RE.search(t)) and D12_TXT not in t
+# Replaced deaths whose note names no replacement word (Smite: "If it would die this turn, banish it instead")
+D12_CARDS={'Smite',"Zhonya's Hourglass"}
+def d12_hit(r,t,n=''): return '808.1.d.1' in str(r).split(',') and (bool(D12_RE.search(t)) or n in D12_CARDS) and D12_TXT not in t
 # The note itself must not state either reading as fact: "nem triggerel" and "lekerül a chainről" become the neutral "nem fut le" for the
 # replaced death (banish, return and recycle stay "nem triggerel": there is no death at all)
 D12_SUB=[(r'a már chainre került trigger lekerül a chainről, nem fut le \(808\.1\.d\.1\)','a trigger nem fut le'),
- (r'(a trigger|a Deathknell)(?: a 808\.1\.d\.1 szerint)? lekerül a chainről(?:, nem fut le)?',r'\1 nem fut le'),
+ (r'(a trigger|a Deathknellje|a Deathknell)(?: a 808\.1\.d\.1 szerint)? lekerül a chainről(?:, nem fut le)?',r'\1 nem fut le'),
  (r'a Deathknell triggerek lekerülnek a chainről, a duplázott példány is','a Deathknell triggerek nem futnak le, a duplázott példány sem'),
  (r'triggerei lekerülnek a chainről','triggerei nem futnak le'),
  (r'egyik trigger sem marad a chainen','egyik trigger sem fut le'),
@@ -233,33 +235,71 @@ D12_SUB=[(r'a már chainre került trigger lekerül a chainről, nem fut le \(80
  (r', illetve ha replacement effect lecseréli a halált, nincs trigger\.',' nincs trigger; ha replacement effect lecseréli a halált, a trigger nem fut le.'),
  (r' vagy halált lecserélő replacement effect esetén nem triggerel\.',' esetén nem triggerel, halált lecserélő replacement effectnél nem fut le.'),
  (r', recycle vagy replacement effect nem váltja ki\.',', recycle nem váltja ki; ha replacement effect lecseréli a halált, a trigger nem fut le.'),
- (r'Nem triggerel, ha banish, kézbe vétel, recycle vagy replacement effect miatt nem a trashbe kerül\.','Nem triggerel, ha banish, kézbe vétel vagy recycle miatt nem a trashbe kerül; ha replacement effect cseréli le a halálát, nem fut le.')]
+ (r'Nem triggerel, ha banish, kézbe vétel, recycle vagy replacement effect miatt nem a trashbe kerül\.','Nem triggerel, ha banish, kézbe vétel vagy recycle miatt nem a trashbe kerül; ha replacement effect cseréli le a halálát, nem fut le.'),
+ (r"(Deathknell és 'when I die' )?triggerek lekerülnek a chainről",r'\1triggerek nem futnak le')]
 def d12_neutral(t):
     for a,b in D12_SUB: t=re.sub(a,b,t)
     return t
-def d12(r,t): return (d12_neutral(t).rstrip()+' '+D12_TXT) if d12_hit(r,t) else t
-def d12r(r,t): return (str(r)+',383.2.c.3.a') if d12_hit(r,t) and '383.2.c.3.a' not in str(r).split(',') else r
-# D4 (2026-12-11, alap): a card played while an effect resolves; the timing question stays open on every such card
+def d12(r,t,n=''): return (d12_neutral(t).rstrip()+' '+D12_TXT) if d12_hit(r,t,n) else t
+def d12r(r,t,n=''): return (str(r)+',383.2.c.3.a') if d12_hit(r,t,n) and '383.2.c.3.a' not in str(r).split(',') else r
+# D4 (2026-12-11, alap): a card played while an effect resolves; the timing question stays open on every such card (the whole card
+# pool; Portal Rescue and Sprite Fountain: R5). The value: what stays where under the second reading
 D4_REF='420.3.a,420.3.b,358.4,309.1.a'
-D4_CARDS={'Ava Achiever':'a [Hidden] lap a kezedben marad','Fizz, Trickster':'a spell a trashben marad','Glasc Mixologist':'a unit a trashben marad',
- "Kai'Sa, Evolutionary":'a spell a trashben marad','Kharox':'a unit az ellenfél trashében marad','Last Rites':'a unit a trashben marad',
- 'Soulgorger':'a unit a trashben marad','Spectral Matron':'a unit a trashben marad','Tail-Cloaked Matriarch':'a unit a trashben marad',
- 'The Harrowing':'a unit a trashben marad','Transpositionist':'a unit nem kerül a boardra','Undying Loyalty':'a unit a trashben marad'}
-def d4_note(stay): return ('Nyitott kérdés (flag 2): hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés. 1. értelmezés (420.3.a): '
-    'a kijátszás a lap szövege szerint megtörténik. 2. értelmezés (420.3.b, 358.4): amíg a chain nem üres, [Reaction] nélküli lap nem '
-    'játszható ki, így '+stay+'.')
+D4_CARDS={'Ava Achiever':'a [Reaction] nélküli [Hidden] lap a kezedben marad','Fizz, Trickster':'a [Reaction] nélküli spell a trashben marad',
+ 'Glasc Mixologist':'a [Reaction] nélküli unit a trashben marad',"Kai'Sa, Evolutionary":'a [Reaction] nélküli spell a trashben marad',
+ 'Kharox':'a [Reaction] nélküli unit az ellenfél trashében marad','Last Rites':'a [Reaction] nélküli unit a trashben marad',
+ 'Soulgorger':'a [Reaction] nélküli unit a trashben marad','Spectral Matron':'a [Reaction] nélküli unit a trashben marad',
+ 'Tail-Cloaked Matriarch':'a [Reaction] nélküli unit a trashben marad','The Harrowing':'a [Reaction] nélküli unit a trashben marad',
+ 'Transpositionist':'a [Reaction] nélküli unit nem kerül a boardra','Undying Loyalty':'a [Reaction] nélküli unit a trashben marad',
+ 'Baited Hook':'a [Reaction] nélküli unit a Banishmentben marad','Bone Skewer':'a [Reaction] nélküli unit az ellenfél kezében marad',
+ 'Ekko, Revolutionary':'Ekko a Banishmentben marad','Flame Chompers':'a lap a trashben marad',
+ 'Forbidden Technique':'a spell a trashben marad','Heedless Resurrection':'a [Reaction] nélküli unit a trashben marad',
+ 'Here to Help':'a [Reaction] nélküli unit a kezedben marad','Immortal Phoenix':'a lap a trashben marad',
+ 'Meticulous Restorationist':'a lap a trashben marad','Nocturne, Horrifying':'a lap a Banishmentben marad',
+ 'Portal Rescue':'a [Reaction] nélküli unit a Banishmentben marad','Promising Future':'a [Reaction] nélküli lapok a Banishmentben maradnak',
+ 'Reinforce':'a [Reaction] nélküli unit a Banishmentben marad',"Rek'Sai, Swarm Queen":'a [Reaction] nélküli lap a Banishmentben marad',
+ "Rek'Sai, Void Burrower":'a [Reaction] nélküli lap a Banishmentben marad','Rell, Magnetic':'a [Reaction] nélküli Equipment a kezedben marad',
+ 'Remember the Fallen':'a [Reaction] nélküli unitok és gearek a trashben maradnak','Rumble, Hotheaded':'a [Reaction] nélküli Mech a trashben marad',
+ 'Sprite Fountain':'a Sprite token nem kerül a boardra','Temporal Breach':'a [Reaction] nélküli unit a Banishmentben marad',
+ 'The Zero Drive':'a [Reaction] nélküli unitok a Banishmentben maradnak','Thrill of the Hunt':'a [Reaction] nélküli unit a Banishmentben marad',
+ 'Undying Legion':'a lap a trashben marad','Void Rush':'a [Reaction] nélküli lap a Banishmentben marad',
+ 'Wild Claw':'a [Reaction] nélküli lap a Banishmentben marad'}
+D4_HEAD='Nyitott kérdés (flag 2): hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés.'
+def d4_note(stay): return (D4_HEAD+' 1. értelmezés (420.3.a): a kijátszás a lap szövege szerint megtörténik. 2. értelmezés (420.3.b, 358.4): '
+    'amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki, így '+stay+'.')
+D4_SH='Hogy a kijátszás a hatás resolve-ja közben ténylegesen megtehető-e, arra nincs hivatalos döntés (nyitott kérdés, lent).'
+# A statement on a D4 card that takes the play for done (the play effect runs, the card arrives): it holds under the first reading
+D4_ASSUME=re.compile(r'(?:play|kijátszáskori)\b[^.]*\blefut|kijátszottnak számít|rendes(?:en)? (?:Play|play|kijátszott)|valódi kijátszás|'
+    r'[Tt]eljes értékű play|érkezik|kerül a base|visszajön|visszajátsz|visszatérő|resolve részeként|resolve közben, instruction|'
+    r'\[?Action\]? nélkül|nem kézből')
+D4_NOT=re.compile(r'I enter ready|eleve ready|nincs mit visszajátszani')
+D4_MARK=' (Az 1. értelmezés szerint, lásd a nyitott kérdést.)'
+def d4_assume(t): return bool(D4_ASSUME.search(t)) and not D4_NOT.search(t) and 'értelmezés' not in t and 'Nyitott' not in t
 EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
 # What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
 EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
- 'Experimental Hexplate':r'Mech','Eye of the Herald':r'Recruit|mozog|Move','Forgefire Cape':r'támad|védekez|attack|defend|2 damage','Hand Hammer':r'\+2|társ',
- 'Hextech Gauntlets':r'excess|conquer|húz','Jagged Cutlass':r'mozgat','Last Rites':r'conquer|hold|trashből kijátsz|trashedből|unit a trashedben|kiválasztott unit','Pendulum Blade':r'\+2|mozog|Move',
- "Rabadon's Deathcrown":r'Bonus Damage|\b3\b','Recurve Bow':r'[Aa]ttacker|[Dd]efender|támad|védekez|2 damage|enemy unit','Shady Spectacles':r'cop|másol',
- 'Skyfall of Areion':r'hold|conquer|score','Soul Sword':r'XP|\+1','Trinity Force':r'hold|pont','Warmog\'s Armor':r'buff|conquer','World Atlas':r'hold|Gold|token','Sacred Shears':r'húz'}
+ 'Experimental Hexplate':r'Mech','Blade of the Exile':r'battlefieldről|battlefieldre léphet|mozog','Boots of Swiftness':r'battlefieldről|battlefieldre léphet|mozog','Eye of the Herald':r'Recruit|mozog|Move','Forgefire Cape':r'támad|védekez|attack|defend|2 damage','Hand Hammer':r'\+2|társ',
+ 'Hextech Gauntlets':r'excess|conquer|húz','Jagged Cutlass':r'mozgat','Last Rites':r'conquer|hold|trashből kijátsz|trashedből|unit a trashedben|kiválasztott unit|trashben','Pendulum Blade':r'\+2|mozog|Move',
+ "Rabadon's Deathcrown":r'Bonus Damage|\b3\b','Recurve Bow':r'[Aa]ttacker|[Dd]efender|támad|védekez|2 damage|enemy unit',
+ 'Skyfall of Areion':r'hold|conquer|score','Soul Sword':r'XP|\+1','Serrated Dirk':r'bónusz|képesség|[Dd]efender','Trinity Force':r'hold|pont','Warmog\'s Armor':r'buff|conquer','World Atlas':r'hold|Gold|token','Sacred Shears':r'húz'}
+# The rule template on every Equipment (136.2.b, 435.1.e, 718.2) is not built on the Effect Text
+EFF_RULE=re.compile(r'Effect Text csak csatolva aktív|Equip is inaktív|csatolva az Equip inaktív')
 def eff_hit(eff,name=''):
-    """A statement built on the Effect Text: it names the Effect Text or the equipped unit, a keyword of the Effect Text, or a term of EFF_TERMS."""
+    """A statement built on the Effect Text: a keyword of the Effect Text or a term of EFF_TERMS; naming the Effect Text or the equipped
+    unit counts too, unless the statement is the rule template or the Effect Text is only reminder text (Shady Spectacles)."""
     kws=[k for k in re.findall(r'\[([A-Z][A-Za-z-]+)(?: \d+)?\]',eff) if k not in ('S','A','C','T','E','Add')]
-    pat=re.compile(r'Effect Text|felszerelt'+''.join('|'+re.escape(k) for k in kws)+('|'+EFF_TERMS[name] if name in EFF_TERMS else ''))
-    return lambda t: bool(pat.search(t))
+    terms=[re.escape(k) for k in kws]+([EFF_TERMS[name]] if name in EFF_TERMS else [])
+    spec=re.compile('|'.join(terms)) if terms else None
+    gen=None if re.fullmatch(r'\s*\([^)]*\)\s*',eff) else re.compile(r'Effect Text|felszerelt')
+    return lambda t: bool(spec and spec.search(t)) or bool(gen and gen.search(t) and not EFF_RULE.search(t))
+# A short-text sentence that only continues the previous one ("Ezek ...", "Ez ...") shares its source
+EFF_CONT=re.compile(r'^(?:Ez|Ezek|Ekkor|Ilyenkor|Így|Akkor|Utána|Defenderként|Attackerként)\b')
+def eff_sh(sh,hit):
+    out=[]; prev=False
+    for x in re.split(r'(?<=[.!?])\s+',sh):
+        h=hit(x) or (prev and bool(EFF_CONT.search(x))); prev=h
+        out.append(x+(EFF_MARK if h and EFF_MARK.strip() not in x else ''))
+    return ' '.join(out)
 def clean_notes(v):
     out=[]
     for n in v:
@@ -314,17 +354,18 @@ for c in cards:
     if c.get('nt'): c['nt']=[[r,f,no_tr(t)] for r,f,t in c['nt'] if no_tr(t)]
     if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
     # A death trigger when the death is replaced: open wording, both readings in the same words everywhere (same game result)
-    if c.get('nt'): c['nt']=[[d12r(r,t),f,d12(r,t)] for r,f,t in c['nt']]
-    if c['n'] in D4_CARDS and not any('358.4' in str(r) for r,f,t in c.get('nt',[])):
-        c['nt']=c.get('nt',[])+[[D4_REF,1,d4_note(D4_CARDS[c['n']])]]
-        c['qa']=c.get('qa',[])+[['Kijátszható a lap, miközben a hatás resolve-ol?','Nincs hivatalos döntés. 1. értelmezés: igen (420.3.a). 2. értelmezés: '
+    if c.get('nt'): c['nt']=[[d12r(r,t,c['n']),f,d12(r,t,c['n'])] for r,f,t in c['nt']]
+    if c['n'] in D4_CARDS and not any(D4_HEAD in t for r,f,t in c.get('nt',[])):
+        c['nt']=[[r,f,t+(D4_MARK if f!=2 and d4_assume(t) else '')] for r,f,t in c.get('nt',[])]+[[D4_REF,2,d4_note(D4_CARDS[c['n']])]]
+        c['qa']=[[q,a+(D4_MARK if d4_assume(a) else ''),r] for q,a,r in c.get('qa',[])]+[['Kijátszható a lap, miközben a hatás resolve-ol?','Nincs hivatalos döntés. 1. értelmezés: igen (420.3.a). 2. értelmezés: '
             'nem, amíg a chain nem üres, csak [Reaction] lap játszható ki (420.3.b, 358.4), így '+D4_CARDS[c['n']]+'.',D4_REF]]
-    if c.get('qa'): c['qa']=[[q,d12(r,a),d12r(r,a)] for q,a,r in c['qa']]
+        if c.get('sh') and 'nincs hivatalos döntés' not in c['sh']: c['sh']=c['sh'].rstrip()+' '+D4_SH
+    if c.get('qa'): c['qa']=[[q,d12(r,a,c['n']),d12r(r,a,c['n'])] for q,a,r in c['qa']]
     if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
     # Effect Text filled in from a community source (no Card Gallery or printed card): every statement built on it is unverified
     if re.match(r'https?:',c.get('effsrc') or '') and c.get('eff'):
         hit=eff_hit(c['eff'],c['_fn'])
-        if c.get('sh'): c['sh']=' '.join(x+(EFF_MARK if hit(x) and EFF_MARK.strip() not in x else '') for x in re.split(r'(?<=[.!?])\s+',c['sh']))
+        if c.get('sh'): c['sh']=eff_sh(c['sh'],hit)
         if c.get('nt'): c['nt']=[[r,f,t+(EFF_MARK if hit(t) and EFF_MARK.strip() not in t else '')] for r,f,t in c['nt']]
         if c.get('qa'): c['qa']=[[q,a+(EFF_MARK if hit(q+' '+a) and EFF_MARK.strip() not in a else ''),r] for q,a,r in c['qa']]
     for k in ('_fn','_name'): del c[k]

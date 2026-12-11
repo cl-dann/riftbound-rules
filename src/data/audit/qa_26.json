@@ -79,8 +79,13 @@
    ],
    [
     "Ki választ előbb?",
-    "A Turn Player, utána a többi játékos a Turn Order szerint; a választások nem lehetnek egyszerre. Az ellenfél a te választásod ismeretében dönt.",
+    "A Turn Player, utána a többi játékos a Turn Order szerint; a választások nem lehetnek egyszerre.",
     "303.2,303.2.a,355.18"
+   ],
+   [
+    "Látja az ellenfél az én választásomat, mielőtt dönt?",
+    "Nincs hivatalos döntés. 1. értelmezés: igen, a választások egymás után történnek, és a választott unit nyilvános (303.2.a, 109). Eredmény: az ellenfél a te választásod ismeretében dönt. 2. értelmezés: a szabály csak az egyidejűséget zárja ki, a választás közléséről nem szól. Eredmény: a választások együtt derülnek ki.",
+    "303.2,355.10.e,355.18,109"
    ]
   ],
   "Shadow Dash": [

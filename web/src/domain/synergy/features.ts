@@ -115,7 +115,7 @@ const RULES: RuleDef[] = [
     giveP: [P(/\[Add\] \[\d+\]/)], needIf: (c: Card) => (deckCard(c) && c.e != null && c.e >= 6 ? 'Energy ' + c.e : null) },
   { k: 'endready', g: 'res', w: 1, refs: '317, 813', give: 'a saját köre végén erőforrást readyz, így az ellenfél körében is fizethet', need: '[Reaction] lap, az ellenfél körében kijátszható',
     giveP: [P(/\bat the end of your turn, (?:you may )?ready\b/i)], needIf: (c: Card) => (reactionCard(c) && deckCard(c) ? '[Reaction]' : null) },
-  { k: 'points', g: 'res', w: 2, refs: '469, 473', give: 'pontot szerez a hold és conquer mellett', need: 'a saját pontszámára épít',
+  { k: 'points', g: 'res', w: 2, refs: '470.2, 194.1.c', give: 'pontot szerez a hold és conquer mellett', need: 'a saját pontszámára épít',
     giveP: [P(/(?<!opponent[^.]*)\byou score \d+ points?\b/i), P(/^(?:\[[^\]]+\]\s*)*score \d+ points?\b/i), P(/,\s*score \d+ points?\b/i)],
     needP: [P(/\byour points\b/i), P(/\bincreased by your points\b/i), P(/(?<!opponent's )\byour score\b(?! is not)/i)] },
   { k: 'conquer', g: 'res', w: 1, refs: '471.1', give: 'unitot juttat battlefieldre (mozgatás, [Ganking])', need: 'conquerre triggerel',

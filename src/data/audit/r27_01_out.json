@@ -147,7 +147,12 @@
     [
      "303.2,303.2.a,355.18",
      1,
-     "A választások nem történhetnek egyszerre (303.2): a sorrendet a Turn Order adja, a Turn Player választ előbb (303.2.a). A választás a resolve-kor történik (355.18), így az ellenfél a te választásod ismeretében dönt."
+     "A választások nem történhetnek egyszerre (303.2): a sorrendet a Turn Order adja, a Turn Player választ előbb (303.2.a). A választás a resolve-kor történik (355.18)."
+    ],
+    [
+     "303.2,355.10.e,355.18,109",
+     2,
+     "Nyitott kérdés (flag 2): az ellenfél ismeri-e a Turn Player választását, mielőtt dönt? 1. értelmezés: a választások egymás után történnek (303.2.a), a választott unit nyilvános boardobjektum (109), titkos választásról nincs szabály. Eredmény: az ellenfél a te választásod ismeretében dönt. 2. értelmezés: a 303.2 csak az egyidejűséget zárja ki, a választás közléséről nem szól (355.10.e, 355.18). Eredmény: sorrendben, de közlés nélkül választotok, és a választások együtt derülnek ki."
     ],
     [
      "155",
