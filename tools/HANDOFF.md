@@ -145,6 +145,8 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
 - Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
   0120-0159 (próbaköteg, natív Windowson): első kör kész, negyedik (célzott) javítókör kész (2026-12-10), újraellenőrzés következik.
+  0160-0259: első kör kész (2026-12-11), javítókör kész (2026-12-11: minden BLOCKER, a MAJOR-ok a D4, D10, D11 "Ha nem döntesz"
+  oszlopa szerint), újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
