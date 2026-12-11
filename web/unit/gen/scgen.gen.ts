@@ -81,7 +81,7 @@ function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | ''
     const lw = (re: RegExp) => [...new Set((String(x.t).match(re) || []).map((w: string) => '"' + w + '"'))].slice(0, 3).join(', ');
     if (x.st === 'ignored' && ctx === 'forras' && (REF.test(x.t) || /\b(?:we|our|us)\b/i.test(x.t))) {
       ['359.3.e.12', '359.3.e.6'].forEach((v) => refs.add(v));
-      return t + ': Ignored, mert a forrásra hivatkozik (' + lw(/\b(?:here|my|me|I|I'm|we|our|us)\b/gi) + '), és a forrás már nincs a boardon, így az adata (például a Mightja) null (359.3.e.12, ' + (ref || '359.3.e.6') + ').';
+      return t + ': Ignored, mert a forrásra hivatkozik (' + lw(/\b(?:here|my|me|I|I'm|we|our|us)\b/gi) + '), és a forrás már nincs a boardon, így az adata (' + (/\bhere\b/i.test(t) ? 'a helye' : 'például a Mightja') + ') null (' + [...new Set(['359.3.e.12', ...(ref || '359.3.e.6').split(/,\s*/)])].join(', ') + ').';
     }
     if (x.st === 'ignored') {
       if (/359\.3\.f\.2|359\.3\.e\.12/.test(ref)) return t + ': Ignored, mert ' + (ctx === 'celpont' ? 'a már illegális célpont adatára hivatkozik (' + (lw(/\b(?:its|it|they|their|them|that unit|each other)\b/gi) || 'a célpontra') + ')' : ctx === 'forras' ? 'a forrásra hivatkozik ("here", "my", "me"), és a forrás már nincs a boardon' : 'a hivatkozott objektum már nem elérhető') + ', így az érték null (' + ref + ').';
@@ -295,18 +295,25 @@ function killed(c: Card, lgA: string): Sc | null {
   };
 }
 
-/** Erőforrást adó ability: az ellenfél Falling Starral lő két unitodra, te aktiválod az Add abilityt, és Retreattel mentesz. */
+/** Erőforrást adó ability: az ellenfél Falling Starral lő két unitodra, te válaszként aktiválod az Add abilityt. No follow-up card is
+    played with the resource: a fixed rescue card (Retreat) is often outside the deck's domains (103.2.b), and a "Spend this ... only"
+    restriction (Diana, Scorn of the Moon) may forbid it. A [Legion] ability is only active after another card this turn (812.1.b.1),
+    which this situation does not give, so it gets no scenario. */
 function addAb(c: Card, lgA: string, ai: number, srcId: string, xBd: any[]): Sc | null {
-  const steps = [{ k: 'card', n: 'Falling Star', pl: 'B', from: 'hand', tg: ['b0', 'b6'], ext: {} }, { k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg: [] }, { k: 'card', n: 'Retreat', pl: 'A', from: 'hand', tg: ['b6'], ext: {} }];
+  const abTxt = String(((abilitiesOf(c) as any[])[ai] || {}).cost || '') + ' ' + String(((abilitiesOf(c) as any[])[ai] || {}).eff || '');
+  if (/\[Legion\]/.test(abTxt) || /\[Legion\]/.test(c.txt || '')) return null;
+  const steps = [{ k: 'card', n: 'Falling Star', pl: 'B', from: 'hand', tg: ['b0', 'b6'], ext: {} }, { k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg: [] }];
   const cs = { ...mk(lgA, [...BASE_BD(), ...xBd], steps), t: 'B' }; const r = run(cs);
-  if (bad(r) || !r.rows.some((x: any) => /Erőforrást ad/.test(x[1])) || r.items[0]?.name !== 'Retreat') return null;
+  if (bad(r) || !r.rows.some((x: any) => /Erőforrást ad/.test(x[1]))) return null;
   const fs = r.items.find((i: any) => i.name === 'Falling Star'); if (!fs) return null;
-  const refs = new Set<string>(['430.2', '340.1']);
+  const refs = new Set<string>(['430.2', '337.2']);
   const lines = instrLines(fs, refs, 'celpont');
+  const lim = (c.txt || '').split('\n').map((l) => stripRem(l)).join(' ').match(/\b(?:Spend|Use) (?:this|these|it)\b[^.]*\bonly\b[^.]*\./i);
   return {
     id: '', c: c.n, kind: 'add', f: 0, cs, x: { items: r.items.map((i: any) => i.name), st: { 'Falling Star': fs.instr.map((x: any) => x.st) }, has: ['Erőforrást ad'] },
-    q: 'Az ellenfél Falling Starral lő két unitodra (Shipyard Skulker és Recruit). Aktiválod ' + art(c.n) + ' erőforrást adó abilityjét, és a kapott erőforrással Retreattel kézbe veszed a Recruitot. Reagálhat az ellenfél az abilityre?',
-    a: ['1. Az erőforrást adó ability a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért rá nem lehet reagálni (430.2, 337.2).', '2. A Retreat később került a chainre, ezért előbb resolve-ol (340.1): a Recruit a kezedbe kerül.', '3. A Falling Star resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l), '4. A kapott erőforrás csak arra költhető, amire a lap szövege engedi.'].join('\n'),
+    q: 'Az ellenfél Falling Starral lő két unitodra (Shipyard Skulker és Recruit). Válaszként aktiválod ' + art(c.n) + ' erőforrást adó abilityjét. Reagálhat az ellenfél az abilityre?',
+    a: ['1. Nem: az erőforrást adó ability a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért rá nem lehet reagálni (430.2, 337.2).', '2. A Falling Star ezután resolve-ol, utasításonként:', ...lines.map((l: string) => '   ' + l),
+      ...(lim ? ['3. A kapott erőforrást csak a lap korlátozása szerint költheted el: "' + lim[0].trim() + '"'] : [])].join('\n'),
     r: sumRefs(refs),
   };
 }

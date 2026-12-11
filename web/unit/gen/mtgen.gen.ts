@@ -65,7 +65,10 @@ function tgOf(eff: string): string[] | null {
     /* "with N [S] or less" (N < 3): a Recruit (1 Might) a célpont */
     const low = p.maxM != null ? +p.maxM < 3 : /\b[0-2] \[S\] or less\b/i.test(eff);
     const L = low && (k === 'ue' || k === 'uf') ? [k === 'ue' ? 'b7' : 'b6'] : CANDS[k];
-    const i = used[k] || 0; used[k] = i + 1; out.push(L[Math.min(i, L.length - 1)]);
+    const i = used[k] || 0; used[k] = i + 1;
+    /* "any number of" (355.13): the same object cannot be chosen twice, so the probe takes only the distinct candidates (Corrupted Dragon) */
+    if (p.any && i >= L.length) continue;
+    out.push(L[Math.min(i, L.length - 1)]);
   }
   return out;
 }
@@ -193,6 +196,8 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
   const notPerm = o.kind === 'spell' ? XR.spell : o.kind === 'legend' ? XR.legend : o.kind === 'bf' ? XR.bf : null;
   if (ei === 10) { // counter: a chain elemre
     if (t !== 1) return XR.ctrOff;
+    /* "This can't be countered" (Decree of Rage): a counter may choose it, but the prohibition beats it (054.1) */
+    if (c.kind === 'spell' && /\bthis can't be countered\b/i.test(CARD.txt || '')) return N('a lap nem counterelhető: a counter választhatja, de a tiltás erősebb az engedélynél, így nem hat rá, a spell lefut', '054.1');
     if (c.kind === 'spell') { const k = c.tg.some((x) => CTRL[x] === 'B') ? 'Not So Fast' : 'Wind Wall'; return { e: [card(k, 'B', [c.item])] }; }
     if (c.kind === 'play') return c.tg.some((x) => CTRL[x] === 'B') ? U('a Not So Fast counterelhetné (a trigger az ellenfél unitját vagy gearjét választja), de az elemző a play triggert nem tudja a célpontjául adni') : XR.ctrAb;
     return c.tg.some((x) => CTRL[x] === 'B') ? { e: [card('Not So Fast', 'B', [c.item])] } : XR.ctrAb;
@@ -297,6 +302,9 @@ function niceWhy(s0: string): string {
   return cut(s.replace(/[\s.,:]+$/, ''), 160).replace(/\s*\.\.\.$/, '');
 }
 function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string, kind: Ctx['kind'], src: Obj, pre: Step[] = [], death = false): Raw {
+  /* modal spell with [Repeat] (Curtain Call, Rocket Barrage): several executions, each with its own mode and target condition (820.2,
+     820.3, 355.8); the probe runs one fixed target list, so it would test targets that the chosen mode does not allow */
+  if (kind === 'spell' && /\[Repeat\]/.test(CARD.txt || '') && /^\s*[-\u2013\u2014]\s/m.test(CARD.txt || '')) return fallback(eff, kind, src, [], death, 'a [Repeat] miatt több mód is végrehajtódhat, és a módok célpont-feltétele eltér (például battlefielden vagy base-ben álló unit); a próba a választott módokat nem követi, így a próbák nem futnak', true);
   const tg0 = tgOf(eff); const tg = tg0 || [];
   const S = mkS(tg); TGIDS = tg;
   let B: MtBase = { l: lg, ...(BF ? { f: BF } : {}), ...(x.length ? { x } : {}), pre, S };
@@ -586,8 +594,8 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
   const addc = !kw && /\bas an additional cost\b/i.test(line);
   /* csak a saját kijátszására ható sor ("I cost", "I enter ready", "play me"); a más lapokra ható költség- vagy belépés-módosítás
      ("Your spells cost less", "Other units enter ready", "This ability costs less") a boardon érvényes folyamatos hatás (365.1) */
-  const playLine = !kw && (addc || (/\bas you play (?:me|this)\b|\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)
-    && /\bas you play (?:me|this)\b|\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)));
+  const playLine = !kw && (addc || (/\bas you play (?:me|this)\b|\breduce my cost\b|\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)
+    && /\bas you play (?:me|this)\b|\breduce my cost\b|\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i.test(line)));
   const rule = kw ? KW_RULE[kw] || '801' : playLine ? '366.2.a' : '365.1';
   const rows: [number, string, Cell[]][] = [];
   const kwN = kw ? '[' + kw + ']' : 'a folyamatos hatás';
