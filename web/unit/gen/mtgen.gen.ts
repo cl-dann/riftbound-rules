@@ -237,7 +237,7 @@ const fastAt = (c: Ctx, what: string, sp = true, o?: Obj): Cell => {
   if (!(SD_SPELL[what] && sp && sdChain(c))) return what === 'saját geart mozgató' && !sp ? X('saját, nem [Deploy] geart a chainen mozgató lap nincs: az Akshan, Mischievous unit, a Command: Attack csak [Deploy] geart mozgat', '309.1.a, 421.1') : XR.fast(what);
   /* Burn Away chooses a unit with 3 Might or less: a bigger unit only after a Might reduction */
   const m = o ? c.mightOf(o) ?? (o.src && CARD && CARD.m != null ? +CARD.m : null) : null;
-  const how = what === 'végleg banishelő' && m != null && m > 3 ? what + ' spell (Burn Away) csak 3 vagy kisebb Mightú unitot választ, a ' + m + ' Mightú unitot előzetes Might-csökkentés után a chainen is választhatja'
+  const how = what === 'végleg banishelő' && m != null && m > 3 ? what + ' spell (Burn Away) csak 3 vagy kisebb Mightú unitot választ; ennek a unitnak a Mightja ' + m + ', így csak előzetes Might-csökkentés után jöhet a chainen'
     : what + ' spell (' + SD_SPELL[what] + ') a chainen is jöhet';
   if (c.kind === 'trig' && WIN_C.test(CURWHY)) { const x = XR.fast(what);
     return U("showdownban Kai'Sa, Rebel mellett a spellek [Reaction]-t kapnak; nyitott kérdés (flag 2): " + SD_WIN.q + ' 1. értelmezés: ' + SD_WIN.i1 + ', így ' + how + '; ezt a próbát az elemző nem futtatja. 2. értelmezés: ' + SD_WIN.i2 + ', így ' + x.w + ' (' + x.f + ')'); }
