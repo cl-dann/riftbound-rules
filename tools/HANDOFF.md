@@ -145,8 +145,10 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   `web/unit/gen/probe.gen.ts`, bemenet `tools/review/out/gen/in.json`, kimenet ugyanott `out.txt`.
 - Mainen: e50709e (merge, CI zöld, 2026-12-01). Hol tart: 0000-0119 végigolvasva (120 lap, Abandon ... Brittle Steel);
   0120-0159 (próbaköteg, natív Windowson): első kör kész, negyedik (célzott) javítókör kész (2026-12-10), újraellenőrzés következik.
-  0160-0259: első kör kész (2026-12-11), javítókör kész (2026-12-11: minden BLOCKER, a MAJOR-ok a D4, D10, D11 "Ha nem döntesz"
-  oszlopa szerint), újraellenőrzés következik.
+  0160-0259: első kör kész (2026-12-11), javítókör (2026-12-11): minden BLOCKER javítva; a MAJOR-ok közül 22 javítva (a D4, D10,
+  D11 lapok a "Ha nem döntesz" oszlop szerint), 2 csak részben: a Decree-ciklus domain-feltételes célpontja (06 L4/07 L5: "nem
+  számolt", a 0212 célpont-sorai hiányoznak) és a trigger-költség cellaszövege (11 L3: a költség az Ignored utasításban, 0254
+  forgatókönyv). A review MAJOR-ja (Ravenborn Tome howto, Bonus Damage) javítva. Nyitott MAJOR van: újraellenőrzés vagy döntés kell.
 - Hibák mintánként és javításuk (2026-12-01):
   1. Táblázat, homályos "hat" összegzés ("lefut, más eredménnyel", "részben Ignored", "részben lefut", "lefut, más állapottal",
      belső kulcsok "zone", "loc", "dmg"): JAVÍTVA a generátorban (`mtgen.gen.ts` `summ`, `cmp`, `textDiff`, `stateDiff`): a cella
