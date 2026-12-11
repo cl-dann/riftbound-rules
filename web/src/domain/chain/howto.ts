@@ -61,6 +61,15 @@ const tgChoose = (t: string) => /^(?:then,? )?(?:you may )?choose\b/i.test(t.tri
   && !/\b(?:and|then) (?:reveal|draw|deal|look|move|give|stun|kill|ready|exhaust|play|return|banish|recall|buff|heal)\b/i.test(t)
   && (/\bchoose an? (?:opponent|player)\b/i.test(t) || phrasesTxt(t).length > 0);
 const RX_CHOOSE = /^(?:then,?\s*)?do this:\s*choose\b[^.]*\bat its destination\b/i;
+/** Bonus Damage is a property of a Deal action, no own damage (713, 715.4). "This deals 1 Bonus Damage for each ..." (Consuming Curse,
+    Dancing Grenade) raises the card's own Deal; "The next spell you play this turn deals 1 Bonus Damage" (Ravenborn Tome) creates a
+    Delayed Passive Ability for the next spell (391.4, 392 EX, 393); a static "Your spells ..." line is not an instruction */
+function bonusStep(t: string): HowStep | null {
+  if (!/\bBonus Damage\b/.test(t) || /^(?:your|abilities of|spells and abilities)\b/i.test(t.trim())) return null;
+  if (/\bthis (?:spell )?deals\b/i.test(t) && !/\bnext\b/i.test(t)) return { t: 'Bonus Damage: ' + qe(t) + ' Ez nem külön damage, hanem a lap "Deal" utasításának sebzését növeli; ha az nem oszt damage-et, ez sem érvényesül.', r: '713, 715.1, 715.4' };
+  if (/\bnext spell\b/i.test(t)) return { t: 'Késleltetett passive ability (Bonus Damage): ' + qe(t) + ' A resolve-kor jön létre, és csak a következő kijátszott spelledre érvényes, a lap szerinti időablakban; a forrás gear sorsától független. Nem külön damage: annak a spellnek a "Deal" utasításait növeli, és ha az a spell nem oszt damage-et, nem érvényesül.', r: '391.4, 392, 393, 713, 715.4' };
+  return { t: 'Bonus Damage: ' + qe(t) + ' Nem külön damage: a megnevezett spell vagy ability "Deal" utasításainak sebzését növeli; ha azok nem osztanak damage-et, nem érvényesül.', r: '713, 715.4' };
+}
 function instrSteps(e: string, trig = false): HowStep[] {
   /* "you may pay [1] and exhaust this to draw 1" (Spirit Wheel): the cost is the whole part before "to" of the first sentence (383.3.b) */
   const s1 = /^([^.]*?)(\.\s*|$)([\s\S]*)$/.exec(e.trim()); const cs = trig && s1 && /^you may /i.test(s1[1]) ? COST_TO.exec(s1[1]) : null;
@@ -84,8 +93,7 @@ function instrSteps(e: string, trig = false): HowStep[] {
     /* "do this: Give a friendly unit ..." (Forgotten Relic, Ivern, Nurturer, LeBlanc, Deceiver): the choice belongs to the reflexive trigger (355.5.b, 388) */
     const rxb = /\bdo this:\s*(.+)$/i.exec(t); const rxt = rxb ? targetsHu(rxb[1]) : null;
     const rxs: HowStep[] = rxt ? [{ t: 'Reflexív trigger ("do this"): a célpontot (' + rxt + ') a trigger finalizálásakor, az előző utasítások utáni helyzetből választod, nem a lap vagy a fő trigger célpontjaival együtt. Ha nincs legális választás, a trigger választás nélkül lekerül a chainről.', r: '388, 355.5.b, 403.4' }] : [];
-    /* "This deals 1 Bonus Damage for each ..." (Consuming Curse, Dancing Grenade): a property of the Deal action before it, no own damage (713, 715.1, 715.4) */
-    if (/\bBonus Damage\b/.test(t) && !/^(?:your|abilities of|spells and abilities)\b/i.test(t.trim())) return [{ t: 'Bonus Damage: ' + qe(t) + ' Ez nem külön damage, hanem a lap "Deal" utasításának sebzését növeli; ha az nem oszt damage-et, ez sem érvényesül.', r: '713, 715.1, 715.4' }];
+    const bd = bonusStep(t); if (bd) return [bd];
     return [{ t: a[0] + ': ' + qe(t), r: k === 'deck' ? deckRule(t) : a[1] }, ...rxs];
   });
 }
