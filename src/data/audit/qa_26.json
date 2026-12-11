@@ -1,0 +1,136 @@
+{
+ "qa": {
+  "Call to Battle": [
+   [
+    "Melyik unitot hova mozgathatom?",
+    "Egy saját unitot egy általad kontrollált battlefieldre, ami nem a mostani helye. Ha nincs ilyen battlefield, a spell nem játszható ki, mert a célhelyet a kijátszáskor kell választani.",
+    "355.10,355.4,355.4.a,355.8"
+   ],
+   [
+    "Ki választja az ellenfél unitját, és ki lesz az attacker?",
+    "Az ellenfél, resolve-kor, ezért nem target. Az ő unitja érkezik hozzád, így ő az attacker, te a defender.",
+    "355.10.e,355.18,190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Mi van, ha a saját unitom illegális target lesz a resolve előtt?",
+    "Mindkét mozgatás elmarad: az ellenfél mozgatása a \"same battlefield\" miatt az elsőhöz kapcsolt utasítás, és vele együtt Ignored.",
+    "359.3.e.14,359.3.e.14.a"
+   ],
+   [
+    "Mikor játszható ki?",
+    "Csak a saját körödben, showdownon kívül.",
+    "155"
+   ]
+  ],
+  "Card Sharp": [
+   [
+    "Mikor dől el, hogy kérek-e Goldot?",
+    "Nincs hivatalos döntés. 1. értelmezés: a chainre tételkor (finalizáláskor) dől el, mert a \"you and each opponent may\" az effect eleji \"you may\"-nek számít (383.3.a). Eredmény: mindenki a resolve előtt dönt. 2. értelmezés: a resolve-kor, mert az opponent is dönt, a 383.3.a pedig csak a forrás controllerét nevezi. Eredmény: mindenki a resolve-kor dönt, és látja az előtte döntők választását.",
+    "383.3.a"
+   ],
+   [
+    "Mennyi Goldot kap az ellenfél, és kié a token?",
+    "Ő játssza ki és kontrollálja a tokent (182), az ownere viszont a Card Sharp controllere, vagyis te (183). 1v1-ben a legjobb eset neked 2 Gold, neki 1.",
+    "182,183"
+   ],
+   [
+    "Használható a Gold azonnal?",
+    "Nem, exhausted lép be, a saját Exhaust costú abilityje abban a körben nem használható.",
+    "187.5,184.1"
+   ]
+  ],
+  "Cataclysm": [
+   [
+    "Mikor játszható, és mi kell hozzá?",
+    "Saját körödben, showdownon kívül. Kell egy saját unit, mert az target, és egy occupied enemy battlefield, mert a Move célhelyét kijátszáskor kell választani; ha nincs ilyen battlefield, a spell nem játszható ki.",
+    "155,355.10,355.4,355.4.a,355.8"
+   ],
+   [
+    "Válaszolhat az ellenfél spellel?",
+    "Igen, amíg a Cataclysm a chainen van, még kijátszhat Reaction spellt. A tiltás a resolve-tól él, combatban is.",
+    "359.3.c,154"
+   ],
+   [
+    "Mi van, ha a unitom illegális target lesz?",
+    "Csak a Move ignorálódik, a spell tiltás ettől még életbe lép.",
+    "359.3.e.5"
+   ],
+   [
+    "Tiltja unit, gear vagy ability használatát is?",
+    "Nem, csak spellt nem játszhatnak ki.",
+    "154"
+   ]
+  ],
+  "Cataclysmic Duel": [
+   [
+    "Ki mit tarthat meg, és számít a hely?",
+    "Minden játékos egy saját unitot választ, minden más unit meghal, bárhol áll. A gearek megmaradnak.",
+    "355.10.e,355.5.a"
+   ],
+   [
+    "Védi a Deflect a unitomat?",
+    "Nincs target, ezért a Deflect és a can't be chosen nem számít.",
+    "355.10.e,355.18"
+   ],
+   [
+    "Mi lesz a megölt unitok Equipmentjével?",
+    "Leválik és a helyén marad, battlefieldről a következő cleanupban a base-be recallolódik. A Deathknellek chainre kerülnek.",
+    "719.5,436.4.a,429.1.a.1.b"
+   ],
+   [
+    "Ki választ előbb?",
+    "A Turn Player, utána a többi játékos a Turn Order szerint; a választások nem lehetnek egyszerre. Az ellenfél a te választásod ismeretében dönt.",
+    "303.2,303.2.a,355.18"
+   ]
+  ],
+  "Shadow Dash": [
+   [
+    "Hová mozgathatom az enemy unitot?",
+    "Olyan battlefieldre, ahol van unitod, és nem a unit jelenlegi helyére. A célt kijátszáskor választod.",
+    "355.10,355.4"
+   ],
+   [
+    "Mikor jár a +1 Might?",
+    "Ha a Move végrehajtódik, és a resolve-kor pontosan két unitod van ott. Ha a Move Ignored, a +1 sem jár, mert a \"there\" a Move-hoz kapcsolt utasítás.",
+    "359.3.f.2,359.3.e.14,359.3.e.14.a"
+   ],
+   [
+    "Mi történik, ha a battlefieldet én kontrollálom?",
+    "Az odamozgatott enemy unit Contested-dé teszi, combatban az ő controllere az attacker, a te unitjaid defenderek, a Shieldjük él.",
+    "190.3.a.1,466.2.c.1"
+   ],
+   [
+    "Hogyan működik a Flow?",
+    "A trashből 5 Energy és 2 bármilyen domainű Power áron játszható újra, utána banisholódik. Az időzítés nem változik.",
+    "829.1.b,829.1.c.1,829.1.b.2"
+   ]
+  ],
+  "Rift Herald": [
+   [
+    "Mely mozgásokra triggerel a look?",
+    "Minden battlefieldre irányuló Move-ra. Base-be mozgásra, Recallra és battlefieldre kijátszásra nem.",
+    "421.1,458.1"
+   ],
+   [
+    "Mit fizetek a Deathknell kijátszásnál?",
+    "A Power costot ki kell fizetni, csak az Energy cost nulla. A unitot kötelezően a base-edbe kell játszani.",
+    "356.1.b.2,355.17"
+   ],
+   [
+    "Mi van, ha nem fizetem ki a Power costot?",
+    "A kijátszás visszavonódik, a unit a kezedben marad.",
+    "445.2.a"
+   ],
+   [
+    "Mikor választom ki a unitot a Deathknellnél?",
+    "Resolve-kor, a kézben lévő unit nem target. Ha nincs unit a kezedben, nem történik semmi.",
+    "355.10.a,420.3.c"
+   ],
+   [
+    "Kijátszható a unit, ha nincs [Reaction] keywordje? (A Deathknell resolve-ol, a chain ekkor nem üres.)",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a unit a Deathknell resolve-jakor kijátszható. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a kijátszás a resolve közben történik, amikor a chain nem üres (Closed State), ezért [Reaction] nélküli unit nem játszható ki (309.1.a, 358.4), és a kezedben marad.",
+    "420.3.a,420.3.b,358.4,309.1.a"
+   ]
+  ]
+ }
+}
