@@ -1,0 +1,304 @@
+{
+ "fixes": {
+  "Cursed Sarcophagus": {
+   "short": "Kijátszáskor a trashedben lévő összes unitot banisheli. Utána a gear exhaustolásával egy ilyen unitot újra kijátszhatsz, a teljes árát kifizetve; hogy egy [Reaction] nélküli unit az ability resolve-ja közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). Az ability csak a saját Main Phase-edben, showdownon kívül; újra akkor, ha a gear ismét ready. Csak az ezzel a példánnyal banishelt unitok jönnek vissza, és ha a gear elhagyja a boardot, azok ott ragadnak.",
+   "notes": [
+    [
+     "383.4.a.2,355.10.d",
+     0,
+     "A play effect a gear boardra érkezése után kerül chain-re. Az \"all units\" nem target, a resolve-kor a trashedben lévő összes unit banishelődik."
+    ],
+    [
+     "428.3,428.3.a",
+     0,
+     "Csak az ezzel a példánnyal banishelt unitok játszhatók ki. Egy másik Cursed Sarcophagus vagy más effect által banishelt unit nem."
+    ],
+    [
+     "124",
+     1,
+     "Ha a Sarcophagus elhagyja a boardot és visszatér, új objektumnak számít. A korábban banishelt unitok a Banishmentben ragadnak."
+    ],
+    [
+     "355.10.a,108.6.e,403.3",
+     1,
+     "A Banishment Public zóna, ezért a kijátszandó unit target, az aktiváláskor választod. Ha nincs ezzel banishelt unit, az ability nem aktiválható."
+    ],
+    [
+     "420.3.b",
+     1,
+     "A unitot az ability resolve-ja közben játszod ki, a teljes costját kifizetve, ha a kijátszás megengedett (nyitott kérdés, lent). A helyválasztás a szokásos: base vagy általad kontrollált battlefield."
+    ],
+    [
+     "151.2",
+     0,
+     "Csak a saját Main Phase-edben, showdownon kívül aktiválható. Az exhaust a cost, ezért csak ready állapotban használható; ha egy hatás readyzi, ugyanabban a körben újra aktiválható."
+    ],
+    [
+     "383.4.a.2",
+     1,
+     "Csak a kijátszáskor a trashben lévő unitok banishelődnek. A később meghaló unitok a trashben maradnak."
+    ],
+    [
+     "420.3.a,420.3.b,358.4,309.1.a",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli unit? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a banishelt unit kijátszható. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: az ability a chainen van, amikor a kijátszás történne (Closed State), ezért [Reaction] nélküli unit nem játszható ki (309.1.a, 358.4), az ability nem csinál semmit, és a unit a Banishmentben marad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  },
+  "Dazzling Aurora": {
+   "short": "A köröd végén felfeded a Main Deck felső lapjait, amíg unit nem jön, azt banisheled, majd a Banishmentből ingyen kijátszod; hogy egy [Reaction] nélküli unit a trigger resolve-ja közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). Nem te választasz, az első felfedett unit jön, a többi lap a deck aljára kerül. Ha nincs unit a deckben, nem történik kijátszás.",
+   "notes": [
+    [
+     "317.1.a",
+     0,
+     "A trigger a saját köröd Ending Stepjében fut le, és kötelező, nincs \"may\"."
+    ],
+    [
+     "355.10.a",
+     0,
+     "A deck nem Public zóna, itt nincs target. Az első felfedett unit jön, nem te választasz."
+    ],
+    [
+     "432.1.c,432.1.c.1",
+     0,
+     "Ha nincs unit a deckben, az egész decket felfeded Burn Out nélkül, a banish és a kijátszás negálódik."
+    ],
+    [
+     "432.1.c,432.1.c.1",
+     2,
+     "Nyitott kérdés: ha a felfedett lapok között nincs unit, a \"recycle the rest\" is negálódik-e? Burn Out egyik esetben sincs (432.1.c, 432.1.c.1). 1. értelmezés: a 432.1.c.1 szerint minden további instruction negálódik. Eredmény: a felfedett lapok a helyükön maradnak. 2. értelmezés: a recycle nem a hiányzó unitra vonatkozó instruction, ezért végrehajtódik. Eredmény: a lapok véletlen sorrendben a deck aljára kerülnek. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ],
+    [
+     "417.5",
+     0,
+     "A felfedett nem unit lapok véletlen sorrendben a deck aljára kerülnek."
+    ],
+    [
+     "356.1.b.1,356.1.b.3",
+     0,
+     "\"Ignoring its cost\": az Energy és a Power cost is nulla. Optional additional cost (például Accelerate) kifizethető."
+    ],
+    [
+     "428.1,420.4.a",
+     1,
+     "Errata: a unit előbb banishelődik, és a Banishmentből játszod ki. Ha a kijátszás meghiúsul, a unit a Banishmentben marad, nem megy vissza a deck aljára. Nem kézből érkezik."
+    ],
+    [
+     "355.2.a",
+     0,
+     "Ha a kijátszás megtörténik (nyitott kérdés, lent), a unit a base-edbe vagy egy általad kontrollált battlefieldre kerül, exhausted."
+    ],
+    [
+     "420.3.a,420.3.b,358.4,309.1.a",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli unit? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a felfedett unit kijátszható. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a trigger a chainen van, amikor a kijátszás történne (Closed State), ezért [Reaction] nélküli unit nem játszható ki (309.1.a, 358.4), és a unit a Banishmentben marad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  },
+  "Death from Below": {
+   "short": "Megöl egy battlefielden álló unitot. Ha annak 3 vagy kevesebb Mightja volt, a lapot 1 bármilyen Powerért újra kijátszhatod a trashből, akár többször egymás után, ha mindig kis unitot ölsz; hogy ez a reflexív trigger resolve-ja közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). Az ellenfél az újrajátszási lehetőségre is reagálhat. Csak a saját körödben, showdownon kívül játszható ki.",
+   "notes": [
+    [
+     "355.9.b",
+     0,
+     "A unit target és battlefielden kell lennie. Kijátszáskor nincs Might korlát, bármelyik játékos unitja választható."
+    ],
+    [
+     "388.1,388.4",
+     0,
+     "A \"do this:\" Reflexive Trigger a resolve közben kerül a chainre, és a \"you may\" miatt a finalizálásakor döntöd el, élsz-e vele."
+    ],
+    [
+     "359.3.e.14.a",
+     0,
+     "Ha a unit a resolve előtt base-be kerül vagy elhagyja a boardot, a kill ignorálódik, és az újrajátszás trigger sem jön létre."
+    ],
+    [
+     "356.1.a,355.8",
+     0,
+     "A trashből [A]-ért megy ki, ez a base cost helyére lép. Új érvényes target kell hozzá. Az 1. értelmezés szerint (lent) amíg 3 vagy kevesebb Mightú unitot öl, újra és újra kijátszható."
+    ],
+    [
+     "388.1,389.1",
+     1,
+     "Errata: a \"do this:\" miatt az újrajátszás külön chain item, amire az opponent reagálhat. A gyakorlati hatás ugyanaz maradt."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ],
+    [
+     "103.3.d,103.3.d.1,103.3.d.2",
+     0,
+     "Signature lap: a deckben összesen legfeljebb 3 Signature kártya lehet, és mindnek a legend Champion tagjét (Pyke) kell viselnie."
+    ],
+    [
+     "420.3.a,420.3.b,358.4,309.1.a",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli spell? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a lap a reflexív trigger resolve-jakor a trashből kijátszható. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a reflexív trigger a chainen van, amikor a kijátszás történne (388.4, Closed State), a lapnak nincs [Reaction]-je, ezért nem játszható ki (309.1.a, 358.4), és a trashben marad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  },
+  "Dockside Lock-Up": {
+   "short": "Csak battlefieldre játszható ki, és kijátszáskor kötelezően banishel egy ottani unitot, bárkiét, akár a sajátodat is. Ha később tartod a helyet, feláldozhatod, és a banishelt lapot ingyen kijátszod a saját oldaladra; hogy egy [Reaction] nélküli lap a hold trigger resolve-ja közben ténylegesen kijátszható-e, arra nincs hivatalos döntés (nyitott kérdés, lent). Ha előbb az ellenfél tartja, a lap végleg eltűnik.",
+   "notes": [
+    [
+     "830.1.b.1,355.10,355.9.b",
+     0,
+     "Deploy: bármelyik battlefieldre kijátszható. A play effect targetje egy itt lévő unit, bárkié lehet."
+    ],
+    [
+     "355.8",
+     1,
+     "A banish kötelező. Ha itt csak saját unitod áll, azt kell választanod. Ha nincs itt unit, a trigger chainre kerülve rögtön le is kerül róla (403.4), így nem fut le."
+    ],
+    [
+     "428.2.a,719.5",
+     0,
+     "A banish nem kill: a Deathknell nem fut le, a unitról az Equipment leválik és a boardon marad."
+    ],
+    [
+     "383.3.b,191.2,356.1.b.1",
+     1,
+     "Hold esetén a \"kill this\" a trigger base costja, és te játszod ki a banishelt lapot ingyen, ha a kijátszás megengedett (nyitott kérdés, lent). Enemy unit lapja így a te kontrollod alá kerül, a base-edbe vagy egy battlefieldedre."
+    ],
+    [
+     "186.1",
+     0,
+     "A token a Banishmentben megszűnik, nincs mit kijátszani. Tokent banishelni ettől még jó removal."
+    ],
+    [
+     "830.1.b,428.3",
+     1,
+     "Ha előbb az opponent holdol itt, a Deploy megöli a geart, és a banishelt lap végleg a Banishmentben marad. Ugyanez történik, ha a geart spellel megölik."
+    ],
+    [
+     "405.2,383.3.b",
+     0,
+     "A hold trigger \"kill this\" részét nem kötelező kifizetni: a 405.2 szerint a triggered ability costját a játékos megtagadhatja, ekkor a trigger lekerül a chainről, a gear a helyén marad. Ha nincs kijátszható banishelt lap (token volt, vagy a play effect mistargetelt), így nem kell feláldoznod."
+    ],
+    [
+     "420.3.a,420.3.b,358.4,309.1.a",
+     2,
+     "Nyitott kérdés: hatásból (resolve közben) kijátszott lapnál számít-e a lap saját időzítési megkötése, például egy [Reaction] nélküli lap? 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a banishelt lap kijátszható. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi. Eredmény: a hold trigger a chainen van, amikor a kijátszás történne (Closed State), ezért [Reaction] nélküli lap nem játszható ki (309.1.a, 358.4), a gear már meghalt a cost miatt, és a banishelt lap a Banishmentben marad. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ]
+   ]
+  },
+  "Counter Strike": {
+   "short": "Egy unitot erre a körre megvéd a következő teljes sebzéstől, bármekkora is az, majd húzol egy lapot. Bármikor kijátszható, válaszként is. Combatban az ellenfélnek ettől még rá is ki kell osztania a sebzést, nem hagyhatja ki.",
+   "notes": [
+    [
+     "355.10.c",
+     0,
+     "A \"Choose a unit\" nem része a replacement effectnek, ezért a unit target. Bármelyik unit választható, enemy is."
+    ],
+    [
+     "438.7,438.4",
+     1,
+     "A következő damage eseményt teljes egészében megelőzi, az értékétől függetlenül, utána az effect elhasználódik. Az így megelőzött damage nem számít dealeltnek, \"when I take damage\" trigger nem fut le rá."
+    ],
+    [
+     "467.2.c.10",
+     0,
+     "A szabályzat név szerint ezt a lapot hozza példának: a unit továbbra is kaphat damage-et, ezért combatban nem mentesül a kötelező lethal damage kiosztás alól, az opponent nem ugorhatja át."
+    ],
+    [
+     "438.5.a,467.2.c.3,467.2.c.4,467.2.c.10,142.4.b",
+     2,
+     "Nyitott kérdés: mennyi damage kell lethalnak az így védett unitra, ha a Prevent értéke nem szám? 1. értelmezés: a teljes Prevent miatt végtelen damage kell lethalnak (a 438.5.a analógiájára). Eredmény: a unit nem mentesül a kötelező kiosztás alól (467.2.c.10 EX); ha a kiosztó erre a unitra oszt damage-et, a 467.2.c.3 szerint más unit csak a lethal után kaphatna, az pedig sosem telik be, így minden további damage is erre a unitra megy, és a Prevent az egészet elnyeli. 2. értelmezés: a Prevent nem számít a lethalba, a lethal az aktuális Might (142.4.b). Eredmény: a unitra az aktuális Mightjának megfelelő damage-et kell osztani, többet nem, ha van még unit (467.2.c.3, 467.2.c.4); ezt a Prevent elnyeli, a maradék a többi unitra megy."
+    ],
+    [
+     "359.3.e.5",
+     0,
+     "A Draw 1 akkor is megtörténik, ha a unit a resolve előtt illegális target lett."
+    ],
+    [
+     "103.3.d,103.3.d.1,103.3.d.2",
+     0,
+     "Signature lap (Jax), legfeljebb 3 Signature lehet a deckben, mind a legend Champion tagjével."
+    ]
+   ]
+  },
+  "Dancing Grenade": {
+   "short": "2 sebzést ad egy unitra. A sebzett unit controllere 1 bármilyen Powerért újra kijátszhatja; hogy a körön belüli sebzés ilyenkor 1-gyel nő-e (2, 3, 4), nem tisztázott, ezt judge dönti el. Ha a saját unitodra dobod, te magad játszhatod újra. Kézből csak a saját körödben, showdownon kívül játszható ki.",
+   "notes": [
+    [
+     "355.10,355.10.d",
+     0,
+     "A unit target, a controllere nem. Bármelyik unit választható, base-ben is."
+    ],
+    [
+     "359.3.e.14.a",
+     0,
+     "Linked instructions: ha a unit illegális targetté válik, a sebzés ignorálódik, és a controllere sem játszhatja újra a spellt."
+    ],
+    [
+     "356.1.a",
+     0,
+     "A \"for [A]\" a base costot cseréli le: 2 Energy és 1 Fury Power helyett egy bármilyen domainű Power."
+    ],
+    [
+     "156,191.3.a",
+     1,
+     "Aki újrajátssza, az lesz a spell controllere, ő választ új targetet. Saját unitodat célozva te magad játszhatod újra."
+    ],
+    [
+     "714,715.1",
+     1,
+     "A Bonus Damage összeadódik és a 2-es sebzéshez járul. Hogy a számláló az újrakijátszott példányon tovább él-e, nyitott kérdés (lent): az 1. értelmezés szerint második kijátszáskor 3, harmadikra 4, a 2. szerint minden kijátszás 2-t sebez."
+    ],
+    [
+     "420.3",
+     2,
+     "Nyitott kérdés: hogyan játszható újra egy éppen resolve-oló spell, és a számláló a példányt vagy a nevet követi? 1. értelmezés: a számláló a példányt követi, minden újrakijátszás ugyanannak a spellnek a folytatása. Eredmény: a Bonus Damage halmozódik. 2. értelmezés: minden újrakijátszás új objektum, a számláló újraindul. Eredmény: nincs halmozódó Bonus Damage. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ]
+   ]
+  },
+  "Demacian Standard": {
+   "short": "Deploy: csak battlefieldre játszható ki, és meghal, ha egy ellenfél ott holdol. Amikor egy vagy több saját unitod ott támad, egyikük +2 Mightot kap erre a körre. Amikor ott holdolsz, visszaveheted a tulajdonosa kezébe.",
+   "notes": [
+    [
+     "103.3.d,103.3.d.1,103.3.d.2,103.2.b.4",
+     0,
+     "Signature lap: a deckben összesen legfeljebb 3 Signature kártya lehet, és mindnek a legend Champion tagjét (Jarvan IV) kell viselnie. Két domainű, ezért csak olyan legend mellé fér, amelynek mindkét domainje megvan."
+    ],
+    [
+     "830.1.b.1,830.1.b",
+     0,
+     "Deploy: bármelyik battlefieldre kijátszható, olyanra is, amit éppen támadni készülsz. Ha egy opponent holdol itt, meghal."
+    ],
+    [
+     "383.4.e,383.4.e.2.a",
+     1,
+     "Az attack trigger akkor fut, amikor a unitjaid itt megkapják az Attacker designationt. Az együtt támadó unitokra egyszer triggerel, nem unitonként, akárhány unit támad."
+    ],
+    [
+     "355.10,359.3.e.2,124.1",
+     1,
+     "A +2 Mightot kapó unitot a trigger chainre kerülésekor választod a támadók közül, és target. Ha a resolve előtt elhagyja a boardot, a +2 elmarad (359.3.e.2); ha a base-be lép, nyitott kérdés (lent). A resolve után a +2 a kör végéig megmarad, a base-be lépés sem szünteti meg (124.1)."
+    ],
+    [
+     "359.3.e.2,355.10.c",
+     2,
+     "Nyitott kérdés: illegális lesz-e a választott támadó, ha a resolve előtt a base-be lép (a boardon marad)? 1. értelmezés: a \"here\" a célpont feltétele, a +2 Ignored (359.3.e.2). 2. értelmezés: a \"here\" a trigger feltétele (355.10.c), a unit legális célpont marad, a +2 jár. Versenyen a head judge dönt, és a döntése végleges (Tournament Rules 204.4.f, 413.4). Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound.com errata- és szabálycikkeiben jelenhet meg."
+    ],
+    [
+     "383.3.a,383.4.d.2.b",
+     0,
+     "A hold trigger \"you may\"-jel kezdődik: a finalizáláskor döntesz. Ha visszaveszed, újra kijátszhatod egy másik battlefieldre."
+    ],
+    [
+     "056.2",
+     0,
+     "A gear mindig a tulajdonosa kezébe megy vissza."
+    ]
+   ]
+  }
+ }
+}
