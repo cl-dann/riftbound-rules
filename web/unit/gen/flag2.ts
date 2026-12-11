@@ -23,6 +23,8 @@ export const FLAG2: Record<string, Flag2> = {
     i1: 'nem (420.3.a): a felfedett unit kijátszható.', i2: 'igen (420.3.b, 358.4): a trigger a chainen van, [Reaction] nélküli unit nem játszható ki, és a Banishmentben marad.' },
   'Death from Below': { re: /\bplay this from your trash\b/i, exec: true, q: 'hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés (420.3).',
     i1: 'nem (420.3.a): a lap a reflexív trigger resolve-jakor a trashből kijátszható.', i2: 'igen (420.3.b, 358.4): a reflexív trigger a chainen van, a [Reaction] nélküli lap nem játszható ki, és a trashben marad.' },
+  'Dancing Grenade': { re: /\bplay this spell again\b/i, exec: true, q: 'hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés (420.3).',
+    i1: 'nem (420.3.a): a spell a saját resolve-ja közben újra kijátszható.', i2: 'igen (420.3.b, 358.4): a resolve közben a chain nem üres, a [Reaction] nélküli spell nem játszható ki újra, és a trashbe kerül.' },
   'Dockside Lock-Up': { re: /\bplay the banished card\b/i, exec: true, q: 'hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés (420.3).',
     i1: 'nem (420.3.a): a banishelt lap kijátszható.', i2: 'igen (420.3.b, 358.4): a hold trigger a chainen van, [Reaction] nélküli lap nem játszható ki, és a Banishmentben marad.' },
 };

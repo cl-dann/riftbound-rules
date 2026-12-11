@@ -17,6 +17,7 @@ import { SCENARIOS } from '../../src/domain/chain/scenarios';
 import { art, Art } from '../../src/domain/chain/engine/labels';
 import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
 import { FLAG2, flag2Text } from './flag2';
+import { TRIG_COST, trigCostNote, TRIG_COST_REFS } from './trigcost';
 import { srcModes, srcModesStep } from './modes';
 
 type Cs = any; type Card = any;
@@ -68,7 +69,15 @@ type Sc = { id: string; c: string; kind: string; q: string; a: string; r: string
 /** Az X elem utasításainak sorsa, magyarázattal (az elemző állapota és szabályszáma). */
 function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | '' = ''): string[] {
   return item.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less|more|reduced|increased)\b/i.test(x.t) && !/^Use only\b/i.test(x.t)).map((x: any) => {
-    const t = q(x.t.length > 90 ? x.t.slice(0, 87).replace(/\s+\S*$/, '') + '...' : x.t);
+    /* a triggered ability's cost (383.3.b) is no instruction of the effect: the quote leaves it out, and when the effect does not
+       happen the step says that the paid cost is not given back */
+    const tc = / triggere$/.test(String(item.name)) ? TRIG_COST.exec(String(x.t).trim()) : null;
+    const tx = tc ? String(x.t).trim().slice(tc[0].length) : x.t;
+    if (tc && x.st !== 'executed') TRIG_COST_REFS.forEach((v) => refs.add(v));
+    const cn = tc && x.st !== 'executed' ? ' ' + trigCostNote(tc[1]).replace(/^a/, 'A') + ' (' + TRIG_COST_REFS.join(', ') + ').' : '';
+    return line(x, q(tx.length > 90 ? tx.slice(0, 87).replace(/\s+\S*$/, '') + '...' : tx)) + cn;
+  });
+  function line(x: any, t: string): string {
     const ref = x.ref || '';
     ref.split(/,\s*/).filter(Boolean).forEach((v: string) => refs.add(v));
     /* open rule question (flag 2): the step shows both readings instead of a result */
@@ -92,7 +101,7 @@ function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | ''
     if (x.st === 'negated' && /403\.4/.test(ref)) return t + ': a reflexív trigger választásához nincs legális lehetőség, ezért a trigger választás nélkül lekerül a chainről (' + ref + '; ez nem counter).';
     if (x.st === 'negated') return t + ': Negated, mert nem célpont miatt nem hajtható végre (például a forrás már ready, vagy nincs mire hatnia) (' + (ref || '359.3.e.6') + ').';
     return t + ': nem hajtódik végre, mert a feltétele nem teljesül' + (ref ? ' (' + ref + ')' : '') + '.';
-  });
+  }
 }
 const sumRefs = (refs: Set<string>) => [...refs].filter((r) => /^\d{3}(\.\w+)*$/.test(r)).join(', ');
 function flag2(r: any): string | null {
@@ -338,7 +347,7 @@ const TEXT: Record<string, { q: string; a: string; r: string; f: number; why: st
     a: '1. A Gust előbb resolve-ol (340.1), a unit a kezedbe kerül.\n2. "It deals damage equal to its Might to an enemy unit": Ignored, mert a forrásként választott unit már nem legális célpont, a Mightja null (359.3.e.6, 359.3.e.12).\n3. "Then detach an Equipment from it": Ignored, mert a hozzá kapcsolt korábbi utasítás Ignored lett (359.3.e.14.a).' },
   'Vi, Piltover Enforcer': { f: 2, r: '467.2.c.4, 467.2.c.5', why: 'az "excess damage" feltételt az elemző nem dönti el, a Core Rules nem definiálja',
     q: 'Combatban 4 damage-et osztasz egy 3 Mightú enemy unitra, amelyen már 2 damage van, és conquerelsz. Triggerel Vi legendje?',
-    a: 'Nyitott kérdés: mennyi az "excess damage".\n1. értelmezés: a lethalhoz szükséges damage fölötti rész. A unitnak 1 kellett, így 3 a többlet. Eredmény: Vi triggerel, és readyzhetsz egy unitot.\n2. értelmezés: a Might fölötti rész. 4 - 3 = 1. Eredmény: nem triggerel.\nVersenyen a head judge dönt, a Tournament Rules szerint az ő döntése végleges.' },
+    a: 'Nyitott kérdés: mennyi az "excess damage".\n1. értelmezés: a lethalhoz szükséges damage fölötti rész. A unitnak 1 kellett, így 3 a többlet. Eredmény: Vi triggerel, és readyzhetsz egy unitot.\n2. értelmezés: a Might fölötti rész. 4 - 3 = 1. Eredmény: nem triggerel.' },
   'Akali, Silent': { f: 0, r: '355.9.b', why: 'a választhatósági tiltást az alap-pályás helyzet nem modellezi',
     q: 'Az ellenfél a Vengeance lappal választaná Akalit, amikor nincs combatban. Megteheti?',
     a: '1. Nem: Akali, Silent nem választható enemy spellel vagy abilityvel, amíg nincs combatban, ezért nem érvényes célpont (355.9.b).\n2. Combat közben már választható, így a Vengeance csak ekkor célozhatja.' },

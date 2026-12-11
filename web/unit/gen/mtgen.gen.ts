@@ -18,6 +18,7 @@ import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
 import { mtSpec, mtChunkOf, MT_CHUNKS, MT_EFF, MT_PROBE } from '../../src/domain/chain/mtTable';
 import type { MtKind, MtBase } from '../../src/domain/chain/mtTable';
 import { FLAG2, flag2Text } from './flag2';
+import { TRIG_COST, trigCostNote, TRIG_COST_REFS } from './trigcost';
 import { srcModes, srcModesCell } from './modes';
 
 type Card = any; type Step = any; type R = any;
@@ -54,8 +55,10 @@ function destExt(eff: string): DestExt | null {
 let XLAB: Record<string, string> = {};
 
 const CANDS: Record<string, string[]> = { uf: ['b0', 'b6'], ue: ['b1', 'b7'], ub: ['b4'], gf: ['b2'], ge: ['b3'], bf: ['F0'], sp: ['s0'] };
+/** per target of the last tgOf call: the number of such targets is open ("up to N", "any number of", 355.13) */
+let TGOPT: boolean[] = [];
 function tgOf(eff: string): string[] | null {
-  const ps = phrasesTxt(eff.replace(/\buntil\b[^.]*/gi, '')) as any[]; const out: string[] = []; const used: Record<string, number> = {}; let split = false;
+  const ps = phrasesTxt(eff.replace(/\buntil\b[^.]*/gi, '')) as any[]; const out: string[] = []; TGOPT = []; const used: Record<string, number> = {}; let split = false;
   for (const p of ps) {
     if (p.split) { if (split) continue; split = true; }
     /* "an Equipment with the same controller" (Relentless Pursuit, Angle Shot): the gear of the controller of the unit chosen with it */
@@ -68,7 +71,7 @@ function tgOf(eff: string): string[] | null {
     const i = used[k] || 0; used[k] = i + 1;
     /* "any number of" (355.13): the same object cannot be chosen twice, so the probe takes only the distinct candidates (Corrupted Dragon) */
     if (p.any && i >= L.length) continue;
-    out.push(L[Math.min(i, L.length - 1)]);
+    out.push(L[Math.min(i, L.length - 1)]); TGOPT.push(!!p.opt);
   }
   return out;
 }
@@ -95,17 +98,15 @@ const resText = (r: R, it: any, keepNo = false) => { const rs = r.rows.map((x: a
     .replace(/\(Might -?\d+, (összesen \d+ damage)\)/g, '($1)').replace(/Mightja (-?\d+) → (-?\d+)/g, (_m, a, b) => 'Mightja ' + (+b - +a >= 0 ? '+' : '') + (+b - +a))
     .replace(/\s+/g, ' ').trim(); };
 /** egy utasítás rövid idézete a cella összegzéséhez */
-const qi = (x: any) => { const t = clean(String(x.t)).replace(/\.$/, ''); return '"' + (t.length > 95 ? t.slice(0, 92).replace(/\s+\S*$/, '') + '..."' : t + '"'); };
+/* a trigger's cost is no instruction of the effect (383.3.b): the quote leaves it out */
+const qi = (x: any) => { const t = clean(String(x.t)).replace(/\.$/, '').replace(CURKIND === 'trig' ? TRIG_COST : /$^/, ''); return '"' + (t.length > 95 ? t.slice(0, 92).replace(/\s+\S*$/, '') + '..."' : t + '"'); };
 const ST_W: Record<string, string> = { executed: 'végrehajtódik', ignored: 'Ignored, elmarad', negated: 'Negated, elmarad', partial: 'csak a még legális célpontra hajtódik végre', skipped: 'kimarad, a feltétele nem teljesül' };
-/* "When I attack or defend, you may pay [C] to give me +2 [S]" (Draven, Vanquisher): the part before "to" is the trigger's cost, paid
-   when it is finalized to the chain (383.3.b, 383.3.b.1); when the effect does not happen, the paid cost is not given back */
-const TRIG_COST = /^(?:you may )?((?:pay|exhaust|kill|discard|recycle|spend|banish) [^.]*?) to (?=[a-z])/i;
 function summ(it0: any, bIt0: any = null): Cell {
   const c = summ1(it0, bIt0);
   const tc = CURKIND === 'trig' ? it0.instr.find((x: any) => TRIG_COST.test(clean(String(x.t))) && x.st !== 'executed') : null;
   if (!tc) return c;
   const m = TRIG_COST.exec(clean(String(tc.t)))!;
-  return { ...c, w: c.w + '; ha a trigger költségét ("' + m[1] + '") a chainre tételkor kifizették, az nem jár vissza', f: [...new Set((c.f ? c.f + ', ' : '').concat('383.3.b.1').split(/,\s*/))].join(', ') };
+  return { ...c, w: c.w + '; ' + trigCostNote(m[1]), f: [...new Set([...(c.f ? c.f.split(/,\s*/) : []), ...TRIG_COST_REFS])].join(', ') };
 }
 function summ1(it0: any, bIt0: any = null): Cell {
   /* a cost modifier of the card itself ("I cost [2] less to play from ...", Drag Under) is no resolution instruction (366.2.a) */
@@ -162,9 +163,13 @@ const XR = {
   gearMove: X('saját geart csak a Command: Attack mozgat, és csak [Deploy] geart (az ellenfél gearjét az Akshan, Mischievous)', '421.1'),
   oppExh: X('ellenfél unitját exhaustoló hatás nincs a kártyakészletben; az exhaust költség, csak saját unitra', '415.3.a'),
   gearExh: X('geart exhaustoló hatás nincs a kártyakészletben; a gear csak a saját [T] költségével exhaustolódik', '415.3.a, 415.5'),
-  /* the opponent can take a unit in a showdown (Possession has [Action], 806.1.c.1) or from a facedown Hostile Takeover (811.6), and a
-     gear on their own turn (Akshan, Mischievous): the row can happen, the analyzer does not run it */
-  ownCtl: U('saját unitod irányítását az ellenfél showdownban (Possession, [Action]) vagy facedown Hostile Takeoverrel átveheti; ezt a próbát az elemző nem futtatja'),
+  /* the opponent can take a unit at a battlefield with a card (Possession, Conscription, Hostile Takeover): on their own turn, in a
+     showdown ([Action], 806.1.c.1) or with [Reaction] speed (a facedown Hostile Takeover, 811.6; Kai'Sa, Rebel gives their spells
+     [Reaction] in a showdown), and a gear on their own turn (Akshan, Mischievous): the row can happen, the analyzer does not run it.
+     The lists are examples, not every way */
+  ownCtl: U("saját unitod irányítását az ellenfél lappal átveheti, például a saját körében (Possession, Conscription, Hostile Takeover), showdownban (Possession, [Action]) vagy [Reaction] sebességgel (facedown Hostile Takeover; Kai'Sa, Rebel mellett showdownban a spelljei); ezt a próbát az elemző nem futtatja"),
+  ownCtlChain: U("saját unitod irányítását a chainen az ellenfél csak [Reaction] sebességű lappal venné át, például facedown Hostile Takeoverrel (csak az általa kontrollált battlefielden álló unitra, 811.1.b, 811.1.d.2) vagy showdownban Kai'Sa, Rebel mellett egy irányításváltó spellel; ezt a próbát az elemző nem futtatja"),
+  ownCtlBase: U('a kártyakészlet irányításváltó lapjai (Possession, Conscription, Hostile Takeover) battlefielden álló unitot választanak, a base-ben álló saját unitodat nem; ha a unit közben battlefieldre kerül, átvehető; ezt az esetet az elemző nem bontja'),
   gearCtl: U('saját gear irányítását az ellenfél a saját körében átveheti (Akshan, Mischievous: "You control it until I leave the board"); ezt a próbát az elemző nem futtatja'),
   costGone: X('a forrás a költség miatt már a trashben van, így nem választható', '429.1.a.1, 355.9.a.1'),
   lgCtl: X('legend irányítását átvevő hatás nincs a kártyakészletben', '355.9.a.4'),
@@ -202,7 +207,7 @@ const art = (n: string) => (/^[AEIOUÁÉÍÓÖŐÚÜŰ]/i.test(n) ? 'az ' : 'a '
 const whoWhat = (e: Step) => (e.pl === 'A' ? 'Te ' : 'Az ellenfél ') + art(e.n) + e.n + ' lappal' + (e.from === 'facedown' ? ' (facedownból)' : '');
 /** Effekt terv: a lépések (valós lapok), a facedown lap, vagy egy kész cella (nem fordulhat elő, nem számolt, nem hat). */
 type Plan = { e: Step[]; d?: string; who?: string; note?: string; alt?: Plan };
-type Ctx = { kind: 'trig' | 'play' | 'ab' | 'spell' | 'legend'; S: Step; tg: string[]; eff: string; item: string; death: boolean; exAt: (o: Obj, t: number) => boolean; buAt: (o: Obj, t: number) => boolean; mightOf: (o: Obj) => number | null; hidden: boolean; deploy: boolean };
+type Ctx = { kind: 'trig' | 'play' | 'ab' | 'spell' | 'legend'; S: Step; tg: string[]; opt?: boolean[]; eff: string; item: string; death: boolean; exAt: (o: Obj, t: number) => boolean; buAt: (o: Obj, t: number) => boolean; mightOf: (o: Obj) => number | null; hidden: boolean; deploy: boolean };
 
 /** Az effekt (ei, a MT_EFF sorrendjében) terve az o objektumra a t időpontban. A választás a Core Rules időzítését követi:
     t = 0 és 2: nincs chain (Neutral Open), csak a soron lévő játékos (te, A) játszhat ki lapot (310.1.a); t = 1: Reaction lappal
@@ -221,6 +226,9 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
   }
   if (ei === 11) { // prevent: a lap damage-ére
     if (!/\b(?:deal|deals)\b/i.test(c.eff)) return PRV_NO; // a "dealt damage" feltétel (Affectionate Poro) nem damage kiosztás
+    /* "The next spell you play this turn deals 1 Bonus Damage" (Ravenborn Tome): the resolve deals no damage, it creates a delayed
+       ability (391.4, 393); a prevent played after it applies to that spell's next damage, the Bonus Damage included */
+    if (t === 2 && /\bnext spell\b[^.]*\bBonus Damage\b/i.test(c.eff)) return H('megelőzve', 'az ability resolve-ja nem oszt damage-et, csak a következő spelled damage-ét növeli; a resolve után kijátszott prevent (Unyielding Spirit) azt a damage-et a Bonus Damage-dzsel együtt megelőzi', '438.1.a.1, 438.1.b.2, 715.4.a');
     if (t === 2) return PRV_AFTER;
     if (unitDealt(c.eff)) return PRV_UNIT;
     return { e: [card('Unyielding Spirit', t === 1 ? 'B' : 'A', [])] };
@@ -235,12 +243,19 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
     /* "When you play this or when you conquer here" (Concert Poster): the other branch needs the source on the board (384.2) */
     const alt = /^when you play (?:me|this) or (.+)$/i.exec(CURWHY || '');
     if (!alt) return XR.hand;
+    /* an effect that cannot choose a gear on the board (stun, buff, copy, Might) cannot happen on the other branch either (Concert Poster) */
+    const gx = isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei, c.deploy) : isG && ei === 7 && !c.exAt(o, 0) ? XR.gearExh : null;
+    if (gx && gx.k === 'x') return X('a play ágon a lap a kijátszás előtt a kezedben van; a másik ágon sem: ' + gx.w, '355.9.a.1, ' + gx.f);
     if (/\bleaves? the board\b/i.test(alt[1]) || ei === 4) return U('a play ágon a lap a kijátszás előtt a kezedben van; a másik ágat ("' + alt[1] + '") ennél a hatásnál az elemző nem futtatja');
     if (ZONE.has(ei)) return H('nem triggerel', 'a play ágon a lap a kijátszás előtt a kezedben van; a másik ágon ("' + alt[1] + '") a forrás már nincs a boardon, így nem triggerel', '355.9.a.1, 384.2');
     return U('a play ágon a lap a kijátszás előtt a kezedben van; a másik ág ("' + alt[1] + '") előtt a boardon lévő forrásra ható próbát az elemző nem futtatja');
   }
   /* "Kill this, [T]: ..." (Divining Shells): the source is killed as the cost on activation (429.1.a.1), it is in the trash from then on */
   if (o.src && c.kind === 'ab' && t >= 1 && /\b(?:kill|recycle|banish) (?:this|me)\b/i.test(CURCOST)) return XR.costGone;
+  /* "When you hold here, kill this to play ..." (Dockside Lock-Up): the same with a trigger's cost (383.3.b, 383.3.b.1) */
+  const tcv = o.src && c.kind === 'trig' && t >= 1 ? /\b(kill|recycle|banish) (?:this|me)\b/i.exec((TRIG_COST.exec(clean(c.eff)) || [])[1] || '') : null;
+  if (tcv) { const v0 = tcv[1].toLowerCase();
+    return X('a forrás a trigger költsége miatt (a költséget a chainre tételkor fizeted) már ' + (v0 === 'banish' ? 'banishelve van' : v0 === 'recycle' ? 'a deckben van' : 'a trashben van') + ', így nem választható', '383.3.b.1, ' + (v0 === 'kill' ? '429.1.a.1, ' : '') + '355.9.a.1'); }
   if (ei === 8 && o.kind === 'spell') return t === 1 ? { e: [card('Mystic Reversal', 'B', [c.item])] } : XR.spellCtl;
   if (ei === 7 && o.kind === 'legend') return t === 1 ? XR.fast(c.exAt(o, t) ? 'legendet readyző' : 'legendet exhaustoló')
     : U('a legendet választó ready vagy exhaust hatást (Royal Entourage, Heartening Soul) az elemző nem követi célpontként');
@@ -278,7 +293,8 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
       if (t === 1) return atBf ? { e: [card('Back Off', 'A', [v], { from: 'facedown', loc: 'bf0' })], d: 'Back Off' } : X('a chainen stun csak facedownból jöhet (Back Off), és csak az ottani unitra', '811.1.d.2, 813.1.c.1');
       return { e: [card('Rune Prison', 'A', [v])] };
     case 6: // move
-      if (isG) return c.deploy && o.src ? DEPLOY_MOVE : XR.gearMove;
+      /* Command: Attack has no [Reaction]: on the chain the [Deploy] gear is not moved (309.1.a) */
+      if (isG) return c.deploy && o.src ? (t === 1 ? XR.fast('saját geart mozgató') : DEPLOY_MOVE) : XR.gearMove;
       if (own) return atBf ? { e: [card('Flash', 'A', [v])] } : t === 1 ? U('a base-ből battlefieldre Reaction sebességgel mozgató lap (Resonating Strike) próbáját az elemző nem futtatja') : { e: [card('Ride the Wind', 'A', [v], { dest: 'bf0' })] };
       return atBf ? (t === 1 ? { e: [card('Flash', 'B', [v])] } : { e: [card('Isolate', 'A', [v])] }) : U('base-ben álló ellenfél unitot mozgató próba nincs');
     case 7: { // exhaust és ready: az aktuális állapot megfordítása
@@ -291,7 +307,10 @@ function plan(ei: number, o: Obj, t: number, c: Ctx): Plan | Cell {
     case 8: // kontrollváltás
       if (isG) return CUR === 'Glowstone' ? U('a Glowstone saját irányításváltását az elemző ebben a próbában nem futtatja') : t === 1 ? XR.fast('saját geart az ellenfélnek átadó') : XR.gearCtl;
       if (!own) return atBf ? { e: [card('Hostile Takeover', 'A', [v], { from: 'facedown', loc: 'bf0' })], d: 'Hostile Takeover' } : U('base-ben álló ellenfél unitot átvevő próba nincs');
-      return t === 1 ? U('saját unitod irányítását a chainen csak az ellenfél facedown Hostile Takeover lapja venné át; a próba-pályán az ellenfélnek nincs facedown lapja') : XR.ownCtl;
+      if (!atBf) return XR.ownCtlBase;
+      /* "opponents can't play cards this turn" (Brynhir Thundersong): after the resolve the opponent plays no card this turn */
+      if (t === 2 && /\bopponents can't play cards this turn\b/i.test(c.eff)) return U('ebben a körben az ellenfél nem játszhat ki lapot (a lap saját tiltása); egy későbbi körben saját unitod irányítását lappal átveheti (például Possession, Conscription, Hostile Takeover); ezt a próbát az elemző nem futtatja');
+      return t === 1 ? XR.ownCtlChain : XR.ownCtl;
     case 9: // Might csökkentés
       if (isG) return XR.gearMight;
       return { e: [card('Frigid Touch', 'A', [v])] };
@@ -332,12 +351,19 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   /* modal spell with [Repeat] (Curtain Call, Rocket Barrage): several executions, each with its own mode and target condition (820.2,
      820.3, 355.8); the probe runs one fixed target list, so it would test targets that the chosen mode does not allow */
   if (kind === 'spell' && /\[Repeat\]/.test(CARD.txt || '') && /^\s*[-\u2013\u2014]\s/m.test(CARD.txt || '')) return fallback(eff, kind, src, [], death, 'a [Repeat] miatt több mód is végrehajtódhat, és a módok célpont-feltétele eltér (például battlefielden vagy base-ben álló unit); a próba a választott módokat nem követi, így a próbák nem futnak', true);
-  /* a target condition the analyzer does not check: a domain ("an enemy Chaos ([P]) unit", the Decree cycle) or a keyword ("a friendly gear
-     with [Deploy]", Command: Attack); the fixed probe targets need not meet it (355.8, 355.9.b), so the probes are not run */
-  const tgCond = /\b(?:a|an|any|each)?\s*(?:enemy |friendly )?(Fury|Calm|Mind|Body|Chaos|Order) \(\[[A-Z]\]\) (?:unit|gear)/.exec(eff)
-    || /\b(?:move|kill|choose|give|return|stun|banish|ready|exhaust|deal \d+ to) (?:a|an|up to \w+) (?:friendly |enemy )?(?:unit|gear)s? with \[(?!Equip\b)[A-Z][\w ]*\]/i.exec(eff);
-  if (tgCond && kind !== 'legend' && kind !== 'bf') return fallback(eff, kind, src, [], death, 'a célpont feltétele ("' + tgCond[0].trim() + '") olyan tulajdonság, amelyet az elemző a célpont választásakor nem néz, és a próba-pálya rögzített célpontjai nem feltétlenül teljesítik; így a próbák nem futnak', true);
-  const tg0 = tgOf(eff); const tg = tg0 || [];
+  /* a target condition the analyzer does not check: a domain (the Decree cycle) or a keyword ("a friendly gear with [Deploy]", Command:
+     Attack); the fixed probe targets need not meet it (355.8, 355.9.b), so the probes are not run. The block text has no reminder text
+     (stripRem): "an enemy Chaos unit", not "an enemy Chaos ([P]) unit"; the target parser does not read a domain word before the noun,
+     so such a card has no target for the analyzer at all, even where a probe target would meet the domain (Decree of Unity).
+     "a friendly unit that's in combat with an enemy Fury unit" (Decree of Focus) is a combat and choice condition the probe board lacks */
+  const domRel = /\bthat's [^.]*?\b(?:Fury|Calm|Mind|Body|Chaos|Order) (?:units?|gears?|spells?)\b[^.]*/.exec(eff);
+  const domTg = /\b(?:a|an|any number of|each)\s+(?:enemy |friendly )?(?:Fury|Calm|Mind|Body|Chaos|Order) (?:units?(?: or gear)?|gears?)\b/.exec(eff);
+  /* the target rows stay in the table, with the cells derived from the rules and "nem számolt" for the probes */
+  if (domRel && kind !== 'legend' && kind !== 'bf') return fallback(eff, kind, src, tgOf(eff) || [], death, 'a célpont feltétele ("' + domRel[0].trim() + '") combathoz, választáshoz és domainhez kötött; ezt az elemző a célpont választásakor nem nézi, és a próba-pályán nem áll fenn, így a próbák nem futnak', true, true);
+  if (domTg && kind !== 'legend' && kind !== 'bf') return fallback(eff, kind, src, tgOf(eff.replace(/\b(?:Fury|Calm|Mind|Body|Chaos|Order) (?=units?\b|gears?\b)/g, '')) || [], death, 'a célpont feltétele ("' + domTg[0].trim() + '") domainhez kötött; az elemző a domaint a célpont választásakor nem nézi, és az ilyen célpontot nem bontja próbahelyzetre, így a próbák nem futnak', true, true);
+  const tgCond = /\b(?:move|kill|choose|give|return|stun|banish|ready|exhaust|deal \d+ to) (?:a|an|up to \w+) (?:friendly |enemy )?(?:unit|gear)s? with \[(?!Equip\b)[A-Z][\w ]*\]/i.exec(eff);
+  if (tgCond && kind !== 'legend' && kind !== 'bf') return fallback(eff, kind, src, tgOf(eff) || [], death, 'a célpont feltétele ("' + tgCond[0].trim() + '") olyan tulajdonság, amelyet az elemző a célpont választásakor nem néz, és a próba-pálya rögzített célpontjai nem feltétlenül teljesítik; így a próbák nem futnak', true, true);
+  const tg0 = tgOf(eff); const tg = tg0 || []; const tgOpt = TGOPT.slice();
   const S = mkS(tg); TGIDS = tg;
   let B: MtBase = { l: lg, ...(BF ? { f: BF } : {}), ...(x.length ? { x } : {}), pre, S };
   let base = tg0 === null ? null : run(mtSpec(B, [], 1));
@@ -372,7 +398,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   const init = run(mtSpec({ ...B, S: RES }, [], 1));
   const item = 's' + pre.length;
   const costEx = (S.k === 'ab' && /\[T\]|\[E\]/.test(abCost(S))) || (S.k === 'tg' && /\bexhaust me\b/i.test(eff));
-  const ctx: Ctx = { kind, S, tg, eff, item, death,
+  const ctx: Ctx = { kind, S, tg, opt: tgOpt, eff, item, death,
     exAt: (o, t) => { const ob0 = init && init.objs[o.id]; const ob2 = base.objs[o.id];
       if (t === 2) return !!(ob2 && ob2.ex); if (t === 1 && o.src && kind === 'play') return !!(ob2 && ob2.ex); if (t === 1 && o.src && costEx) return true; return !!(ob0 && ob0.ex); },
     buAt: (o, t) => { const ob = t === 2 ? base.objs[o.id] : init && init.objs[o.id]; return !!(ob && ob.bu); },
@@ -397,7 +423,7 @@ function blockFor(lg: string, x: any[], mkS: (tg: string[]) => Step, eff: string
   }
   return { ab: '', b: B, ...(pb ? { pb } : {}), rows, nm: bIt.name, pk: pre.length ? 1 : 0, bs: sig(bIt) };
 }
-function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death: boolean, why: string, known = false): Raw {
+function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death: boolean, why: string, known = false, ctrSpell = false): Raw {
   const ctx: Ctx = { kind, S: {}, tg, eff, item: 's0', death, exAt: () => false, buAt: () => false, mightOf: () => null, hidden: ownHidden(CARD.txt), deploy: /\[Deploy\]/.test(CARD.txt || '') };
   const objs: Obj[] = [src, ...tg.filter((v) => TGO[v]).map((v, i) => ({ ...TGO[v], src: false, o: (tg.length > 1 ? ['az 1. célpont', 'a 2. célpont', 'a 3. célpont'][i] || 'a célpont' : 'a célpont') + (TGO[v].kind === 'unit' ? ' unitra' : ' gearre') }))];
   const rows: [number, string, Cell[]][] = [];
@@ -406,6 +432,8 @@ function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death:
     for (const o of single ? [src] : objs.filter((q) => q.src || TG_EFF[q.kind]?.includes(ei))) {
       const cells = [0, 1, 2].map((t) => { if (death && o.src && t !== 0 && ei !== 10 && ei !== 11 && ei !== 13) return XR.dead;
         if ((ei === 7 && (o.kind === 'unit' || o.kind === 'gear')) || (ei === 14 && o.kind === 'unit')) return U(why); // az állapot (ready, buff) nem ismert
+        if (ei === 10 && t === 1 && ctrSpell && kind === 'spell') { const P = plan(ei, o, t, ctx); // a spell is countered whatever its targets are (Wind Wall: "Counter a spell")
+          return 'e' in P ? H('counterelve', 'a ' + P.e[0].n + ' counterelheti; ekkor a spell semmit nem csinál, a költség nem jár vissza', '426.1.a, 426.1.c') : P as Cell; }
         if (ei === 10 && t === 1) return known && kind !== 'spell' && !tg.some((x) => CTRL[x] === 'B') ? XR.ctrAb : U(why); // hogy a lap az ellenfél unitját vagy gearjét választja-e, a célpontok nélkül nem dönthető el
         const P = plan(ei, o, t, ctx); return 'e' in P ? U(why) : (P as Cell).k === 'n' || (P as Cell).k === 'x' ? P as Cell : U(why); });
       rows.push([ei, ei === 10 ? (kind === 'spell' ? 'a spellre' : kind === 'ab' ? 'az abilityre' : 'a triggerre') : ei === 11 ? 'a lap damage-ére' : o.o, cells]);
@@ -415,6 +443,15 @@ function fallback(eff: string, kind: Ctx['kind'], src: Obj, tg: string[], death:
 }
 const abCost = (S: Step) => { const c = CARDS.find((x: Card) => x.n === S.n); const ab = c ? (abilitiesOf(c) as any[])[S.ai] : null; return ab ? ab.cost || '' : ''; };
 
+/** what happens to a target that is no longer legal on play: another one has to be chosen (403.4.b), unless the number of targets is
+    open ("any number of", "up to", 355.13) or the trigger itself is optional ("you may" first, 383.3.a); returns the text and extra refs */
+const again = (c: Ctx, o: Obj, dflt = 'másik legális célpontot kell választani'): [string, string] => {
+  const anyN = !!(c.opt || [])[c.tg.indexOf(o.id)];
+  const may = (c.kind === 'trig' || c.kind === 'play') && /^you may\b/i.test(clean(c.eff));
+  if (anyN) return ['másikat választhatsz, vagy kevesebbet, akár nullát', may ? ', 355.13, 383.3.a' : ', 355.13'];
+  if (may) return ['másikat kell választani, vagy a "you may" miatt a triggert a finalizáláskor elhagyhatod', ', 383.3.a'];
+  return [dflt, ''];
+};
 function cellFor(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt: any, pick: (a: any[]) => any, init: R): Cell {
   /* halálra triggerelő ability: a kiváltó esemény maga a halál; a chainen és utána a forrás már a trashben van (808.1.d.2) */
   if (c.death && o.src && (ZONE.has(ei) || ei === 1)) {
@@ -431,13 +468,16 @@ function cellFor(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
     if (!fired && ei === 2 && combC) return H('nem triggerel', 'a forrás meghal, de a próbában nem combatban, így a "When I die in combat" feltétele nem teljesül', '383.2.a, 740.2.c', { s: sp, l: who(P) + '.', v: 'NT' });
     if (!fired && ei === 1 && (empC || combC)) return H('nem triggerel', 'a halál helyett recall történik; a trigger feltétele (' + (empC ? 'Empowered állapotban halva' : 'combatban halva') + ') a próbában amúgy sem teljesül, így chainre sem kerül', empC ? '808.1.d.1, 828' : '808.1.d.1, 740.2.c', { s: sp, l: who(P) + '.', v: 'NT' });
     return fired ? H('triggerel', 'a forrás meghal, ez maga a kiváltó esemény', '808.1.d, 808.1.d.2', { s: sp, l: who(P) + '.', v: 'T' })
-      /* the kill is replaced by a recall (Tactical Retreat): the death trigger is removed from the chain (808.1.d.1, the Zhonya's Hourglass example) */
-      : ei === 1 ? H('lekerül a chainről', 'a halál helyett recall történik, a forrás nem kerül a trashbe; a trigger lekerül a chainről, nem fut le', '808.1.d.1', { s: sp, l: who(P) + '.', v: 'NT' })
+      /* the kill is replaced by a recall (Tactical Retreat): the trigger does not resolve. Open wording (flag 2): it is removed from the chain
+         (808.1.d.1, the Zhonya's Hourglass example) or it does not trigger at all (383.2.c.3.a); the game result is the same */
+      : ei === 1 ? H('nem fut le', 'a halál helyett recall történik, a forrás nem kerül a trashbe; a trigger nem fut le. Nyitott megfogalmazás (flag 2): a 808.1.d.1 szerint chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos', '808.1.d.1, 383.2.c.3.a', { s: sp, l: who(P) + '.', v: 'NT' })
       : ei === 2 ? H('nem triggerel', 'a forrás meghal, de a trigger feltétele a próbában nem teljesül', '383.2.a, 808.1.d', { s: sp, l: who(P) + '.', v: 'NT' })
       : H('nem triggerel', 'a forrás nem hal meg, csak elhagyja a boardot', ei === 3 || ei === 4 ? '808.1.d, 428.2.a' : '808.1.d', { s: sp, l: who(P) + '.', v: 'NT' });
   }
   if (c.death && o.src && t !== 0 && ei !== 10 && ei !== 11 && ei !== 13) return XR.dead;
   const P0 = plan(ei, o, t, c);
+  /* the card's own resolve took the object off the board (Challenge: lethal damage to its own target): nothing can choose it after */
+  if (!('e' in P0) && (P0 as Cell).k === 'u' && t === 2 && (o.kind === 'unit' || o.kind === 'gear') && base && base.objs[o.id] && base.objs[o.id].zone !== 'board') return XR.gone;
   if (!('e' in P0)) return P0 as Cell;
   const strip = (x: Cell) => { const { ex: _e, ...rest } = x as any; return rest as Cell; };
   const r1 = strip(cellRun(ei, o, t, c, B, base, bIt, pick, init, P0));
@@ -478,14 +518,14 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
     const lt = c.kind === 'trig' && o.src ? LOCT.find((x) => x[0].test(CURWHY)) : null; const l0 = init && init.objs[o.id] && init.objs[o.id].loc; const l1 = rp && rp.objs[o.id] && rp.objs[o.id].zone === 'board' ? rp.objs[o.id].loc : null;
     if (lt && l0 && l1 && l0 !== l1) return /base/.test(String(l1)) ? H('nem triggerel', 'a forrás a hatás után a base-ben áll, nem a battlefielden, így ' + lt[1] + ' vele nem történik meg', lt[2], { ...cellBase, l: W + '.', v: 'LOC' })
       : H('máshol triggerel', 'a forrás a hatás után egy másik battlefielden áll: ' + lt[1] + ' ott történhet meg vele, ezen a battlefielden nem', lt[2], { ...cellBase, l: W + '.', v: 'LOC' });
-    if (!o.src && offB(o.id)) return H('nem választható', 'a célpont már nincs a boardon, másikat kell választani', '355.8, 355.9.a.1', { ...cellBase, l: W + '.', v: 'GONE' });
+    if (!o.src && offB(o.id)) return H('nem választható', 'a célpont már nincs a boardon, ' + again(c, o, 'másikat kell választani')[0], '355.8, 355.9.a.1' + again(c, o)[1], { ...cellBase, l: W + '.', v: 'GONE' });
     /* a célpont a boardon maradt, de a hatás után nem legális (például base-be került): az elemző a 403.4.b szerint másikat választ, ami
        nem a lap eredménye (Armored Tusker, Possession után a saját unitot sebezte) */
     const reT = !o.src ? (r.rows as any[]).map((y) => clean(String(y[1]).replace(/<[^>]+>/g, ''))).find((y) => /nem legális: .*403\.4\.b/.test(y) && y.includes(String((init && init.objs[o.id] && init.objs[o.id].name) || '#'))) : '';
-    if (reT) return H('nem választható', 'a célpont a hatás után nem legális (' + reT.replace(/^.*?nem legális: /, '').replace(/; de van legális választás.*$/, '').replace(/ #\d+/g, '').replace(/\. /g, '; ') + '); másik legális célpontot kell választani', '403.4.b, 355.8', { ...cellBase, l: W + '.', v: 'RT' });
+    if (reT) return H('nem választható', 'a célpont a hatás után nem legális (' + reT.replace(/^.*?nem legális: /, '').replace(/; de van legális választás.*$/, '').replace(/ #\d+/g, '').replace(/\. /g, '; ') + '); ' + again(c, o)[0], '403.4.b, 355.8' + again(c, o)[1], { ...cellBase, l: W + '.', v: 'RT' });
     const tgIll = !o.src ? ill.find((x: any) => /\d+\. célpont nem választható/.test(String(x[1]))) : null;
     if (tgIll) { const why = cut(String(tgIll[1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, '').replace(/^.*?\d+\. célpont nem választható: /, '').replace(/ #\d+/g, ''), 140);
-      return H('nem választható', 'a célpont a hatás után nem legális (' + why + '); másik legális célpontot kell választani', '355.8', { ...cellBase, l: W + '.', v: 'ILL' }); } // the analyzer rejects the play
+      return H('nem választható', 'a célpont a hatás után nem legális (' + why + '); ' + again(c, o)[0], '355.8' + again(c, o)[1], { ...cellBase, l: W + '.', v: 'ILL' }); } // the analyzer rejects the play
     if (ill.length) { const why = cut(String(ill[0][1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, ''), 140);
       return H(c.kind === 'ab' || c.kind === 'legend' && B.S.k === 'ab' ? 'nem aktiválható' : c.kind === 'spell' ? 'nem játszható ki így' : 'nem triggerel', why, '358, 355.8', { ...cellBase, l: W + '.', v: 'ILL' }); }
     const it = name(r);
@@ -654,6 +694,9 @@ function staticBlock(c: Card, line: string, kw: string | null): Raw {
     /* a gear is not exhausted or given away by an effect (the same cells as in the Equip block); only a return to hand lets it be played again */
     /* [Weaponmaster] triggers on play, the trigger goes on the chain after the unit entered (383.4.a.2); if the unit leaves the board
        before it resolves, the Equipment stays where it is (821.1.c.5); on the board the keyword has no function (821.2) */
+    /* banished and played back: the old trigger does not attach (821.1.c.5), the card played back is a new object whose play trigger
+       triggers again (383.4.a.2, 821.1.c) */
+    else if (kw === 'Weaponmaster' && ei === 4) cell = H('új trigger', 'a chainen lévő régi trigger nem csatol; a visszajátszott lap új objektum, a [Weaponmaster] play triggere újra triggerel, és azzal csatolhat', '821.1.c.5, 383.4.a.2, 821.1.c, 124');
     else if (kw === 'Weaponmaster' && ZONE.has(ei)) cell = H('a chainen: nem csatol', 'a play trigger a lap belépése után kerül a chainre; ha a unit közben elhagyja a boardot, az Equipment ott marad, ahol volt. A boardon a kulcsszónak nincs további szerepe', '383.4.a.2, 821.1.c.5, 821.2');
     else if (kw === 'Weaponmaster' && ei !== 11) cell = N('a [Weaponmaster] a kijátszáskor triggerel; a boardon nincs funkciója, a boardon lévő lapot érő hatás nem változtat rajta', '821.1, 821.2');
     else if (kw && PLAYKW.has(kw)) cell = ei === 11 ? PRV_NO : isG && [1, 4, 5, 6, 9, 12, 14].includes(ei) ? gearX(ei, DEP) : isG && ei === 7 ? XR.gearExh : isG && ei === 8 ? XR.gearCtl
@@ -797,7 +840,10 @@ function cardBlocks(c: Card): Raw[] {
       if (ab.add) { /* az erőforrást adó ability a finalizálás után azonnal resolve-ol (430.2, 337.2): a chainen oszlop nem fordulhat elő, a felület elrejti (nc) */
         const f = fallback(ab.eff, isLegend ? 'legend' : 'ab', srcObj(srcId, kind0, loc === 'base'), [], false, 'az erőforrást adó ability próbáját az elemző nem futtatja');
         f.rows.forEach((r) => { if (r[0] === 10) r[1] = 'az abilityre'; r[2][1] = X('az erőforrást adó ability a finalizálás után azonnal resolve-ol, így a chainen nincs reakció-ablak', '430.2, 337.2'); });
-        blocks.push({ ...f, ab: 'Ability: "' + clean(ab.label || ab.cost) + '"', ch: CH.add, nc: 1 }); return; }
+        /* the header is the card's own line when exactly one line has this resource ability: the parsed label drops the timing keyword
+           ("[T]: [Reaction], [Legion] - [Add] [1]", Darius, Hand of Noxus) */
+        const al = (c.txt || '').split('\n').map(stripRem).filter((l: string) => /\[Add\]/.test(l) && (!ab.cost || l.includes(String(ab.cost).trim())));
+        blocks.push({ ...f, ab: 'Ability: "' + clean(al.length === 1 ? al[0] : ab.label || ab.cost) + '"', ch: CH.add, nc: 1 }); return; }
       CURCOST = String(ab.cost || '');
       const a = blockFor(lg, xBd, (tg) => ({ k: 'ab', src: srcId, ai, n: c.n, pl: 'A', tg }), ab.eff, isLegend ? 'legend' : 'ab', srcObj(srcId, kind0, loc === 'base'));
       CURCOST = '';
