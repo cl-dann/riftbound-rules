@@ -389,3 +389,23 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   1-3 új forgatókönyv még nem készült.
 - Nem kell (ne javasold újra): kártyakvíz, napi feladvány, húzási valószínűség, mintakéz, szabályzat verziódiff,
   könyvjelzők, Chainből szituáció.
+- 2026-12-11: flag 2 kérdések a 0120-0259 lapátnézésből (a megbízó, a javaslat szerint). A lap a döntést tényként mondja, ahol
+  "1"; ahol "alap", a lap mindkét értelmezést mutatja, és a táblázat sem dönt.
+  - D1 (Call to Battle): a második mozgatás linked instruction; ha az első Ignored, ez is Ignored (359.3.e.14, 359.3.e.14.a).
+  - D2 (Card Sharp, alap): hogy a Gold kéréséről mikor döntenek (383.3.a), nyitott marad; tényként nem szerepel.
+  - D3 (Cataclysmic Duel): a választások nem egyszerre történnek, a sorrend a Turn Order, a Turn Player kezd (303.2, 303.2.a).
+  - D4 (alap): hatásból, resolve közben kijátszott lapnál a 358.4 időzítés kérdése nyitott (420.3.a vagy 420.3.b, 358.4); minden
+    ilyen lap flag 2, a Chronobreak is.
+  - D5: a közösségi forrásból pótolt Effect Text "pótolt", hivatalos forrás (Card Gallery vagy nyomtatott lap) nélkül; a rá épülő
+    állítás "nem ellenőrzött" (a szöveg marad, a forrással). Ahol a Core Rules szó szerint idézi az Effect Textet (például 0122
+    Brutalizer, 136.2.d EX), a forrás a Core Rules.
+  - D6 (Card Sharp): a Gold token ownere a Card Sharp controllere, akkor is, ha az ellenfél kéri (183).
+  - D7 (Cataclysm, Call to Battle): érvényes célhely nélkül a lap nem játszható ki, a célhelyet a kijátszás választja (355.4).
+  - D8 (Cataclysmic Duel): a Counter cella kiszámolva, a D3 szerint.
+  - D9 (Shadow Dash): ha a Move Ignored, a +1 Might sem jár, a "there" a Move-hoz kapcsolt utasítás (359.3.e.14, 359.3.e.14.a).
+  - D10-D13 (alap): Demacian Standard, Counter Strike (a két "Eredmény" a 467.2.c.10 EX és a 467.2.c.3 szerint), a kicserélt
+    halál halál-triggere (a szöveg egységesen mindkét megfogalmazást említi: 808.1.d.1 és 383.2.c.3.a), Command: Attack gear
+    Move célhelye: a lap mindkét értelmezést mutatja.
+  - Golden: a javítás után egyszer újragyűjtve (`golden:capture`), a változást a code-tester nézi át.
+  - "Nem számolt" cellák: a mostani kb. 1380 "nem számolt" és kb. 162 új "nem fordulhat elő" cella elfogadva; a valódi
+    kiértékelésük külön lépés.
