@@ -428,3 +428,15 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   - Golden: a javítás után egyszer újragyűjtve (`golden:capture`), a változást a code-tester nézi át.
   - "Nem számolt" cellák: a mostani kb. 1380 "nem számolt" és kb. 162 új "nem fordulhat elő" cella elfogadva; a valódi
     kiértékelésük külön lépés.
+- 2026-12-11: a flag2 kör kérdései (a megbízó, a javaslat szerint).
+  - R1: a golden 17019 esete közül az első 305 teljes szöveg, a többi esetenként egy hash-sor; kulcsonkénti hash mutatja, melyik
+    kimeneti mező változott.
+  - R2: a showdown Reaction-cellák (Kai'Sa, Rebel) és a saját gear Move (Akshan, Mischievous) kb. 550 új "nem számolt" cellája
+    elfogadva.
+  - R3 (Cataclysmic Duel): hogy az ellenfél a Turn Player választásának ismeretében dönt-e, nyitott (flag 2, mindkét
+    értelmezés); a sorrend a D3 szerint tény.
+  - R4: a 0739 Reflection hiányzó "Működés lépésenként" szakasza a saját kötegében (0700-as tartomány) kerül sorra.
+  - R5: a Portal Rescue és a Sprite Fountain a D4 szerint flag 2.
+  - R6 (alap): Kai'Sa, Rebel "While I'm in a showdown" a combat megnyerésekor (468.3): a showdown már lezárult (467.2), a combat
+    még tart (308.1, 343.1). A "win a combat" triggerek Reaction-cellája mindkét értelmezést mutatja.
+  - R7: a showdownban is triggerelő, kulcsszó nélküli trigger Reaction-cellája "nem számolt", mint a Kai'Sa, Rebel cellái.
