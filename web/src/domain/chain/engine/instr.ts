@@ -30,7 +30,7 @@ export function installInstr(X: EngineCtx) {
       // "It becomes a copy ... Give it [Temporary]": az "it" az előző mondat alanya, a másolattá vált token (levezetés a lapszövegből)
       if(R.copied&&R.copied.length&&lk&&!x.tis.length&&/^give (?:it|them)\b/i.test(x.t)){R.copied.forEach((id)=>X.applyTo(id,Object.assign({t:x.t},x.act),it,parts,refs));x.st='executed';x.why='az "it" a másolattá vált token';return;}
       if(x.det.unsure&&!x.manual){parts.push('<span class="cbuns">bizonytalan</span> "'+esc(x.t)+'": '+esc(x.det.unsure)+'.');R.fl=Math.max(R.fl,1);}
-      if(x.act.alt){x.st=x.altUsed?'executed':'skipped';x.ref='369.1';x.why='a feltétel ("'+x.act.cond!.t+'") '+(x.altUsed?'teljesül':'nem teljesül')+' '+X.condSrc(x.act.cond!)+(x.altUsed?', ezért ez hajtódik végre az előző utasítás helyett':', ezért az eredeti utasítás marad');
+      if(x.act.alt){x.st=x.altUsed?'executed':'skipped';/* a [Level N] condition is an XP threshold (824.1.b.1), inactive below it (824.1.d) */x.ref=/^\[Level \d+\]/i.test(x.t)||/\[Level \d+\]/i.test(x.act.cond!.t||'')?'824.1.b.1, 824.1.d':'369.1';x.why='a feltétel ("'+x.act.cond!.t+'") '+(x.altUsed?'teljesül':'nem teljesül')+' '+X.condSrc(x.act.cond!)+(x.altUsed?', ezért ez hajtódik végre az előző utasítás helyett':', ezért az eredeti utasítás marad');
         parts.push('"'+esc(x.t)+'": '+esc(x.why)+'.');if(x.act.cond!.how==='hidden'&&x.act.cond!.from==='default')R.fl=Math.max(R.fl,1);return;}
       const cf=/^if you played this from your hand\b/i.test(x.t)?(it.from||'hand')==='hand':/^if you paid the additional cost\b/i.test(x.t)?!!(s&&s.addc):null;
       if(cf===false){x.st='skipped';x.ref='135.2.b.7';x.why='a feltétel ("'+x.t.split(',')[0]+'") nem teljesül, a resolve-kor ellenőrizve';return;}

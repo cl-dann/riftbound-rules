@@ -140,11 +140,15 @@ export function installResolve(X: EngineCtx) {
       if(/additional Bonus Damage for each time this spell has dealt damage this turn/i.test(x.t)&&it.fxCard){const b=INS.slice(0,xi).reverse().find((y)=>y.act.k==='dmg');const k=X.out.items.filter((q)=>q.name.replace(/ \(hatásból kijátszott spell\)$/,'')===it.fxCard!.n&&q.instr.some((z)=>z.k==='dmg'&&z.st==='executed')).length;
         if(b&&k){b.act=Object.assign({},b.act,{bonus:k});x.prep='Bonus Damage: '+k+' (ennyiszer osztott damage-et ez a spell ebben a körben ebben az elemzésben)';}}
       if(x.act.k==='bonusTrashName'){const b=INS.slice(0,xi).reverse().find((y)=>y.act.k==='dmg');const fv=s&&s.hv&&s.hv[xi]!=null&&s.hv[xi]!==''?+s.hv[xi]:0;const nm2=(it.s&&it.s.c&&it.s.c.n)||'';const tc=Object.values(X.O).filter((o)=>o.zone==='trash'&&o.own===it.pl&&o.card&&o.card.n===nm2&&o.id!==it.objId).length;
-        if(b){b.act=Object.assign({},b.act,{bonus:fv+tc});x.prep='Bonus Damage: '+(fv+tc)+' ('+fv+' a lapnál megadott korábbi, '+tc+' ebben az elemzésben a trashbe került példány)';}}});
+        if(b){b.act=Object.assign({},b.act,{bonus:fv+tc});x.prep='Bonus Damage: '+(fv+tc)+' (a trashedben '+(fv+tc)+' azonos nevű lap'+(fv?', ebből '+fv+' a lapnál megadott':'')+')';}}});
     INS.forEach((x,xi)=>{if(!x.act.alt)return;let pi=xi-1;while(pi>=0&&INS[pi].act.alt)pi--;const base=INS[pi];if(!base)return;
       const tv=base.tis.map((ti:number)=>it.tg[ti]).find((v:string)=>v&&X.O[v]);const cv=X.evalCond(x.act.cond,it,s,xi,tv);x.cv=cv;
       if(cv===true){base.act=Object.assign({},x.act,{alt:false,cond:null});base.altBy=x.t;x.altUsed=true;}});
     INS.forEach((x,xi)=>{X.resolveInstr(R,x,xi);orBranch(X,x,parts,refs);});
+    /* Bonus Damage is a property of the Deal action, not an instruction of its own (713); if the Deal did not happen, it does not
+       apply either (715.4), so it shares the Deal's state (Consuming Curse) */
+    INS.forEach((x,xi)=>{if(x.act.k!=='bonusTrashName'&&!/\bBonus Damage\b/.test(x.t))return;const b=INS.slice(0,xi).reverse().find((y)=>y.act.k==='dmg');
+      if(b&&(b.st==='ignored'||b.st==='negated')&&x.st!==b.st){x.st=b.st;x.ref=(b.ref?b.ref+', ':'')+'715.4';x.why='a Bonus Damage a "Deal" tulajdonsága; ha nincs damage, nem érvényesül';}});
     X.resolveFinish(R);};
   /** Egy célpont végrehajtása az utasításon (359.3.e: a legalitás a resolve-kor). */
   X.resolveTarget=(R,x,ti)=>{const {it,perm,srcName,parts,refs,tgOut,mtT}=R;

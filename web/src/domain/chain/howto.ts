@@ -84,6 +84,8 @@ function instrSteps(e: string, trig = false): HowStep[] {
     /* "do this: Give a friendly unit ..." (Forgotten Relic, Ivern, Nurturer, LeBlanc, Deceiver): the choice belongs to the reflexive trigger (355.5.b, 388) */
     const rxb = /\bdo this:\s*(.+)$/i.exec(t); const rxt = rxb ? targetsHu(rxb[1]) : null;
     const rxs: HowStep[] = rxt ? [{ t: 'Reflexív trigger ("do this"): a célpontot (' + rxt + ') a trigger finalizálásakor, az előző utasítások utáni helyzetből választod, nem a lap vagy a fő trigger célpontjaival együtt. Ha nincs legális választás, a trigger választás nélkül lekerül a chainről.', r: '388, 355.5.b, 403.4' }] : [];
+    /* "This deals 1 Bonus Damage for each ..." (Consuming Curse, Dancing Grenade): a property of the Deal action before it, no own damage (713, 715.1, 715.4) */
+    if (/\bBonus Damage\b/.test(t) && !/^(?:your|abilities of|spells and abilities)\b/i.test(t.trim())) return [{ t: 'Bonus Damage: ' + qe(t) + ' Ez nem külön damage, hanem a lap "Deal" utasításának sebzését növeli; ha az nem oszt damage-et, ez sem érvényesül.', r: '713, 715.1, 715.4' }];
     return [{ t: a[0] + ': ' + qe(t), r: k === 'deck' ? deckRule(t) : a[1] }, ...rxs];
   });
 }
@@ -154,9 +156,12 @@ export function howItWorks(c: CardLike): HowBlock[] {
     const ab = abs.find((a) => !a.empower && !a.equip && l.startsWith(a.cost.trim()) && l.slice(a.cost.trim().length).trim().startsWith(':'));
     if (ab) {
       const steps: HowStep[] = [{ t: 'Költség, az aktiváláskor fizeted: ' + q(costTxt(ab.cost)) + '.', r: '377' }, timing(l, 'aktiválható')];
+      /* "[T]: [Reaction], [Legion] - [Add] [1]." (Darius, Hand of Noxus): only active after another card this turn (812.1.b.1, 812.1.c) */
+      if (/\[Legion\]/.test(l)) steps.push({ t: '[Legion]: az ability csak akkor használható, ha ebben a körben már kijátszottál egy másik lapot.', r: '812.1.b.1, 812.1.c' });
       if (ab.add) steps.push({ t: 'Erőforrást ad: a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért nem lehet rá reagálni.', r: '430.2, 337.2' });
       else steps.push(...body(ab.eff, 'Az ability a chainre kerül, és ha senki nem válaszol, resolve-ol.', '377, 340.1', 'ab'));
-      last = { title: 'Activated ability: ' + q(costTxt(ab.cost)), steps }; blocks.push(last); return;
+      /* a resource ability is shown whole, so the label says what it adds ("[T]: [Reaction], [Legion] - [Add] [1].") */
+      last = { title: 'Activated ability: ' + q(ab.add ? l.trim() : costTxt(ab.cost)), steps }; blocks.push(last); return;
     }
     const ke = /^\[(Equip|Empower)\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
     const kc = /^\[(Empower|Equip)\]\s*((?:\[[^\]]+\]\s*)+)\.\s*(.+)$/.exec(l);
@@ -168,7 +173,9 @@ export function howItWorks(c: CardLike): HowBlock[] {
     if (c.t === 'Spell') { spellEff.push(l.replace(KW_HEAD, '').trim()); return; }
     /* a saját kijátszására vagy belépésére ható sor ("I cost less", "I enter ready", "play me"): a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
     /* a COST_LINE-on kívüli kiegészítő költség ("You may exhaust your legend as an additional cost to play me", Bard, Mercurial) */
-    if (/\bas an additional cost\b/i.test(l) && c.t !== 'Spell') { extraCost.push({ t: 'További költség, a kijátszáskor fizeted: ' + q(l) + '.', r: '204.2' }); return; }
+    /* "..., you may pay [C] as an additional cost to play me. If you do, I enter ready." (Crescent Guardian): optional (356.2.b.1), and the
+       entering ready depends on it (369.3) */
+    if (/\bas an additional cost\b/i.test(l) && c.t !== 'Spell') { const opt = /\byou may\b/i.test(l); extraCost.push({ t: 'További költség, ' + (opt ? 'a kijátszáskor döntesz róla és fizeted' : 'a kijátszáskor fizeted') + ': ' + q(l) + '.', r: '204.2' + (opt ? ', 356.2.b.1' : '') }); if (/\bI enter ready\b/i.test(l)) enterReady.push(l); return; }
     if (SELF_PLAY.test(l) && PLAY_MOD.test(l) && ['Unit', 'Gear'].includes(c.t)) { const er = /enters? ready/i.test(l); playMods.push({ t: (er ? 'Belépéskor érvényes: ' : 'Kijátszáskor érvényes: ') + qe(l), r: er || /\bI enter\b/i.test(l) ? '369.3' : '366.2.a' }); if (er) enterReady.push(l); return; }
     /* a TRIG_LINE-nal nem bontott trigger ("For each player, the first time each turn ... dies here", Black Rose Sanctum) nem folyamatos hatás */
     if (/\b(?:when|whenever|the first time|at the (?:start|end) of)\b/i.test(l.replace(/"[^"]*"/g, '')) && !/\bwould\b/i.test(l) && !/^(?:while|as long as)\b/i.test(l)) {
@@ -193,6 +200,11 @@ export function howItWorks(c: CardLike): HowBlock[] {
         .filter((x) => !(spellOpts.length && (x.t.startsWith(ACT.modal[0]) || /^Választás: "Choose (?:one|two|three)\b/.test(x.t))))
         .map((x) => (!spellOpts.length || !x.t.startsWith('A célpontokat (') ? x : mainTg ? (modeTg ? { t: x.t + ' A választott mód saját célpontját is ekkor választod; annak a mód feltételét kell teljesítenie.', r: x.r } : x)
           : { t: 'A választott mód' + (rep ? 'ok' : '') + ' célpontjait (ha a módnak van célpontja) kijátszáskor választod ki, a resolve-kor ezek számítanak; a célpontnak a mód feltételét kell teljesítenie.', r: x.r })) : [];
+      /* "This costs [2] less" (Concentrate), "I cost [2] less to play from ..." (Drag Under): counted when the cost is calculated on
+         play (356.4, 366.2.a), so it goes before the targets and the chain, not among the resolution steps */
+      const own = (x: HowStep) => x.t.startsWith(ACT.costmod[0] + ': ') && /\b(?:this|I) costs?\b/i.test(x.t);
+      const cm = bs.filter(own).map((x) => ({ t: 'Kijátszáskor, a költség kiszámításakor érvényes: ' + x.t.slice(ACT.costmod[0].length + 2), r: '356.4, 366.2.a' }));
+      bs.splice(0, bs.length, ...cm, ...bs.filter((x) => !own(x)));
       /* the mode steps go before the target and chain steps */
       const at = bs.findIndex((x) => x.t.startsWith('A célpontokat (') || x.t.startsWith('A választott mód') || x.r === '340.1');
       steps.push(...(at < 0 ? bs.concat(modeSteps) : bs.slice(0, at).concat(modeSteps, bs.slice(at))));
@@ -209,5 +221,10 @@ export function howItWorks(c: CardLike): HowBlock[] {
   if (!/choose one[^.\n]*(?:\u2014|:)\s*$|choose one\s*(?:\u2014|:)/im.test(c.txt || '')) blocks.forEach((b) => b.steps.forEach((st) => { if (st.t.startsWith(ACT.modal[0] + ':')) { st.t = 'Választás a megnézett vagy felfedett lapok közül: ' + st.t.slice(ACT.modal[0].length + 2); st.r = '355.18'; } }));
   if (playMods.length) blocks.push({ title: 'Kijátszáskor és belépéskor', steps: playMods });
   if (statics.length) blocks.push({ title: 'Folyamatos hatás', steps: statics });
+  /* Equipment Effect Text (Cull, Brutalizer): inactive until attached, then appended to the unit's text (136.2.b, 136.2.c, 435.1.c);
+     its abilities are broken down as if they were the unit's own */
+  const et = c.t === 'Gear' && typeof c.eff === 'string' ? c.eff.trim() : '';
+  if (et && !(c as { _eff?: boolean })._eff) howItWorks({ n: c.n, t: 'Unit', txt: et, st: ['Token'], _eff: true } as CardLike).forEach((b) =>
+    blocks.push({ title: 'Effect Text, ' + b.title.charAt(0).toLowerCase() + b.title.slice(1), steps: [{ t: 'Amíg a gear egy unitra van csatolva, ez a képesség a unit saját szövegéhez adódik; csatolás nélkül nem működik.', r: '136.2.b, 136.2.c, 435.1.c' }, ...b.steps.map((x) => ({ t: x.t.replace(/^Amíg a lap a boardon van, érvényes: /, 'A felszerelt unitra érvényes: '), r: x.r.replace(/^363, 365\.1$/, '136.2.c') }))] }));
   return blocks;
 }

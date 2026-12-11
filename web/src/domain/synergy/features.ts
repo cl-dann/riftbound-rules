@@ -81,7 +81,8 @@ const RULES: RuleDef[] = [
     giveP: [P(/(?<!they )\bdiscards? (?:\d+|a|your|that|it|two)\b/i), P(/(?<!they )\[Burn(?: \d+)?\]/i), P(/\binto (?:your|its owner's) trash\b/i), P(/\bput [^.]*\b(?:in|into) your trash\b/i)],
     needP: [P(/\bfrom your trash\b/i), P(/\bin your trash\b/i), P(/\bfrom any trash\b/i), P(/\[Flow\]/)] },
   { k: 'recycle', g: 'mech', w: 2, refs: '417', give: 'lapot recycle-öl', need: 'a recycle-ből profitál',
-    giveP: [P(/(?<!when you )\brecycles? (?!a rune|one of your runes|all your runes)/i)], needP: [P(/\bwhen you recycle (?:one or more )?cards?\b/i)] },
+    /* "They recycle that card" (Decree of Strength), "Their owners recycle them" (Disposal Order): the opponent recycles, not you (417.1.c) */
+    giveP: [P(/(?<!when you |\bthey |\btheir owners |\bits owner )\brecycles? (?!a rune|one of your runes|all your runes)/i)], needP: [P(/\bwhen you recycle (?:one or more )?cards?\b/i)] },
   { k: 'runerecycle', g: 'res', w: 2, refs: '417.1.b', give: 'rune-t recycle-öl', need: 'a rune recycle-ből profitál',
     giveP: [P(/\brecycle (?:all your runes|one of your runes|a rune)\b/i)], needP: [P(/\bwhen you recycle a rune\b/i)] },
   { k: 'mighty', g: 'mech', w: 2, refs: '706, 708', give: '[Mighty] unit (Might 5 vagy több)', need: 'a [Mighty] unitokra épít',
@@ -190,7 +191,9 @@ function cardFeatures(c: Card, X: Ctx, cards: Card[]): { give: Hit[]; need: Hit[
     X.tokens.forEach((def, n) => { if (!X.tagWords.includes(n) && mentions(s, n, skip)) add(need, [fid(X, tokFeat(n, def.rule)), q, 3, 0]); });
     /* nem a kézből kijátszás: a kijátszott lap típusa szerint (unit, spell); "I cost ... less to play from anywhere other than your hand" csak magára */
     if (OFF_GIVE.some((re) => re.test(s))) {
-      const ty = /\bplay (?:me|this)\b/i.test(s) ? [c.t.toLowerCase()] : /\bspells?\b/i.test(s) ? ['spell'] : /\bunits?\b/i.test(s) ? ['unit'] : /\bgear\b/i.test(s) ? [] : /\bplay (?:me|this)\b/i.test(s) ? [c.t.toLowerCase()] : ['unit', 'spell'];
+      /* "play the banished card" (Dockside Lock-Up): the card banished by the same card, a unit if it banishes "a unit" */
+      const banU = /\bplay the banished card\b/i.test(s) && /\bbanish (?:a|an|another) (?:enemy |friendly )?unit\b/i.test(c.txt || '');
+      const ty = banU ? ['unit'] : /\bplay (?:me|this)\b/i.test(s) ? [c.t.toLowerCase()] : /\bspells?\b/i.test(s) ? ['spell'] : /\bunits?\b/i.test(s) ? ['unit'] : /\bgear\b/i.test(s) ? [] : /\bplay (?:me|this)\b/i.test(s) ? [c.t.toLowerCase()] : ['unit', 'spell'];
       add(give, [fid(X, RULES0.offhand), q, 3, 0]); ty.forEach((t) => { const r = RULES0['offhand' + t]; if (r) add(give, [fid(X, r), q, 3, 0]); });
     }
     if (/\bfrom anywhere other than (?:your|a player's) hand\b/i.test(s)) {
@@ -202,7 +205,11 @@ function cardFeatures(c: Card, X: Ctx, cards: Card[]): { give: Hit[]; need: Hit[
     RULES.forEach((r) => {
       /* egy mondaton belül a csak magára vonatkozó minta ("[Buff] me") megelőzi az általánosat */
       const hit = (ps: Pat[] | undefined, out: Hit[]) => { const m = (ps || []).filter((p) => p.re.test(s)); const sm = m.filter((p) => p.self); (sm.length ? sm : m).forEach((p) => add(out, [fid(X, RULES0[r.k]), q, p.w || r.w, p.self ? SELF : 0])); };
-      hit(r.giveP, give); hit(r.needP, need);
+      /* cards revealed from an opponent's deck (Drakehound Packmaster): banished and recycled cards are owned by the opponent and go to
+         their deck (417.1.c), so "a card you own" and "when you recycle ... to your Main Deck" do not apply */
+      const oppCards = (r.k === 'banish' || r.k === 'recycle') && /\b(?:each opponent's|an opponent's|opponents') (?:Main Deck|trash)/i.test(line.join(' ')) && !/\byour (?:Main Deck|trash)\b/i.test(line.join(' '));
+      if (!oppCards) hit(r.giveP, give);
+      hit(r.needP, need);
     });
     /* "Use only to play spells": a Power csak spellre (Kai'Sa, Daughter of the Void) */
     if (/\[Add\]/.test(s) && /\bonly to play spells\b/i.test(line.join(' '))) add(give, [fid(X, RULES0.spellpower), q, 1, 0]);
