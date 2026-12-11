@@ -1,10 +1,9 @@
 /* Fixes of the 0160-0259 review round: how-to steps (Effect Text, cost modifiers, optional extra cost, Legion, Bonus Damage),
    the analyzer (Bonus Damage follows the damage instruction, the extra XP cost of a spell) and the synergy features. */
 import { describe, expect, it } from 'vitest';
-import { findCard } from '../src/domain/data/store';
+import { CARDS, RULES, findCard } from '../src/domain/data/store';
 import { howItWorks } from '../src/domain/chain/howto';
 import { COST_LINE } from '../src/domain/chain/text';
-import { CARDS, RULES } from '../src/domain/data/store';
 import { buildGraph } from '../src/domain/synergy/features';
 import { SynGraph } from '../src/domain/synergy/graph';
 
@@ -35,6 +34,18 @@ describe('Működés lépésenként, 0160-0259', () => {
   });
   it('Bonus Damage: nem külön damage, a Deal utasításhoz tartozik (715.4)', () => {
     expect(flat('Consuming Curse').join(' | ')).toContain('Ez nem külön damage');
+    expect(flat('Dancing Grenade').join(' | ')).toContain('a lap "Deal" utasításának sebzését növeli');
+  });
+  it('Bonus Damage a következő spellre: delayed passive ability, nem a lap saját Deal-je (391.4, 392 EX)', () => {
+    const b = flat('Ravenborn Tome').find((x) => x.startsWith('Activated ability'))!;
+    expect(b).toContain('Késleltetett passive ability (Bonus Damage): "The next spell you play this turn deals 1 Bonus Damage."');
+    expect(b).toContain('391.4, 392, 393, 713, 715.4');
+    expect(b).not.toContain('a lap "Deal" utasításának');
+  });
+  it('a "lap Deal utasítása" lépés csak saját Deal utasítású lapon jelenik meg (715.4)', () => {
+    const bad = CARDS.filter((c) => howItWorks(c).some((b) => b.steps.some((s) => s.t.includes('a lap "Deal" utasításának'))))
+      .filter((c) => !/\bdeal \d/i.test(c.txt || '')).map((c) => c.n);
+    expect(bad).toEqual([]);
   });
 });
 
