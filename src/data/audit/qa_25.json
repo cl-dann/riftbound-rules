@@ -1,0 +1,75 @@
+{
+ "qa": {
+  "Dancing Grenade": [
+   [
+    "Ki játszhatja újra, és mennyit sebez?",
+    "A sebzett unit controllere 1 bármilyen Powerért, ha az újrakijátszás megengedett (lásd lent). Aki újrajátssza, az új controller, ő választ targetet, saját unitodra te is. Az 1. értelmezés szerint a sebzés 2, 3, 4, így nő; a 2. szerint minden kijátszás 2-t sebez (lásd lent).",
+    "156,191.3.a,356.1.a,714,715.1"
+   ],
+   [
+    "Mikor játszható ki kézből?",
+    "Nincs Action vagy Reaction: csak a saját körödben, Open State-ben, showdownon kívül játszható ki.",
+    "155"
+   ],
+   [
+    "Mi történik, ha a unit illegális targetté válik?",
+    "A sebzés ignorálódik, és a controllere sem játszhatja újra a spellt.",
+    "359.3.e.14.a"
+   ],
+   [
+    "Hogyan megy pontosan az újrajátszás?",
+    "Nincs hivatalos döntés. 1. értelmezés: a számláló a példányt követi, minden újrakijátszás ugyanannak a spellnek a folytatása. Eredmény: a Bonus Damage halmozódik. 2. értelmezés: minden újrakijátszás új objektum, a számláló újraindul. Eredmény: nincs halmozódó Bonus Damage. Versenyen a head judge dönt (Tournament Rules 204.4.f).",
+    "420.3"
+   ],
+   [
+    "Újra kijátszható a spell a saját resolve-ja közben, ha nincs [Reaction]-je?",
+    "Nincs hivatalos döntés. 1. értelmezés: a 420.3.a Limited Actionként kezeli a kijátszást, ezért az időzítési engedély nem kell. Eredmény: a sebzett unit controllere a spellt a resolve közben újra kijátszhatja. 2. értelmezés: a 420.3.b szerint a Play lépései a szokásosak, és a 358.4 az időzítési engedélyt is ellenőrzi; a resolve közben a chain nem üres (309.1), a spellnek nincs [Reaction]-je (309.1.a). Eredmény: nem játszható ki újra, a spell a trashbe kerül.",
+    "420.3.a,420.3.b,358.4,309.1,309.1.a"
+   ]
+  ],
+  "Command: Attack": [
+   [
+    "Mikor játszható ki?",
+    "Csak a saját körödben, showdownon kívül.",
+    "155"
+   ],
+   [
+    "Mikor választom a módot, és kell-e Deploy gear?",
+    "A módot kijátszáskor (355.3). Az első módhoz kell Deploy gear, enélkül nem választható. A cél battlefield idejéről nincs hivatalos döntés: 1. értelmezés: kijátszáskor, a 355.4 analógiájára (a 752.1 az újra megtehető választások között a célhelyet is felsorolja; 355.5). Eredmény: a célhely a kijátszáskor eldől, és a resolve-kor ez számít. 2. értelmezés: resolve-kor, mert a 355.4 szó szerint unitok mozgatásáról szól, és a célhely nem target (355.10.b). Eredmény: a célhelyet a resolve-kor, az akkori helyzetből választod.",
+    "355.3,355.10,355.4,355.4.a,355.5,355.10.b,752.1"
+   ],
+   [
+    "Átrakható vele a Bomb token az ellenfél unitja mellé?",
+    "Igen, a Deploy gear effecttel mozgatható, és az új battlefielden sem recallolódik.",
+    "830.1.b.2,830.1.b.3"
+   ],
+   [
+    "Mikor döntök a második mód felfedéséről?",
+    "Resolve-kor, miután megnézted a lapokat. A módnak nincs targetje.",
+    "355.10.a,383.3.a.3"
+   ]
+  ],
+  "Counter Strike": [
+   [
+    "Kit választhatok?",
+    "Bármelyik unitot, ellenségest is.",
+    "355.10.c"
+   ],
+   [
+    "Mennyi damage-et véd ki?",
+    "A következő damage eseményt teljes egészében, értékétől függetlenül. Utána az effect elhasználódik.",
+    "438.7,438.4"
+   ],
+   [
+    "Combatban kihagyhatja az ellenfél a védett unitra osztást?",
+    "Nem, a unit továbbra is kaphat damage-et, a kötelező lethal damage kiosztás megmarad.",
+    "467.2.c.10"
+   ],
+   [
+    "Mennyi damage számít lethalnak a védett unitnál?",
+    "Nincs hivatalos döntés. 1. értelmezés: a teljes Prevent miatt végtelen damage kell lethalnak (a 438.5.a analógiájára). Eredmény: a unit nem mentesül a kötelező kiosztás alól (467.2.c.10 EX); ha a kiosztó erre a unitra oszt damage-et, a 467.2.c.3 szerint más unit csak a lethal után kaphatna, az pedig sosem telik be, így minden további damage is erre a unitra megy, és a Prevent az egészet elnyeli. 2. értelmezés: a Prevent nem számít a lethalba, a lethal az aktuális Might (142.4.b). Eredmény: a unitra annyi damage-et kell osztani, amennyi a már rajta lévő damage-dzsel együtt az aktuális Mightjáig hiányzik, többet nem, ha van még unit (467.2.c.3, 467.2.c.4); ezt a Prevent elnyeli, a maradék a többi unitra megy.",
+    "438.5.a,467.2.c.3,467.2.c.4,467.2.c.10,142.4.b"
+   ]
+  ]
+ }
+}
