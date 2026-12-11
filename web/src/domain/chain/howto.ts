@@ -233,6 +233,6 @@ export function howItWorks(c: CardLike): HowBlock[] {
      its abilities are broken down as if they were the unit's own */
   const et = c.t === 'Gear' && typeof c.eff === 'string' ? c.eff.trim() : '';
   if (et && !(c as { _eff?: boolean })._eff) howItWorks({ n: c.n, t: 'Unit', txt: et, st: ['Token'], _eff: true } as CardLike).forEach((b) =>
-    blocks.push({ title: 'Effect Text, ' + b.title.charAt(0).toLowerCase() + b.title.slice(1), steps: [{ t: 'Amíg a gear egy unitra van csatolva, ez a képesség a unit saját szövegéhez adódik; csatolás nélkül nem működik.', r: '136.2.b, 136.2.c, 435.1.c' }, ...b.steps.map((x) => ({ t: x.t.replace(/^Amíg a lap a boardon van, érvényes: /, 'A felszerelt unitra érvényes: '), r: x.r.replace(/^363, 365\.1$/, '136.2.c') }))] }));
+    blocks.push({ title: 'Effect Text' + (/^https?:/.test((c as { effsrc?: string }).effsrc || '') ? ' (pótolt, nem ellenőrzött)' : '') + ', ' + b.title.charAt(0).toLowerCase() + b.title.slice(1), steps: [{ t: 'Amíg a gear egy unitra van csatolva, ez a képesség a unit saját szövegéhez adódik; csatolás nélkül nem működik.', r: '136.2.b, 136.2.c, 435.1.c' }, ...b.steps.map((x) => ({ t: x.t.replace(/^Amíg a lap a boardon van, érvényes: /, 'A felszerelt unitra érvényes: '), r: x.r.replace(/^363, 365\.1$/, '136.2.c') }))] }));
   return blocks;
 }

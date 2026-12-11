@@ -56,7 +56,7 @@ export function buildPDF(withRel=false,withGen=false,fonts: Record<string, strin
     if(c.ban)put(c.ban===1?'BANNED: tiltott a Constructed formátumban.':'BANNED a 2v2 Constructed formátumban.',{size:9,style:'bold',color:[160,50,15]});
     else if(c.banf)put('BANNED '+c.banf+'-tól (Radiance ban list, Standard és 2v2 Constructed).',{size:9,style:'bold',color:[160,50,15]});
     if(c.txt)put(pdfCardText(c.txt),{size:9.5,indent:3,before:1});
-    if(c.eff)put('Effect Text (csatolva): '+pdfCardText(c.eff),{size:9.5,indent:3,before:0.5});
+    if(c.eff)put('Effect Text (csatolva'+(/^https?:/.test(c.effsrc||'')?', pótolt, nem ellenőrzött':'')+'): '+pdfCardText(c.eff),{size:9.5,indent:3,before:0.5});
     if(c.sh)put('Röviden: '+c.sh,{size:9.5,indent:3,before:1,color:[110,75,0]});
     if(c.err!=null){put('Errata: a szöveg megváltozott, a fenti a hatályos. Forrás: '+META.articles[c.err].t+', '+META.articles[c.err].u,{size:8.5,style:'italic',color:[110,75,0],indent:3,before:0.5});
       if(c.old)put('Nyomtatott szöveg: '+pdfCardText(c.old).replace(/\n/g,' / '),{size:8.5,color:[90,98,115],indent:3});}

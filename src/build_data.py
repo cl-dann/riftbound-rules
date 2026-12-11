@@ -216,8 +216,41 @@ def no_tr(t): return NO_TR.sub('',t).strip()
 D12_RE=re.compile(r'replacement|lecserél|Zhonya|halála helyett|nem hal meg')
 D12_TXT='Nyitott megfogalmazás: a 808.1.d.1 szerint a trigger chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.'
 def d12_hit(r,t): return '808.1.d.1' in str(r).split(',') and bool(D12_RE.search(t)) and D12_TXT not in t
-def d12(r,t): return (t.rstrip()+' '+D12_TXT) if d12_hit(r,t) else t
+# The note itself must not state either reading as fact: "nem triggerel" and "lekerül a chainről" become the neutral "nem fut le" for the
+# replaced death (banish, return and recycle stay "nem triggerel": there is no death at all)
+D12_SUB=[(r'a már chainre került trigger lekerül a chainről, nem fut le \(808\.1\.d\.1\)','a trigger nem fut le'),
+ (r'(a trigger|a Deathknell)(?: a 808\.1\.d\.1 szerint)? lekerül a chainről(?:, nem fut le)?',r'\1 nem fut le'),
+ (r'a Deathknell triggerek lekerülnek a chainről, a duplázott példány is','a Deathknell triggerek nem futnak le, a duplázott példány sem'),
+ (r'triggerei lekerülnek a chainről','triggerei nem futnak le'),
+ (r'egyik trigger sem marad a chainen','egyik trigger sem fut le'),
+ (r',? vagy ha a halálát replacement effect lecseréli\.','. Ha a halálát replacement effect lecseréli, a trigger nem fut le.'),
+ (r',? vagy ha replacement effect lecseréli a halálát\.','. Ha replacement effect lecseréli a halálát, a trigger nem fut le.'),
+ (r', vagy ha replacement effect cseréli a halált, nem\.',' nem; ha replacement effect cseréli a halált, nem fut le.'),
+ (r' vagy replacement effecttel lecserélt halálra nem triggerel\.',' nem triggerel, replacement effecttel lecserélt halálnál nem fut le.'),
+ (r'Banish, kézbe vétel vagy lecserélt halál esetén (nincs Deathknell|nem triggerel)',r'Banish vagy kézbe vétel esetén \1, lecserélt halál esetén nem fut le'),
+ (r'Nem, banish, kézbe vétel vagy lecserélt halál esetén nem\.','Nem, banish vagy kézbe vétel esetén nem triggerel, lecserélt halál esetén nem fut le.'),
+ (r', vagy replacement effect miatt\.','. Ha replacement effect miatt nem hal meg, a trigger nem fut le.'),
+ (r', illetve ha replacement effect lecseréli a halált, nincs trigger\.',' nincs trigger; ha replacement effect lecseréli a halált, a trigger nem fut le.'),
+ (r' vagy halált lecserélő replacement effect esetén nem triggerel\.',' esetén nem triggerel, halált lecserélő replacement effectnél nem fut le.'),
+ (r', recycle vagy replacement effect nem váltja ki\.',', recycle nem váltja ki; ha replacement effect lecseréli a halált, a trigger nem fut le.'),
+ (r'Nem triggerel, ha banish, kézbe vétel, recycle vagy replacement effect miatt nem a trashbe kerül\.','Nem triggerel, ha banish, kézbe vétel vagy recycle miatt nem a trashbe kerül; ha replacement effect cseréli le a halálát, nem fut le.')]
+def d12_neutral(t):
+    for a,b in D12_SUB: t=re.sub(a,b,t)
+    return t
+def d12(r,t): return (d12_neutral(t).rstrip()+' '+D12_TXT) if d12_hit(r,t) else t
 def d12r(r,t): return (str(r)+',383.2.c.3.a') if d12_hit(r,t) and '383.2.c.3.a' not in str(r).split(',') else r
+EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
+# What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
+EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
+ 'Experimental Hexplate':r'Mech','Eye of the Herald':r'Recruit|mozog|Move','Forgefire Cape':r'támad|védekez|attack|defend|2 damage','Hand Hammer':r'\+2|társ',
+ 'Hextech Gauntlets':r'excess|conquer|húz','Jagged Cutlass':r'mozgat','Last Rites':r'conquer|hold|trashből kijátsz|trashedből|unit a trashedben|kiválasztott unit','Pendulum Blade':r'\+2|mozog|Move',
+ "Rabadon's Deathcrown":r'Bonus Damage|\b3\b','Recurve Bow':r'[Aa]ttacker|[Dd]efender|támad|védekez|2 damage|enemy unit','Shady Spectacles':r'cop|másol',
+ 'Skyfall of Areion':r'hold|conquer|score','Soul Sword':r'XP|\+1','Trinity Force':r'hold|pont','Warmog\'s Armor':r'buff|conquer','World Atlas':r'hold|Gold|token','Sacred Shears':r'húz'}
+def eff_hit(eff,name=''):
+    """A statement built on the Effect Text: it names the Effect Text or the equipped unit, a keyword of the Effect Text, or a term of EFF_TERMS."""
+    kws=[k for k in re.findall(r'\[([A-Z][A-Za-z-]+)(?: \d+)?\]',eff) if k not in ('S','A','C','T','E','Add')]
+    pat=re.compile(r'Effect Text|felszerelt'+''.join('|'+re.escape(k) for k in kws)+('|'+EFF_TERMS[name] if name in EFF_TERMS else ''))
+    return lambda t: bool(pat.search(t))
 def clean_notes(v):
     out=[]
     for n in v:
@@ -275,6 +308,12 @@ for c in cards:
     if c.get('nt'): c['nt']=[[d12r(r,t),f,d12(r,t)] for r,f,t in c['nt']]
     if c.get('qa'): c['qa']=[[q,d12(r,a),d12r(r,a)] for q,a,r in c['qa']]
     if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
+    # Effect Text filled in from a community source (no Card Gallery or printed card): every statement built on it is unverified
+    if re.match(r'https?:',c.get('effsrc') or '') and c.get('eff'):
+        hit=eff_hit(c['eff'],c['_fn'])
+        if c.get('sh'): c['sh']=' '.join(x+(EFF_MARK if hit(x) and EFF_MARK.strip() not in x else '') for x in re.split(r'(?<=[.!?])\s+',c['sh']))
+        if c.get('nt'): c['nt']=[[r,f,t+(EFF_MARK if hit(t) and EFF_MARK.strip() not in t else '')] for r,f,t in c['nt']]
+        if c.get('qa'): c['qa']=[[q,a+(EFF_MARK if hit(q+' '+a) and EFF_MARK.strip() not in a else ''),r] for q,a,r in c['qa']]
     for k in ('_fn','_name'): del c[k]
 for t in T: del t['_t']
 cards.sort(key=lambda c:c['n'].lower())

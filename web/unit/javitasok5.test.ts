@@ -12,7 +12,7 @@ const flat = (n: string) => howItWorks(findCard(n)!).map((b) => b.title + ': ' +
 describe('Működés lépésenként, 0160-0259', () => {
   it('Equipment Effect Text: külön blokk, csatolás nélkül inaktív (136.2.b, 136.2.c)', () => {
     const b = flat('Cull').find((x) => x.startsWith('Effect Text'));
-    expect(b).toMatch(/^Effect Text, triggered ability: "When I conquer": Amíg a gear egy unitra van csatolva/);
+    expect(b).toMatch(/^Effect Text \(pótolt, nem ellenőrzött\), triggered ability: "When I conquer": Amíg a gear egy unitra van csatolva/); // community source (D5, 2026-12-11)
     expect(b).toContain('136.2.b, 136.2.c, 435.1.c');
     expect(flat('Brutalizer').find((x) => x.startsWith('Effect Text'))).toContain('A felszerelt unitra érvényes');
   });
