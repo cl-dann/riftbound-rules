@@ -99,8 +99,8 @@ export const HARD_EXAMPLES: HardExample[] = [
   {
     id: 'kennen-defy', cat: 'Reakció-ablak', lg: ['Kennen, Heart of the Tempest', 'Azir, Emperor of the Sands'], flag: 1,
     q: 'Kennen Flow-val a trashből játssza ki a Lightning Rusht, az Azir játékos Defy-jal counterli. Empowered lesz Kennen legendje, és hová kerül a lap?',
-    a: 'Nem lesz Empowered: a "When you play a card" triggerek akkor triggerelnek, amikor a kijátszás a lap resolve-jával befejeződik (420.4.a), a counterelt lap pedig nem számít kijátszottnak (420.4.a.1, 426.1.b). A Defy legális, mert a Lightning Rush nyomtatott költsége 1 Energy, Power nélkül; a Flow költség ezt nem változtatja meg (206). A counterelt lap a trashbe kerül (426.1.a.1); a Flow "Then banish it" része nem fut le, mert a lap nem resolve-olt (levezetés: 426.1.a, 829.1.b).',
-    refs: '420.4.a, 420.4.a.1, 426.1.a, 426.1.a.1, 426.1.b, 206, 829.1.b', src: [S_KENNEN, S_AZIR],
+    a: 'Nem lesz Empowered: a "When you play a card" triggerek akkor triggerelnek, amikor a kijátszás a lap resolve-jával befejeződik (420.4.a), a counterelt lap pedig nem számít kijátszottnak (420.4.a.1, 426.1.b). A Defy legális, mert a Lightning Rush nyomtatott költsége 1 Energy, Power nélkül; a Flow költség ezt nem változtatja meg (206). A counterelt lap nem a trashbe, hanem a Banishmentbe kerül: a Flow "Then banish it" része delayed replacement effect, és ha a finalizált spell nem a saját végrehajtása miatt hagyja el a chaint (itt a counter miatt), a trash helyett banisheled (829.1.b.1).',
+    refs: '420.4.a, 420.4.a.1, 426.1.a, 426.1.b, 206, 829.1.b, 829.1.b.1', src: [S_KENNEN, S_AZIR],
     cs: () => base({ turn: 'A', lg: { A: 'Kennen, Heart of the Tempest', B: 'Azir, Emperor of the Sands' }, trash: { A: [{ id: 'ztA_1', n: 'Lightning Rush' }], B: [] }, zseq: 1,
       bd: [{ n: 'Kennen, Storm of Shuriken', pl: 'A', loc: 'bf0' }],
       steps: [card('Lightning Rush', 'A', [], { from: 'trash' }), card('Defy', 'B', ['s0'])] }),
@@ -222,9 +222,9 @@ export const HARD_EXAMPLES: HardExample[] = [
   },
   {
     id: 'yi-defy', cat: 'Költség és erőforrás', lg: ['Master Yi, Wuju Bladesman (Starter)', "Kai'Sa, Daughter of the Void"], flag: 0,
-    q: 'Falling Star a két Master Yi-ra. Counterelheted Defy-jal? Ha nem, mi menti meg a Tempered-et?',
-    a: 'Nem: a Defy csak "no more than [4] and no more than [A]" költségű spellt counterel, a Falling Star nyomtatott költsége 2 Energy és 2 Power, a 2 Power több, mint [A] (206, 131.3.a). A Discipline (+2 Might) legális válasz, a Tempered 6 Mightú lesz és túléli. A Master Yi, Tempered Deflectje [Level 6] feltételhez kötött, 6 XP alatt nem él, ezért nem kell érte plusz Powert fizetni (824.1.c).',
-    refs: '206, 131.3.a, 824.1.c, 809.1.c', src: [S_YI, S_KAISA], note: 'Master Yi, Wuju Bladesman (Starter): 2v2-ben tiltott legend.',
+    q: 'Falling Star a Master Yi, Tempered-re és Rengarra. Counterelheted Defy-jal? Kell-e menteni a Tempered-et?',
+    a: 'Nem counterelheted: a Defy csak "no more than [4] and no more than [A]" költségű spellt counterel, a Falling Star nyomtatott költsége 2 Energy és 2 Power, a 2 Power több, mint [A] (206, 131.3.a). Menteni sem kell: a Tempered Mightja 4, a rá jutó 3 damage nem lethal (142.4.b, 143.2.b), így mentés nélkül is túléli; a Discipline (+2 Might) legális válasz, de itt nem ezen múlik. A Master Yi, Tempered Deflectje [Level 6] feltételhez kötött, 6 XP alatt nem él, ezért nem kell érte plusz Powert fizetni (824.1.c).',
+    refs: '206, 131.3.a, 142.4.b, 143.2.b, 824.1.c, 809.1.c', src: [S_YI, S_KAISA], note: 'Master Yi, Wuju Bladesman (Starter): 2v2-ben tiltott legend.',
     cs: () => base({ turn: 'B', lg: { A: 'Master Yi, Wuju Bladesman (Starter)', B: "Kai'Sa, Daughter of the Void" },
       bd: [{ n: 'Master Yi, Tempered', pl: 'A', loc: 'bf0' }, { n: 'Rengar, Trophy Hunter', pl: 'A', loc: 'bf0' }],
       steps: [card('Falling Star', 'B', ['b0', 'b1']), card('Defy', 'A', ['s0']), card('Discipline', 'A', ['b0'])] }),

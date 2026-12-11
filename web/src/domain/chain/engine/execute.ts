@@ -25,7 +25,10 @@ export function installExecute(X: EngineCtx) {
       (it.destAt=it.destAt||{})[v]=o.length?o[0]:null;});});};
   X.applyTo=(v,act,it,parts,refs)=>{const ob=X.O[v];const srcName=it.name!;
     switch(act.k){
-    case 'counter':if(ob.type!=='spell'&&ob.type!=='ability')return 'skip';ob.zone='countered';if(act.toHand)ob.toHand=true;X.EV.push({k:'counter',id:v,name:ob.name});parts.push(esc(ob.name)+' counterelve.');refs.push('426.1');X.story.push(Art(srcName)+' countereli '+art(ob.name)+' lapot.');return;
+    case 'counter':if(ob.type!=='spell'&&ob.type!=='ability')return 'skip';
+      /* "This can't be countered" (Decree of Rage): the prohibition beats the counter (054.1); the counter does nothing to it */
+      if(ob.type==='spell'&&ob.card&&/\bthis can't be countered\b/i.test(ob.card.txt||'')){parts.push(esc(ob.name)+' nem counterelhető (a lap szövege tiltja, 054.1); a counter nem hat rá.');refs.push('054.1');return 'neg';}
+      ob.zone='countered';if(act.toHand)ob.toHand=true;X.EV.push({k:'counter',id:v,name:ob.name});parts.push(esc(ob.name)+' counterelve.');refs.push('426.1');X.story.push(Art(srcName)+' countereli '+art(ob.name)+' lapot.');return;
     case 'kill':{const r=X.killObj(v,'',parts,refs,srcName);return r==='neg'?'neg':undefined;}
     case 'hand':case 'banish':X.story.push(Art(srcName)+' lefut: '+ob.name+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül':'banishelődik')+'.');X.leaveTrigs(v,false);X.leaveBoard(v,act.k);parts.push(esc(ob.name)+' '+(act.k==='hand'?'a tulajdonosa kezébe kerül (056.2)':'banishelődik')+'.');refs.push(act.k==='hand'?'056.2':'428');return;
     case 'recall':{if(ob.loc==='base'&&ob.baseOf===ob.ctrl){parts.push(esc(ob.name)+' már a base-ben van.');return 'neg';}ob.loc='base';ob.baseOf=ob.ctrl;Object.values(X.O).forEach((g)=>{if(g.on===v)g.loc='base';});X.EV.push({k:'recall',id:v,name:ob.name});parts.push(esc(ob.name)+' visszakerül a base-be (recall, nem Move, 457).');refs.push('457');X.story.push(Art(srcName)+' lefut: '+ob.name+' recall-olódik a base-be.');return;}

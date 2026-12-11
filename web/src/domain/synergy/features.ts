@@ -26,6 +26,8 @@ type RuleDef = Feat & { giveW?: number; giveP?: Pat[]; needP?: Pat[]; giveIf?: (
 const P = (re: RegExp, o: Omit<Pat, 're'> = {}): Pat => ({ re, ...o });
 const kwLine = (c: Card, k: string) => (c.txt || '').split('\n').some((l) => KW_ONLY.test(stripRem(l).trim()) && new RegExp('\\[' + k + '(?: \\d+)?\\]').test(l));
 const isTok = (c: Card) => (c.st || []).includes('Token');
+/* a [Reaction] card: any keyword line (after [Hidden] too, Consult the Past); "[Reaction][>]" marks an ability, not the card (813.1.d) */
+const reactionCard = (c: Card) => (c.txt || '').split('\n').some((l) => /^(?:\[[A-Za-z' -]+\]\s*)*\[Reaction\](?!\s*\[>\])/.test(stripRem(l).trim()));
 const deckCard = (c: Card) => !isTok(c) && ['Unit', 'Spell', 'Gear'].includes(c.t);
 /** A lapnak saját [Flow] sora van ("[Flow] [2][A]": a trashből kijátszható, 829.1.b). */
 const hasFlow = (c: Card) => (c.txt || '').split('\n').some((l) => /^\[Flow\]/.test(l.trim()));
@@ -55,11 +57,11 @@ const RULES: RuleDef[] = [
   { k: 'offhandunit', g: 'mech', w: 3, refs: '420.1.a, 420.3', give: 'unitot játszik ki nem a kézből', need: 'a nem kézből kijátszott unitokra épít' },
   { k: 'offhandspell', g: 'mech', w: 3, refs: '420.1.a, 420.3', give: 'spellt játszik ki nem a kézből', need: 'a nem kézből kijátszott spellre épít' },
   { k: 'oppturn', g: 'mech', w: 2, refs: '813', give: '[Reaction] lap, az ellenfél körében is kijátszható', need: 'az ellenfél körében kijátszott lapokra épít',
-    giveIf: (c: Card) => (/^\[Reaction\]/.test(stripRem((c.txt || '').split('\n')[0]).trim()) && deckCard(c) ? '[Reaction]' : null),
+    giveIf: (c: Card) => (reactionCard(c) && deckCard(c) ? '[Reaction]' : null),
     giveP: [P(/\byour spells have \[Reaction\]/i)], needP: [P(/(?<!\bplay a spell )\bon an opponent's turn\b/i)] },
   /* "When you play a spell on an opponent's turn" (Chemtech Cask): only a [Reaction] spell meets it, a unit or gear does not (420.4) */
   { k: 'oppturnspell', g: 'mech', w: 2, refs: '813, 420.4', give: '[Reaction] spell, az ellenfél körében is kijátszható', need: 'az ellenfél körében kijátszott spellekre épít',
-    giveIf: (c: Card) => (c.t === 'Spell' && /^\[Reaction\]/.test(stripRem((c.txt || '').split('\n')[0]).trim()) ? '[Reaction]' : null),
+    giveIf: (c: Card) => (c.t === 'Spell' && reactionCard(c) ? '[Reaction]' : null),
     giveP: [P(/\byour spells have \[Reaction\]/i)], needP: [P(/\bplay a spell on an opponent's turn\b/i)] },
   { k: 'buff', g: 'mech', w: 3, refs: '427', give: 'buffot ad', need: 'a buffolt unitokra vagy a buff elköltésére épít',
     giveP: [P(/\[?buff\]? me\b/i, { self: true }), P(/(?<!spend (?:a|my|its) )\[Buff\]/i), P(/(?<!spend (?:a|my|its|any number of) )\bbuffs? (?:a|an|it|another|two|up to|all|the|each|them)\b/i)],
@@ -111,7 +113,7 @@ const RULES: RuleDef[] = [
   { k: 'energy', g: 'res', w: 1, refs: '430', give: 'Energyt ad ([Add])', need: 'legalább 6 Energy költségű lap',
     giveP: [P(/\[Add\] \[\d+\]/)], needIf: (c: Card) => (deckCard(c) && c.e != null && c.e >= 6 ? 'Energy ' + c.e : null) },
   { k: 'endready', g: 'res', w: 1, refs: '317, 813', give: 'a saját köre végén erőforrást readyz, így az ellenfél körében is fizethet', need: '[Reaction] lap, az ellenfél körében kijátszható',
-    giveP: [P(/\bat the end of your turn, (?:you may )?ready\b/i)], needIf: (c: Card) => (/^\[Reaction\]/.test(stripRem((c.txt || '').split('\n')[0]).trim()) && deckCard(c) ? '[Reaction]' : null) },
+    giveP: [P(/\bat the end of your turn, (?:you may )?ready\b/i)], needIf: (c: Card) => (reactionCard(c) && deckCard(c) ? '[Reaction]' : null) },
   { k: 'points', g: 'res', w: 2, refs: '469, 473', give: 'pontot szerez a hold és conquer mellett', need: 'a saját pontszámára épít',
     giveP: [P(/(?<!opponent[^.]*)\byou score \d+ points?\b/i), P(/^(?:\[[^\]]+\]\s*)*score \d+ points?\b/i), P(/,\s*score \d+ points?\b/i)],
     needP: [P(/\byour points\b/i), P(/\bincreased by your points\b/i), P(/(?<!opponent's )\byour score\b(?! is not)/i)] },

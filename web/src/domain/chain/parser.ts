@@ -84,7 +84,9 @@ export function phrasesTxt(e0:string){
      "do this: [Buff] a friendly unit." (Ivern, Nurturer), "do this: It becomes a copy of another unit there." (LeBlanc, Deceiver):
      a choice after "do this:" belongs to the reflexive trigger and is made when that trigger is finalized, not on play (355.5.b, 388) */
   const rxAt=/\bdo this:/i.exec(e);
-  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(rxAt&&m.index>rxAt.index)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
+  /* "you may kill another friendly unit or gear to draw 1" (Detonation Amplifier): the part before "to" is a cost, it targets nothing (355.10.c.1) */
+  const cst=/(?:^|\.\s+)(?:you may )((?:exhaust|recycle|kill|banish|discard|pay|spend) [^.]*?)(?<!\bup) to (?=[a-z])(?!(?:one|two|three|four|five|\d)\b)/i.exec(e);const cA=cst?cst.index:-1,cB=cst?cst.index+cst[0].length:-1;
+  while((m=re.exec(e))){if(sm&&m.index>=smA&&m.index<smB)continue;if(cst&&m.index>=cA&&m.index<cB)continue;if(rxAt&&m.index>rxAt.index)continue;if(m.index===orSkip)continue;const raw=m[4].toLowerCase();const ty=/^unit/.test(raw)?'unit':/^gear|^equipment/.test(raw)?'gear':/^spell/.test(raw)?'spell':'ability';
     const before=e.slice(Math.max(0,m.index-14),m.index);const tail=e.slice(m.index+m[0].length,m.index+m[0].length+90);const adj=(m[3]||'').toLowerCase();
     if(/\bplay\s*$/i.test(before)&&(/^[^.]*?\btokens?\b/i.test(tail)||/^\s*(?:from|you control|with)\b/i.test(tail)||ty==='spell'))continue; // kijátszás vagy token, nem célpont
     if(/\[Show Off\]\s*$|showed off\s*$|\bchooses\s*$/i.test(before))continue;

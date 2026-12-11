@@ -41,9 +41,10 @@ function targetsHu(e: string): string | null {
   if (!L.length) return null;
   /* "a spell": csak spell; "spell or ability": mindkettő; csak "ability": ability */
   const spTyp = (p: TargetParam) => (p.orAb ? 'spell vagy ability' : /\babilit(?:y|ies)\b/i.test(e) && !/\bspells?\b/i.test(e) ? 'ability' : 'spell');
-  const key = (p: TargetParam) => (p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (p.type === 'spell' ? spTyp(p) : TYP[p.type] || p.type);
+  /* "any number of" (355.13): the parser keeps a few slots for the analysis, the card allows any count, zero included */
+  const key = (p: TargetParam) => (p.any ? 'ANY ' : p.opt ? 'legfeljebb ' : '') + (REL[p.rel] ?? '') + (p.type === 'spell' ? spTyp(p) : TYP[p.type] || p.type);
   const cnt = new Map<string, number>(); L.forEach((p) => cnt.set(key(p), (cnt.get(key(p)) || 0) + 1));
-  return [...cnt].map(([k, n]) => (k.startsWith('legfeljebb ') ? 'legfeljebb ' + n + ' ' + k.slice(11) : n + ' ' + k)).join(', ');
+  return [...cnt].map(([k, n]) => (k.startsWith('ANY ') ? 'bármennyi (nulla is lehet) ' + k.slice(4) : k.startsWith('legfeljebb ') ? 'legfeljebb ' + n + ' ' + k.slice(11) : n + ' ' + k)).join(', ');
 }
 const q = (s: string) => '"' + s.replace(/\s+/g, ' ').trim() + '"';
 /** Idézet a mondat végén: ha az idézet ponttal zárul, nincs külön pont. */
@@ -94,6 +95,9 @@ function timing(line0: string, what: string): HowStep {
   if (/\[Action\]/.test(line)) return { t: '[Action]: a saját körödben és showdownban is ' + what + '.', r: '806' };
   return { t: 'Időzítés: csak a saját körödben, üres chainnél, showdownon kívül ' + what + '.', r: '310.1.a' };
 }
+/* every keyword line counts for the play timing ("[Hidden]" then "[Reaction]", Consult the Past); "[Reaction][>]" marks an
+   ability, not the card (813.1.d, Dragonsoul Sage) */
+const playKwLines = (lines: string[]) => lines.filter((x) => (KW_ONLY.test(stripRem(x)) || KW_HEAD.test(x)) && !/^\[(?:Reaction|Action)\]\s*\[>\]/i.test(x)).join(' ');
 const costTxt = (s: string) => s.replace(/\[>\]/g, '').replace(/\[(?:Reaction|Action)\],?\s*/g, '').trim();
 function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig' | 'ab', tgText = eff): HowStep[] {
   const out: HowStep[] = [];
@@ -104,7 +108,7 @@ function body(eff: string, chainT: string, chainR: string, when: 'play' | 'trig'
   const op = tq.filter((s) => /\bchoose an opponent\b/i.test(s)).length; const pl = tq.filter((s) => /\bchoose a player\b/i.test(s)).length;
   const tg = [targetsHu(tgText), op ? op + ' ellenfél' : '', pl ? pl + ' játékos' : ''].filter(Boolean).join(', ');
   const tqs = tq.length ? '; a lap szövegében: ' + tq.join(', ') : '';
-  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak' + tqs + (/[.!?]"$/.test(tqs) ? '' : '.'), r: '355.8' + (op || pl ? ', 355.7' : '') });
+  if (tg) out.push({ t: 'A célpontokat (' + tg + ') ' + (when === 'trig' ? 'a chainre tételkor' : when === 'ab' ? 'aktiváláskor' : 'kijátszáskor') + ' választod ki, a resolve-kor ezek számítanak' + tqs + (/[.!?]"$/.test(tqs) ? '' : '.'), r: '355.8' + (/bármennyi/.test(tg) ? ', 355.13' : '') + (op || pl ? ', 355.7' : '') });
   /* the trigger cost is paid to finalize the trigger to the chain (383.3.b.1): after the choices, before the chain step */
   const isCost = (s: HowStep) => s.r === '383.3.b' && s.t.startsWith('Költség, a trigger');
   out.push(...ins.filter(isCost));
@@ -115,8 +119,8 @@ const glossShort = (kw: string) => { const g = (D?.extra?.glossary || []).find((
 
 /** A lap működése lépésenként, blokkonként (kijátszás, keywordök, triggerek, activated abilityk, folyamatos hatások). */
 /** a saját kijátszására vagy belépésére ható sor (a "Mi történik" generátor playLine mintája) */
-const SELF_PLAY = /\bas you play (?:me|this)\b|\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
-const PLAY_MOD = /\bas you play (?:me|this)\b|\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
+const SELF_PLAY = /\bas you play (?:me|this)\b|\breduce my cost\b|\bI (?:cost|enter)|\b(?:I|me)\b[^.]*\benter ready\b|\bthis (?!ability)(?:\w+ )?costs?\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
+const PLAY_MOD = /\bas you play (?:me|this)\b|\breduce my cost\b|\bcosts? \[?[^.]*\b(?:less|more)\b|\benters? ready\b|\byou may play (?:me|this)\b|\bplay (?:me|this) from\b/i;
 export function howItWorks(c: CardLike): HowBlock[] {
   const blocks: HowBlock[] = []; const tok = (c.st || []).includes('Token');
   const lines = (c.txt || '').split('\n').map((l) => l.trim()).filter(Boolean);
@@ -158,6 +162,9 @@ export function howItWorks(c: CardLike): HowBlock[] {
     const kc = /^\[(Empower|Equip)\]\s*((?:\[[^\]]+\]\s*)+)\.\s*(.+)$/.exec(l);
     if (kc) { const g = glossShort(kc[1]); kws.push({ t: '[' + kc[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(kc[2].trim()) + '; ' + qe(kc[3]), r: g ? g[1] : '' }); return; }
     if (ke) { const g = glossShort(ke[1]); kws.push({ t: '[' + ke[1] + '] ' + (g ? g[0] + ' ' : '') + 'Költsége: ' + qe(ke[2]), r: g ? g[1] : '' }); return; }
+    /* "[Repeat] - [1] / [A] / [1][A]" (Curtain Call): several Repeat costs, each paid separately, each one more execution (820.1.c.2, 820.3) */
+    const rp = /^\[Repeat\]\s*[\u2014\u2013-]\s*(.+)$/.exec(l);
+    if (rp) { kws.push({ t: '[Repeat]: további költségek: ' + q(rp[1]) + '; mindegyiket külön, a kijátszáskor fizetheted, és minden kifizetett költség a resolve-kor egy további végrehajtás.', r: '820.1.c.2, 820.1.d, 820.3' }); return; }
     if (c.t === 'Spell') { spellEff.push(l.replace(KW_HEAD, '').trim()); return; }
     /* a saját kijátszására vagy belépésére ható sor ("I cost less", "I enter ready", "play me"): a kijátszáskor számít (366.2.a, 369.3), nem a boardon */
     /* a COST_LINE-on kívüli kiegészítő költség ("You may exhaust your legend as an additional cost to play me", Bard, Mercurial) */
@@ -173,11 +180,22 @@ export function howItWorks(c: CardLike): HowBlock[] {
     const champ = c.t === 'Unit' && (c.st || []).includes('Champion') && (D?.cards || []).some((l) => l.t === 'Legend' && (c.tg || []).includes((l as { ch?: string }).ch || (l.tg || [])[0]));
     const cost = (c.e ?? 0) + ' Energy' + (c.p ? ' és ' + c.p + ' Power' : '');
     const steps: HowStep[] = [{ t: 'Kijátszod a kezedből' + (champ ? ' (Chosen Championként a Champion Zone-ból is)' : '') + ', a költsége ' + cost + '.', r: champ ? '349, 108.3.d' : '349' },
-      timing(lines.find((x) => KW_ONLY.test(stripRem(x)) || KW_HEAD.test(x)) || '', 'játszható ki'), ...extraCost];
+      timing(playKwLines(lines), 'játszható ki'), ...extraCost];
     if (c.t === 'Spell') {
       const eff = spellEff.join(' ');
-      if (eff) steps.push(...body(eff, 'A spell a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '340.1', 'play', eff + ' ' + optRaw.join(' ')).filter((x) => !(spellOpts.length && x.t.startsWith(ACT.modal[0]))));
-      if (spellOpts.length) steps.push({ t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; resolve-kor csak az fut le.', r: '355.3' }, ...spellOpts);
+      const rep = /\[Repeat\]/.test(c.txt || '');
+      /* modal spell: the mode is chosen first (355.3), then the targets (355.5-355.8); a target named before the modes is common to all
+         modes (Demon Shade), a target inside a mode line only counts if that mode is chosen, so the count depends on the mode */
+      const mainTg = !!targetsHu(eff); const modeTg = optRaw.some((o) => !!targetsHu(o));
+      const modeSteps: HowStep[] = spellOpts.length ? [rep ? { t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; minden kifizetett [Repeat] költség egy további végrehajtás, ahhoz is kijátszáskor választasz módot.', r: '355.3, 820.2, 820.3' }
+        : { t: 'Kijátszáskor kiválasztod a módot a felsoroltak közül; resolve-kor csak az fut le.', r: '355.3' }, ...spellOpts] : [];
+      const bs = eff ? body(eff, 'A spell a chainre kerül; a játékosok válaszolhatnak rá, és ha senki nem válaszol, resolve-ol.', '340.1', 'play', spellOpts.length && mainTg ? eff : eff + ' ' + optRaw.join(' '))
+        .filter((x) => !(spellOpts.length && (x.t.startsWith(ACT.modal[0]) || /^Választás: "Choose (?:one|two|three)\b/.test(x.t))))
+        .map((x) => (!spellOpts.length || !x.t.startsWith('A célpontokat (') ? x : mainTg ? (modeTg ? { t: x.t + ' A választott mód saját célpontját is ekkor választod; annak a mód feltételét kell teljesítenie.', r: x.r } : x)
+          : { t: 'A választott mód' + (rep ? 'ok' : '') + ' célpontjait (ha a módnak van célpontja) kijátszáskor választod ki, a resolve-kor ezek számítanak; a célpontnak a mód feltételét kell teljesítenie.', r: x.r })) : [];
+      /* the mode steps go before the target and chain steps */
+      const at = bs.findIndex((x) => x.t.startsWith('A célpontokat (') || x.t.startsWith('A választott mód') || x.r === '340.1');
+      steps.push(...(at < 0 ? bs.concat(modeSteps) : bs.slice(0, at).concat(modeSteps, bs.slice(at))));
       steps.push(/\bBanish this\b/i.test(c.txt || '') ? { t: 'Resolve után a spell nem a trashbe, hanem a Banishmentbe kerül ("Banish this").', r: '428.1' } : { t: 'Resolve után a spell a trashbe kerül.', r: '108.2.b' });
     } else if (c.t === 'Unit') steps.push({ t: 'A unit a chainre kerül, de a finalizálás után azonnal resolve-ol, ezért a kijátszására nincs reakció-ablak.', r: '337.2' },
       enterReady.length ? { t: (/^I enter ready\.?$/i.test(enterReady[0].trim()) ? 'Resolve-kor a unit ready lép be a base-edbe vagy egy általad kontrollált battlefieldre (a lap szövege: ' + qe(enterReady[0]) + ').' : 'Resolve-kor a unit a base-edbe vagy egy általad kontrollált battlefieldre lép be: alapból exhausted, de ready, ha a lap szövege szerint teljesül: ' + qe(enterReady[0])), r: '143.4, 369.3, 355.2.a' }
