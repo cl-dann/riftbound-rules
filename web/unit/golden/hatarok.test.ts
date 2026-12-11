@@ -15,17 +15,22 @@ describe('#c= linkek', () => {
   it.each(Object.entries(FIX.chainLinks))('%s: betölthető, változatlan tartalommal', (_k, link) => {
     expect(chainFromLink(link.slice(3))).toEqual(JSON.parse(b64d(link.slice(3))));
   });
-  /* The table generator's inputs (golden:capture) also hold steps the builder never writes: src null, a null target
-     slot, an empty player. Only these may fail the schema; every other case would be a valid link. */
+  /* The table generator's inputs (golden:capture) also hold steps the builder never writes: src null on a trigger step ('tr'),
+     an empty or null target slot, an empty player. Only these may fail the schema; every other case would be a valid link. */
   it('a unit tesztek ' + CASES.length + ' helyzete érvényes link lenne (a generátor üres mezői kivételével)', () => {
     const builderOnly = (i: { path: PropertyKey[] }) => i.path[0] === 'steps' && (i.path[2] === 'src' || i.path[2] === 'pl' || (i.path[2] === 'tg' && typeof i.path[3] === 'number'));
     for (const c of CASES as any[]) {
       const r = ChainStateSchema.safeParse(c);
       if (r.success) { expect(chainFromLink(b64e(JSON.stringify(c)))).not.toBeNull(); continue; }
       expect(r.error.issues.filter((i) => !builderOnly(i)), JSON.stringify(c).slice(0, 200)).toEqual([]);
-      for (const i of r.error.issues) expect(i.path[2] === 'pl' ? (c.steps[i.path[1] as number].pl) : i.path[2] === 'src' ? c.steps[i.path[1] as number].src : c.steps[i.path[1] as number].tg[i.path[3] as number]).toBeOneOf(['', null]);
+      for (const i of r.error.issues) {
+        const st = c.steps[i.path[1] as number];
+        if (i.path[2] === 'pl') expect(st.pl).toBe('');
+        else if (i.path[2] === 'src') { expect(st.src).toBeNull(); expect(st.k).toBe('tr'); }
+        else expect(st.tg[i.path[3] as number]).toBeOneOf(['', null]);
+      }
     }
-  }, 600_000);
+  }, 300_000);
   it('érvénytelen link: null', () => {
     expect(chainFromLink('nem-base64!')).toBeNull();
     expect(chainFromLink(b64e('{"x":1}'))).toBeNull();

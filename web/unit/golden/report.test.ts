@@ -25,4 +25,4 @@ it('runChain: csak a html marad üres (' + ALL.length + ' eset)', () => {
     expect(strip(lite), label).toBe(strip(full));
     expect(lite.html, label).toBe('');
   }
-}, 600_000);
+}, 300_000);
