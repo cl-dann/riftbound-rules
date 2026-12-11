@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { chainFromLink } from '../../src/domain/chain/link';
+import { ChainStateSchema } from '../../src/domain/chain/state';
 import { deckFromHash } from '../../src/domain/deck/link';
 import { parsePrices } from '../../src/domain/deck/prices';
 import { b64d, b64e } from '../../src/domain/text/b64';
@@ -14,9 +15,17 @@ describe('#c= linkek', () => {
   it.each(Object.entries(FIX.chainLinks))('%s: betölthető, változatlan tartalommal', (_k, link) => {
     expect(chainFromLink(link.slice(3))).toEqual(JSON.parse(b64d(link.slice(3))));
   });
-  it('a unit tesztek mind a 305 helyzete érvényes link lenne', () => {
-    for (const c of CASES as unknown[]) expect(chainFromLink(b64e(JSON.stringify(c)))).not.toBeNull();
-  });
+  /* The table generator's inputs (golden:capture) also hold steps the builder never writes: src null, a null target
+     slot, an empty player. Only these may fail the schema; every other case would be a valid link. */
+  it('a unit tesztek ' + CASES.length + ' helyzete érvényes link lenne (a generátor üres mezői kivételével)', () => {
+    const builderOnly = (i: { path: PropertyKey[] }) => i.path[0] === 'steps' && (i.path[2] === 'src' || i.path[2] === 'pl' || (i.path[2] === 'tg' && typeof i.path[3] === 'number'));
+    for (const c of CASES as any[]) {
+      const r = ChainStateSchema.safeParse(c);
+      if (r.success) { expect(chainFromLink(b64e(JSON.stringify(c)))).not.toBeNull(); continue; }
+      expect(r.error.issues.filter((i) => !builderOnly(i)), JSON.stringify(c).slice(0, 200)).toEqual([]);
+      for (const i of r.error.issues) expect(i.path[2] === 'pl' ? (c.steps[i.path[1] as number].pl) : i.path[2] === 'src' ? c.steps[i.path[1] as number].src : c.steps[i.path[1] as number].tg[i.path[3] as number]).toBeOneOf(['', null]);
+    }
+  }, 600_000);
   it('érvénytelen link: null', () => {
     expect(chainFromLink('nem-base64!')).toBeNull();
     expect(chainFromLink(b64e('{"x":1}'))).toBeNull();

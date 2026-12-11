@@ -9,10 +9,11 @@ import { TEMPLATES } from '../../src/domain/chain/templates';
 import { b64d } from '../../src/domain/text/b64';
 import CASES from './cases.json';
 import FIX from './fixtures.json';
-import { block } from './serialize';
+import { block, hash } from './serialize';
 
 const out = (cs: any) => analyze(JSON.parse(JSON.stringify(cs))) as any;
 const PARTS = 4;
+const FULL = 305;
 
 describe('analyze golden', () => {
   it('sablonok', async () => {
@@ -21,12 +22,18 @@ describe('analyze golden', () => {
   it('beépített példák', async () => {
     await expect(Object.entries(EXAMPLES).map(([k, f]: any) => block(k, out(f()))).join('')).toMatchFileSnapshot('./__golden__/analyze-examples.txt');
   });
+  /* the first FULL cases in full text (readable diffs); every case as one hash line (the full text of all
+     ~17 000 cases would be about 1 GB) */
   for (let p = 0; p < PARTS; p++) {
     it('unit esetek ' + (p + 1) + '/' + PARTS, async () => {
-      const list = (CASES as any[]).map((c, i) => [i, c] as const).filter(([i]) => i % PARTS === p);
+      const list = (CASES as any[]).slice(0, FULL).map((c, i) => [i, c] as const).filter(([i]) => i % PARTS === p);
       await expect(list.map(([i, c]) => block('eset ' + i, out(c))).join('')).toMatchFileSnapshot('./__golden__/analyze-unit-' + (p + 1) + '.txt');
     });
   }
+  it('unit esetek hash (' + CASES.length + ' eset)', async () => {
+    const lines = (CASES as any[]).map((c, i) => 'eset ' + i + ' | ' + hash(block('', out(c))));
+    await expect(lines.join('\n') + '\n').toMatchFileSnapshot('./__golden__/analyze-unit-hash.txt');
+  }, 600_000);
   it('#c= linkek (normZones migrációval, ahogy a builder betölti)', async () => {
     const txt = Object.entries(FIX.chainLinks).map(([k, link]) => {
       const cs = normZones(JSON.parse(b64d(link.slice(3))));
