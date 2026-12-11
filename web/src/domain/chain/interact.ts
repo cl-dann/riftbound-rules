@@ -74,7 +74,7 @@ export function interactions(c: CardLike): IBlock[] {
   if (/\bcopy\b/i.test(txt)) gen.push({ t: 'A másolat a nyomtatott (vagy maga is másolt) jellemzőket kapja; a Might módosítás, a buff, a damage és a kapott keyword nem másolódik.', r: '446.1, 479.1.c' });
   if (/copy that unit's text/i.test(txt)) gen.push({ t: 'A felszerelt unit triggerei kétszer szerepelnek: a saját szövegéből és az Equipment Effect Textjéből, ezért kétszer triggerelnek.', r: '719.1, 136.2.c' });
   if (/\[Accelerate\]/.test(txt) && c.t === 'Unit') gen.push({ t: 'Alapból exhausted lép be; Accelerate költséggel ready, így még abban a körben mozoghat vagy támadhat.', r: '143.4, 805' });
-  if (/\bexcess damage\b/i.test(txt)) gen.push({ t: 'Nyitott kérdés: mennyi az "excess damage". 1. értelmezés: csak a lethal fölött kiosztott combat damage. Eredmény: ritkábban teljesül. 2. értelmezés: minden többlet a halálon túl. Eredmény: gyakrabban teljesül. Versenyen a head judge dönt, a Tournament Rules szerint az ő döntése végleges.', r: '467.2.c.4, 467.2.c.5', flag: 2 });
+  if (/\bexcess damage\b/i.test(txt)) gen.push({ t: 'Nyitott kérdés: mennyi az "excess damage". 1. értelmezés: csak a lethal fölött kiosztott combat damage. Eredmény: ritkábban teljesül. 2. értelmezés: minden többlet a halálon túl. Eredmény: gyakrabban teljesül.', r: '467.2.c.4, 467.2.c.5', flag: 2 });
   if (gen.length) out.push({ title: 'Általános', cases: gen });
   return out;
 }

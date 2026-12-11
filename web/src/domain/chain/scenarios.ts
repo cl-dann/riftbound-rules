@@ -51,7 +51,7 @@ export const NOTES: Record<string, [string, string, number?][]> = {
   'Orianna, Lady of Clockwork': [
     ['A Main Phase eleji trigger "you may" döntése és a friendly gear kiválasztása is a chainre tételkor történik, mert a választott gear célpont. Ha a gear a resolve előtt elhagyja a boardot, az utasítás Ignored.', '383.3.a, 355.7, 355.8, 359.3.e.6'],
     ['A választott gear unit gear lesz, Mightja az Energy költsége; az ellenfél unitként célozhatja (például Gust, ha legfeljebb 3 Might).', '178.1.a.1, 355.8'],
-    ['Nyitott kérdés: mi lesz a battlefielden álló unit gearrel, amikor a hatás véget ér. 1. értelmezés: unitként nem állhatott ott, a cleanup recall-olja. Eredmény: a base-be kerül. 2. értelmezés: Deploy gearként (The Ball) a battlefielden maradhat. Eredmény: ott marad. Versenyen a head judge dönt, a Tournament Rules szerint az ő döntése végleges.', '391.5.b, 830.1.b.3, 323.6', 2],
+    ['Nyitott kérdés: mi lesz a battlefielden álló unit gearrel, amikor a hatás véget ér. 1. értelmezés: unitként nem állhatott ott, a cleanup recall-olja. Eredmény: a base-be kerül. 2. értelmezés: Deploy gearként (The Ball) a battlefielden maradhat. Eredmény: ott marad.', '391.5.b, 830.1.b.3, 323.6', 2],
   ],
   'Orianna, Exquisite': [
     ['Combat damage-et csak akkor oszt, ha a battlefieldjén friendly gear áll; ha a gearet a combat előtt eltávolítják, nem sebez.', '363, 467'],

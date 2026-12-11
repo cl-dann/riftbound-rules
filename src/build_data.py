@@ -211,6 +211,13 @@ for f in sorted(glob.glob('data/notes/batch_*_notes.json')):
     except Exception as e: print('BATCH LOAD FAIL',f,e)
 RID={r['id'] for r in R}
 BNFIX=json.load(open('data/notes/batch_zfix_notes.json',encoding='utf-8'))
+NO_TR=re.compile(r'\s*(?:Versenyen a head judge dönt(?:, és a döntése végleges)? \(Tournament Rules [\d.a-z, ]+\)\.|Hivatalos tisztázás a Core Rules következő kiadásában vagy a playriftbound\.com errata- és szabálycikkeiben jelenhet meg\.)')
+def no_tr(t): return NO_TR.sub('',t).strip()
+D12_RE=re.compile(r'replacement|lecserél|Zhonya|halála helyett|nem hal meg')
+D12_TXT='Nyitott megfogalmazás: a 808.1.d.1 szerint a trigger chainre kerül és lekerül, a 383.2.c.3.a szerint nem is triggerel; a játékeredmény azonos.'
+def d12_hit(r,t): return '808.1.d.1' in str(r).split(',') and bool(D12_RE.search(t)) and D12_TXT not in t
+def d12(r,t): return (t.rstrip()+' '+D12_TXT) if d12_hit(r,t) else t
+def d12r(r,t): return (str(r)+',383.2.c.3.a') if d12_hit(r,t) and '383.2.c.3.a' not in str(r).split(',') else r
 def clean_notes(v):
     out=[]
     for n in v:
@@ -260,6 +267,13 @@ for c in cards:
         for x in c.get('nt',[]):
             if o in x[2] and nw not in x[2]: x[2]=x[2].replace(o,nw)
     if c['n'] in QA and QA[c['n']]: c['qa']=[[q,a,str(r)] for q,a,r in QA[c['n']]]
+    # Only the Core Rules and the card text decide a rules question: no Tournament Rules reference, no guess about a later clarification
+    if c.get('sh'): c['sh']=no_tr(c['sh'])
+    if c.get('nt'): c['nt']=[[r,f,no_tr(t)] for r,f,t in c['nt'] if no_tr(t)]
+    if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
+    # A death trigger when the death is replaced: open wording, both readings in the same words everywhere (same game result)
+    if c.get('nt'): c['nt']=[[d12r(r,t),f,d12(r,t)] for r,f,t in c['nt']]
+    if c.get('qa'): c['qa']=[[q,d12(r,a),d12r(r,a)] for q,a,r in c['qa']]
     if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
     for k in ('_fn','_name'): del c[k]
 for t in T: del t['_t']
