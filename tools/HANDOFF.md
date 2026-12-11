@@ -149,7 +149,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   D11 lapok a "Ha nem döntesz" oszlop szerint), 2 csak részben: a Decree-ciklus domain-feltételes célpontja (06 L4/07 L5: "nem
   számolt", a 0212 célpont-sorai hiányoznak) és a trigger-költség cellaszövege (11 L3: a költség az Ignored utasításban, 0254
   forgatókönyv). A review MAJOR-ja (Ravenborn Tome howto, Bonus Damage) javítva. Második javítókör (2026-12-11): a domain-feltételes
-  célpont (0208, 0210, 0212 célpont-sorokkal, "nem számolt"), a 0192 D4 és a 0163 D13 flag 2, a 0254 trigger-költség és a 0724
+  célpont (0207, 0208, 0209, 0210, 0212 célpont-sorokkal, "nem számolt"; a 0211 nem változott), a 0192 D4 és a 0163 D13 flag 2, a 0254 trigger-költség és a 0724
   Prevent javítva; a D12 két megfogalmazása, a Tournament Rules mondatok törlése és a MINOR minták a generátorban és a build_data-ban.
   Újraellenőrzés következik.
 - Hibák mintánként és javításuk (2026-12-01):
@@ -307,6 +307,22 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
      Relentless Pursuit, Dominus); az attach után a "that unit" a unit marad; "an Equipment with the same controller" a választott
      unit irányítójáé (Relentless Pursuit, Angle Shot); a conquer és hold trigger "there"-je célpont-lépésnél az irányított
      battlefield (348.2.a, 468.5; LeBlanc, Deceiver forgatókönyve).
+  64. Második javítókör mellékhatásai (2026-12-11, a review szerint nevesítve): a lap saját resolve-ja után boardon nem álló
+     célpont vagy forrás "nem fordulhat elő" (355.9.a.1) 88 lap 106 celláját érinti, nem csak a Challenge-et; az egyetlen
+     `[Add]` sorú erőforrás-ability fejléce a lap saját sora 22 lapon (Gold, Energy Conduit, a Seal lapok, Kai'Sa, Honeyfruit,
+     Malzahar). A 0160-0259 köteg ekkor 520 lapja változott.
+  65. Döntések átvezetése és MINOR-ok (2026-12-11, a "Döntések" szakasz 2026-12-11 tétele). Flag lista: Call to Battle és
+     Shadow Dash ki (D1, D9: a cellák "nem fut le" és "Ignored"), Rift Herald be (D4). Jegyzet és GYIK: `r27_01_out.json`,
+     `qa_26.json` (Call to Battle, Card Sharp, Cataclysm, Cataclysmic Duel, Shadow Dash, Rift Herald). D8: a Cataclysmic Duel,
+     Acceptable Losses, Cull the Weak, King's Edict, Party Favors Counter cellája kiszámolva (Wind Wall). D5: a közösségi
+     forrásból pótolt Effect Text címkéje "pótolt" (lap, Működés lépésenként, táblázat, PDF), a rá épülő mondat "nem
+     ellenőrzött" jelölést kap (`build_data.py` `EFF_MARK`, `EFF_TERMS`; 29 lap). D12: a jegyzet és GYIK semlegesen kezd
+     (`D12_SUB`, 47 hely), az elemző riport és a CombatPanel mindkét megfogalmazást mondja. Táblázat: showdownban a Kai'Sa,
+     Rebel [Reaction]-t ad a spelleknek, ezért a "Reaction sebességű lap nincs" cellák helyett "nem számolt" (813.1.b; kb.
+     260 cella, 195 lap); saját gear Move: az ellenfél Akshanja mozgathatja, "nem számolt" (119 lap), a chainen "nem
+     fordulhat elő" új indokkal (101 lap); Decree of Unity célpontja "unitra vagy gearre"; Ravenborn Tome Prevent cella; a
+     flag 2 lapok "lefut, más eredménnyel" és "itt nem használható" cellája megnevezi a nyitott kérdést. Golden: 17019 eset,
+     az első 305 teljes szövegben, mind hash-sorként (`analyze-unit-hash.txt`).
 - Nyitott (megfigyelés, nem javítva): Azir, Ascendant recall előtte cella "részben lefut" (a próba-pályán Azir és a célpont
   ugyanott áll, a csere alapból Negated); Blast Cone recall a chainen Negated (Possession után a célpont már nem enemy, Ignored
   lenne pontosabb); Blast Cone és Blood Money "utána" cellái "nem számolt", mert a lap hatása után a célpont a base-ben áll; a
