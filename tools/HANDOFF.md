@@ -411,10 +411,10 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
 - 2026-12-11: flag 2 kérdések a 0120-0259 lapátnézésből (a megbízó, a javaslat szerint). A lap a döntést tényként mondja, ahol
   "1"; ahol "alap", a lap mindkét értelmezést mutatja, és a táblázat sem dönt.
   - D1 (Call to Battle): a második mozgatás linked instruction; ha az első Ignored, ez is Ignored (359.3.e.14, 359.3.e.14.a).
-  - D2 (Card Sharp, alap): hogy a Gold kéréséről mikor döntenek (383.3.a), nyitott marad; tényként nem szerepel.
+  - D2 (Card Sharp, alap): hogy a Gold kéréséről mikor döntenek (383.3.a), nyitott marad; tényként nem szerepel. 2026-12-12-től: lent.
   - D3 (Cataclysmic Duel): a választások nem egyszerre történnek, a sorrend a Turn Order, a Turn Player kezd (303.2, 303.2.a).
   - D4 (alap): hatásból, resolve közben kijátszott lapnál a 358.4 időzítés kérdése nyitott (420.3.a vagy 420.3.b, 358.4); minden
-    ilyen lap flag 2, a Chronobreak is.
+    ilyen lap flag 2, a Chronobreak is. 2026-12-12-től: lent.
   - D5: a közösségi forrásból pótolt Effect Text "pótolt", hivatalos forrás (Card Gallery vagy nyomtatott lap) nélkül; a rá épülő
     állítás "nem ellenőrzött" (a szöveg marad, a forrással). Ahol a Core Rules szó szerint idézi az Effect Textet (például 0122
     Brutalizer, 136.2.d EX), a forrás a Core Rules.
@@ -424,7 +424,7 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   - D9 (Shadow Dash): ha a Move Ignored, a +1 Might sem jár, a "there" a Move-hoz kapcsolt utasítás (359.3.e.14, 359.3.e.14.a).
   - D10-D13 (alap): Demacian Standard, Counter Strike (a két "Eredmény" a 467.2.c.10 EX és a 467.2.c.3 szerint), a kicserélt
     halál halál-triggere (a szöveg egységesen mindkét megfogalmazást említi: 808.1.d.1 és 383.2.c.3.a), Command: Attack gear
-    Move célhelye: a lap mindkét értelmezést mutatja.
+    Move célhelye: a lap mindkét értelmezést mutatja. 2026-12-12-től: lent.
   - Golden: a javítás után egyszer újragyűjtve (`golden:capture`), a változást a code-tester nézi át.
   - "Nem számolt" cellák: a mostani kb. 1380 "nem számolt" és kb. 162 új "nem fordulhat elő" cella elfogadva; a valódi
     kiértékelésük külön lépés.
@@ -434,13 +434,39 @@ Folytatáskor előbb ez a szakasz, a `git log` és a `git status`.
   - R2: a showdown Reaction-cellák (Kai'Sa, Rebel) és a saját gear Move (Akshan, Mischievous) kb. 550 új "nem számolt" cellája
     elfogadva.
   - R3 (Cataclysmic Duel): hogy az ellenfél a Turn Player választásának ismeretében dönt-e, nyitott (flag 2, mindkét
-    értelmezés); a sorrend a D3 szerint tény.
+    értelmezés); a sorrend a D3 szerint tény. 2026-12-12-től: lent.
   - R4: a 0739 Reflection hiányzó "Működés lépésenként" szakasza a saját kötegében (0700-as tartomány) kerül sorra.
-  - R5: a Portal Rescue és a Sprite Fountain a D4 szerint flag 2.
+  - R5: a Portal Rescue és a Sprite Fountain a D4 szerint flag 2. 2026-12-12-től: lent (D4).
   - R6 (alap): Kai'Sa, Rebel "While I'm in a showdown" a combat megnyerésekor (468.3): a showdown már lezárult (467.2), a combat
-    még tart (308.1, 343.1). A "win a combat" triggerek Reaction-cellája mindkét értelmezést mutatja.
+    még tart (308.1, 343.1). A "win a combat" triggerek Reaction-cellája mindkét értelmezést mutatja. 2026-12-12-től: lent.
   - R7: a showdownban is triggerelő, kulcsszó nélküli trigger Reaction-cellája "nem számolt", mint a Kai'Sa, Rebel cellái.
 - 2026-12-12: flag-szabály (a megbízó). Ahol a Core Rules nem dönt egyértelműen, a lap a hivatalos szabályokból levezetett,
   legjobban alátámasztott olvasatot mondja fő állításként, flag 1-gyel (levezetés) és szabályszámmal; a másik olvasat indokkal a
   jegyzetbe kerül. Flag 2 csak valódi döntetlennél marad, amikor egyik olvasat sem támasztható alá jobban; ezekben a megbízó dönt.
   A korábbi flag 2 tételeket külön content-auditor lépés értékeli újra (a flag2 kör R1-R7 végrehajtása változatlan).
+- 2026-12-12: a korábbi flag 2 tételek a flag-szabály szerint (a legjobban alátámasztott olvasat a lap fő állítása, flag 1, levezetéssel;
+  a másik olvasat indokkal a jegyzetbe kerül). Valódi döntetlen nem maradt. A D2, D4, D10-D13, R3, R5, R6 korábbi "alap" (mindkét
+  értelmezés) változata a lapon jegyzet lett.
+  - D2 (Card Sharp): mindenki a resolve-kor dönt a Gold kéréséről, Turn Order szerint, a Turn Player kezd; a később döntő látja a
+    korábbi kijátszást (383.3.a, 383.3.a.1, 403.1, 355.18, 303.2.a). Jegyzet: a finalizáláskori döntés (383.3.a) csak a controllert
+    nevezi, és az elutasítása az ellenfelek választását is törölné (403.1.a).
+  - D4 (és a token kijátszása, R5): hatásból, resolve közben kijátszott lap (token is, 185.2.a) kijátszása megtörténik, a 358.4 nem
+    akadályozza (420.3.a, 312.1.b.1, 411.2.b; 355.17.a EX, 355.17.b EX, 420.3.b.2 EX). A lap saját kijátszási megkötése és a célhely
+    ellenőrzése a finalizáláskor érvényes marad. Jegyzet: a 420.3.b és a 358.4 szerinti 2. olvasat, amelyet a fenti példák cáfolnak.
+  - D10 (Demacian Standard): a base-be lépő választott támadó legális célpont marad, a +2 jár (359.3.f.3, 355.10.c, 359.3.e.2).
+    Jegyzet: a "here" mint célpont-megkötés.
+  - D11 (Counter Strike): a védett unitra semmilyen damage nem lethal, de a kötelező kiosztás alól nem mentesül; ha a kiosztó rá oszt,
+    a maradék is ide megy, és a Prevent elnyeli (467.2.c.5, 438.5.a, 438.5.b, 438.1.b.1.b, 467.2.c.3, 467.2.c.10 EX). Jegyzet: a
+    lethal az aktuális Might (142.4.b).
+  - D12 (kicserélt halál halál-triggere): a trigger nem fut le, ezt mindkét szabály kimondja (808.1.d.1, 383.2.c.3.a); a lap flag
+    nélkül, egy mondatban említi a kétféle mechanizmust, a játékeredmény azonos.
+  - D13 (Command: Attack): a gear Move cél battlefieldjét resolve-kor választod (355.4 csak unitra, 355.18); érvényes célhely nélkül
+    a Move Negated (359.3.e.6). Jegyzet: a kijátszáskori választás (752.1, a 355.4 analógiájára).
+  - R3 (Cataclysmic Duel): az ellenfél a Turn Player választásának ismeretében dönt (303.1, 303.2.a, 109, 128). Jegyzet: a 303.2
+    a közlésről nem szól.
+  - R6 (Kai'Sa, Rebel, a combat megnyerésekor): a showdown a combat damage előtt lezárult, Kai'Sa nem ad [Reaction]-t (466, 467.2,
+    348.1); a "win a combat" triggerek Reaction-cellája "nem fordulhat elő". Ugyanez a conquer-triggerekre (468.5, 348.2.a).
+    Kai'Sa, Rebel "in a showdown": azon a battlefielden áll, ahol showdown zajlik (135.2.b.5.b EX, 740.2.c, 343.1).
+  - Lapspecifikus flag 2 tételek (0000-0359, a 0360-1100 tartományban az azonos kérdések is): a Weaponmaster [A] kedvezménye a [C]
+    Equip költséget is csökkenti (356.4.b, 356.4.f.1 EX); a "pay [C] to play me" [C]-je a trigger költsége, a lap a szokásos
+    költséggel játszódik ki (383.3.b, 420.3.b, 356.1.a). A többi lap a saját legjobb olvasatát mondja, flag 1-gyel.
