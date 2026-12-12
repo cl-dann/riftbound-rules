@@ -292,6 +292,26 @@ def wm(c):
     if c.get('qa'): c['qa']=[[q,WM_QA,'821.1.c,356.4.b,356.4.f.1,821.1.c.3'] if a.startswith(WM_QA_OLD) else [q,a,r] for q,a,r in c['qa']]
     if c.get('sh'):
         for a,b in WM_SUB: c['sh']=re.sub(a,b,c['sh'])
+# "you may pay [cost] to play me" (best reading 2026-12-12): the payment is the trigger's cost (383.3.b), the card is played with its own cost
+# (420.3.b); only "for [Cost]" (356.1.a) or "ignoring" (356.1.b) changes it. Every such card carries the same note and answer
+PP_RE=re.compile(r'you may pay ((?:\[[^\]]+\])+) to play me')
+PP_REF='383.3.b,420.3.b,420.3.b.1,356.1.a,356.1.b,366.1,370.1.c.1,388.4'
+PP_OLD=re.compile(r'^Nyitott kérdés: (?:a \[C\] kifizetése után|a "pay \[1\]\[C\] to play me" mellett)')
+def pp_note(p): return ('A "pay '+p+' to play me" '+p+'-je a trigger költsége (383.3.b), a lap kijátszása a szokásos költségével történik, ezt is ki kell '
+    'fizetni (420.3.b). A kijátszás költségét csak a "for [Cost]" (356.1.a) vagy az "ignoring" (356.1.b) változtatja; a Core Rules példái ezt a szót írják, '
+    'ha a költség helyettesítő (366.1, 370.1.c.1, 388.4). Ha a resolve-kor a lap költségét nem tudod kifizetni, a kijátszás elmarad, a trigger költsége '
+    'ekkor már ki van fizetve. A másik olvasat (a '+p+' a teljes költség, 356.1.a) a "for" szót kívánná.')
+def pp_qa(p): return ('Igen. A '+p+' a trigger költsége (383.3.b), a lap a saját költségével játszódik ki (420.3.b); a kijátszás költségét csak a "for [Cost]" '
+    '(356.1.a) vagy az "ignoring" (356.1.b) változtatja.')
+PP_SUB=[(r'\s*Hogy a (\d+) Energyt is ki kell-e fizetni, nem tisztázott, judge dönti el\.',r' A lap \1 Energy költségét is ki kell fizetni.'),
+ (r' \(hogy a saját költségét is fizetni kell-e, judge kérdés\)',', a saját költségét is kifizetve')]
+def pp(c):
+    m=PP_RE.search(c.get('txt') or '')
+    if not m: return
+    if c.get('nt'): c['nt']=[[PP_REF,1,pp_note(m.group(1))] if f==2 and PP_OLD.search(t) else [r,f,t] for r,f,t in c['nt']]
+    if c.get('qa'): c['qa']=[[q,pp_qa(m.group(1)),'383.3.b,420.3.b,356.1.a,356.1.b'] if a.startswith('Nincs hivatalos döntés. 1. értelmezés: igen, a ') and 'költség' in a else [q,a,r] for q,a,r in c['qa']]
+    if c.get('sh'):
+        for a,b in PP_SUB: c['sh']=re.sub(a,b,c['sh'])
 EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
 # What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
 EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
@@ -372,7 +392,7 @@ for c in cards:
     if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
     # A death trigger when the death is replaced: it does not resolve; both rule wordings in the same words everywhere (same game result)
     if c.get('nt'): c['nt']=[[d12r(r,t,c['n']),f,d12(r,t,c['n'])] for r,f,t in c['nt']]
-    wm(c)
+    wm(c); pp(c)
     if c['n'] in D4_CARDS and not any(D4_HEAD in t for r,f,t in c.get('nt',[])):
         c['nt']=c.get('nt',[])+[[D4_REF,1,d4_note(D4_CARDS[c['n']])]]
         c['qa']=c.get('qa',[])+[list(D4_QA)]

@@ -73,7 +73,11 @@ function bonusStep(t: string): HowStep | null {
 function instrSteps(e: string, trig = false): HowStep[] {
   /* "you may pay [1] and exhaust this to draw 1" (Spirit Wheel): the cost is the whole part before "to" of the first sentence (383.3.b) */
   const s1 = /^([^.]*?)(\.\s*|$)([\s\S]*)$/.exec(e.trim()); const cs = trig && s1 && /^you may /i.test(s1[1]) ? COST_TO.exec(s1[1]) : null;
-  if (cs) return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(cs[1]), r: '383.3.b' }, ...instrSteps((cs[2] + '. ' + s1![3]).trim())];
+  if (cs) { const rest = instrSteps((cs[2] + '. ' + s1![3]).trim());
+    /* "you may pay [C] to play me" (Flame Chompers): the payment is the trigger cost, the card is played with its own cost; only "for [Cost]"
+       or "ignoring" changes it (420.3.b, 356.1.a; best reading 2026-12-12) */
+    if (/^play me\b/i.test(cs[2].trim()) && !/\bfor \[|\bignoring\b/i.test(cs[2])) rest.forEach((st) => { if (/^Kijátszás hatásból/.test(st.t)) { st.t += ' A lap saját költségét is kifizeted, a trigger költsége ezt nem helyettesíti (levezetés).'; st.r = '420.3, 420.3.b, 356.1.a'; } });
+    return [{ t: 'Költség, a trigger finalizálásakor fizeted: ' + qe(cs[1]), r: '383.3.b' }, ...rest]; }
   const S = splitInstr(e);
   /* "Then do this: Choose another enemy unit at its destination. They deal damage ..." (Dragon's Rage): the rest of the text is one
      reflexive trigger, its choice is made when the trigger is finalized, after the move (355.5.b, 388) */
