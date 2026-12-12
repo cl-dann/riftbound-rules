@@ -34,11 +34,12 @@ for (const w of [1300, 390]) {
   });
 }
 
-test('Példák: flag 2 példa mindkét értelmezéssel', async ({ page }) => {
+test('Példák: a korábbi flag 2 példa a levezetett olvasattal, két értelmezés nélkül', async ({ page }) => {
   await page.goto('/#chain');
   await page.getByRole('button', { name: 'Példák', exact: true }).click();
   const ex = page.locator('[data-hex="azir-weaponmaster"]');
   await ex.locator('summary').click();
-  await expect(ex.locator('.cb2-hex-alt li')).toHaveCount(2);
-  await expect(ex).toContainText('nyitott kérdés');
+  await expect(ex.locator('.cb2-hex-alt li')).toHaveCount(0);
+  await expect(ex.locator('.cb2-tier.fl2')).toHaveCount(0);
+  await expect(ex).toContainText('356.4.f.1');
 });
