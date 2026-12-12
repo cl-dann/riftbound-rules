@@ -200,10 +200,15 @@ function sourceGone(c: Card, lgA: string, srcStep: any, extraBd: any[], xid: str
   const rest = r.items.slice(1); const it = eff && rest.length > 1 ? rest.reduce((a: any, b: any) => (scr(b) > scr(a) ? b : a), rest[0]) : rest[0];
   if (!it || !it.instr.length) return null;
   const refs = new Set<string>(['340.1', '359.3.f.2']);
-  const lines = instrLines(it, refs, 'forras');
+  /* "this battlefield" on a unit (Azir, Sovereign): the source is in the hand, the place is null, the move is Ignored (359.3.f.2 example,
+     359.3.e.12; best reading 2026-12-12); the analyzer executes it */
+  const TB = c.t === 'Unit' ? /\bthis battlefield\b/i : null;
+  const tbIgn = !!TB && it.instr.some((x: any) => x.st === 'executed' && TB.test(x.t));
+  if (tbIgn) refs.add('359.3.e.12');
+  const lines = instrLines(it, refs, 'forras').map((l: string) => (tbIgn && TB!.test(l) && /: végrehajtódik\.$/.test(l) ? l.replace(/: végrehajtódik\.$/, ': Ignored: a "this battlefield" a forrás resolve-kori helye, a forrás a kezedben van, így a hely null (levezetés).') : l));
   /* ha a forrásra hivatkozó utasítás mégis végrehajtódna, az elemző ezt a helyzetet nem követi: nincs forgatókönyv */
   if (it.instr.some((x: any) => x.st === 'executed' && REF.test(x.t))) return null;
-  const anyIgn = it.instr.some((x: any) => x.st === 'ignored');
+  const anyIgn = tbIgn || it.instr.some((x: any) => x.st === 'ignored');
   const f2 = flag2(r);
   /* modes the analyzer does not split (Udyr, Wildman): name them and what each does without the source */
   const md = srcModes(c.txt, it.instr.map((x: any) => x.t).join(' '));

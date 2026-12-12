@@ -225,6 +225,595 @@
    ],
    "short": "Amíg showdownban van, minden spelledet bármikor, válaszként is kijátszhatod. Támadáskor egy ott álló ellenséges unit -1 Mightot kap a kör végéig. Akkor számít showdownban lévőnek, ha azon a battlefielden áll, ahol showdown zajlik; a combat damage és a combat lezárása alatt már nem."
   },
+  "Ambessa, Matriarch of War": {
+   "notes": [
+    [
+     "103.2.b",
+     0,
+     "A legend Body és Order domainje adja a deck Domain Identity-jét."
+    ],
+    [
+     "442.1.c",
+     0,
+     "Az Empowered bináris állapot. Ha a legend már Empowered, az újabb empower nem csinál semmit."
+    ],
+    [
+     "442.1.b,442.2.a,424.1.a.1,442.1.c",
+     1,
+     "Nem triggerel, ha a \"something else\" már Empowered: Empowered objektum nem empowerelhető (442.1.b), és az esemény az, amikor egy objektum az Empower game action eredményeként Empowered lesz (442.2.a). Azonos szerkezetű példa a 424.1.a.1 EX: az Eclipse Herald \"When you stun an enemy unit\" triggere a már stunolt unitnál nem triggerel. A másik olvasat szerint az empower utasítás végrehajtása elég akkor is, ha semmi sem változik (442.1.c); ezt a 442.1.b és a 424.1.a.1 EX cáfolja."
+    ],
+    [
+     "443.1.a,415.4",
+     1,
+     "A \"Disempower me\" és az Exhaust cost: az ability csak Empowered és ready legenddel aktiválható, plusz 1 bármilyen domainű Power kell hozzá."
+    ],
+    [
+     "381.1",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját Main Phase-edben, Open State-ben aktiválható. Showdown alatt és az opponent körében nem."
+    ],
+    [
+     "355.10,416.1.c",
+     0,
+     "A \"ready a unit\" unitja target, bármelyik játékos unitja lehet. Már ready uniton nem történik semmi, a cost nem jár vissza."
+    ]
+   ]
+  },
+  "Angler Wyrm": {
+   "notes": [
+    [
+     "809.1.c,809.1.c.1",
+     0,
+     "[Deflect]: az opponent minden spellje és abilityje, amely őt targeteli, választásonként 1 bármilyen domainű Powerrel többe kerül. Mandatory additional cost, a saját lapjaidra nem vonatkozik."
+    ],
+    [
+     "381.1,145.2",
+     0,
+     "Activated ability: a saját Main Phase-edben, Open State-ben, showdownon kívül. Exhausted lép be, így a kijátszás körében nem megy, és a Standard Move is elhasználja az exhaustot."
+    ],
+    [
+     "355.7",
+     0,
+     "A választott opponent target. A unitot nem te választod."
+    ],
+    [
+     "355.10.e,355.10.f",
+     0,
+     "A \"must move a unit they control\" nem targetel: az opponent a resolve-kor választ unitot. Deflect és \"can't be chosen\" nem számít."
+    ],
+    [
+     "055,451.2",
+     0,
+     "Ha az opponentnek nincs mozgatható unitja, vagy a cél érvénytelen destination, nem történik semmi."
+    ],
+    [
+     "190.3.a.1,466.2.c.1",
+     1,
+     "Ha a Wyrm általad kontrollált battlefielden van, az odakényszerített unit Contested státuszt okoz, combat indul, és az opponent az Attacker."
+    ],
+    [
+     "107.1.b,146.1,359.3.f.2,359.3.e.12",
+     1,
+     "Ha a Wyrm a base-ben van, az ability aktiválható, de a mozgatás elmarad: a base Location, nem battlefield (107.1.b, 146.1), ezért a \"my battlefield\" null (359.3.e.12). A \"my battlefield\" referent, a végrehajtáskor ellenőrződik (359.3.f.2), nem kijátszáskori választás, így a 355.4 nem tiltja az aktiválást. A másik olvasat szerint a 355.4 analógiájára érvényes célhely nélkül az ability nem aktiválható; a Wyrm célhelye azonban nem választás."
+    ]
+   ]
+  },
+  "Azir, Sovereign": {
+   "notes": [
+    [
+     "805.1.b,805.1.b.1",
+     0,
+     "[Accelerate]: kijátszáskor [1] és egy Order Power additional costért ready lép be. A Power csak a unit saját domainjéből fizethető."
+    ],
+    [
+     "383.4.e.2,383.3.a",
+     0,
+     "Attack trigger, a \"you may\" az effect elején áll: a finalizáláskor döntesz, kéred-e."
+    ],
+    [
+     "355.5,355.5.b",
+     1,
+     "A mozgatott token unitokat a trigger chain-re kerülésekor nevezed meg, ők targetek. Bárhonnan jöhetnek, base-ből és másik battlefieldről is, exhausted állapotban is."
+    ],
+    [
+     "421.1",
+     1,
+     "Ez effect általi Move: a tokeneket nem kell exhaustolni, és a \"when I move\" triggerek lefutnak."
+    ],
+    [
+     "466.2.c.3.a,383.4.e.2",
+     1,
+     "Az érkező tokenek a következő cleanupban Attacker designationt kapnak, ekkor a saját attack triggerük (például a Shadow Clone-é) is lefut."
+    ],
+    [
+     "359.3.f.2,359.3.e.12",
+     1,
+     "Ha Azirt a trigger resolve-ja előtt elmozdítják, a \"this battlefield\" Azir resolve-kori helye: a hivatkozott adat a végrehajtáskor ellenőrződik (359.3.f.2), és a 359.3.f.2 EX az azonos \"when I attack\" triggernél (Yasuo, Remorseful, \"here\") a resolve-kori helyet nézi. A token unitok Azir új battlefieldjére mennek; ha Azir base-ben van vagy elhagyta a boardot, a hely null, a mozgatás elmarad (359.3.e.12). A másik olvasat szerint a támadás battlefieldje a trigger feltételéből rögzül (359.3.f.3); Azir feltétele azonban helyet nem nevez meg."
+    ]
+   ]
+  },
+  "Back-Alley Bar": {
+   "notes": [
+    [
+     "421.1,144.2",
+     0,
+     "Minden innen induló Move-ra triggerel: Standard Move-ra és spell vagy ability általi mozgatásra is, bármelyik játékos unitjánál."
+    ],
+    [
+     "458.1",
+     0,
+     "A Recall nem Move, és a kézbe visszavétel sem az. Ezekre nem triggerel."
+    ],
+    [
+     "355.10.c",
+     0,
+     "A unit csak a trigger feltételében szerepel, ezért nem target. Deflect és \"can't be chosen\" nem számít."
+    ],
+    [
+     "190.6.a",
+     1,
+     "A triggert a battlefield controllere teszi chain-re, de a bónuszt a mozgó unit kapja. Az opponent innen kilépő unitja is +1 Mightot kap, nincs \"may\"."
+    ],
+    [
+     "190.6.d,190.6.b",
+     1,
+     "Ha a battlefieldet a végrehajtáskor senki nem kontrollálja, a +1 elmarad: a \"give it +1 [S]\" játékost nem nevez meg, és a 190.6.d szerint controller nélkül az ilyen utasítás ignorálódik. A Turn Player ettől még a chainre teszi és kezeli az abilityt (190.6.b), de végrehajtani csak a játékost megnevező utasítást lehet. A másik olvasat szerint a 190.6.d csak a játékosra ható utasítást (\"draw 1\") ignorálja, és a mozgó unit megkapja a +1-et, mert a Turn Player controllerként kezeli az abilityt (190.6.b); a 190.6.d szövege azonban a játékost meg nem nevező utasítások egészét említi."
+    ],
+    [
+     "317.2.c",
+     1,
+     "A bónusz a kör végéig tart, tehát ha a unit innen egy másik battlefieldre megy támadni (Ganking vagy effect), a combatban már számít."
+    ]
+   ]
+  },
+  "Baited Hook": {
+   "notes": [
+    [
+     "355.10,355.8",
+     0,
+     "A \"Kill a friendly unit\" itt effect, nem cost, ezért a unit target. Friendly unit nélkül az ability nem aktiválható."
+    ],
+    [
+     "359.3.e.12",
+     0,
+     "A szabályzat név szerint ezt a lapot hozza példának: ha a targetet a resolve előtt kézbe veszik, nem hal meg, a Mightja null. Megnézed az 5 lapot, de unitot nem választhatsz, mindet recycle-ölöd."
+    ],
+    [
+     "359.3.e.13,710",
+     1,
+     "A megölt unit Mightját a halála előtti állapotból nézi a játék, buffokkal és módosítókkal együtt. Ehhez képest legfeljebb 1-gyel nagyobb Mightú unit jöhet."
+    ],
+    [
+     "355.10.a,711,432.1.c",
+     0,
+     "A deckből választott unit nem target, a resolve közben döntesz, és a nyomtatott Mightja számít. 5-nél kevesebb lapnál annyit nézel meg, amennyi van, Burn Out nélkül."
+    ],
+    [
+     "356.1.b.1,356.1.b.3",
+     0,
+     "\"Ignoring its cost\": az Energy és a Power cost is nulla. Optional additional cost (például Accelerate) ettől még kifizethető."
+    ],
+    [
+     "428.1,420.3.b",
+     1,
+     "Errata: a nyomtatott \"You may play a unit from among them\" helyett most előbb banisheled, aztán kijátszod. Ha a kijátszás meghiúsul, a unit a Banishmentben marad, nem megy a deck aljára."
+    ],
+    [
+     "370.1.a.1,359.3.e.14.b,359.3.e.14.c,359.3.e.12",
+     1,
+     "Ha a kill elmarad, mert replacement menti meg a unitot, unit nem választható: a kicserélt halál olyan, mintha a kill meg sem történt volna (370.1.a.1 EX), és a \"the killed unit\" közvetlenül a kill akcióra és a tárgyára hivatkozik (359.3.e.14.b, 359.3.e.14.c), így a Might null, a felső 5 lap a deck aljára kerül (359.3.e.12 EX). A másik olvasat szerint a negált kill után a későbbi utasítás végrehajtódik, és a Might visszatekintéssel számít (359.3.e.13); a 359.3.e.14.b azonban a közvetlenül hivatkozó utasítást kiveszi."
+    ]
+   ]
+  },
+  "Baron Nashor": {
+   "notes": [
+    [
+     "369.3",
+     0,
+     "A szabályzat név szerint ezt a lapot hozza példának: az \"I enter there\" replacement effect, Baron az eredetileg választott hely helyett a Baron Pitre lép be."
+    ],
+    [
+     "355.1,187.9",
+     0,
+     "Az \"as you play me\" a kijátszás 2. lépésében történik: a Baron Pit battlefield token ekkor kerül a boardra. Szövege: \"Units can move here from anywhere.\""
+    ],
+    [
+     "369.3",
+     1,
+     "Ha a Baron Pit már a boardon van, nem adsz hozzá újat, az \"if you do\" nem teljesül. Baron ilyenkor a normál érvényes helyre (base vagy általad kontrollált battlefield) lép be."
+    ],
+    [
+     "190.3.a.1",
+     1,
+     "Az új Baron Pitet senki nem kontrollálja, ezért az oda belépő Baron Contested státuszt ad neki, ebből showdown lesz."
+    ],
+    [
+     "757.1",
+     0,
+     "Enemy spell és ability nem választhatja targetnek. A nem választó effectek (\"all units\") hatnak rá."
+    ],
+    [
+     "365.1",
+     1,
+     "A +2 Might minden másik friendly unitra érvényes, bármelyik locationön, amíg Baron a boardon van. Önmagára nem."
+    ],
+    [
+     "473.1.b.1,185.2.d,187.9",
+     1,
+     "A Baron Pit beleszámít a Final Pointhoz szükséges \"every Battlefield\" feltételbe: a token a típusa minden szabályát követi (185.2.d), a Baron Pit battlefield token (187.9), és a 473.1.b.1 kivételt nem tesz. A másik olvasat szerint csak a játék elején kiválasztott battlefieldek számítanak; ezt szabály nem mondja."
+    ]
+   ]
+  },
+  "Bedeviling Stranger": {
+   "notes": [
+    [
+     "811.1.b",
+     0,
+     "Hide: a saját körödben, Neutral Open State-ben (showdownon kívül, 411.1.a) [A]-ért facedown tehető egy általad kontrollált battlefieldre, ha ott még nincs facedown lapod. A következő körtől [Reaction]-t kap és a base cost nélkül kijátszható."
+    ],
+    [
+     "811.1.d.1,811.1.d.3",
+     0,
+     "Facedown-ból csak arra a battlefieldre játszható ki, ahol el volt rejtve, és a play effect targetjeit is onnan kell választani."
+    ],
+    [
+     "811.1.d.3,811.1.d.4,355.7",
+     1,
+     "Facedown állásból kijátszva a \"choose a battlefield\" csak az a battlefield lehet, ahová kijátszották (rendszerint az elrejtés helye): a 811.1.d.3 a play effect minden targetjére szól (\"any targets\"), a battlefield választása target (355.7), és a 811.1.d.4 minden targetet külön kezel. A megkötés a teljesítést nem teszi lehetetlenné, így a 811.1.d.3 EX kivétele nem alkalmazható. A másik olvasat szerint a 811.1.d.3 csak a battlefielden álló objektumokra szól; a szöveg \"any targets\" kitétele ezt nem támogatja."
+    ],
+    [
+     "355.5.b",
+     0,
+     "A play effect választásait nem a unit kijátszásakor, hanem a trigger chain-re kerülésekor teszed meg."
+    ],
+    [
+     "056.2,186.1",
+     0,
+     "A visszaküldött unit a tulajdonosa kezébe megy. Token unit a kézbe kerülve megszűnik létezni."
+    ],
+    [
+     "811.3",
+     0,
+     "Kézből, teljes costért is kijátszható, ilyenkor nincs célzási megkötés."
+    ],
+    [
+     "135.2.b.3,383.3.a.3",
+     1,
+     "A \"4 or more units there\" feltételt és a \"you may\" döntést a resolve-kor nézi a játék, nem a trigger chain-re kerülésekor. Ha az opponent válaszul elvisz onnan egy unitot és 4 alá csökken a szám, nem történik semmi. Minden ott álló unit számít, a tieid és maga a Stranger is."
+    ]
+   ]
+  },
+  "Brawl": {
+   "notes": [
+    [
+     "355.10",
+     0,
+     "A unit target, bármelyik játékosé lehet, base-ben is."
+    ],
+    [
+     "359.3.f.2",
+     0,
+     "Az Assault értékét a unit resolve-kori aktuális Mightja adja, a korábban kapott buffokkal együtt."
+    ],
+    [
+     "807.1.c,807.1.d.1",
+     0,
+     "Az Assault csak addig ad Mightot, amíg a unit attacker. Támadásban a unit Mightja így nagyjából megduplázódik, defenderként nem ér semmit."
+    ],
+    [
+     "807.2",
+     0,
+     "A unit meglévő Assault értékéhez hozzáadódik."
+    ],
+    [
+     "143.2.c",
+     0,
+     "0 alatti Mightú unitnál a Might 0-nak számít, a kapott Assault értéke is 0."
+    ],
+    [
+     "359.3.f.2,479.4.b",
+     1,
+     "Az Assault értéke a resolve-kor rögzül, a unit későbbi Might változása nem módosítja: a hivatkozott adat a végrehajtáskor ellenőrződik (359.3.f.2), és a nem passive forrásból jövő hatás egyszer alkalmazódik, a 479.4.b EX szavával \"snapshot\". Folyamatosan számított érték passive abilityhez kötött, a Brawl spell. A másik olvasat szerint a hatás a kör végéig a unit aktuális Mightját nézi; ehhez passive szöveg kellene."
+    ],
+    [
+     "806.1.c.1,358.4",
+     0,
+     "[Action]: a saját körödben és showdown alatt bárki körében kijátszható. Closed State-ben, egy másik spellre válaszul nem."
+    ]
+   ]
+  },
+  "Dancing Grenade": {
+   "notes": [
+    [
+     "355.10,355.10.d",
+     0,
+     "A unit target, a controllere nem. Bármelyik unit választható, base-ben is."
+    ],
+    [
+     "359.3.e.14.a",
+     0,
+     "Linked instructions: ha a unit illegális targetté válik, a sebzés ignorálódik, és a controllere sem játszhatja újra a spellt."
+    ],
+    [
+     "356.1.a",
+     0,
+     "A \"for [A]\" a base costot cseréli le: 2 Energy és 1 Fury Power helyett egy bármilyen domainű Power."
+    ],
+    [
+     "156,191.3.a",
+     1,
+     "Aki újrajátssza, az lesz a spell controllere, ő választ új targetet. Saját unitodat célozva te magad játszhatod újra."
+    ],
+    [
+     "714,715.1",
+     1,
+     "A Bonus Damage összeadódik és a 2-es sebzéshez járul: második kijátszáskor 3, harmadikra 4 (lent)."
+    ],
+    [
+     "002,053.2,713,715.1,124",
+     1,
+     "A számláló az újrakijátszott spellen tovább él, a sebzés 2, 3, 4: a lap szövege a kör korábbi sebzéseit számolja (\"for each time this spell has dealt damage this turn\"), a \"this\" a spellre magára utal (053.2), és ahol a lap a szabállyal ütközik, a lap dönt (002). A másik olvasat szerint minden újrakijátszás új objektum (124), a számláló újraindul; ekkor a lap \"If they do\" mondata soha nem hatna."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ],
+    [
+     "420.3.a,312.1.b.1,411.2.b,355.17.a,355.17.b,420.3.b.2,420.3.b,358.4",
+     1,
+     "A hatás resolve-ja közben, az utasítására kijátszott lap kijátszása megtörténik: a 420.3.a Limited Actionként kezeli, amelyet a játékos az utasításra a Prioritytől függetlenül megtesz (312.1.b.1, 411.2.b), és a Core Rules példái is így számolnak (355.17.a, 355.17.b, 420.3.b.2). Eredmény: a sebzett unit controllere a spellt a resolve közben újra kijátszhatja. A lap saját kijátszási megkötése és a célhely ellenőrzése érvényes marad. A másik olvasat (420.3.b, 358.4: amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki; eredmény: a spell nem játszható ki újra, a trashbe kerül) ezekkel a példákkal ütközik."
+    ]
+   ],
+   "short": "Egy unitnak 2 sebzést ad, majd a sebzett unit controllere 1 bármilyen Powerért a resolve közben újra kijátszhatja; minden újabb kijátszás 1-gyel többet sebez (2, 3, 4). Ha a saját unitodra dobod, te magad játszhatod újra. Kézből csak a saját körödben, showdownon kívül játszható ki."
+  },
+  "Darius, Trifarian": {
+   "notes": [
+    [
+     "420.4.a",
+     0,
+     "A trigger akkor fut le, amikor a kör második kártyájának kijátszása resolve-val befejeződött."
+    ],
+    [
+     "416.1.c",
+     0,
+     "Ha Darius már ready, a ready rész nem csinál semmit, a +2 Might így is jár."
+    ],
+    [
+     "384.2",
+     0,
+     "Bárhol működik a boardon, base-ben is. Az opponent körében is triggerel, ha ott játszol ki második kártyát (például két [Reaction] spell)."
+    ],
+    [
+     "420.4.a.1,426.1.b",
+     0,
+     "A counterelt kártya a kijátszásra triggerelő abilityk számára nem számít kijátszottnak. Ha a második lapodat counterelik, a trigger nem fut le rá."
+    ],
+    [
+     "426.1.b,420.4.a.1,420.4.b,383.2.a",
+     1,
+     "A counterelt lap nem számít bele a \"second card in a turn\" számlálásba: a \"second card\" a trigger feltételének része (383.2.a), és a kijátszásra triggerelő abilitynek a counterelt lap nem számít kijátszottnak (426.1.b, 420.4.a.1). A 420.4.b (a finalizált lap számít) a nem triggerelő abilityk és a feltételes mondatok köre, Dariusra nem vonatkozik. A másik olvasat szerint a számlálás ellenőrzés, és a finalizált lap a 420.4.b szerint kijátszottnak számít; a 420.4.b azonban a triggered abilityt kizárja a hatóköréből."
+    ],
+    [
+     "383.2.c.1,420.4.a",
+     1,
+     "Ha maga Darius a kör második kártyája, a trigger lefut: a feltétel a kijátszás befejeztével teljesül, ugyanakkor, amikor Darius a boardra lép, és az ilyenkor belépő objektum triggere kiértékelődik."
+    ]
+   ]
+  },
+  "Dazzling Aurora": {
+   "notes": [
+    [
+     "317.1.a",
+     0,
+     "A trigger a saját köröd Ending Stepjében fut le, és kötelező, nincs \"may\"."
+    ],
+    [
+     "355.10.a",
+     0,
+     "A deck nem Public zóna, itt nincs target. Az első felfedett unit jön, nem te választasz."
+    ],
+    [
+     "432.1.c,432.1.c.1",
+     0,
+     "Ha nincs unit a deckben, az egész decket felfeded Burn Out nélkül, a banish és a kijátszás negálódik."
+    ],
+    [
+     "432.1.c,432.1.c.1",
+     1,
+     "Ha a felfedett lapok között nincs unit, a \"recycle the rest\" is negálódik, a felfedett lapok a helyükön maradnak: a 432.1.c.1 szerint ilyenkor \"any further instructions are negated\", nem csak a hiányzó unitra vonatkozók. Burn Out nincs. A másik olvasat szerint a recycle nem a hiányzó unitra vonatkozik, ezért végrehajtódik; ez a \"further instructions\" szűkítése szabályi alap nélkül. Játékbeli különbség csak a deck sorrendje."
+    ],
+    [
+     "417.5",
+     0,
+     "A felfedett nem unit lapok véletlen sorrendben a deck aljára kerülnek."
+    ],
+    [
+     "356.1.b.1,356.1.b.3",
+     0,
+     "\"Ignoring its cost\": az Energy és a Power cost is nulla. Optional additional cost (például Accelerate) kifizethető."
+    ],
+    [
+     "428.1,420.4.a",
+     1,
+     "Errata: a unit előbb banishelődik, és a Banishmentből játszod ki. Ha a kijátszás meghiúsul, a unit a Banishmentben marad, nem megy vissza a deck aljára. Nem kézből érkezik."
+    ],
+    [
+     "355.2.a",
+     0,
+     "A unit a base-edbe vagy egy általad kontrollált battlefieldre kerül, exhausted."
+    ],
+    [
+     "420.3.a,312.1.b.1,411.2.b,355.17.a,355.17.b,420.3.b.2,420.3.b,358.4",
+     1,
+     "A hatás resolve-ja közben, az utasítására kijátszott lap kijátszása megtörténik: a 420.3.a Limited Actionként kezeli, amelyet a játékos az utasításra a Prioritytől függetlenül megtesz (312.1.b.1, 411.2.b), és a Core Rules példái is így számolnak (355.17.a, 355.17.b, 420.3.b.2). Eredmény: a felfedett unit kijátszható. A lap saját kijátszási megkötése és a célhely ellenőrzése érvényes marad. A másik olvasat (420.3.b, 358.4: amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki; eredmény: a [Reaction] nélküli unit a Banishmentben marad) ezekkel a példákkal ütközik."
+    ]
+   ],
+   "short": "A köröd végén felfeded a Main Deck felső lapjait, amíg unit nem jön, azt banisheled, majd a Banishmentből ingyen kijátszod. Nem te választasz, az első felfedett unit jön, a többi lap a deck aljára kerül. Ha nincs unit a deckben, nem történik kijátszás."
+  },
+  "Demacian Illuminators": {
+   "notes": [
+    [
+     "383.2.c,370.1.a.2",
+     1,
+     "\"One or more\": ha több friendly unit hal meg ugyanabban a game actionben (például egy combat damage után), a trigger egyszer fut le. Külön eseményekben meghaló unitok külön triggerelnek."
+    ],
+    [
+     "383.2.c,383.2.c.3,383.2.c.2",
+     1,
+     "Akkor is triggerel, ha az Illuminators a többi friendly unittal együtt hal meg: a \"friendly units\" magát is jelenti (a kártyaszöveg az önmagát kizáró esetet \"another friendly unit\"-ként írja), a forrás saját távozása így része a feltételnek, és az ilyen trigger a zónaváltás előtt dolgozódik fel (383.2.c, 383.2.c.3). A buffot ekkor egy másik friendly unit kapja; ha nincs ilyen, a trigger nem fut le (403.4). A másik olvasat szerint az egyszerre távozó forrás nem értékelheti a feltételét (383.2.c.2); a 383.2.c.2 példája azonban \"another\" szövegű lapról szól."
+    ],
+    [
+     "355.10,355.8",
+     0,
+     "A buffolt friendly unit target, az Illuminators maga is lehet. Ha nincs friendly unitod, a trigger chainre kerülve rögtön le is kerül róla (403.4), így nem fut le."
+    ],
+    [
+     "427.1.c,702.3",
+     0,
+     "Már buffolt unit is választható, de nem kap második buffot."
+    ],
+    [
+     "428.2.a,186.1",
+     1,
+     "Token unit halála is számít. Banish és kézbe vétel nem halál, arra nem triggerel."
+    ]
+   ],
+   "short": "Ha egy vagy több saját unitod meghal, egy saját unitod buffot kap (+1 Might), ha még nincs rajta. Egyszerre több halál csak egyszer indítja el. Akkor is működik, ha maga is velük együtt hal meg; a buffot ekkor egy másik saját unitod kapja."
+  },
+  "Divine Judgment": {
+   "notes": [
+    [
+     "355.10.e,355.18",
+     0,
+     "Semmi sem target, minden játékos a resolve-kor választ. Deflect és \"can't be chosen\" nem véd."
+    ],
+    [
+     "417.1.a,417.1.b,417.1.c",
+     0,
+     "A nem választott unit, gear és kézben lévő lap a tulajdonosa Main Deckjének aljára, a rune a Rune Deck aljára kerül."
+    ],
+    [
+     "185.2.e,186.1",
+     0,
+     "A recycle-ölt token megszűnik létezni."
+    ],
+    [
+     "429.1",
+     1,
+     "A recycle nem kill: a unitok nem a trashbe mennek, Deathknell nem triggerel. Akinek egy fajtából legfeljebb 2 van, mindet megtartja."
+    ],
+    [
+     "150.4",
+     1,
+     "A csatolt Equipment is gear, a 2 megtartott gear közé kell választani, különben recycle-ölődik."
+    ],
+    [
+     "355.10.e,412.1,417.1.c,355.18",
+     1,
+     "A 2 unitot, 2 geart és 2 rune-t bármelyik játékosé közül választhatod, a \"their\" csak a kézre vonatkozik. Ahol egy lap vagy a Core Rules a saját objektumra szűkít, kiírja: a Cataclysmic Duel azonos sablonja \"chooses a unit they control\", a 355.10.e EX \"a unit they control\", a 412.1 EX \"one of their units\"; a Divine Judgment ezt nem írja. A recycle a tulajdonos deckjébe szól, bárki utasítja (417.1.c). A másik olvasat szerint a választás a választó saját objektumaira szól, és a \"their hands\" a lista egészére utal; ehhez csak a lap szerkezete szól, szabály nem. Játékbeli különbség 1v1-ben ritkán van, 2v2-ben és többjátékos módban igen."
+    ],
+    [
+     "155",
+     0,
+     "Nincs [Action] vagy [Reaction]: csak a saját körödben, Open State-ben, showdownon kívül játszható ki."
+    ]
+   ],
+   "short": "Minden játékos megtart 2 unitot, 2 gear-t, 2 rune-t és 2 kézben lévő lapot, minden mást a deckje aljára tesz. Ez nem ölés, Deathknell nem fut le, a nem megtartott tokenek megszűnnek. A unitokat, geareket és rune-okat bármelyik játékos lapjai közül választhatod, a kézből csak a sajátodból. Csak a saját körödben, showdownon kívül játszható ki."
+  },
+  "Eclipse Herald": {
+   "notes": [
+    [
+     "424.1.a.1",
+     0,
+     "Már Stunned unit nem stunolható újra. Ha ilyet választasz, a stun nem történik meg, a Herald nem triggerel."
+    ],
+    [
+     "412.4,412.1",
+     1,
+     "\"You stun\": a te spelled vagy abilityd stunol. Az opponent által stunolt unitra nem triggerel, és a saját unitod stunolására sem."
+    ],
+    [
+     "416.1.c",
+     0,
+     "Ha a Herald már ready, a ready rész nem csinál semmit, a +1 Might így is jár."
+    ],
+    [
+     "370.1.a.2,383.1.b,383.3.d",
+     1,
+     "Ha egy effect egyszerre több enemy unitot stunol, a Herald unitonként triggerel: egy game action több egyidejű eseményt adhat (370.1.a.2, 370.1.a.2 EX), és csak a \"the [Nth] time\" trigger triggerel egyszer egyidejű teljesülésnél (383.1.b). Az egy triggerre szóló lapok \"one or more\"-t írnak. A több trigger sorrendjét a 383.3.d rendezi. A másik olvasat szerint egy game action egy esemény, egy trigger; ezt a 370.1.a.2 EX és a 383.1.b cáfolja."
+    ],
+    [
+     "384.2",
+     0,
+     "A Heraldnak a boardon kell lennie a stun pillanatában, base-ben is működik."
+    ]
+   ]
+  },
+  "Forge of the Future": {
+   "notes": [
+    [
+     "383.4.a.2,187.1",
+     0,
+     "A play effect a gear belépése után kerül chain-re. A Recruit domain nélküli, 1 Mightú unit token, a base-edbe érkezik exhausted."
+    ],
+    [
+     "420.4.a.1",
+     0,
+     "Ha a Forge-ot counterelik, nem jön Recruit."
+    ],
+    [
+     "429.1.a.1,151.2",
+     0,
+     "A \"Kill this\" az ability costja, exhaust nem kell hozzá. A kijátszás körében is aktiválható, de csak a saját Main Phase-edben, showdownon kívül."
+    ],
+    [
+     "355.13,417.1.c",
+     0,
+     "\"Up to 4\": 0 és 4 között bármennyi lap, bármelyik játékos trashéből. Minden lap a saját tulajdonosa Main Deckjének aljára megy."
+    ],
+    [
+     "417.6,355.18,355.10.a",
+     1,
+     "A recycle-ölt lapok nem targetek, a resolve-kor választod őket: a \"Recycle X from [Zone]\" utasítás a 417.6 szerint nem célozza a lapokat, és ez az erre az alakra szóló szabály az általános 355.10.a-t felülírja; az \"up to\" és a több trash az alakot nem változtatja. A nem felsorolt választás a resolve-kor történik (355.18). A másik olvasat szerint a trashben választott lap target (355.10.a); ezt a 417.6 kifejezetten kizárja."
+    ],
+    [
+     "417.5",
+     0,
+     "Ha egy deck aljára egyszerre több lap kerül, a sorrendjük véletlen."
+    ]
+   ]
+  },
+  "Forgotten Monument": {
+   "notes": [
+    [
+     "470,471",
+     1,
+     "A tiltás mindkét Scoring módra vonatkozik: a harmadik saját körödig itt sem conquerrel, sem holddal nem szerzel pontot."
+    ],
+    [
+     "473.2",
+     1,
+     "Scoring nélkül a conquer és hold triggerek sem futnak le, sem a unitokon, sem a legenden."
+    ],
+    [
+     "190.4,468.5",
+     1,
+     "Controlt ettől még szerezhetsz itt: a battlefieldet elfoglalhatod és tarthatod, facedown lapot is rejthetsz ide, csak pont nem jár érte."
+    ],
+    [
+     "473.1.b.1",
+     1,
+     "A Final Pointhoz a kör összes battlefieldjét score-olnod kell. Amíg itt nem score-olhatsz, conquerrel nem szerezhető meg az utolsó pont."
+    ],
+    [
+     "735,737,736",
+     1,
+     "Az Additional Turn beleszámít a \"third turn\"-be: az Additional Turn annak a játékosnak a köre, aki kapta (735), ő a következő sorba állított kört kapja (737), és kizáró szabály nincs. A 737 \"does not change the Turn Order\" mondata a sorrendről szól, a körök számáról nem. A másik olvasat szerint csak a Turn Order szerinti rendes körök számítanak (736); ezt a 736 nem mondja."
+    ]
+   ],
+   "short": "Battlefield: itt egyik játékos sem score-olhat a saját harmadik köre előtt. Ilyenkor nem jár pont, és az itteni conquer és hold triggerek sem futnak le. A battlefield irányítását ettől még megszerezheted. Az Additional Turn is a saját körödnek számít."
+  },
   "Arcane Shift": {
    "notes": [
     [

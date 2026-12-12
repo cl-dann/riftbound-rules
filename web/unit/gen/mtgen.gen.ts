@@ -579,6 +579,13 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   const it = name(r); if (!it) return U('a lap eleme nem azonosítható');
   if (ei === 8 && o.kind === 'spell') return H('átkerül', 'az ellenfél irányítja, és minden választást újra megtehet', '751, 753', { ...cellBase, l: W + '. ' + long(it), v: 'CTL:' + sig(it) });
   if (o.src === false && ZONE.has(ei) && it.instr.every((y: any) => y.st === 'executed') && r.objs[o.id] && r.objs[o.id].zone !== 'board') { UNTRACKED.push(CUR + ' / ' + MT_EFF[ei]); return U('az elemző ezt a választást nem követi célpontként'); }
+  /* "this battlefield" on a unit (Azir, Sovereign): the source's location on resolution (359.3.f.2, the 359.3.f.2 example). A source no longer
+     at a battlefield (hand, trash, Banishment, base) or a replayed new object (124) has no battlefield: the place is null, the move is
+     Ignored (359.3.e.12); best reading 2026-12-12. A delayed move (Iascylla) is not decided here */
+  const ob = r.objs && r.objs[o.id];
+  if (o.src && CARD && CARD.t === 'Unit' && /\bthis battlefield\b/i.test(c.eff) && !/\bat the start of\b/i.test(c.eff) && (ZONE.has(ei) || ei === 1 || ei === 6) && sig(it) === sig(bIt)
+    && (ei === 4 || !ob || ob.zone !== 'board' || ob.loc === 'base'))
+    return H('Ignored', 'a "this battlefield" a forrás resolve-kori helye; a forrás már nem áll battlefielden, a hely null, a mozgatás elmarad (levezetés)', '359.3.f.2, 359.3.e.12', { ...cellBase, l: W + '. ' + long(it), v: sig(it) });
   /* a forrás elhagyja a boardot vagy helyet vált, és az ability a forrására hivatkozik ("my", "me", "I", "here"): ha az elemző ugyanazt adja,
      az nem bizonyíték (a hivatkozás a 359.3.e.12 szerint elmaradhat), ezért nem számolt */
   if (o.src && (ZONE.has(ei) || ei === 1 || ei === 6) && /\b(?:my|me|I|I'm|here|there)\b/.test(c.eff.replace(/\b(?:besides|other than|except|than) me\b/g, '')) && sig(it) === sig(bIt) && resText(r, it) === resText(base, bIt))
