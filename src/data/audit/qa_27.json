@@ -1,0 +1,359 @@
+{
+ "qa": {
+  "Card Sharp": [
+   [
+    "Mikor dől el, hogy kérek-e Goldot?",
+    "A resolve-kor, Turn Order szerint: a Turn Player dönt elsőként, és aki később dönt, látja a korábbi Gold-kijátszást. A \"you and each opponent may\" nem az effect eleji \"you may\", ezért nem a finalizáláskor dől el (levezetés).",
+    "383.3.a,383.3.a.1,355.18,303.2.a,109"
+   ],
+   [
+    "Mennyi Goldot kap az ellenfél, és kié a token?",
+    "Ő játssza ki és kontrollálja a tokent (182), az ownere viszont a Card Sharp controllere, vagyis te (183). 1v1-ben a legjobb eset neked 2 Gold, neki 1.",
+    "182,183"
+   ],
+   [
+    "Használható a Gold azonnal?",
+    "Nem, exhausted lép be, a saját Exhaust costú abilityje abban a körben nem használható.",
+    "187.5,184.1"
+   ]
+  ],
+  "Demacian Standard": [
+   [
+    "Hova játszható ki?",
+    "Deploy: csak battlefieldre, bármelyikre. Ha egy opponent holdol ott, meghal.",
+    "830.1.b.1,830.1.b"
+   ],
+   [
+    "Hányszor triggerel támadáskor?",
+    "Az együtt támadó unitokra egyszer. Egyikük +2 Mightot kap, a targetet chainre kerüléskor választod. Ha a resolve előtt elhagyja a boardot, a +2 elmarad; ha a base-be lép, a +2 jár (lásd lent). A resolve után a +2 a kör végéig megmarad.",
+    "383.4.e,383.4.e.2.a,355.10,359.3.e.2,124.1"
+   ],
+   [
+    "Megkapja a +2-t, ha a resolve előtt a base-be lép?",
+    "Igen. A unit a boardon marad és legális célpont: a \"them\" a trigger teljesülésekor rögzül, a \"here\" a trigger feltétele, nem célpont-megkötés (levezetés).",
+    "359.3.f.3,355.10.c,359.3.e.2"
+   ],
+   [
+    "Mit tehetek holdnál?",
+    "Nem kötelező. Ha visszaveszed a tulajdonosa kezébe, újra kijátszhatod másik battlefieldre.",
+    "383.3.a,383.4.d.2.b,056.2"
+   ]
+  ],
+  "Counter Strike": [
+   [
+    "Kit választhatok?",
+    "Bármelyik unitot, ellenségest is.",
+    "355.10.c"
+   ],
+   [
+    "Mennyi damage-et véd ki?",
+    "A következő damage eseményt teljes egészében, értékétől függetlenül. Utána az effect elhasználódik.",
+    "438.7,438.4"
+   ],
+   [
+    "Combatban kihagyhatja az ellenfél a védett unitra osztást?",
+    "Nem, a unit továbbra is kaphat damage-et, a kötelező lethal damage kiosztás megmarad.",
+    "467.2.c.10"
+   ],
+   [
+    "Mennyi damage számít lethalnak a védett unitnál?",
+    "Semennyi: a Prevent a következő damage-et értékétől függetlenül elnyeli, ezért semmi nem lethal rá (467.2.c.5, 438.5.b). A kötelező kiosztás alól nem mentesül; ha a kiosztó erre a unitra oszt, a maradék damage is ide megy, és a Prevent az egészet elnyeli (467.2.c.3). Azonos prioritásnál ezt a unitot hagyhatja utoljára (467.2.c.7).",
+    "467.2.c.5,438.5.a,438.5.b,438.1.b.1.b,467.2.c.3,467.2.c.7,467.2.c.10"
+   ]
+  ],
+  "Command: Attack": [
+   [
+    "Mikor játszható ki?",
+    "Csak a saját körödben, showdownon kívül.",
+    "155"
+   ],
+   [
+    "Mikor választom a módot, és kell-e Deploy gear?",
+    "A módot kijátszáskor (355.3). Az első módhoz kell Deploy gear, enélkül nem választható. A cél battlefieldet a resolve-kor választod, mert a 355.4 csak unitok mozgatására szól (levezetés: 355.18).",
+    "355.3,355.10,355.4,355.18,355.10.b"
+   ],
+   [
+    "Átrakható vele a Bomb token az ellenfél unitja mellé?",
+    "Igen, a Deploy gear effecttel mozgatható, és az új battlefielden sem recallolódik.",
+    "830.1.b.2,830.1.b.3"
+   ],
+   [
+    "Mikor döntök a második mód felfedéséről?",
+    "Resolve-kor, miután megnézted a lapokat. A módnak nincs targetje.",
+    "355.10.a,383.3.a.3"
+   ]
+  ],
+  "Cataclysmic Duel": [
+   [
+    "Ki mit tarthat meg, és számít a hely?",
+    "Minden játékos egy saját unitot választ, minden más unit meghal, bárhol áll. A gearek megmaradnak.",
+    "355.10.e,355.5.a"
+   ],
+   [
+    "Védi a Deflect a unitomat?",
+    "Nincs target, ezért a Deflect és a can't be chosen nem számít.",
+    "355.10.e,355.18"
+   ],
+   [
+    "Mi lesz a megölt unitok Equipmentjével?",
+    "Leválik és a helyén marad, battlefieldről a következő cleanupban a base-be recallolódik. A Deathknellek chainre kerülnek.",
+    "719.5,436.4.a,429.1.a.1.b"
+   ],
+   [
+    "Ki választ előbb?",
+    "A Turn Player, utána a többi játékos a Turn Order szerint; a választások nem lehetnek egyszerre.",
+    "303.2,303.2.a,355.18"
+   ],
+   [
+    "Látja az ellenfél az én választásomat, mielőtt dönt?",
+    "Igen. A választások egymás után történnek, a választott unit nyilvános, és titkos választásról a Core Rules nem szól (levezetés).",
+    "303.1,303.2.a,109,128"
+   ]
+  ],
+  "Kai'Sa, Rebel": [
+   [
+    "Mikor számít egy unit showdownban lévőnek?",
+    "Ha azon a battlefielden áll, ahol showdown zajlik, a combat showdown lépésében is. A combat damage és a combat lezárása alatt már nem, mert a showdown addigra lezárult (levezetés).",
+    "135.2.b.5.b,740.2.c,343.1,466,467.2,348.1"
+   ],
+   [
+    "Csak Kai'Sa battlefieldjére célozhatok a spelljeimmel?",
+    "Nem, a Reaction csak időzítést ad. A spell targetjei nem korlátozódnak Kai'Sa battlefieldjére, és a cost sem változik.",
+    "813.3"
+   ],
+   [
+    "Mi történik, ha Kai'Sa közben kikerül a showdownból?",
+    "Ha a legality check idejére a feltétel nem teljesül, a kijátszás visszavonódik, és a lap visszakerül oda, ahonnan jött.",
+    "813.4.b"
+   ]
+  ],
+  "Arcane Shift": [
+   [
+    "Kiket választhatok?",
+    "Egy friendly unitot bárhol, és egy battlefielden álló enemy unitot. Mindkettő kell a kijátszáshoz.",
+    "355.7,355.8"
+   ],
+   [
+    "Mi történik a visszatérő unittal?",
+    "Új objektumként tér vissza: damage és buff nélkül, az Equipment leválik és a boardon marad.",
+    "124.1,719.5"
+   ],
+   [
+    "Hova kerül a unit?",
+    "Ingyen, exhausted a base-be vagy egy általad kontrollált battlefieldre.",
+    "356.1.b.1,355.2.a"
+   ],
+   [
+    "Mi van, ha az egyik target illegális lesz?",
+    "A másik rész ettől még végrehajtódik.",
+    "359.3.e.5"
+   ],
+   [
+    "Biztosan visszajön a banishelt unit?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A banishelt unit visszakerül.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Blind Fury": [
+   [
+    "Mi a különbség a nyomtatott és a mostani szöveg közt?",
+    "Errata: nem lehet kihagyni, a lapot banisheled, aztán kijátszod. Ha nem játszható ki, a Banishmentben marad.",
+    "420.3.c,428.1"
+   ],
+   [
+    "Kijátszható a felfedett lap, ha nincs [Reaction] keywordje?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A felfedett lap ilyenkor is kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ],
+   [
+    "Kijátszhatok más domainű lapot?",
+    "Kijátszhatod, mert az Energy és a Power cost is nulla.",
+    "356.1.b.1,356.1.b.3"
+   ],
+   [
+    "Ki kontrollálja a kijátszott lapot?",
+    "Te, de ha később trashbe vagy kézbe kerül, a tulajdonosa zónájába megy.",
+    "191.2,056.2"
+   ]
+  ],
+  "Chronobreak": [
+   [
+    "Mennyi Powert fizethetek, és mit jelent?",
+    "Szabad összeg, 0 is lehet. Annyi saját unitot választasz, amennyi Powert fizettél, mindkettőt kijátszáskor rögzíted.",
+    "204.2.a,356.2.a.1,355.1,355.5,355.10"
+   ],
+   [
+    "Milyen állapotban jön vissza a unit?",
+    "Új objektumként: damage, buff, this turn hatások és Empowered nélkül, a kijátszási képessége újra lefut.",
+    "124,124.1"
+   ],
+   [
+    "Érdemes tokent választani?",
+    "Nem, a token Banishmentbe kerülve megszűnik, nincs mit visszajátszani, a Power elveszett.",
+    "186.1"
+   ],
+   [
+    "Mi lesz a unit Equipmentjével?",
+    "Leválik és a helyén marad, a visszatérő unitra nem kerül vissza magától.",
+    "719.5,436.4.b"
+   ],
+   [
+    "Biztosan visszajönnek a banishelt unitok?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A banishelt unitok visszakerülnek.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Clocktower Guardian": [
+   [
+    "Mikor triggerel a Predict 3?",
+    "Kijátszáskor, és amikor a Guardian egy általad holdolt battlefielden áll.",
+    "383.4.a.2,383.4.d.2.a"
+   ],
+   [
+    "Kötelező a Deathknell banish-e, és mikor döntök a kijátszásról?",
+    "A banish kötelező, üres Main Decknél Burn Out. Hogy kijátszod-e a lapot, resolve-kor dől el.",
+    "432.1.b,383.3.a.3"
+   ],
+   [
+    "Mennyit fizetek a banishelt lapért?",
+    "Csak az Energy cost nulla, a Power costot ki kell fizetni.",
+    "356.1.b.2"
+   ],
+   [
+    "Kijátszható a lap, ha nincs [Reaction] keywordje? (A Guardian triggere resolve-ol, a chain ekkor nem üres.)",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A lap ilyenkor is kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Cursed Sarcophagus": [
+   [
+    "Melyik unitokat játszhatom vissza vele?",
+    "Csak az ezzel a példánnyal banishelt unitokat, vagyis a kijátszáskor a trashben lévőket. Később meghaló unitok a trashben maradnak.",
+    "428.3,428.3.a,383.4.a.2"
+   ],
+   [
+    "Mikor aktiválhatom a visszajátszást?",
+    "Csak a saját Main Phase-edben, showdownon kívül, és csak ready állapotban, mert az exhaust a cost. Readyzés után ugyanabban a körben újra.",
+    "151.2"
+   ],
+   [
+    "Mi a célpont, és fizetnem kell a unit costját?",
+    "A banishelt unit target, aktiváláskor választod. A unitot resolve közben a teljes costtal játszod ki; ha nincs ezzel banishelt unit, nem aktiválható.",
+    "355.10.a,108.6.e,403.3,420.3.b"
+   ],
+   [
+    "Mi van, ha a Sarcophagus elhagyja a boardot?",
+    "Visszatérve új objektum, a korábban banishelt unitok a Banishmentben ragadnak.",
+    "124"
+   ],
+   [
+    "Kijátszható a banishelt unit, ha nincs [Reaction] keywordje?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A banishelt unit kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Death from Below": [
+   [
+    "Kit ölhetek meg vele, és mikor játszható ki?",
+    "Battlefielden álló unitot, bárkiét, Might korlát nélkül. Csak a saját körödben, showdownon kívül.",
+    "355.9.b,155"
+   ],
+   [
+    "Mikor játszhatom újra a trashből?",
+    "Ha a megölt unit Mightja 3 vagy kevesebb volt, 1 bármilyen Powerért, a reflexív trigger resolve-ja közben, akár többször egymás után. Mindig új érvényes target kell.",
+    "356.1.a,355.8"
+   ],
+   [
+    "Reagálhat az ellenfél az újrajátszásra?",
+    "Igen, a \"do this:\" miatt külön chain item.",
+    "388.1,389.1"
+   ],
+   [
+    "Mi van, ha a unit elhagyja a battlefieldet a resolve előtt?",
+    "A kill ignorálódik, és az újrajátszás trigger sem jön létre.",
+    "359.3.e.14.a"
+   ],
+   [
+    "Kijátszható újra a trashből, ha a lapnak nincs [Reaction]-je?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A lap a reflexív trigger resolve-jakor a trashből kijátszható (388.4 EX).",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Dockside Lock-Up": [
+   [
+    "Kit banishel kijátszáskor?",
+    "Kötelezően egy ottani unitot, bárkiét, akár a sajátodat is. Ha csak saját unitod áll ott, azt kell választanod. Ha nincs ott unit, a trigger nem fut le.",
+    "830.1.b.1,355.10,355.9.b,355.8"
+   ],
+   [
+    "Mikor játszhatom ki a banishelt lapot?",
+    "Ha holdolsz, a Kill this a trigger base costja, és a hold trigger resolve-ja közben ingyen kijátszod. Enemy unit lapja így a te kontrollod alá kerül.",
+    "383.3.b,191.2,356.1.b.1"
+   ],
+   [
+    "Mi van, ha az ellenfél holdol előbb?",
+    "A Deploy megöli a geart, a banishelt lap végleg a Banishmentben marad. Ugyanez történik, ha a geart spellel megölik.",
+    "830.1.b,428.3"
+   ],
+   [
+    "Mi van, ha tokent banisheltem?",
+    "A token a Banishmentben megszűnik, nincs mit kijátszani. A Kill this nem kötelező kifizetni, így a gear a helyén marad.",
+    "186.1,405.2,383.3.b"
+   ],
+   [
+    "Kijátszható a banishelt lap, ha nincs [Reaction] keywordje?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A banishelt lap kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Drakehound Packmaster": [
+   [
+    "Kinek a deckjét nézem meg, és célzok valamit?",
+    "Minden ellenfél Main Deckjének felső lapját felfordítod, és a felfedettek közül a resolve közben választasz. Nincs target. Ha egy ellenfél decke üres, nála nincs mit felfedni, Burn Out nélkül.",
+    "355.10.a,355.18,432.1.c"
+   ],
+   [
+    "Mennyit fizetek a lapért, és kié lesz?",
+    "Az Energy és a Power cost nulla, additional costok viszont rákerülhetnek. Te kontrollálod, de a tulajdonosa az ellenfél marad, ha elhagyja a boardot, az ő zónájába megy.",
+    "356.1.b.1,356.1.b.3,191.2,056.2"
+   ],
+   [
+    "Mi van, ha a lapot nem lehet kijátszani?",
+    "Például targetes spell érvényes target nélkül: a Banishmentben marad. 1v1-ben nincs rest, nincs mit recycle-ölni.",
+    "420.3.c"
+   ],
+   [
+    "Kijátszható a felfordított lap, ha nincs [Reaction] keywordje?",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A lap ilyenkor is kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ],
+  "Rift Herald": [
+   [
+    "Mely mozgásokra triggerel a look?",
+    "Minden battlefieldre irányuló Move-ra. Base-be mozgásra, Recallra és battlefieldre kijátszásra nem.",
+    "421.1,458.1"
+   ],
+   [
+    "Mit fizetek a Deathknell kijátszásnál?",
+    "A Power costot ki kell fizetni, csak az Energy cost nulla. A unitot kötelezően a base-edbe kell játszani.",
+    "356.1.b.2,355.17"
+   ],
+   [
+    "Mi van, ha nem fizetem ki a Power costot?",
+    "A kijátszás visszavonódik, a unit a kezedben marad.",
+    "445.2.a"
+   ],
+   [
+    "Mikor választom ki a unitot a Deathknellnél?",
+    "Resolve-kor, a kézben lévő unit nem target. Ha nincs unit a kezedben, nem történik semmi.",
+    "355.10.a,420.3.c"
+   ],
+   [
+    "Kijátszható a unit, ha nincs [Reaction] keywordje? (A Deathknell resolve-ol, a chain ekkor nem üres.)",
+    "Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A unit a Deathknell resolve-jakor kijátszható.",
+    "420.3.a,312.1.b.1,355.17.a,420.3.b.2"
+   ]
+  ]
+ }
+}

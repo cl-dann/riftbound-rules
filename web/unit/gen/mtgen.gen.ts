@@ -17,7 +17,7 @@ import { HARD_TIER } from '../../src/domain/chain/hardExamples';
 import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
 import { mtSpec, mtChunkOf, MT_CHUNKS, MT_EFF, MT_PROBE } from '../../src/domain/chain/mtTable';
 import type { MtKind, MtBase } from '../../src/domain/chain/mtTable';
-import { FLAG2, flag2Text, SD_WIN } from './flag2';
+import { D4_PLAY, D4_WHY, FLAG2, flag2Text } from './flag2';
 import { TRIG_COST, trigCostNote, TRIG_COST_REFS } from './trigcost';
 import { srcModes, srcModesCell } from './modes';
 
@@ -87,11 +87,10 @@ const long = (it: any) => it.instr.filter((x: any) => !/\bcosts?\b[^.]*\b(?:less
   .map((x: any) => qi(x) + ': ' + (ST[x.st] || 'nem hajtódik végre') + (x.ref ? ' (' + x.ref + ')' : '')
     /* an executed instruction an open rule question (flag 2) is about: the result holds only under the first reading */
     + (x.st === 'executed' && FLAG2[CUR]?.exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; ' + flag2Text(FLAG2[CUR]) + ')' : '')
+    /* a card played while the effect resolves (D4): the play happens, best reading with its derivation */
+    + (x.st === 'executed' && D4_PLAY[CUR]?.test(x.t) ? ' (' + D4_WHY + ')' : '')
     /* an instruction left out under an open question the analyzer does not execute (Call to Battle): the state is the first reading */
     + (x.st === 'ignored' && FLAG2[CUR] && !FLAG2[CUR].exec && FLAG2[CUR].re.test(x.t) ? ' (az 1. értelmezés szerint; nyitott kérdés, flag 2)' : '')).join('; ');
-/** a card played by an effect during the resolve (the analyzer follows 420.3.a): under an open timing question (flag 2, D4) this is
-    the first reading only, not a fact; the analyzer's "(420.3.b)" is the second reading's rule */
-const f2Play = (s: string) => FLAG2[CUR]?.exec ? s.replace(/ a chainre kerül, és később resolve-ol \(420\.3\.b\)/g, ' a chainre kerül, és később resolve-ol (az 1. értelmezés szerint, 420.3.a; nyitott kérdés, flag 2)') : s;
 const sig = (it: any) => it ? (it.res === 'countered' ? 'C' : it.instr.map((x: any) => x.st).join(',')) : '-';
 /** az elem resolve sora a riportból (a példányszám nélkül), az eredmény összevetéséhez; the play trigger item "X (play trigger)" resolves as "X play triggere" in the report */
 const resText = (r: R, it: any, keepNo = false) => { const rs = r.rows.map((x: any) => String(x[1]).replace(/<[^>]+>/g, '')).filter((x: string) => x.replace(/ #\d+/g, '').startsWith(it.name.replace(/ #\d+/g, '').replace(/ \(play trigger\)$/, ' play triggere') + ' resolve-ol')).map((x: string) => (keepNo ? x : x.replace(/ #\d+/g, '')));
@@ -223,7 +222,7 @@ const SD_SPELL: Record<string, string> = { 'geart kézbe visszavevő': 'Factory 
 /* A trigger without a combat keyword is on the chain in a showdown too when its event can happen there (an [Action] or [Reaction]
    spell kills, moves, stuns; R7, 2026-12-11): not a phase or turn step, hold, score or conquer (after the showdown) */
 const NOT_SD = /\b(?:holds?|scores?|conquers?|Beginning Phase|Ending Phase|end of (?:your |the |each |a )?turn|start of)\b/i;
-/* "win a combat": the showdown is over when the combat is won (R6, flag 2) */
+/* "win a combat": the showdown closed before the combat damage (466, 467.2, 348.1), Kai'Sa, Rebel gives no [Reaction] (R6, best reading) */
 const WIN_C = /\bwins? (?:a|the) combat\b/i;
 const sdChain = (c: Ctx) => {
   const why = c.kind === 'trig' || (c.kind === 'legend' && !CURCOST) ? CURWHY : '';
@@ -240,7 +239,7 @@ const fastAt = (c: Ctx, what: string, sp = true, o?: Obj): Cell => {
   const how = what === 'végleg banishelő' && m != null && m > 3 ? what + ' spell (Burn Away) csak 3 vagy kisebb Mightú unitot választ; ennek a unitnak a Mightja ' + m + ', így csak előzetes Might-csökkentés után jöhet a chainen'
     : what + ' spell (' + SD_SPELL[what] + ') a chainen is jöhet';
   if (c.kind === 'trig' && WIN_C.test(CURWHY)) { const x = XR.fast(what);
-    return U("showdownban Kai'Sa, Rebel mellett a spellek [Reaction]-t kapnak; nyitott kérdés (flag 2): " + SD_WIN.q + ' 1. értelmezés: ' + SD_WIN.i1 + ', így ' + how + '; ezt a próbát az elemző nem futtatja. 2. értelmezés: ' + SD_WIN.i2 + ', így ' + x.w + ' (' + x.f + ')'); }
+    return { ...x, w: x.w + "; Kai'Sa, Rebel itt nem ad [Reaction]-t: a showdown a combat damage előtt lezárult (levezetés)", f: x.f + ', 466, 467.2, 348.1' }; }
   return U("showdownban Kai'Sa, Rebel mellett a spellek [Reaction]-t kapnak (813.1.b, 309.1.a), így " + how + '; ezt a próbát az elemző nem futtatja');
 };
 /** Az effekt (ei, a MT_EFF sorrendjében) terve az o objektumra a t időpontban. A választás a Core Rules időzítését követi:
@@ -541,10 +540,10 @@ function cellRun(ei: number, o: Obj, t: number, c: Ctx, B: MtBase, base: R, bIt:
   if (t === 2 && base.objs[o.id] && base.objs[o.id].zone !== 'board') return XR.gone;
   const ill = illRows(r);
   const effIll = ill.find((x: any) => { const h = String(x[1]).split('?')[0]; return !h.includes(CUR) && names.some((n: string) => h.includes(n)); });
-  /* after the resolve the chain is not empty only because the card played itself again (Dancing Grenade): that holds under the first
-     reading of the open timing question (flag 2, 420.3.a), so the reason says so */
-  /* a reflexive trigger ("Then you may do this", Kharox) is on the chain after the resolve whatever the open question says (388, 388.4) */
-  const f2chain = t === 2 && FLAG2[CUR]?.exec && /amíg van valami a chainen/.test(String(effIll?.[1] || '')) ? (/\bdo this:/i.test(CARD.txt || '') ? ' (a lap reflexív triggere ekkor a chainen van, 388, 388.4)' : ' (ha a lap az 1. értelmezés szerint resolve közben kijátszható, 420.3.a; nyitott kérdés, flag 2)') : '';
+  /* after the resolve the chain is not empty only because the card played itself again (Dancing Grenade): the play during the resolve
+     happens (D4, best reading), so the reason names the derivation */
+  /* a reflexive trigger ("Then you may do this", Kharox) is on the chain after the resolve (388, 388.4) */
+  const f2chain = t === 2 && D4_PLAY[CUR] && /amíg van valami a chainen/.test(String(effIll?.[1] || '')) ? (/\bdo this:/i.test(CARD.txt || '') ? ' (a lap reflexív triggere ekkor a chainen van, 388, 388.4)' : ' (a lap resolve közben kijátszható; ' + D4_WHY + ')') : '';
   if (effIll) return U('a próba lap (' + names.join(', ') + ') itt nem használható: ' + cut(String(effIll[1]).replace(/^.*?\? /, '').replace(/\. Kimarad\.?$/, ''), 160) + f2chain);
   if (unsure(r)) return U('az elemző ebben a helyzetben feltételezéssel számol');
   if (t === 2) { const { ex: _x, ...cb2 } = cellBase; return after(ei, o, r, base, init, W, cb2); }
@@ -658,7 +657,7 @@ function cmp(r: R, it: any, base: R, bIt: any, nw: string, nf: string, W: string
   /* the result differs because the information is read on execution (359.3.f.2); the look back rule (359.3.e.13) is not the reason here.
      An instruction rule that only this run cites (an already buffed unit, 427.1.c) is added */
   const rf = [...new Set(['359.3.f.2', ...it.instr.flatMap((x: any, i: number) => x.ref && (!bIt.instr[i] || x.ref !== bIt.instr[i].ref) ? String(x.ref).split(/,\s*/) : [])])].join(', ');
-  if (a !== b) return H('lefut, más eredménnyel', textDiff(a, b), rf, { ...cb, l: L + 'Alapeset: ' + f2Play(cut(resText(base, bIt, true), 400)) + ' Most: ' + f2Play(cut(resText(r, it, true), 400)), v: sg + '|D' });
+  if (a !== b) return H('lefut, más eredménnyel', textDiff(a, b), rf, { ...cb, l: L + 'Alapeset: ' + cut(resText(base, bIt, true), 400) + ' Most: ' + cut(resText(r, it, true), 400), v: sg + '|D' });
   const dif = excl ? stateDiff(base, r, excl) : [];
   if (dif.length && ei !== 12) return H('lefut, más eredménnyel', 'az utasítások ugyanazok, de a végén ' + dif.slice(0, 3).join('; ') + (dif.length > 3 ? '; és még ' + (dif.length - 3) + ' eltérés' : ''), rf, { ...cb, l: L + 'Eltérés az alapesethez képest: ' + dif.slice(0, 6).join('; ') + '.', v: sg + '|D' });
   if (ei === 12 && extra > 0) return H('a másolat is', 'a Reflection token a lap szövegét is megkapja, így a hatás a másolattal is létrejön', '446.1', { ...cb, l: L, v: sg + '|D' });

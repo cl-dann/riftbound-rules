@@ -32,8 +32,8 @@ export const MT_PROBE: Record<string, string> = { b0: 'a saját Shipyard Skulker
 /** A próba-pálya egy mondatban (a táblázat jelmagyarázata alatt). */
 export const MT_BOARD = 'Próba-pálya: az 1. battlefielden a saját Shipyard Skulker (#1) és Recruit (#1), az ellenfél Shipyard Skulkere (#2), Vanguard Sergeantje (#2) és Recruitja (#2); a base-ben a saját Vanguard Sergeant (#1), valamint a két Doran\'s Ring gear (#1 a tiéd, #2 az ellenfélé). Az 1. battlefieldet te kontrollálod, a 2. battlefield üres, és senki nem kontrollálja. Te vagy a soron lévő játékos.';
 
-/** The "Banish és visszajátszás" row plays the banished card back during a resolve: an open rule question (flag 2), shown under every table. */
-export const MT_REPLAY_F2 = 'A "Banish és visszajátszás" sor a visszajátszással számol (1. értelmezés). Nyitott kérdés (flag 2): hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés (420.3). 1. értelmezés: nem (420.3.a), a banishelt lap visszakerül, ahogy a sor mutatja. 2. értelmezés: igen (420.3.b, 358.4, 309.1.a): amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki, így a banishelt lap nem tér vissza.';
+/** The "Banish és visszajátszás" row plays the banished card back during a resolve (D4, best reading 2026-12-12), shown under every table. */
+export const MT_REPLAY_NOTE = 'A "Banish és visszajátszás" sor a visszajátszással számol: a hatás közbeni kijátszás megtörténik (levezetés: 420.3.a, 312.1.b.1; a Core Rules példái is így számolnak, 355.17.a, 420.3.b.2). A másik olvasat (420.3.b, 358.4: amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki) ezekkel a példákkal ütközik.';
 
 const RES: ChainStep = { k: 'res' } as ChainStep;
 /** Az időpont szerinti helyzet: 0 = az effekt a chainre kerülés előtt (utána resolve-ol), 1 = a chainen, a resolve előtt, 2 = a resolve után. */

@@ -16,7 +16,7 @@ import { HARD_TIER, HARD_EXAMPLES } from '../../src/domain/chain/hardExamples';
 import { SCENARIOS } from '../../src/domain/chain/scenarios';
 import { art, Art } from '../../src/domain/chain/engine/labels';
 import { genCs, GEN_LG_A } from '../../src/domain/chain/genScenarios';
-import { FLAG2, flag2Text } from './flag2';
+import { D4_PLAY, D4_WHY, FLAG2, flag2Text } from './flag2';
 import { TRIG_COST, trigCostNote, TRIG_COST_REFS } from './trigcost';
 import { srcModes, srcModesStep } from './modes';
 
@@ -86,6 +86,8 @@ function instrLines(item: any, refs: Set<string>, ctx: 'forras' | 'celpont' | ''
     const f2 = FLAG2[CUR];
     /* exec: the question is whether the executed instruction can be followed; an Ignored one (359.3.e.14.a) is decided by the rules */
     if (f2 && f2.re.test(x.t) && (f2.exec ? x.st === 'executed' || x.st === 'negated' : x.st !== 'executed')) { const ft = flag2Text(f2); (ft.match(/\b\d{3}(?:\.[\da-z]+)+/g) || []).forEach((v) => refs.add(v)); return t + ': ' + ft; }
+    /* a card played while the effect resolves (D4): the play happens, best reading with its derivation */
+    if (x.st === 'executed' && D4_PLAY[CUR]?.test(x.t)) { ['420.3.a', '312.1.b.1', '420.3.b.2'].forEach((v) => refs.add(v)); return t + ': végrehajtódik (' + D4_WHY + ').'; }
     if (x.st === 'executed') return t + ': végrehajtódik.';
     if (x.st === 'partial') { refs.add('359.3.e.8'); return t + ': csak a még legális célpontra hajtódik végre (359.3.e.8).'; }
     /* the words of the text that refer to the target or the source ("They", "their"; "We", "our") */

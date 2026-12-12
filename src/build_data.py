@@ -242,9 +242,9 @@ def d12_neutral(t):
     return t
 def d12(r,t,n=''): return (d12_neutral(t).rstrip()+' '+D12_TXT) if d12_hit(r,t,n) else t
 def d12r(r,t,n=''): return (str(r)+',383.2.c.3.a') if d12_hit(r,t,n) and '383.2.c.3.a' not in str(r).split(',') else r
-# D4 (2026-12-11, alap): a card played while an effect resolves; the timing question stays open on every such card (the whole card
-# pool; Portal Rescue and Sprite Fountain: R5). The value: what stays where under the second reading
-D4_REF='420.3.a,420.3.b,358.4,309.1.a'
+# D4 (2026-12-11; best reading 2026-12-12): a card played while an effect resolves is played, 358.4 does not stop it (420.3.a, the
+# Core Rules examples); the whole card pool (Portal Rescue and Sprite Fountain: R5). The value: what would stay where under the other reading
+D4_REF='420.3.a,312.1.b.1,411.2.b,355.17.a,355.17.b,420.3.b.2,420.3.b,358.4'
 D4_CARDS={'Ava Achiever':'a [Reaction] nélküli [Hidden] lap a kezedben marad','Fizz, Trickster':'a [Reaction] nélküli spell a trashben marad',
  'Glasc Mixologist':'a [Reaction] nélküli unit a trashben marad',"Kai'Sa, Evolutionary":'a [Reaction] nélküli spell a trashben marad',
  'Kharox':'a [Reaction] nélküli unit az ellenfél trashében marad','Last Rites':'a [Reaction] nélküli unit a trashben marad',
@@ -264,17 +264,13 @@ D4_CARDS={'Ava Achiever':'a [Reaction] nélküli [Hidden] lap a kezedben marad',
  'The Zero Drive':'a [Reaction] nélküli unitok a Banishmentben maradnak','Thrill of the Hunt':'a [Reaction] nélküli unit a Banishmentben marad',
  'Undying Legion':'a lap a trashben marad','Void Rush':'a [Reaction] nélküli lap a Banishmentben marad',
  'Wild Claw':'a [Reaction] nélküli lap a Banishmentben marad'}
-D4_HEAD='Nyitott kérdés (flag 2): hatásból, resolve közben kijátszott lapnál számít-e a 358.4 időzítés.'
-def d4_note(stay): return (D4_HEAD+' 1. értelmezés (420.3.a): a kijátszás a lap szövege szerint megtörténik. 2. értelmezés (420.3.b, 358.4): '
-    'amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki, így '+stay+'.')
-D4_SH='Hogy a kijátszás a hatás resolve-ja közben ténylegesen megtehető-e, arra nincs hivatalos döntés (nyitott kérdés, lent).'
-# A statement on a D4 card that takes the play for done (the play effect runs, the card arrives): it holds under the first reading
-D4_ASSUME=re.compile(r'(?:play|kijátszáskori)\b[^.]*\blefut|kijátszottnak számít|rendes(?:en)? (?:Play|play|kijátszott)|valódi kijátszás|'
-    r'[Tt]eljes értékű play|érkezik|kerül a base|visszajön|visszajátsz|visszatérő|resolve részeként|resolve közben, instruction|'
-    r'\[?Action\]? nélkül|nem kézből')
-D4_NOT=re.compile(r'I enter ready|eleve ready|nincs mit visszajátszani')
-D4_MARK=' (Az 1. értelmezés szerint, lásd a nyitott kérdést.)'
-def d4_assume(t): return bool(D4_ASSUME.search(t)) and not D4_NOT.search(t) and 'értelmezés' not in t and 'Nyitott' not in t
+D4_HEAD='A hatás resolve-ja közben, az utasítására kijátszott lap kijátszása megtörténik:'
+def d4_note(stay): return (D4_HEAD+' a 420.3.a Limited Actionként kezeli, amelyet a játékos az utasításra a Prioritytől függetlenül megtesz (312.1.b.1, '
+    '411.2.b), és a Core Rules példái is így számolnak (355.17.a, 355.17.b, 420.3.b.2). A lap saját kijátszási megkötése és a célhely ellenőrzése '
+    'érvényes marad. A másik olvasat (420.3.b, 358.4: amíg a chain nem üres, [Reaction] nélküli lap nem játszható ki, így '+stay+') ezekkel a '
+    'példákkal ütközik.')
+D4_QA=['Kijátszható a lap, miközben a hatás resolve-ol?','Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem '
+    'akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A lap saját kijátszási megkötése érvényes marad.',D4_REF]
 EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
 # What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
 EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
@@ -356,10 +352,8 @@ for c in cards:
     # A death trigger when the death is replaced: it does not resolve; both rule wordings in the same words everywhere (same game result)
     if c.get('nt'): c['nt']=[[d12r(r,t,c['n']),f,d12(r,t,c['n'])] for r,f,t in c['nt']]
     if c['n'] in D4_CARDS and not any(D4_HEAD in t for r,f,t in c.get('nt',[])):
-        c['nt']=[[r,f,t+(D4_MARK if f!=2 and d4_assume(t) else '')] for r,f,t in c.get('nt',[])]+[[D4_REF,2,d4_note(D4_CARDS[c['n']])]]
-        c['qa']=[[q,a+(D4_MARK if d4_assume(a) else ''),r] for q,a,r in c.get('qa',[])]+[['Kijátszható a lap, miközben a hatás resolve-ol?','Nincs hivatalos döntés. 1. értelmezés: igen (420.3.a). 2. értelmezés: '
-            'nem, amíg a chain nem üres, csak [Reaction] lap játszható ki (420.3.b, 358.4), így '+D4_CARDS[c['n']]+'.',D4_REF]]
-        if c.get('sh') and 'nincs hivatalos döntés' not in c['sh']: c['sh']=c['sh'].rstrip()+' '+D4_SH
+        c['nt']=c.get('nt',[])+[[D4_REF,1,d4_note(D4_CARDS[c['n']])]]
+        c['qa']=c.get('qa',[])+[list(D4_QA)]
     if c.get('qa'): c['qa']=[[q,d12(r,a,c['n']),d12r(r,a,c['n'])] for q,a,r in c['qa']]
     if c['n'] in WS: c['ws']=[[t,str(r)] for t,r in WS[c['n']]]
     # Effect Text filled in from a community source (no Card Gallery or printed card): every statement built on it is unverified
