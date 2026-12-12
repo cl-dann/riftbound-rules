@@ -236,7 +236,10 @@ const fastAt = (c: Ctx, what: string, sp = true, o?: Obj): Cell => {
   if (!(SD_SPELL[what] && sp && sdChain(c))) return what === 'saját geart mozgató' && !sp ? X('saját, nem [Deploy] geart a chainen mozgató lap nincs: az Akshan, Mischievous unit, a Command: Attack csak [Deploy] geart mozgat', '309.1.a, 421.1') : XR.fast(what);
   /* Burn Away chooses a unit with 3 Might or less: a bigger unit only after a Might reduction */
   const m = o ? c.mightOf(o) ?? (o.src && CARD && CARD.m != null ? +CARD.m : null) : null;
-  const how = what === 'végleg banishelő' && m != null && m > 3 ? what + ' spell (Burn Away) csak 3 vagy kisebb Mightú unitot választ; ennek a unitnak a Mightja ' + m + ', így csak előzetes Might-csökkentés után jöhet a chainen'
+  /* a Might-conditional trigger of the source (Renekton, Brute: "When my Might becomes 10 or more"): on the chain the Might is at least the
+     threshold, not the printed value */
+  const mt = c.kind === 'trig' && o && o.src ? /\bmy Might becomes (\d+) or more\b/i.exec(CURWHY) : null;
+  const how = what === 'végleg banishelő' && (mt ? +mt[1] > 3 : m != null && m > 3) ? what + ' spell (Burn Away) csak 3 vagy kisebb Mightú unitot választ; ennek a unitnak a Mightja ' + (mt ? 'a trigger feltétele szerint legalább ' + mt[1] : m) + ', így csak előzetes Might-csökkentés után jöhet a chainen'
     : what + ' spell (' + SD_SPELL[what] + ') a chainen is jöhet';
   if (c.kind === 'trig' && WIN_C.test(CURWHY)) { const x = XR.fast(what);
     return { ...x, w: x.w + "; Kai'Sa, Rebel itt nem ad [Reaction]-t: a showdown a combat damage előtt lezárult (levezetés)", f: x.f + ', 466, 467.2, 348.1' }; }
