@@ -201,14 +201,13 @@ export const HARD_EXAMPLES: HardExample[] = [
   },
   /* ---------- Költség és erőforrás ---------- */
   {
-    id: 'azir-weaponmaster', cat: 'Költség és erőforrás', lg: ['Azir, Emperor of the Sands'], flag: 2,
+    id: 'azir-weaponmaster', cat: 'Költség és erőforrás', lg: ['Azir, Emperor of the Sands'], flag: 1,
     q: 'Doran\'s Shield után az Azir legend Sand Soldiert hoz. A Weaponmaster miatt ingyen felcsatolható a Doran\'s Shield ([Equip] [C])?',
-    a: 'A Sand Soldier a legendtől kapja a Weaponmastert, ez play effect: a választott Equipment Equip költsége [A]-val csökken (821.1.c). Ha a költség nem tartalmaz [A]-t, kifizethető, de nem csökken (821.1.c.3). A [C] a lap domainjének Powere (135.2.e.6), és a Core Rules nem dönti el, hogy egy [C] költség "tartalmaz-e" [A]-t. Ez nyitott kérdés, judge dönt.',
-    alt: ['Ha a [C] tartalmaz [A]-t: a költség [A]-val csökken, a Doran\'s Shield ingyen csatolódik.', 'Ha nem: a teljes [C] fizetendő, csökkentés nélkül (821.1.c.3); a csatolás így is megtörténik.'],
-    refs: '821.1.c, 821.1.c.3, 135.2.e.6', src: [S_AZIR],
+    a: 'Igen. A Sand Soldier a legendtől kapja a Weaponmastert, ez play effect: a választott Equipment Equip költsége [A]-val csökken (821.1.c), és ez a [C] költséget is csökkenti, mert a Core Rules példája (356.4.f.1) az "[A] less" kedvezményt a [C]-re is alkalmazza (356.4.b). A [C] Equip költség így 0, a Doran\'s Shield ingyen csatolódik. Csak a Power nélküli Equip költség nem csökken (821.1.c.3).',
+    refs: '821.1.c, 356.4.b, 356.4.f.1, 821.1.c.3', src: [S_AZIR],
     cs: () => base({ turn: 'A', lg: { A: 'Azir, Emperor of the Sands', B: '' },
       steps: [card("Doran's Shield", 'A'), R, ab('LA', 0, 'Azir, Emperor of the Sands', 'A'), R] }),
-    expect: { items: ['Azir, Emperor of the Sands abilityje', 'Sand Soldier token Weaponmaster triggere'], has: ['nyitott kérdés'], flag2: true, obj: { s0: { on: 'k1' } } },
+    expect: { items: ['Azir, Emperor of the Sands abilityje', 'Sand Soldier token Weaponmaster triggere'], has: ['356.4.f.1'], obj: { s0: { on: 'k1' } } },
   },
   {
     id: 'ornn-sterak', cat: 'Költség és erőforrás', lg: ['Ornn, Fire Below the Mountain', "Kai'Sa, Daughter of the Void"], flag: 0,

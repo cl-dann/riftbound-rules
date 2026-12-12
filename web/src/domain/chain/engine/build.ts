@@ -155,7 +155,7 @@ export function installBuild(X: EngineCtx) {
     else if(s.trig&&trigOK)X.pushTrig(it);
     // unit és gear kijátszása azonnal resolve-ol (337.2), ezért a "When you play" triggerek most triggerelnek; spellnél csak a resolve-kor (420.4.a)
     if(s.k==='ab'&&s.ab)X.abTrigs(s).forEach((t)=>{X.pushTrig(t);X.rows+=X.line('206.1, 383.2','Trigger: '+esc(X.O[t.src!].name)+' '+t.why,1);X.story.push(Art(X.O[t.src!].name)+' triggerel az ability aktiválására.');});
-    if(perm&&c.t==='Unit'){const w=X.wmTrig('s'+s.j,s.pl!,(s.wm as string|undefined)||(s.tg||[]).find((v:string)=>X.O[v]&&X.O[v].type==='gear')||null,s.j);if(w){if(w.it)X.pushTrig(w.it);X.rows+=X.line('821.1.c, 821.1.c.3',w.txt,w.it&&w.it.wm?2:0);}}
+    if(perm&&c.t==='Unit'){const w=X.wmTrig('s'+s.j,s.pl!,(s.wm as string|undefined)||(s.tg||[]).find((v:string)=>X.O[v]&&X.O[v].type==='gear')||null,s.j);if(w){if(w.it)X.pushTrig(w.it);X.rows+=X.line('821.1.c, 821.1.c.3',w.txt,0);}}
     if(perm){X.playTrigs(s).forEach((t)=>{X.pushTrig(t);X.rows+=X.line('420.4.a, 337.2','Trigger: '+esc(X.O[t.src!].name)+' '+t.why+' A '+c.t.toLowerCase()+' kijátszása a resolve-jával befejeződött, ezért most triggerel.',1);X.story.push(Art(X.O[t.src!].name)+' képessége triggerel erre a kijátszásra, és a chainre kerül.');});}
     else if(s.k==='card'&&X.playTrigs(s).length)X.rows+=X.line('420.4.a, 420.4.a.1','A "When you play a spell" típusú triggerek ('+X.playTrigs(s).map((t)=>esc(t.label)).join(', ')+') csak akkor triggerelnek, amikor '+esc(c.n)+' resolve-ol; ha counterelik, nem triggerelnek.',0);
     // a költségből vagy kijátszásból keletkezett triggerek (Deathknell, leave, play) a kijátszott elem fölé kerülnek

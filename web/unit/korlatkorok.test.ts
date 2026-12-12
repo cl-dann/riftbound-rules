@@ -514,12 +514,12 @@ describe('10. kör: combat a chain modellben (466.2.d.1, 468.3.a)', () => {
 });
 
 describe('11. kör: flag 2 esetek, a két értelmezés egymás mellett', () => {
-  it('Ezreal: egy spell két enemy célponttal, Weaponmaster [C] költség, Sivir open feltétel', () => {
+  it('Ezreal: egy spell két enemy célponttal (flag 2); Weaponmaster [C] költség (levezetés, 2026-12-12)', () => {
     const tx = (o: any) => (analyze(JSON.parse(JSON.stringify({ lg: { A: '', B: '' }, bf: [{ n: '', c: '' }, { n: '', c: '' }], bd: [], hand: { A: [], B: [] }, ch: { A: '', B: '' }, ...o }))) as any).rows.map((x: any) => x.join(' ')).join('\n');
     expect(tx({ turn: 'A', lg: { A: 'Ezreal, Prodigal Explorer', B: '' }, bd: [{ n: 'Fizz, Trickster', pl: 'B', loc: 'bf0' }, { n: 'Soaring Scout', pl: 'B', loc: 'bf0' }],
       steps: [{ k: 'card', n: 'Falling Star', pl: 'A', tg: ['b0', 'b1'], ext: {} }, { k: 'ab', src: 'LA', ai: 0, n: 'Ezreal, Prodigal Explorer', pl: 'A', tg: [] }] }))
       .toMatch(/1\. értelmezés: két választás: az ability aktiválható.*2\. értelmezés: egy választás: az ability nem aktiválható/);
     expect(tx({ turn: 'A', lg: { A: 'Azir, Emperor of the Sands', B: '' }, steps: [{ k: 'card', n: "Doran's Shield", pl: 'A', tg: [], ext: {} }, { k: 'res' }, { k: 'ab', src: 'LA', ai: 0, n: 'Azir, Emperor of the Sands', pl: 'A', tg: [] }] }))
-      .toMatch(/ha igen, a költség \[A\]-val csökken.*ha nem, a teljes \[C\] fizetendő/);
+      .toMatch(/\[A\]-val csökken, a \[C\] Power része is: 0 marad \(levezetés: 821\.1\.c, 356\.4\.b, 356\.4\.f\.1\)/);
   });
 });

@@ -271,6 +271,27 @@ def d4_note(stay): return (D4_HEAD+' a 420.3.a Limited Actionként kezeli, amely
     'példákkal ütközik.')
 D4_QA=['Kijátszható a lap, miközben a hatás resolve-ol?','Igen. A hatás utasítására történő kijátszás Limited Action, a chainen lévő hatás nem '
     'akadályozza (420.3.a, 312.1.b.1); a Core Rules példái is így számolnak (355.17.a, 420.3.b.2). A lap saját kijátszási megkötése érvényes marad.',D4_REF]
+# Weaponmaster [A] discount and a [C] Equip cost (best reading 2026-12-12): the [C] is reduced too (356.4.b, 356.4.f.1 EX); every
+# Weaponmaster card carries the same note, answer and short-text clause
+WM_REF='821.1.c,356.4.b,356.4.f.1,821.1.c.3,135.2.e.6'
+WM_OLD='Nyitott kérdés: csökkenti-e a Weaponmaster [A] kedvezménye'
+WM_NOTE=('A Weaponmaster [A] kedvezménye a [C] Equip költséget is csökkenti: a [C] Power-komponense [A]-val csökken, a [C] költség 0 lesz, '
+    'az [1][C] költségből [1] marad (821.1.c, 356.4.b). A Core Rules egyetlen példája arra, hogy egy "[A] less" kedvezmény [C] költségre hat-e, '
+    'igennel felel (356.4.f.1). A másik olvasat (821.1.c.3 betű szerint csak az [A]-t tartalmazó költség csökken, a [C] külön jelölés, 135.2.e.6) '
+    'mellett a lapok "for [A] less" szövege a [C] Equip költségekre sosem hatna; a 821.1.c.3 a Power nélküli Equip költségre szól.')
+WM_QA_OLD='Nincs hivatalos döntés. 1. értelmezés: a [C] egy Power'
+WM_QA=('A [C] is csökken: a [C] költség 0 lesz, az [1][C] költségből [1] marad (821.1.c, 356.4.b); a Core Rules példája (356.4.f.1) az "[A] less" '
+    'kedvezményt a [C]-re is alkalmazza. Csak a Power nélküli Equip költség nem csökken (821.1.c.3).')
+WM_SUB=[(r', de (?:hogy )?a domainhez kötött Power (?:is csökken-e, nem eldöntött|csökkenése nem eldöntött)\.','; a domainhez kötött [C] Power is 1-gyel csökken.'),
+ (r'; (?:hogy )?a domainhez kötött Power (?:is csökken-e, nem eldöntött|csökkenése nem eldöntött)\.','; a domainhez kötött [C] Power is 1-gyel csökken.'),
+ (r'; hogy a lap saját domainjéhez kötött Power is csökken-e, judge dönti el\.','; a lap saját domainjéhez kötött [C] Power is 1-gyel csökken.'),
+ (r'Hogy az Equipment saját domainjének Powere az Equip költségben csökken-e, nem eldöntött kérdés\.','Az Equip költség [C] Powere is 1-gyel csökken.'),
+ (r'Hogy a \[C\] Power része csökken-e, nyitott kérdés\.','A [C] Power része is 1-gyel csökken.')]
+def wm(c):
+    if c.get('nt'): c['nt']=[[WM_REF,1,WM_NOTE] if f==2 and t.startswith(WM_OLD) else [r,f,t] for r,f,t in c['nt']]
+    if c.get('qa'): c['qa']=[[q,WM_QA,'821.1.c,356.4.b,356.4.f.1,821.1.c.3'] if a.startswith(WM_QA_OLD) else [q,a,r] for q,a,r in c['qa']]
+    if c.get('sh'):
+        for a,b in WM_SUB: c['sh']=re.sub(a,b,c['sh'])
 EFF_MARK=' (Nem ellenőrzött: a pótolt Effect Textre épül.)'
 # What a statement built on the Effect Text speaks about, beyond the Effect Text, the equipped unit and its keywords (per card)
 EFF_TERMS={'Blighted Battleaxe':r'conquer|4 damage|[Ll]evál','Boneshiver':r'conquer|rune','Cull':r'conquer|Gold','Doran\'s Ring':r'conquer|eldob|discard|húz|Burn Out',
@@ -351,6 +372,7 @@ for c in cards:
     if c.get('qa'): c['qa']=[[q,no_tr(a),r] for q,a,r in c['qa']]
     # A death trigger when the death is replaced: it does not resolve; both rule wordings in the same words everywhere (same game result)
     if c.get('nt'): c['nt']=[[d12r(r,t,c['n']),f,d12(r,t,c['n'])] for r,f,t in c['nt']]
+    wm(c)
     if c['n'] in D4_CARDS and not any(D4_HEAD in t for r,f,t in c.get('nt',[])):
         c['nt']=c.get('nt',[])+[[D4_REF,1,d4_note(D4_CARDS[c['n']])]]
         c['qa']=c.get('qa',[])+[list(D4_QA)]

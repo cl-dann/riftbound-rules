@@ -69,7 +69,7 @@ export function installTriggers(X: EngineCtx) {
       X.pushTrig({kind:'auto',label:O.name+' triggere (ready lett)',name:O.name+' triggere',src:id,pl:O.ctrl!,eff:m[1],why:'"'+L+'"',list:phrasesTxt(m[1]),tg:[]});parts.push('Triggerel: '+esc(O.name)+' ("'+esc(L)+'").');});};
   /* Weaponmaster (821.1.c): play effect, a unit sajátja vagy a legend adja ("Sand Soldiers you play have [Weaponmaster]"); a választott Equipment (lépés wm mezője,
      különben az első friendly Equipment, elöl a csatolatlan) a unitra csatolódik. Az Equip költség [A]-val csökken (821.1.c); [A] nélküli költség nem csökken (821.1.c.3);
-     a [C] (a lap domainjének Powere, 135.2.e.6) "tartalmaz-e" [A]-t, nyitott kérdés (flag 2). */
+     a [C] (a lap domainjének Powere, 135.2.e.6) is csökken (356.4.b, 356.4.f.1 EX; legjobb olvasat, 2026-12-12). */
   X.wmTrig=(uid,pl,pick,j)=>{const U=X.O[uid];if(!U||!U.card||U.type!=='unit')return null;
     const own=/^\[Weaponmaster\]/m.test(U.card.txt||'');const L=X.O['L'+pl];const gr=L&&L.card&&/^Sand Soldiers you play have \[Weaponmaster\]/m.test(L.card.txt||'')&&/\bSand Soldier\b/.test(U.name)?L.name:'';
     if(!own&&!gr)return null;
@@ -80,8 +80,8 @@ export function installTriggers(X: EngineCtx) {
     const eq=pick&&eqs.includes(pick)?pick:eqs[0];
     if(!eq)return {it:null,txt:esc(U.name)+' [Weaponmaster]'+esc(src)+': nincs választható friendly Equipment, a play effect nem csinál semmit (821.1.c).'};
     const G=X.O[eq];const ec=(/\[Equip\]\s*((?:\[[^\]]+\])+)/.exec(G.card!.txt||'')||['',''])[1];
-    const cst=!ec?'nincs Equip költsége, ezért nem fizethető ki, a csatolás elmarad (821.1.c.4)':/\[A\]/.test(ec)?'az Equip költség ('+ec+') [A]-val csökken (821.1.c)':/\[C\]/.test(ec)?'<span class="cbuns">nyitott kérdés</span> az Equip költség '+ec+'; a [C] a lap domainjének Powere (135.2.e.6), és a Core Rules nem dönti el, hogy ez "tartalmaz-e" [A]-t: ha igen, a költség [A]-val csökken ('+ec.replace('[C]','')+(ec.replace('[C]','')?'':'0')+'), ha nem, a teljes '+ec+' fizetendő, csökkentés nélkül (821.1.c.3); a csatolás mindkét esetben megtörténik':'az Equip költség ('+ec+') nem tartalmaz [A]-t, ezért nem csökken, de kifizethető (821.1.c.3)';
-    const it:ChainItem={kind:'auto',label:U.name+' Weaponmaster triggere',name:U.name+' Weaponmaster triggere',src:uid,pl,eff:'Attach it to me.',why:'"[Weaponmaster]"'+src,list:phrasesTxt('Attach it to me.'),tg:[],pre:[eq],wm:/\[C\]/.test(ec)&&!/\[A\]/.test(ec)};if(it.wm)it.fl2=true;
+    const cst=!ec?'nincs Equip költsége, ezért nem fizethető ki, a csatolás elmarad (821.1.c.4)':/\[A\]/.test(ec)?'az Equip költség ('+ec+') [A]-val csökken (821.1.c)':/\[C\]/.test(ec)?'az Equip költség ('+ec+') [A]-val csökken, a [C] Power része is: '+(ec.replace('[C]','')||'0')+' marad (levezetés: 821.1.c, 356.4.b, 356.4.f.1)':'az Equip költség ('+ec+') nem tartalmaz [A]-t, ezért nem csökken, de kifizethető (821.1.c.3)';
+    const it:ChainItem={kind:'auto',label:U.name+' Weaponmaster triggere',name:U.name+' Weaponmaster triggere',src:uid,pl,eff:'Attach it to me.',why:'"[Weaponmaster]"'+src,list:phrasesTxt('Attach it to me.'),tg:[],pre:[eq]};
     return {it,txt:'Trigger: '+esc(U.name)+' [Weaponmaster]'+esc(src)+' (821.1.c): a választott Equipment '+esc(G.name)+(G.on?' (most '+esc(X.O[G.on].name)+' rajta)':'')+'; '+cst+'.'};};
   X.playTrigs=(s)=>{const res:ChainItem[]=[];const ty=s.c.t.toLowerCase();
     Object.keys(X.O).forEach(id=>{const ob=X.O[id];if(!ob.card||id==='s'+s.j||id===s.objId)return;

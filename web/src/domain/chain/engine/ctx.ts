@@ -47,8 +47,6 @@ export type ChainItem = {
   mayNo?: boolean; mayDone?: boolean;
   /** a resolve kezdetén a döntési pontok száma (a sor a resolve közben keletkezett döntéseket mutatja) */
   ch0?: number;
-  /** Weaponmaster trigger [C] Equip költséggel (nyitott kérdés, 821.1.c.3) */
-  wm?: boolean;
   kind: string; label: string; name?: string; pl: string; eff: string; list: TargetParam[]; tg: string[]; src?: string | null;
   s?: EStep; perm?: boolean | null; from?: string | null; loc?: string | null; objId?: string | null; banSelf?: boolean; dest?: string; ov?: ChainStep['ov'];
   pays?: unknown; may?: boolean; isTg?: boolean; isTr?: boolean; evPlay?: number; ev0?: number; soM?: number | null; soName?: string;
